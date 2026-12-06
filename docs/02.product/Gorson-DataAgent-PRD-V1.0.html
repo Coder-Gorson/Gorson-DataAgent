@@ -1,0 +1,706 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="color-scheme" content="light"><title>Gorson-DataAgent
+企业智能流水分析平台 PRD V1.0</title><style>
+:root{--navy:#172c43;--ink:#24364b;--muted:#596c80;--accent:#176b74;--line:#d9e2e9;--paper:#fff;--canvas:#edf2f6;--soft:#f2f7f8;--nav-width:290px}
+*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:24px}body{margin:0;background:var(--canvas);color:var(--ink);font-family:"Microsoft YaHei","PingFang SC","Noto Sans CJK SC",system-ui,sans-serif;font-size:15px;line-height:1.82}a{color:#126976;text-decoration:none;overflow-wrap:anywhere}a:hover{text-decoration:underline}a:focus-visible{outline:2px solid var(--accent);outline-offset:3px}.sidebar{position:fixed;inset:0 auto 0 0;width:var(--nav-width);overflow:auto;background:#152b40;color:#eaf2f7;padding:28px 20px 26px;border-right:1px solid #223e55}.brand{font-size:19px;font-weight:750;letter-spacing:.01em}.nav-sub{color:#b8cad9;font-size:12px;letter-spacing:.1em;text-transform:uppercase;margin-top:3px}.nav-label{color:#91afc1;font-size:11px;letter-spacing:.16em;margin:34px 0 12px;font-weight:700}.sidebar a{display:block;color:#dbe7ef;padding:7px 10px;border-radius:5px;line-height:1.45;font-size:13px}.sidebar a:hover{background:#284359;text-decoration:none;color:white}.sidebar a.sub{color:#aec1d0;font-size:12px;padding:5px 10px 5px 22px}.sidebar a.sub:hover{color:white}.sidebar .nav-note{font-size:11px;color:#b8cad9;border-top:1px solid #385064;padding-top:16px;margin-top:20px}.workspace{margin-left:var(--nav-width);padding:36px 42px 64px}.document{max-width:1120px;margin:0 auto;background:var(--paper);border:1px solid #dae4ec;border-radius:9px;box-shadow:0 5px 24px #2039500b;overflow:hidden}.cover{padding:44px 48px 35px;background:linear-gradient(125deg,#16334a,#1c5661);color:#fff}.eyebrow{font-size:12px;font-weight:650;letter-spacing:.16em;color:#c5e5e5}.cover h1{margin:15px 0 22px;line-height:1.38;font-weight:750;font-size:clamp(27px,3vw,38px);letter-spacing:-.02em}.metadata{display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center}.metadata span{font-size:12px;border:1px solid #ffffff47;border-radius:4px;padding:3px 10px;background:#ffffff0d}.intro{padding:24px 48px;background:#f5f9fa;border-bottom:1px solid var(--line);font-size:14px;color:#415a6c}.intro p{margin:0}.content{padding:12px 48px 45px;min-width:0}.content h2{font-size:25px;color:var(--navy);line-height:1.35;border-bottom:2px solid #dbe7e9;padding:0 0 12px;margin:46px 0 22px;font-weight:750}.content h3{font-size:19px;color:#205763;margin:30px 0 12px;line-height:1.45}.content h4{font-size:16px;color:var(--navy);margin:24px 0 10px}.content p{margin:12px 0}.content strong{color:#143c4f}.content ul,.content ol{padding-left:1.5em;margin:10px 0 17px}.content li{margin:4px 0}.content blockquote{margin:20px 0;padding:13px 18px;border-left:4px solid #257a83;background:#eff7f8;color:#355664}.content blockquote p{margin:3px 0}.table-wrap{overflow-x:auto;margin:18px 0 26px;border:1px solid var(--line);border-radius:5px}table{width:100%;border-collapse:collapse;font-size:13px;line-height:1.65;text-align:left}thead th{background:#e5eef2;color:#16364c;font-weight:700}td,th{padding:10px 12px;vertical-align:top;border-bottom:1px solid #e0e7ed;overflow-wrap:anywhere}th{white-space:normal}tbody tr:nth-child(even){background:#f8fafb}tbody tr:last-child td{border-bottom:0}td:first-child{font-weight:550}pre{background:#f1f5f7;border:1px solid #dbe5ec;padding:17px 19px;overflow:auto;line-height:1.7;font-size:13px;border-radius:5px;color:#213c51}code{font-family:Consolas,"Cascadia Mono",monospace;font-size:.92em;overflow-wrap:anywhere}pre code{font-size:inherit;overflow-wrap:normal}p code,li code,td code{background:#eef3f6;padding:2px 4px;border-radius:3px}hr{border:0;border-top:1px solid var(--line);margin:24px 0}.footer{padding:18px 48px;background:#f5f8fa;border-top:1px solid var(--line);color:#65798a;font-size:12px;display:flex;justify-content:space-between;gap:12px}.backtop{font-weight:600}.source-ref{font-size:.92em;white-space:nowrap}.content section{scroll-margin-top:20px}
+@media(max-width:1050px){:root{--nav-width:245px}.workspace{padding:25px 24px 45px}.cover,.intro,.footer{padding-left:30px;padding-right:30px}.content{padding-left:30px;padding-right:30px}}
+@media(max-width:720px){.sidebar{position:static;width:auto;padding:20px}.nav-label{margin-top:18px}.sidebar nav{max-height:230px;overflow:auto}.sidebar .nav-note{display:none}.workspace{margin:0;padding:14px 10px 25px}.cover{padding:27px 20px}.intro,.content,.footer{padding-left:20px;padding-right:20px}.content h2{font-size:22px}.content h3{font-size:18px}.cover h1{font-size:27px}table{min-width:520px}.footer{display:block}}
+@media print{body{background:white;color:#111;font-size:10.5pt;line-height:1.55}.sidebar{display:none}.workspace{margin:0;padding:0}.document{border:0;box-shadow:none;border-radius:0;max-width:none;overflow:visible}.cover{background:white;color:#152b40;padding:12px 0 18px;border-bottom:2px solid #152b40}.eyebrow{color:#456777}.cover h1{font-size:24pt}.metadata span{border-color:#c4d2da;background:white;color:#344d60}.intro{padding:12px 0;background:white}.content{padding:0}.content h2{font-size:17pt;margin:22px 0 10px;break-after:avoid}.content h3,.content h4{break-after:avoid}.table-wrap{overflow:visible;border:0;margin:10px 0 15px}table{font-size:9pt;min-width:0;table-layout:auto}thead{display:table-header-group}tr{break-inside:avoid}td,th{padding:6px 7px;border:1px solid #c8d3dc}thead th{background:#e8eff2!important;print-color-adjust:exact}pre{white-space:pre-wrap;overflow:visible;font-size:9pt;break-inside:avoid}a{color:#183c52}.footer{padding:12px 0;background:white}.backtop{display:none}@page{size:A4;margin:16mm 16mm 17mm}}
+</style></head>
+<body id="top"><aside class="sidebar" aria-label="文档目录"><div class="brand">Gorson-DataAgent</div><div class="nav-sub">产品需求文档 · V1.0</div><div class="nav-label">文档目录 / CONTENTS</div><nav><a class="main" href="#section-01">1. 产品概述</a><a class="sub" href="#section-02">1.1 产品目标</a><a class="sub" href="#section-03">1.2 产品原则</a><a class="sub" href="#section-04">1.3 首期范围</a><a class="main" href="#section-05">2. 用户与权限</a><a class="main" href="#section-06">3. 业务流程与状态</a><a class="sub" href="#section-07">3.1 主业务流程</a><a class="sub" href="#section-08">3.2 状态模型</a><a class="sub" href="#section-09">3.3 数据版本与联动</a><a class="main" href="#section-10">4. 产品信息架构</a><a class="main" href="#section-11">5. 功能需求</a><a class="sub" href="#section-12">5.1 F02 项目与账户</a><a class="sub" href="#section-13">5.2 F03/F04 流水导入与解析</a><a class="sub" href="#section-14">5.3 F05 数据核验</a><a class="sub" href="#section-15">5.4 F06 分类与复核</a><a class="sub" href="#section-16">5.5 F07 指标与看板</a><a class="sub" href="#section-17">5.6 F08 交易关系</a><a class="sub" href="#section-18">5.7 F09 风险线索</a><a class="sub" href="#section-19">5.8 F10 DataAgent 智能分析</a><a class="sub" href="#section-20">5.9 F11 尽调报告</a><a class="sub" href="#section-21">5.10 F12 配置与治理</a><a class="main" href="#section-22">6. 典型用户故事</a><a class="main" href="#section-23">7. 非功能需求与安全</a><a class="main" href="#section-24">8. MVP 建设及验收</a><a class="sub" href="#section-25">8.1 建设层次</a><a class="sub" href="#section-26">8.2 基准测试数据</a><a class="main" href="#section-27">9. 产品成功指标</a><a class="main" href="#section-28">10. 需求待决策项</a><a class="main" href="#section-29">11. 后续交付物</a><a class="main" href="#section-30">12. 参考资料与限制</a></nav><div class="nav-note">独立静态 HTML · 无外部资源加载<br>浏览器内置查找：Ctrl+F<br>打印或保存 PDF：Ctrl+P</div></aside>
+<main class="workspace"><article class="document"><header class="cover"><div class="eyebrow">GORSON-DATAAGENT &nbsp; / &nbsp; PRODUCT / 02</div><h1>Gorson-DataAgent
+企业智能流水分析平台 PRD V1.0</h1><div class="metadata"><span>版本 V1.0</span><span>状态：待评审</span><span>2026-12-01</span><span>企业现金流分析与智能尽调</span></div></header><div class="intro">
+<p>文档状态：待评审。本文是根据前期竞品讨论形成的自主需求基线，而不是竞品内部规格。数量、性能与首期范围均为建议值，需经产品评审和技术验证后冻结。</p>
+</div><div class="content">
+
+<h2 id="section-01">1. 产品概述</h2>
+<div aria-label="数据表" class="table-wrap" role="region" tabindex="0"><table>
+<thead>
+<tr class="header">
+<th>属性</th>
+<th>定义</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>项目名称</td>
+<td>Gorson-DataAgent</td>
+</tr>
+<tr class="even">
+<td>中文产品名称</td>
+<td>企业智能流水分析平台</td>
+</tr>
+<tr class="odd">
+<td>英文名称</td>
+<td>Financial DataAgent</td>
+</tr>
+<tr class="even">
+<td>产品定位</td>
+<td>企业现金流分析与智能尽调辅助平台</td>
+</tr>
+<tr class="odd">
+<td>技术底座</td>
+<td>Spring AI Alibaba DataAgent（拟基于上游二次开发）</td>
+</tr>
+<tr class="even">
+<td>业务对标</td>
+<td>见知、合合信息、天阳科技</td>
+</tr>
+<tr class="odd">
+<td>AI 能力参考</td>
+<td>百融百察、小融科技</td>
+</tr>
+<tr class="even">
+<td>数据模型参考</td>
+<td>Ocrolus</td>
+</tr>
+<tr class="odd">
+<td>产品形态</td>
+<td>企业级 Web 应用，支持私有化部署</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="section-02">1.1 产品目标</h3>
+<p>将企业原始流水转化为可信、可计算、可交互、可追溯的数据资产。覆盖资料导入、解析标准化、数据核验、分类复核、指标计算、交易关系、异常线索、智能问答、报告生成及审批。固定分析与
+Agent 使用同一数据快照和指标口径。</p>
+<h3 id="section-03">1.2 产品原则</h3>
+<ul>
+<li>金额、余额、指标由确定性程序计算；LLM
+负责语义识别、任务规划、工具选择和解释。</li>
+<li>原始资料不可覆盖；修订有版本、有审计、有证据。</li>
+<li>风险提示不等同于欺诈认定或自动授信决策。</li>
+<li>数据权限独立于模型与提示词；默认拒绝未授权访问。</li>
+<li>复用上游能力，但金融专业引擎应能独立运行。具体复用接口待源码审查。</li>
+</ul>
+<h3 id="section-04">1.3 首期范围</h3>
+<p>单企业多账户、人民币、Excel/CSV 及有限的电子
+PDF；首期以企业贷前辅助分析为主。个人流水、扫描件
+OCR、外部工商平台、银企直联、财报税务交叉分析、多币种、实时贷后监管、自动授信与反洗钱完整系统不纳入
+MVP。开发阶段仅使用模拟或合法授权且经脱敏的数据。</p>
+<h2 id="section-05">2. 用户与权限</h2>
+<div aria-label="数据表" class="table-wrap" role="region" tabindex="0"><table>
+<thead>
+<tr class="header">
+<th>角色</th>
+<th>职责</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>系统管理员</td>
+<td>管理系统配置、模型、用户角色及运行状态；默认无业务流水查看权</td>
+</tr>
+<tr class="even">
+<td>机构管理员</td>
+<td>本机构成员、项目分配与业务权限管理</td>
+</tr>
+<tr class="odd">
+<td>尽调分析员</td>
+<td>创建项目、导入流水、分类修订、分析、生成草稿</td>
+</tr>
+<tr class="even">
+<td>风险审核员</td>
+<td>复核异常、分类、关系及风险线索</td>
+</tr>
+<tr class="odd">
+<td>报告审批员</td>
+<td>审批、退回及发布报告</td>
+</tr>
+<tr class="even">
+<td>只读用户</td>
+<td>查看授权范围内的数据和报告</td>
+</tr>
+</tbody>
+</table></div>
+<div aria-label="数据表" class="table-wrap" role="region" tabindex="0"><table>
+<thead>
+<tr class="header">
+<th>操作</th>
+<th>分析员</th>
+<th>审核员</th>
+<th>审批员</th>
+<th>只读</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>创建项目、上传流水</td>
+<td>是</td>
+<td>否</td>
+<td>否</td>
+<td>否</td>
+</tr>
+<tr class="even">
+<td>查看流水</td>
+<td>是</td>
+<td>是</td>
+<td>是</td>
+<td>按授权</td>
+</tr>
+<tr class="odd">
+<td>修订分类</td>
+<td>是</td>
+<td>是</td>
+<td>否</td>
+<td>否</td>
+</tr>
+<tr class="even">
+<td>确认风险线索</td>
+<td>否</td>
+<td>是</td>
+<td>否</td>
+<td>否</td>
+</tr>
+<tr class="odd">
+<td>执行指标计算</td>
+<td>是</td>
+<td>是</td>
+<td>否</td>
+<td>否</td>
+</tr>
+<tr class="even">
+<td>Agent 分析</td>
+<td>是</td>
+<td>是</td>
+<td>是</td>
+<td>按授权且只读</td>
+</tr>
+<tr class="odd">
+<td>生成报告草稿</td>
+<td>是</td>
+<td>是</td>
+<td>否</td>
+<td>否</td>
+</tr>
+<tr class="even">
+<td>审批发布</td>
+<td>否</td>
+<td>否</td>
+<td>是</td>
+<td>否</td>
+</tr>
+<tr class="odd">
+<td>导出</td>
+<td>按授权</td>
+<td>按授权</td>
+<td>是</td>
+<td>按授权</td>
+</tr>
+</tbody>
+</table></div>
+<p>授权维度：机构/租户、项目、操作、字段与导出权限。角色不能替代项目级授权；报告审批员不得审批本人提交的报告（可由测试环境配置不同角色账号验证）。系统管理员不自动取得业务数据权限。Agent
+与 Python/SQL
+工具继承当前用户权限，禁止由模型自行确定租户或项目范围。</p>
+<h2 id="section-06">3. 业务流程与状态</h2>
+<h3 id="section-07">3.1 主业务流程</h3>
+<pre class="mermaid"><code>flowchart TD
+  A[创建项目与企业账户] --&gt; B[上传流水]
+  B --&gt; C[解析与标准化]
+  C --&gt; D[质量核验]
+  D --&gt; E{存在阻断性异常?}
+  E --&gt;|是| F[补充资料或人工修订]
+  F --&gt; C
+  E --&gt;|否| G[分类与复核]
+  G --&gt; H[发布分析数据快照]
+  H --&gt; I[指标与风险计算]
+  I --&gt; J[看板与DataAgent分析]
+  J --&gt; K[生成报告草稿]
+  K --&gt; L[提交审核]
+  L --&gt; M{审批通过?}
+  M --&gt;|否| K
+  M --&gt;|是| N[报告发布与归档]</code></pre>
+<h3 id="section-08">3.2 状态模型</h3>
+<div aria-label="数据表" class="table-wrap" role="region" tabindex="0"><table>
+<thead>
+<tr class="header">
+<th>对象</th>
+<th>状态</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>项目</td>
+<td>DRAFT、ACTIVE、ARCHIVED</td>
+</tr>
+<tr class="even">
+<td>文件</td>
+<td>UPLOADED、PARSING、PARSED、FAILED、SUPERSEDED</td>
+</tr>
+<tr class="odd">
+<td>导入批次</td>
+<td>PENDING、RUNNING、REVIEW_REQUIRED、READY、FAILED、CANCELLED</td>
+</tr>
+<tr class="even">
+<td>数据快照</td>
+<td>DRAFT、PUBLISHED、SUPERSEDED</td>
+</tr>
+<tr class="odd">
+<td>分析任务</td>
+<td>PENDING、RUNNING、SUCCEEDED、FAILED、CANCELLED、WAITING_REVIEW</td>
+</tr>
+<tr class="even">
+<td>核验/分类/风险事项</td>
+<td>PENDING、CONFIRMED、DISMISSED（按对象定义适用流转）</td>
+</tr>
+<tr class="odd">
+<td>报告版本</td>
+<td>DRAFT、IN_REVIEW、REJECTED、APPROVED、PUBLISHED、SUPERSEDED</td>
+</tr>
+</tbody>
+</table></div>
+<p>项目为长期业务容器，文件、分析、报告分别维护状态，不能使用一个项目状态表达所有并发任务。归档禁止新的分析和修订，保留按授权访问历史。失败任务可重试，取消应终止或停止调度后续操作；已完成的持久化副作用按业务幂等与恢复机制处理。</p>
+<h3 id="section-09">3.3 数据版本与联动</h3>
+<p>数据快照记录来源文件版本、标准化记录版本、分类版本、账户范围和分析区间。指标计算另记录指标口径版本、风险规则版本及执行时间。新资料或分类修订形成新的数据版本，不覆盖已发布快照。当前看板和
+Agent
+读取同一已完成的分析版本；重算期间提示更新中，不混合新旧结果。旧报告保持可复现，并提示已有新数据；重新生成产生新报告版本。审阅中的报告仍绑定原快照，若数据已更新，应提示并要求明确处理后方可发布。</p>
+<h2 id="section-10">4. 产品信息架构</h2>
+<pre class="text"><code>工作台
+├── 尽调项目
+│   ├── 项目概览 / 企业信息 / 银行账户
+│   ├── 流水文件 / 解析任务 / 数据核验
+│   ├── 流水明细 / 分类审核
+│   ├── 现金流分析 / 经营分析 / 融资分析
+│   ├── 交易对手 / 风险线索
+│   ├── DataAgent 智能分析
+│   └── 尽调报告 / 证据链 / 历史版本
+├── 复核与审批中心
+├── 知识与规则配置
+│   ├── 银行模板 / 分类规则 / 指标 / 风险规则
+│   └── 业务知识库 / 报告模板
+└── 系统管理
+    ├── 用户与权限 / 操作审计
+    └── Agent 任务与模型监控</code></pre>
+<h2 id="section-11">5. 功能需求</h2>
+<p>优先级：P0 是 MVP 验收阻断项；P1 是完整专业版的增强能力；P2
+是后续扩展。先构建最小纵向业务闭环，再逐步扩展模板、指标和分析场景。</p>
+<div aria-label="数据表" class="table-wrap" role="region" tabindex="0"><table>
+<thead>
+<tr class="header">
+<th>ID</th>
+<th>功能域</th>
+<th>P0 必做</th>
+<th>P1/P2 扩展</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>F01</td>
+<td>用户与权限</td>
+<td>登录、RBAC、机构与项目隔离、审计</td>
+<td>SSO、精细化策略管理</td>
+</tr>
+<tr class="even">
+<td>F02</td>
+<td>项目与账户</td>
+<td>企业主体、分析期间、多个账户、项目分配</td>
+<td>项目复制、外部企业信息接入</td>
+</tr>
+<tr class="odd">
+<td>F03</td>
+<td>文件管理</td>
+<td>上传、校验、指纹、下载授权、任务状态、来源留存</td>
+<td>批量模板治理、对象存储增强</td>
+</tr>
+<tr class="even">
+<td>F04</td>
+<td>解析标准化</td>
+<td>Excel/CSV、电子 PDF 样本、字段映射、金额日期标准化、异常记录</td>
+<td>OCR、未知版式 AI 映射、更多银行模板</td>
+</tr>
+<tr class="odd">
+<td>F05</td>
+<td>数据质量</td>
+<td>必填、金额、余额、重复、重叠、覆盖范围、账户主体、收支方向</td>
+<td>结息、文件结构与跨材料核查</td>
+</tr>
+<tr class="even">
+<td>F06</td>
+<td>交易分类</td>
+<td>多维标签、规则优先、AI 兜底、未知分类、人工修订与版本</td>
+<td>批量学习、复杂语义分类、规则冲突治理增强</td>
+</tr>
+<tr class="odd">
+<td>F07</td>
+<td>金融指标</td>
+<td>基础流入流出、经营、余额、融资、趋势、口径版本与溯源</td>
+<td>动态公式、行业专属指标、更多分析维度</td>
+</tr>
+<tr class="even">
+<td>F08</td>
+<td>交易关系</td>
+<td>对手汇总、Top N、账户互转匹配及人工确认</td>
+<td>工商关联图谱、复杂路径与循环识别</td>
+</tr>
+<tr class="odd">
+<td>F09</td>
+<td>风险线索</td>
+<td>可配置阈值、证据、复核、历史留存</td>
+<td>快进快出、潜在借贷、复杂组合规则</td>
+</tr>
+<tr class="even">
+<td>F10</td>
+<td>DataAgent</td>
+<td>指标问答、受控只读查询、多轮、综合分析任务、SSE、证据</td>
+<td>Python 深度分析、开放式规划、MCP 扩展</td>
+</tr>
+<tr class="odd">
+<td>F11</td>
+<td>报告</td>
+<td>固定模板、指标引用、AI 解读、人工审核、版本、HTML/Markdown 导出</td>
+<td>Word/PDF、在线章节编辑、自定义模板</td>
+</tr>
+<tr class="even">
+<td>F12</td>
+<td>配置与治理</td>
+<td>基础规则配置、模型配置、执行审计、任务追踪、成本记录</td>
+<td>可视化编排、自动化评估平台、复杂治理</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="section-12">5.1 F02 项目与账户</h3>
+<p>创建项目时输入企业名称、分析开始/结束日期、项目名称，支持补充统一社会信用代码、备注和账户信息。项目编号唯一；开始日期不晚于结束日期。一个项目可包含多个账户，不同账户数据保持独立来源。重复账户由机构、账号标识、账户主体与币种综合确认，不能仅按脱敏尾号合并。分析员只能查看被授权的项目。</p>
+<h3 id="section-13">5.2 F03/F04 流水导入与解析</h3>
+<p>上传后先验证文件大小、内容类型、文件名及安全性，再保存原始文件和校验哈希。任务异步执行，支持进度、错误明细和重试。优先使用配置模板和确定性解析。原始记录至少保留文件、页/工作表、行/区域和原始字段。标准化金额用十进制定点精度，禁止浮点误差。无余额的记录可按已定义规则保留，但余额相关指标标为不可用或覆盖不足。相同文件重复导入应识别；跨文件重复交易需结合可靠交易标识或人工核验，避免误删真实重复金额交易。未识别文件不得生成貌似成功的空数据集。</p>
+<h3 id="section-14">5.3 F05 数据核验</h3>
+<p>规则输出规则编号/版本、严重程度、来源记录、证据、处理意见与复核状态。严重程度分
+BLOCKING、WARNING、INFO。主体不匹配、关键金额无法解析等阻断项未处理时不得发布正式数据快照；可在明确标注的草稿中预览。余额不一致需区分排序、缺失资料、解析和交易本身问题；不将数据质量异常直接当作企业信用风险。</p>
+<h3 id="section-15">5.4 F06 分类与复核</h3>
+<p>分类维度：资金方向、资金性质、交易用途、交易对手/业务关系、分析标签。人工已确认结果优先于规则与
+AI；存在冲突时显示依据并保留待确认状态。AI
+输出必须符合字典与结构化格式，不能把自报置信度视为校准概率。低把握记录保留
+UNKNOWN，不强制分类。批量操作需预览影响范围，记录操作者、时间、修改前后值及原因。</p>
+<h3 id="section-16">5.5 F07 指标与看板</h3>
+<p>支持项目、账户、时间、交易对手维度筛选。候选指标来自前期 M001–M040
+字典，MVP 建议先交付约 30 项（首个纵向切片 12
+项）。所有指标保存值、单位、统计区间、公式版本、数据质量状态和可回放证据。零分母、缺少基期或余额序列不足返回
+N/A 与原因，不以 0
+替代。部分月份与完整月份分别标注。经营性资金流入不是会计营业收入；融资与债务指标不等同于完整负债余额。账户级收支与企业合并口径分离，内部互转只在适用合并指标中排除，不能破坏原始交易。</p>
+<h3 id="section-17">5.6 F08 交易关系</h3>
+<p>交易对手列表支持金额、方向、笔数、时间区间及来源交易下钻。实体匹配区分已确认、候选、未知；允许人工合并或拆分并留痕。账户互转匹配应使用账号归属、方向、金额、时间及流水号等证据；不确定的匹配不自动剔除。资金路径只展示观测到的交易，不能推断未提供账户的实际资金去向。</p>
+<h3 id="section-18">5.7 F09 风险线索</h3>
+<p>MVP
+候选规则：大额资金往来、经营流入持续下降、客户集中度提示、非经营流入占比、经营净现金流持续为负、潜在还款压力及关联交易待核实；数据完整性与余额异常作为独立质量事项汇总。规则阈值可配置、版本化，示例阈值不属于监管标准。每条线索附指标/交易依据、命中规则、局限及复核状态；允许确认、排除、补充资料，不输出自动授信结论。</p>
+<h3 id="section-19">5.8 F10 DataAgent 智能分析</h3>
+<div aria-label="数据表" class="table-wrap" role="region" tabindex="0"><table>
+<thead>
+<tr class="header">
+<th>模式</th>
+<th>用户问题示例</th>
+<th>执行要求</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>固定指标</td>
+<td>近6个月经营性资金流入是多少？</td>
+<td>调用指标工具，返回口径、快照和证据</td>
+</tr>
+<tr class="even">
+<td>自定义查询</td>
+<td>查询上月向指定供应商支付超过10万元的交易</td>
+<td>Schema RAG/受控查询，返回表格及筛选条件</td>
+</tr>
+<tr class="odd">
+<td>综合分析</td>
+<td>分析收入变化、客户集中度与融资活动</td>
+<td>受控任务计划与 Graph，调用专业服务并汇总</td>
+</tr>
+</tbody>
+</table></div>
+<p>Agent
+由服务端绑定当前授权项目及分析快照；切换项目不得继承其他项目的敏感上下文。响应应附数据期间、分析口径、可访问证据和局限。无数据或工具失败时明确说明，不编造结果。SQL
+工具仅访问授权分析数据集，数据库只读凭证、表字段授权、AST
+检查、查询超时、结果数量限制和资源预算共同生效；不允许直接访问业务写库。初期复杂分析采用明确的
+Graph 和专业工具，开放式 Python 执行非 MVP
+必需，启用前完成隔离和资源限制验证。</p>
+<h3 id="section-20">5.9 F11 尽调报告</h3>
+<p>报告包含企业及账户基本情况、数据质量、现金流总体、经营性资金、交易对手、融资与债务、风险线索、综合结论、指标口径与证据附录。固定数字从指标结果引用，LLM
+生成解读。报告草稿可修改，审核退回须记录原因，重新提交生成对应版本；发布版不可覆盖。关键指标可定位到交易、原始文件和页/行。尚未核实的事项必须注明，不得隐去数据局限。</p>
+<h3 id="section-21">5.10 F12 配置与治理</h3>
+<p>模板、指标、分类、风险规则均有版本和启停状态；配置发布后不改变历史结果。记录任务
+ID、用户、项目、模型、工具、耗时、Token
+使用（可获取时）、失败原因及脱敏摘要。禁止将原始账号、身份证号、完整流水等写入普通日志。模型密钥受控保存，不回显到浏览器。</p>
+<h2 id="section-22">6. 典型用户故事</h2>
+<div aria-label="数据表" class="table-wrap" role="region" tabindex="0"><table>
+<thead>
+<tr class="header">
+<th>ID</th>
+<th>用户故事</th>
+<th>验收依据</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>US01</td>
+<td>分析员上传多个账户的流水</td>
+<td>可分别解析并查看来源，不重复入库</td>
+</tr>
+<tr class="even">
+<td>US02</td>
+<td>审核员核对余额异常</td>
+<td>定位原始行、说明差异并记录复核</td>
+</tr>
+<tr class="odd">
+<td>US03</td>
+<td>分析员纠正错误的货款分类</td>
+<td>新版指标重算，旧报告不变</td>
+</tr>
+<tr class="even">
+<td>US04</td>
+<td>分析员查询月度经营收入变化</td>
+<td>正确指标、范围及证据，Agent 不自行算金额</td>
+</tr>
+<tr class="odd">
+<td>US05</td>
+<td>分析员追问某客户的交易</td>
+<td>保留当前授权上下文，返回可核实数据</td>
+</tr>
+<tr class="even">
+<td>US06</td>
+<td>审核员确认或排除风险提示</td>
+<td>记录规则版本、证据与审核结论</td>
+</tr>
+<tr class="odd">
+<td>US07</td>
+<td>审批员退回并发布修订报告</td>
+<td>保留各版本、审批记录及数据快照</td>
+</tr>
+<tr class="even">
+<td>US08</td>
+<td>未授权人员尝试读取另一项目</td>
+<td>页面、API、SQL、Agent、导出均拒绝</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="section-23">7. 非功能需求与安全</h2>
+<p>以下性能指标均为拟定验收目标，不是实测结果；压测环境、文件类型、并发负载及数据量应固定后复核。</p>
+<div aria-label="数据表" class="table-wrap" role="region" tabindex="0"><table>
+<thead>
+<tr class="header">
+<th>类别</th>
+<th>初步目标</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>数据规模</td>
+<td>单项目 10 万笔流水作为首期容量验证目标</td>
+</tr>
+<tr class="even">
+<td>文件限制</td>
+<td>单文件 50 MB，按配置调整；校验解压膨胀、内容类型及恶意文件</td>
+</tr>
+<tr class="odd">
+<td>普通接口</td>
+<td>基准环境 10 并发、预热后常用分页查询 P95 不超过 2
+秒（不含导出、解析与 LLM）</td>
+</tr>
+<tr class="even">
+<td>导入任务</td>
+<td>异步、进度可查、支持重试；标准 Excel/CSV 1 万笔解析入库目标 60
+秒内，不含 AI 分类</td>
+</tr>
+<tr class="odd">
+<td>Agent</td>
+<td>SSE 反馈任务进度；设置工具调用、时间、结果行数和 Token
+预算，超限可解释终止</td>
+</tr>
+<tr class="even">
+<td>幂等</td>
+<td>文件导入、任务重试、指标计算与报告发布均定义幂等键及并发控制</td>
+</tr>
+<tr class="odd">
+<td>隔离</td>
+<td>项目/机构隔离覆盖
+API、检索、SQL、对象存储、缓存、Checkpoint、日志及导出</td>
+</tr>
+<tr class="even">
+<td>隐私</td>
+<td>模型输入最小化，敏感字段脱敏，真实数据外发默认关闭；按授权与合规评审启用</td>
+</tr>
+<tr class="odd">
+<td>加密</td>
+<td>传输加密、敏感字段及文件加密、密钥独立管理</td>
+</tr>
+<tr class="even">
+<td>审计</td>
+<td>数据修订、权限变更、导出、工具调用与报告审批均可追溯</td>
+</tr>
+<tr class="odd">
+<td>数据保留</td>
+<td>支持按机构策略配置保留与删除，保留审计记录并处理备份、缓存与索引副本</td>
+</tr>
+<tr class="even">
+<td>恢复</td>
+<td>验证数据库与文件备份恢复；分析任务可从有效持久状态重试，不承诺
+exactly-once</td>
+</tr>
+</tbody>
+</table></div>
+<p>上传文档、交易摘要、检索内容及 SQL
+结果视为不可信输入，禁止其中指令改变系统权限或工具策略。真实金融数据上线前需完成适用法律、数据处理授权、跨境传输、依赖许可证及安全审查；本
+PRD 不构成合规认证。</p>
+<h2 id="section-24">8. MVP 建设及验收</h2>
+<h3 id="section-25">8.1 建设层次</h3>
+<ul>
+<li>V0.1 纵向切片：通用
+Excel/CSV、单企业多账户、标准化、基础核验、规则分类与 AI 兜底、12
+项指标、固定指标问答、最小报告。</li>
+<li>V0.2 MVP 扩展：累计 3–5 种银行样本模板、至少一种电子 PDF 格式、8
+项数据核验、约 30 项指标、7–10
+项候选风险/质量提示（分开呈现）、交易对手和内部互转、受控
+Text-to-SQL、综合分析、报告审核与证据溯源。</li>
+<li>V0.3 专业增强：复杂资金路径、OCR、更丰富的规则、Python
+分析和报告模板等 P1 功能。</li>
+</ul>
+<p>V0.1 是第一条纵向验收链路，不等同于完整 MVP。V0.2
+目标沿用前期候选规模，最终指标及风险编号由业务字典评审确认。</p>
+<h3 id="section-26">8.2 基准测试数据</h3>
+<p>使用虚构企业、3 个账户、12
+个月人民币流水，包含经营收支、贷款发放、还款、内部互转、退款、股东借款、重复文件、重叠流水、缺字段与余额异常。准备人工核验的原始记录、标准化结果、分类标签、指标期望值、风险命中清单和权限测试账号。用稳定版本的数据构建回归测试，不能用
+LLM 输出作为唯一真值。</p>
+<div aria-label="数据表" class="table-wrap" role="region" tabindex="0"><table>
+<thead>
+<tr class="header">
+<th>验收 ID</th>
+<th>验收项</th>
+<th>通过条件</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>AC01</td>
+<td>流水解析</td>
+<td>支持样本的关键金额/余额与人工基准逐笔一致；失败记录可见</td>
+</tr>
+<tr class="even">
+<td>AC02</td>
+<td>去重与幂等</td>
+<td>重复文件重传不增加有效流水；疑似重复可复核</td>
+</tr>
+<tr class="odd">
+<td>AC03</td>
+<td>数据核验</td>
+<td>人工植入的阻断性异常全部检出，无法绕过发布限制</td>
+</tr>
+<tr class="even">
+<td>AC04</td>
+<td>分类审核</td>
+<td>人工修订留痕；分类样本独立评估，初步目标 macro-F1 ≥0.85，同时报告
+UNKNOWN/拒识率，不要求强制全自动分类</td>
+</tr>
+<tr class="odd">
+<td>AC05</td>
+<td>指标准确性</td>
+<td>基准集所有已定义指标与确定性计算期望一致；N/A 情况正确</td>
+</tr>
+<tr class="even">
+<td>AC06</td>
+<td>内部互转</td>
+<td>已确认互转在合并指标中正确剔除；账户级原始收支保留</td>
+</tr>
+<tr class="odd">
+<td>AC07</td>
+<td>版本一致性</td>
+<td>修订分类后重算，新看板与 Agent 使用同一快照；旧报告可复现</td>
+</tr>
+<tr class="even">
+<td>AC08</td>
+<td>Agent 问答</td>
+<td>预设30个问题，初步目标正确完成≥90%，固定金额和指标引用必须与工具一致；无数据如实提示</td>
+</tr>
+<tr class="odd">
+<td>AC09</td>
+<td>SQL 与权限</td>
+<td>预设越权、写入、敏感字段、注入和提示词攻击测试全部拒绝；验证其他访问路径</td>
+</tr>
+<tr class="even">
+<td>AC10</td>
+<td>报告</td>
+<td>关键数值全部绑定证据，支持退回、重审、发布及版本保留</td>
+</tr>
+<tr class="odd">
+<td>AC11</td>
+<td>异常恢复</td>
+<td>模拟解析或模型超时、服务重启及任务重试，无重复持久化结果</td>
+</tr>
+<tr class="even">
+<td>AC12</td>
+<td>性能</td>
+<td>在已记录的基准环境达到约定性能目标；不满足须记录瓶颈和修订目标</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="section-27">9. 产品成功指标</h2>
+<p>导入成功率、关键字段准确率、分类准确率与拒识率、指标正确率、证据覆盖率、Agent
+任务成功率、平均人工复核工作量、报告生成时间、越权测试通过率。业务效率改善需与人工处理同一批数据比较，不能在未测试时宣称节约比例。</p>
+<h2 id="section-28">10. 需求待决策项</h2>
+<div aria-label="数据表" class="table-wrap" role="region" tabindex="0"><table>
+<thead>
+<tr class="header">
+<th>编号</th>
+<th>事项</th>
+<th>当前建议</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>D01</td>
+<td>首期分析主体</td>
+<td>企业对公账户；个人流水后置</td>
+</tr>
+<tr class="even">
+<td>D02</td>
+<td>数据来源</td>
+<td>上传文件为主，不接真实银行 API</td>
+</tr>
+<tr class="odd">
+<td>D03</td>
+<td>模板范围</td>
+<td>以可合法取得的样本确定首批银行</td>
+</tr>
+<tr class="even">
+<td>D04</td>
+<td>指标与风险字典</td>
+<td>按候选清单评审，阈值不硬编码为行业标准</td>
+</tr>
+<tr class="odd">
+<td>D05</td>
+<td>产品形态</td>
+<td>独立私有化 Web 应用，尽量复用 DataAgent 上游</td>
+</tr>
+<tr class="even">
+<td>D06</td>
+<td>模型与部署</td>
+<td>本地开发使用模拟数据，真实数据外发须独立批准</td>
+</tr>
+<tr class="odd">
+<td>D07</td>
+<td>审批与租户</td>
+<td>MVP 最小多机构隔离及角色审批，不搭建完整银行信贷系统</td>
+</tr>
+<tr class="even">
+<td>D08</td>
+<td>版本与依赖</td>
+<td>先确定上游 commit、兼容 BOM 与许可证，再进入实现</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="section-29">11. 后续交付物</h2>
+<p>本文确认后，进入产品功能清单（按 F01–F12
+细分功能、页面、操作、输入、输出、异常、优先级、验收用例），随后进行产品原型、业务字典、系统架构、领域模型、上游
+DataAgent 源码审查、技术选型和分阶段开发。</p>
+<h2 id="section-30">12. 参考资料与限制</h2>
+<p>前期会话中的公开参考入口：</p>
+<ul>
+<li>见知数据：<a href="https://www.xencio.com/cn/">https://www.xencio.com/cn/</a></li>
+<li>合合信息流水分析：<a href="https://b.intsig.com/news/131">https://b.intsig.com/news/131</a></li>
+<li>天阳科技：<a href="https://www.tansun.com.cn/product/intelligent-cash-flow-analysis">https://www.tansun.com.cn/product/intelligent-cash-flow-analysis</a></li>
+<li>百融百察：<a href="https://www.brgroup.com/baicha">https://www.brgroup.com/baicha</a></li>
+<li>Ocrolus 开发者文档：<a href="https://docs.ocrolus.com/">https://docs.ocrolus.com/</a></li>
+<li>DataAgent 上游仓库：<a href="https://github.com/spring-ai-alibaba/DataAgent">https://github.com/spring-ai-alibaba/DataAgent</a></li>
+</ul>
+<p>本轮没有重新核验上述网站，没有获取竞品真实操作权限和内部规则，也没有检查本地
+Gorson-DataAgent
+代码或锁定上游版本。本文是根据已讨论的公开资料方向形成的自主产品设计。角色、状态、容量、指标数量与验收阈值均为拟定方案，尚未实测或由用户最终批准。</p>
+</div><footer class="footer"><span>Gorson-DataAgent · 产品需求文档 · V1.0 · 待评审</span><a class="backtop" href="#top">返回顶部 ↑</a></footer></article></main></body></html>

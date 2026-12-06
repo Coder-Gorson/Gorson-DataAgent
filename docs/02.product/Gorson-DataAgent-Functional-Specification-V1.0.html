@@ -1,0 +1,1803 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="color-scheme" content="light"><title>Gorson-DataAgent 产品功能详细清单 V1.0</title><style>
+:root{--navy:#172c43;--ink:#24364b;--muted:#596c80;--accent:#176b74;--line:#d9e2e9;--paper:#fff;--canvas:#edf2f6;--soft:#f2f7f8;--nav-width:290px}
+*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:24px}body{margin:0;background:var(--canvas);color:var(--ink);font-family:"Microsoft YaHei","PingFang SC","Noto Sans CJK SC",system-ui,sans-serif;font-size:15px;line-height:1.82}a{color:#126976;text-decoration:none;overflow-wrap:anywhere}a:hover{text-decoration:underline}a:focus-visible{outline:2px solid var(--accent);outline-offset:3px}.sidebar{position:fixed;inset:0 auto 0 0;width:var(--nav-width);overflow:auto;background:#152b40;color:#eaf2f7;padding:28px 20px 26px;border-right:1px solid #223e55}.brand{font-size:19px;font-weight:750;letter-spacing:.01em}.nav-sub{color:#b8cad9;font-size:12px;letter-spacing:.1em;text-transform:uppercase;margin-top:3px}.nav-label{color:#91afc1;font-size:11px;letter-spacing:.16em;margin:34px 0 12px;font-weight:700}.sidebar a{display:block;color:#dbe7ef;padding:7px 10px;border-radius:5px;line-height:1.45;font-size:13px}.sidebar a:hover{background:#284359;text-decoration:none;color:white}.sidebar a.sub{color:#aec1d0;font-size:12px;padding:5px 10px 5px 22px}.sidebar a.sub:hover{color:white}.sidebar .nav-note{font-size:11px;color:#b8cad9;border-top:1px solid #385064;padding-top:16px;margin-top:20px}.workspace{margin-left:var(--nav-width);padding:36px 42px 64px}.document{max-width:1120px;margin:0 auto;background:var(--paper);border:1px solid #dae4ec;border-radius:9px;box-shadow:0 5px 24px #2039500b;overflow:hidden}.cover{padding:44px 48px 35px;background:linear-gradient(125deg,#16334a,#1c5661);color:#fff}.eyebrow{font-size:12px;font-weight:650;letter-spacing:.16em;color:#c5e5e5}.cover h1{margin:15px 0 22px;line-height:1.38;font-weight:750;font-size:clamp(27px,3vw,38px);letter-spacing:-.02em}.metadata{display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center}.metadata span{font-size:12px;border:1px solid #ffffff47;border-radius:4px;padding:3px 10px;background:#ffffff0d}.intro{padding:24px 48px;background:#f5f9fa;border-bottom:1px solid var(--line);font-size:14px;color:#415a6c}.intro p{margin:0}.content{padding:12px 48px 45px;min-width:0}.content h2{font-size:25px;color:var(--navy);line-height:1.35;border-bottom:2px solid #dbe7e9;padding:0 0 12px;margin:46px 0 22px;font-weight:750}.content h3{font-size:19px;color:#205763;margin:30px 0 12px;line-height:1.45}.content h4{font-size:16px;color:var(--navy);margin:24px 0 10px}.content p{margin:12px 0}.content strong{color:#143c4f}.content ul,.content ol{padding-left:1.5em;margin:10px 0 17px}.content li{margin:4px 0}.content blockquote{margin:20px 0;padding:13px 18px;border-left:4px solid #257a83;background:#eff7f8;color:#355664}.content blockquote p{margin:3px 0}.table-wrap{overflow-x:auto;margin:18px 0 26px;border:1px solid var(--line);border-radius:5px}table{width:100%;border-collapse:collapse;font-size:13px;line-height:1.65;text-align:left}thead th{background:#e5eef2;color:#16364c;font-weight:700}td,th{padding:10px 12px;vertical-align:top;border-bottom:1px solid #e0e7ed;overflow-wrap:anywhere}th{white-space:normal}tbody tr:nth-child(even){background:#f8fafb}tbody tr:last-child td{border-bottom:0}td:first-child{font-weight:550}pre{background:#f1f5f7;border:1px solid #dbe5ec;padding:17px 19px;overflow:auto;line-height:1.7;font-size:13px;border-radius:5px;color:#213c51}code{font-family:Consolas,"Cascadia Mono",monospace;font-size:.92em;overflow-wrap:anywhere}pre code{font-size:inherit;overflow-wrap:normal}p code,li code,td code{background:#eef3f6;padding:2px 4px;border-radius:3px}hr{border:0;border-top:1px solid var(--line);margin:24px 0}.footer{padding:18px 48px;background:#f5f8fa;border-top:1px solid var(--line);color:#65798a;font-size:12px;display:flex;justify-content:space-between;gap:12px}.backtop{font-weight:600}.source-ref{font-size:.92em;white-space:nowrap}.content section{scroll-margin-top:20px}
+@media(max-width:1050px){:root{--nav-width:245px}.workspace{padding:25px 24px 45px}.cover,.intro,.footer{padding-left:30px;padding-right:30px}.content{padding-left:30px;padding-right:30px}}
+@media(max-width:720px){.sidebar{position:static;width:auto;padding:20px}.nav-label{margin-top:18px}.sidebar nav{max-height:230px;overflow:auto}.sidebar .nav-note{display:none}.workspace{margin:0;padding:14px 10px 25px}.cover{padding:27px 20px}.intro,.content,.footer{padding-left:20px;padding-right:20px}.content h2{font-size:22px}.content h3{font-size:18px}.cover h1{font-size:27px}table{min-width:520px}.footer{display:block}}
+@media print{body{background:white;color:#111;font-size:10.5pt;line-height:1.55}.sidebar{display:none}.workspace{margin:0;padding:0}.document{border:0;box-shadow:none;border-radius:0;max-width:none;overflow:visible}.cover{background:white;color:#152b40;padding:12px 0 18px;border-bottom:2px solid #152b40}.eyebrow{color:#456777}.cover h1{font-size:24pt}.metadata span{border-color:#c4d2da;background:white;color:#344d60}.intro{padding:12px 0;background:white}.content{padding:0}.content h2{font-size:17pt;margin:22px 0 10px;break-after:avoid}.content h3,.content h4{break-after:avoid}.table-wrap{overflow:visible;border:0;margin:10px 0 15px}table{font-size:9pt;min-width:0;table-layout:auto}thead{display:table-header-group}tr{break-inside:avoid}td,th{padding:6px 7px;border:1px solid #c8d3dc}thead th{background:#e8eff2!important;print-color-adjust:exact}pre{white-space:pre-wrap;overflow:visible;font-size:9pt;break-inside:avoid}a{color:#183c52}.footer{padding:12px 0;background:white}.backtop{display:none}@page{size:A4;margin:16mm 16mm 17mm}}
+
+.content table{table-layout:auto}.content td:first-child{min-width:113px}.content td{word-break:normal}.content h3{scroll-margin-top:20px}@media(min-width:1450px){.document{max-width:1280px}}@media print{.content td:first-child{min-width:0}.content table{font-size:8.6pt}}</style></head>
+<body id="top"><aside class="sidebar" aria-label="文档目录"><div class="brand">Gorson-DataAgent</div><div class="nav-sub">PRODUCT · PHASE 05</div><div class="nav-label">文档目录</div><nav><a href="#section-01">1. 文档定位与范围</a><a href="#section-02">2. 编号、角色及版本约定</a><a href="#section-03">3. 一级功能域与交付统计</a><a href="#section-04">4. 详细功能规格</a><a class="sub" href="#section-05">4.1 F01 用户与权限</a><a class="sub" href="#section-06">4.2 F02 项目与账户管理</a><a class="sub" href="#section-07">4.3 F03 流水文件管理</a><a class="sub" href="#section-08">4.4 F04 流水解析与标准化</a><a class="sub" href="#section-09">4.5 F05 数据质量核验</a><a class="sub" href="#section-10">4.6 F06 交易分类与人工复核</a><a class="sub" href="#section-11">4.7 F07 金融指标与分析看板</a><a class="sub" href="#section-12">4.8 F08 交易对手与资金关系</a><a class="sub" href="#section-13">4.9 F09 风险线索分析</a><a class="sub" href="#section-14">4.10 F10 DataAgent 智能分析</a><a class="sub" href="#section-15">4.11 F11 报告与证据溯源</a><a class="sub" href="#section-16">4.12 F12 系统配置与 AI 治理</a><a href="#section-17">5. MVP 指标、核验及风险范围</a><a class="sub" href="#section-18">5.1 指标交付候选</a><a class="sub" href="#section-19">5.2 数据质量规则</a><a class="sub" href="#section-20">5.3 风险提示候选</a><a href="#section-21">6. 跨模块业务流程及状态约束</a><a class="sub" href="#section-22">6.1 首个纵向闭环（V0.1）</a><a class="sub" href="#section-23">6.2 修订联动与版本一致性</a><a class="sub" href="#section-24">6.3 状态流转补充</a><a href="#section-25">7. DataAgent 上游复用与开发任务边界</a><a href="#section-26">8. 端到端验收清单与需求追踪</a><a href="#section-27">9. 实施依赖与版本出门条件</a><a href="#section-28">10. 产品原型阶段输入</a><a href="#section-29">11. 不纳入 MVP 的远期 P2 范围</a><a href="#section-30">12. 待评审事项与限制</a></nav><div class="nav-note">PRD V1.0 已评审认可<br>本清单待评审 · 静态离线阅读版</div></aside><main class="workspace"><article class="document"><header class="cover"><div class="eyebrow">产品设计 / 功能需求规格 / PHASE 05</div><h1>企业智能流水分析平台<br>产品功能详细清单 V1.0</h1><div class="metadata"><span>2026-12-01</span><span>待评审</span><span>12 个功能域</span><span>108 项细分功能</span></div></header><div class="intro"><p>V0.1 最小纵向闭环：57项；V0.2 完整 MVP 新增：38项；V0.3 增强候选：13项。功能、操作入口、前置条件、业务规则、异常及验收映射统一管理。</p></div><div class="content"><blockquote>
+<p>第 05 阶段交付物。第 04 阶段 PRD V1.0 已获用户评审认可；本文据此细化功能、页面入口、角色、前置输入、处理结果、异常边界及验收映射。细化清单尚待评审，未进入代码实现。</p>
+</blockquote>
+<h2 id="section-01">1. 文档定位与范围</h2>
+<p>本清单适用于企业银行流水分析与现金流尽调辅助平台，覆盖 F01–F12 全部一级功能域。以单企业、多账户、人民币及上传文件为首期业务边界。V0.1 先打通纵向闭环，V0.2 形成完整 MVP；V0.3 是专业增强候选，不属于本期验收阻断项。所有演示与回归默认使用模拟数据。产品不承担自动授信、欺诈定性或完整反洗钱决策。</p>
+<div aria-label="功能规格表" class="table-wrap" role="region" tabindex="0"><table>
+<thead>
+<tr>
+<th scope="col">项目</th>
+<th scope="col">基线</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>上游需求</td>
+<td><code>Gorson-DataAgent-PRD-V1.0.md</code>，用户已认可第04阶段</td>
+</tr>
+<tr>
+<td>业务依据</td>
+<td><code>Gorson-DataAgent-Competitive-Research-V2.0.md</code>；自主设计，并非竞品内部规格</td>
+</tr>
+<tr>
+<td>当前交付</td>
+<td>功能需求清单、版本范围、业务联动、验收映射</td>
+</tr>
+<tr>
+<td>下游交付</td>
+<td>第06阶段产品原型与交互设计；第07阶段业务规则与指标字典</td>
+</tr>
+<tr>
+<td>技术底座</td>
+<td>Spring AI Alibaba DataAgent，具体复用边界待源码审查</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="section-02">2. 编号、角色及版本约定</h2>
+<p>功能编号为 <code>Fxx-yy</code>，其中 xx 对应 PRD 功能域，yy 为稳定的域内功能序号。优先级沿用 PRD：P0 表示 MVP 验收必需（V0.1 或 V0.2），P1 为 V0.3 专业增强，P2 为更远期扩展。下表中的版本为首次交付版本，后续版本累计继承此前能力。</p>
+<div aria-label="功能规格表" class="table-wrap" role="region" tabindex="0"><table>
+<thead>
+<tr>
+<th scope="col">角色简称</th>
+<th scope="col">角色定义</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>全</td>
+<td>所有已授权角色</td>
+</tr>
+<tr>
+<td>系</td>
+<td>系统管理员</td>
+</tr>
+<tr>
+<td>机</td>
+<td>机构管理员</td>
+</tr>
+<tr>
+<td>分</td>
+<td>尽调分析员</td>
+</tr>
+<tr>
+<td>审</td>
+<td>风险审核员</td>
+</tr>
+<tr>
+<td>批</td>
+<td>报告审批员</td>
+</tr>
+<tr>
+<td>读</td>
+<td>只读用户</td>
+</tr>
+</tbody>
+</table></div>
+<p>角色是必要条件而非充分条件：所有业务操作还必须满足机构、项目、字段及动作授权。表中「全」表示所有已授权角色，不包含自动授予系统管理员业务数据权限。分/审代表分析员与审核员按各自权限操作，审批员和只读用户的分析工具仅允许读取，不触发写业务数据；只读用户的导出需独立授权。配置的实际审批、发布权限遵循最小授权原则。项目工作空间的所有页面均继承当前授权项目上下文。</p>
+<div aria-label="功能规格表" class="table-wrap" role="region" tabindex="0"><table>
+<thead>
+<tr>
+<th scope="col">版本</th>
+<th scope="col">优先级</th>
+<th scope="col" style="text-align:right">新增功能项</th>
+<th scope="col">版本目标</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>V0.1</td>
+<td>P0</td>
+<td style="text-align:right">57</td>
+<td>Excel/CSV 导入、基础核验与分类、12项指标、固定指标 Agent 问答、最小报告</td>
+</tr>
+<tr>
+<td>V0.2</td>
+<td>P0</td>
+<td style="text-align:right">38</td>
+<td>3–5种银行样本模板、电子 PDF、30项候选指标、关系/风险分析、受控 SQL、完整报告审批</td>
+</tr>
+<tr>
+<td>V0.3</td>
+<td>P1</td>
+<td style="text-align:right">13</td>
+<td>OCR、复杂资金路径、Python、MCP、治理增强</td>
+</tr>
+<tr>
+<td>合计</td>
+<td>—</td>
+<td style="text-align:right">108</td>
+<td>不包含单独列出的远期 P2 扩展</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="section-03">3. 一级功能域与交付统计</h2>
+<div aria-label="功能规格表" class="table-wrap" role="region" tabindex="0"><table>
+<thead>
+<tr>
+<th scope="col">功能域</th>
+<th scope="col">功能名称</th>
+<th scope="col" style="text-align:right">V0.1</th>
+<th scope="col" style="text-align:right">V0.2 新增</th>
+<th scope="col" style="text-align:right">V0.3 新增</th>
+<th scope="col" style="text-align:right">合计</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>F01</td>
+<td>用户与权限</td>
+<td style="text-align:right">7</td>
+<td style="text-align:right">1</td>
+<td style="text-align:right">1</td>
+<td style="text-align:right">9</td>
+</tr>
+<tr>
+<td>F02</td>
+<td>项目与账户管理</td>
+<td style="text-align:right">6</td>
+<td style="text-align:right">1</td>
+<td style="text-align:right">1</td>
+<td style="text-align:right">8</td>
+</tr>
+<tr>
+<td>F03</td>
+<td>流水文件管理</td>
+<td style="text-align:right">6</td>
+<td style="text-align:right">2</td>
+<td style="text-align:right">0</td>
+<td style="text-align:right">8</td>
+</tr>
+<tr>
+<td>F04</td>
+<td>流水解析与标准化</td>
+<td style="text-align:right">7</td>
+<td style="text-align:right">2</td>
+<td style="text-align:right">1</td>
+<td style="text-align:right">10</td>
+</tr>
+<tr>
+<td>F05</td>
+<td>数据质量核验</td>
+<td style="text-align:right">6</td>
+<td style="text-align:right">2</td>
+<td style="text-align:right">1</td>
+<td style="text-align:right">9</td>
+</tr>
+<tr>
+<td>F06</td>
+<td>交易分类与人工复核</td>
+<td style="text-align:right">6</td>
+<td style="text-align:right">2</td>
+<td style="text-align:right">1</td>
+<td style="text-align:right">9</td>
+</tr>
+<tr>
+<td>F07</td>
+<td>金融指标与分析看板</td>
+<td style="text-align:right">5</td>
+<td style="text-align:right">4</td>
+<td style="text-align:right">1</td>
+<td style="text-align:right">10</td>
+</tr>
+<tr>
+<td>F08</td>
+<td>交易对手与资金关系</td>
+<td style="text-align:right">0</td>
+<td style="text-align:right">6</td>
+<td style="text-align:right">2</td>
+<td style="text-align:right">8</td>
+</tr>
+<tr>
+<td>F09</td>
+<td>风险线索分析</td>
+<td style="text-align:right">0</td>
+<td style="text-align:right">5</td>
+<td style="text-align:right">1</td>
+<td style="text-align:right">6</td>
+</tr>
+<tr>
+<td>F10</td>
+<td>DataAgent 智能分析</td>
+<td style="text-align:right">5</td>
+<td style="text-align:right">5</td>
+<td style="text-align:right">2</td>
+<td style="text-align:right">12</td>
+</tr>
+<tr>
+<td>F11</td>
+<td>报告与证据溯源</td>
+<td style="text-align:right">4</td>
+<td style="text-align:right">4</td>
+<td style="text-align:right">1</td>
+<td style="text-align:right">9</td>
+</tr>
+<tr>
+<td>F12</td>
+<td>系统配置与 AI 治理</td>
+<td style="text-align:right">5</td>
+<td style="text-align:right">4</td>
+<td style="text-align:right">1</td>
+<td style="text-align:right">10</td>
+</tr>
+<tr>
+<td><strong>合计</strong></td>
+<td></td>
+<td style="text-align:right"><strong>57</strong></td>
+<td style="text-align:right"><strong>38</strong></td>
+<td style="text-align:right"><strong>13</strong></td>
+<td style="text-align:right"><strong>108</strong></td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="section-04">4. 详细功能规格</h2>
+<p>下表中「输入 / 前置」为产品级条件，不是最终 API 字段定义；「异常 / 验收」给出典型失败路径及对应 PRD 验收编号。每项功能可在技术设计后拆成多个研发任务；此处不预设具体类、数据库表或上游扩展点。</p>
+<h3 id="section-05">4.1 F01 用户与权限</h3>
+<p>机构/项目隔离、角色及数据权限是所有业务入口的基础。</p>
+<div aria-label="功能规格表" class="table-wrap" role="region" tabindex="0"><table>
+<thead>
+<tr>
+<th scope="col">功能 ID / 版本 / 角色</th>
+<th scope="col">功能及操作入口</th>
+<th scope="col">输入 / 前置条件</th>
+<th scope="col">输出 / 业务规则</th>
+<th scope="col">异常 / 验收</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>F01-01</strong> · V0.1 · P0 · 全</td>
+<td>登录与退出 / 登录页</td>
+<td>有效账号、密码；会话有效期按配置</td>
+<td>认证成功建立用户和机构上下文；退出撤销会话</td>
+<td>错误密码、停用账号、过期会话均拒绝；退出后旧凭据不可用（AC09）</td>
+</tr>
+<tr>
+<td><strong>F01-02</strong> · V0.1 · P0 · 系</td>
+<td>机构管理 / 系统管理</td>
+<td>机构名称、唯一编码、状态</td>
+<td>建立独立机构空间；停用阻止新访问，不删除历史数据</td>
+<td>重复编码拒绝；停用机构的用户、Agent、导出均不能继续访问（AC09）</td>
+</tr>
+<tr>
+<td><strong>F01-03</strong> · V0.1 · P0 · 系/机</td>
+<td>用户管理 / 系统管理</td>
+<td>机构、账号、角色、状态</td>
+<td>系统管理员管理机构；机构管理员只管理本机构成员及可授权角色</td>
+<td>机构管理员不能给自己提升为系统管理员；停用用户的现有授权失效（AC09）</td>
+</tr>
+<tr>
+<td><strong>F01-04</strong> · V0.1 · P0 · 系/机</td>
+<td>RBAC 角色分配 / 角色权限</td>
+<td>角色、动作集合、机构范围</td>
+<td>按 PRD 六类角色控制 API；默认拒绝；管理员不自动拥有流水查看权</td>
+<td>直接请求无权限 API 返回拒绝，不能靠隐藏按钮实现（AC09）</td>
+</tr>
+<tr>
+<td><strong>F01-05</strong> · V0.1 · P0 · 机</td>
+<td>项目成员授权 / 项目设置</td>
+<td>同机构成员、项目、操作权限</td>
+<td>分配、撤销项目访问权；所有资源读取按当前权限判断</td>
+<td>跨机构分配拒绝；撤权后历史会话、缓存及下载入口失效（AC09）</td>
+</tr>
+<tr>
+<td><strong>F01-06</strong> · V0.1 · P0 · 全</td>
+<td>项目数据权限 / 全局</td>
+<td>服务端认证上下文、资源所属项目</td>
+<td>API、文件、检索、工具、任务、缓存均绑定授权范围</td>
+<td>修改 URL、请求体或工具参数中的项目 ID 不能跨项目读取（AC09）</td>
+</tr>
+<tr>
+<td><strong>F01-07</strong> · V0.1 · P0 · 全</td>
+<td>字段与导出授权 / 明细与报告</td>
+<td>字段权限、导出权限、已授权项目</td>
+<td>未授权字段脱敏或不返回；导出单独授权并审计</td>
+<td>只读用户无导出授权时拒绝；脱敏字段不应通过 SQL/Agent 恢复（AC09）</td>
+</tr>
+<tr>
+<td><strong>F01-08</strong> · V0.2 · P0 · 系/机</td>
+<td>权限审计与审批隔离 / 审计中心</td>
+<td>角色变化、项目授权变化、审批主体</td>
+<td>查询权限历史；审批人不得审批本人提交的报告</td>
+<td>伪造角色、直接调用审批接口、本人审批均拒绝（AC09、AC10）</td>
+</tr>
+<tr>
+<td><strong>F01-09</strong> · V0.3 · P1 · 系</td>
+<td>统一身份接入 / 系统配置</td>
+<td>已批准的外部身份服务及角色映射</td>
+<td>可选 SSO；外部身份仍映射本机构与项目权限</td>
+<td>外部登录失败不降级为匿名访问（AC09）</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="section-06">4.2 F02 项目与账户管理</h3>
+<p>以尽调项目为业务容器，单企业多账户；不将并发任务状态混入项目状态。</p>
+<div aria-label="功能规格表" class="table-wrap" role="region" tabindex="0"><table>
+<thead>
+<tr>
+<th scope="col">功能 ID / 版本 / 角色</th>
+<th scope="col">功能及操作入口</th>
+<th scope="col">输入 / 前置条件</th>
+<th scope="col">输出 / 业务规则</th>
+<th scope="col">异常 / 验收</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>F02-01</strong> · V0.1 · P0 · 分/机</td>
+<td>创建项目 / 项目列表</td>
+<td>项目名、企业名、起止日期、机构上下文；可填信用代码</td>
+<td>唯一项目编号，初始 DRAFT；创建者获授权；日期有效</td>
+<td>起日大于终日、机构未授权、必填缺失时拒绝（AC09）</td>
+</tr>
+<tr>
+<td><strong>F02-02</strong> · V0.1 · P0 · 全</td>
+<td>项目列表与详情 / 工作台</td>
+<td>关键词、状态、分页；用户项目权限</td>
+<td>仅展示授权项目；显示资料、任务及当前分析快照摘要</td>
+<td>空列表与无权限区别处理；不能检索未授权企业（AC09、AC12）</td>
+</tr>
+<tr>
+<td><strong>F02-03</strong> · V0.1 · P0 · 分</td>
+<td>维护企业与分析期间 / 项目设置</td>
+<td>项目未归档；名称、信用代码、期间、备注</td>
+<td>资料变更留痕；分析期间变更形成新的待发布数据范围</td>
+<td>旧报告不变；不可静默修改已发布快照（AC07）</td>
+</tr>
+<tr>
+<td><strong>F02-04</strong> · V0.1 · P0 · 分</td>
+<td>银行账户登记 / 账户管理</td>
+<td>银行、账号标识、户名、币种、账户类型</td>
+<td>单企业多账户；人民币首期；账号受控加密及脱敏展示</td>
+<td>仅尾号相同不自动合并；主体不一致进入核验（AC03、AC09）</td>
+</tr>
+<tr>
+<td><strong>F02-05</strong> · V0.2 · P0 · 分/审</td>
+<td>账户归并与修订 / 账户管理</td>
+<td>候选账户、匹配证据、审核理由</td>
+<td>合并或拆分以新版本体现；保留原账户来源与关联</td>
+<td>历史快照不改；证据不足时标记待核实（AC06、AC07）</td>
+</tr>
+<tr>
+<td><strong>F02-06</strong> · V0.1 · P0 · 分/机</td>
+<td>激活与归档 / 项目设置</td>
+<td>有项目管理权限；归档前检查运行任务</td>
+<td>DRAFT→ACTIVE→ARCHIVED；归档保留授权历史读取</td>
+<td>运行中的写任务须先处理；归档后禁止新增分析、上传、修订（AC07、AC09）</td>
+</tr>
+<tr>
+<td><strong>F02-07</strong> · V0.1 · P0 · 全</td>
+<td>项目工作空间 / 项目概览</td>
+<td>授权项目、当前已完成分析版本</td>
+<td>展示导入进度、待复核、指标摘要、报告入口；无结果明确显示</td>
+<td>快照未发布时只允许明确标注的草稿预览（AC03、AC07）</td>
+</tr>
+<tr>
+<td><strong>F02-08</strong> · V0.3 · P1 · 分/机</td>
+<td>项目复制 / 项目列表</td>
+<td>源项目可读、目标项目可建</td>
+<td>复制允许的项目设置，默认不复制原始资料与敏感交易</td>
+<td>跨机构复制拒绝；源项目不受修改影响（AC09）</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="section-07">4.3 F03 流水文件管理</h3>
+<p>文件原件、原始记录和标准化记录独立留存；上传成功不代表解析完成。</p>
+<div aria-label="功能规格表" class="table-wrap" role="region" tabindex="0"><table>
+<thead>
+<tr>
+<th scope="col">功能 ID / 版本 / 角色</th>
+<th scope="col">功能及操作入口</th>
+<th scope="col">输入 / 前置条件</th>
+<th scope="col">输出 / 业务规则</th>
+<th scope="col">异常 / 验收</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>F03-01</strong> · V0.1 · P0 · 分</td>
+<td>上传流水 / 流水文件</td>
+<td>授权项目、文件、账户或待识别标记</td>
+<td>校验大小默认50MB、实际类型、文件名与安全性；保存原件及哈希</td>
+<td>空文件、不支持格式、恶意内容、压缩膨胀超限拒绝；失败无有效流水（AC01、AC02）</td>
+</tr>
+<tr>
+<td><strong>F03-02</strong> · V0.1 · P0 · 分</td>
+<td>文件指纹与重复提示 / 上传</td>
+<td>项目内文件哈希、导入状态</td>
+<td>重复内容指向已有文件；支持失败重试，不重复生成有效交易</td>
+<td>并发重复上传仍只有一个有效导入结果；不同项目不共享未授权文件（AC02、AC09）</td>
+</tr>
+<tr>
+<td><strong>F03-03</strong> · V0.1 · P0 · 全</td>
+<td>文件列表及来源预览 / 流水文件</td>
+<td>项目权限、文件状态、分页</td>
+<td>显示文件名、格式、账户、版本、上传者和解析状态；预览以安全方式展示</td>
+<td>内容不得作为可执行 HTML/脚本；无权限拒绝（AC09）</td>
+</tr>
+<tr>
+<td><strong>F03-04</strong> · V0.1 · P0 · 全</td>
+<td>原件下载 / 流水文件与证据入口</td>
+<td>项目和原件下载权限</td>
+<td>下载原始字节并记录审计，校验文件完整性</td>
+<td>撤权、路径篡改、过期下载凭据拒绝（AC09、AC10）</td>
+</tr>
+<tr>
+<td><strong>F03-05</strong> · V0.1 · P0 · 分</td>
+<td>发起导入与任务进度 / 解析任务</td>
+<td>文件已上传；支持的解析入口</td>
+<td>创建独立导入批次及任务 ID；异步展示状态、成功失败数量</td>
+<td>相同请求重复提交不产生额外有效批次；失败保留原因（AC02、AC11）</td>
+</tr>
+<tr>
+<td><strong>F03-06</strong> · V0.1 · P0 · 分</td>
+<td>失败重试与取消 / 解析任务</td>
+<td>FAILED 或可取消状态；任务版本</td>
+<td>重试保留历史尝试；取消停止后续调度并处理未完成写入</td>
+<td>已完成任务不重复导入；部分失败不得伪装全部成功（AC02、AC11）</td>
+</tr>
+<tr>
+<td><strong>F03-07</strong> · V0.2 · P0 · 分</td>
+<td>替换与撤销文件 / 流水文件</td>
+<td>新文件或撤销理由；项目未归档</td>
+<td>旧文件标记 SUPERSEDED 或从新版本排除；新建待发布数据快照</td>
+<td>旧报告仍可追溯；不物理覆盖原件；有保留要求时不强删（AC07、AC10）</td>
+</tr>
+<tr>
+<td><strong>F03-08</strong> · V0.2 · P0 · 分/审</td>
+<td>导入结果核对 / 解析任务</td>
+<td>解析批次、异常清单、来源位置</td>
+<td>展示总行数、成功、异常、排除、候选重复及状态；可定位错误</td>
+<td>所有原始有效候选行均有处理结果；计数不一致阻断发布（AC01、AC03）</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="section-08">4.4 F04 流水解析与标准化</h3>
+<p>配置驱动优先，解析器不依赖 Agent 才能运行；金额和日期字段必须可验证。</p>
+<div aria-label="功能规格表" class="table-wrap" role="region" tabindex="0"><table>
+<thead>
+<tr>
+<th scope="col">功能 ID / 版本 / 角色</th>
+<th scope="col">功能及操作入口</th>
+<th scope="col">输入 / 前置条件</th>
+<th scope="col">输出 / 业务规则</th>
+<th scope="col">异常 / 验收</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>F04-01</strong> · V0.1 · P0 · 分</td>
+<td>文件结构识别 / 导入向导</td>
+<td>上传文件及可用模板版本</td>
+<td>识别 Excel/CSV、编码、工作表、表头，输出模板候选</td>
+<td>无法识别时提示手工选择，不生成成功空数据集（AC01）</td>
+</tr>
+<tr>
+<td><strong>F04-02</strong> · V0.1 · P0 · 分</td>
+<td>Excel 解析 / 导入任务</td>
+<td>XLSX 样本、字段映射、工作表及表头</td>
+<td>提取原始字段与工作表/行号；识别无效表头、合计行</td>
+<td>密码保护、公式、合并单元格等无法可靠识别时提示复核；金额不猜测（AC01）</td>
+</tr>
+<tr>
+<td><strong>F04-03</strong> · V0.1 · P0 · 分</td>
+<td>CSV 解析 / 导入任务</td>
+<td>编码、分隔符、表头、日期与金额格式</td>
+<td>正确处理引号、换行、空字段；保留原始记录定位</td>
+<td>编码或字段数异常单独记录，不静默丢行（AC01）</td>
+</tr>
+<tr>
+<td><strong>F04-04</strong> · V0.2 · P0 · 分</td>
+<td>电子 PDF 解析 / 导入任务</td>
+<td>首批至少一种文本型 PDF 银行样本</td>
+<td>提取表格、页码与行/区域；与原文对应</td>
+<td>扫描件或未知版式转为不支持/待处理；不在 MVP 承诺 OCR（AC01）</td>
+</tr>
+<tr>
+<td><strong>F04-05</strong> · V0.1 · P0 · 分/系</td>
+<td>模板匹配与字段映射 / 导入向导</td>
+<td>字段别名、行过滤、日期格式、金额列、方向规则</td>
+<td>映射至标准字段；配置版本固定到导入批次；支持预览样本</td>
+<td>必需字段无法匹配时阻断；多个候选要求确认（AC01、AC03）</td>
+</tr>
+<tr>
+<td><strong>F04-06</strong> · V0.1 · P0 · 分</td>
+<td>原始记录留存 / 解析任务</td>
+<td>解析器输出、文件版本与位置</td>
+<td>保存原始字段、原始文本及定位；只追加修订记录</td>
+<td>重试不覆盖已发布原始记录；错误可追溯至文件（AC01、AC10、AC11）</td>
+</tr>
+<tr>
+<td><strong>F04-07</strong> · V0.1 · P0 · 分</td>
+<td>金额日期与方向标准化 / 导入任务</td>
+<td>原始日期、借贷金额、余额、币种、来源记录</td>
+<td>精确十进制；规范 IN/OUT；按模板处理负值、冲正、日期与账户序列</td>
+<td>不可解析金额进入阻断清单；不自动将缺失余额写0；非人民币待处理（AC01、AC03、AC05）</td>
+</tr>
+<tr>
+<td><strong>F04-08</strong> · V0.1 · P0 · 分/审</td>
+<td>异常记录修订 / 导入复核</td>
+<td>原始记录、修订值、理由、权限</td>
+<td>新增标准化版本；保留旧值、修订人及证据；重跑相关核验</td>
+<td>关键金额无证据不得确认；并发修改检测版本冲突（AC03、AC07）</td>
+</tr>
+<tr>
+<td><strong>F04-09</strong> · V0.2 · P0 · 系/分</td>
+<td>多银行模板管理 / 模板配置</td>
+<td>3–5种合法样本模板、字段映射与版本</td>
+<td>模板测试、启用、停用；新任务使用明确版本，历史任务保留旧版</td>
+<td>新模板未通过样本基准不得启用；缺少样本不宣称支持（AC01）</td>
+</tr>
+<tr>
+<td><strong>F04-10</strong> · V0.3 · P1 · 分/系</td>
+<td>未知版式 AI 辅助映射 / 导入向导</td>
+<td>已批准的模型、脱敏样本、候选字段</td>
+<td>模型建议映射并人工确认；OCR 作为可选解析器单独验证</td>
+<td>拒绝未知字段、幻觉金额；模型不可用时保留人工入口（AC01、AC03）</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="section-09">4.5 F05 数据质量核验</h3>
+<p>DQ001–DQ008 为 V0.2 最低规则集；质量问题与经营风险独立展示。</p>
+<div aria-label="功能规格表" class="table-wrap" role="region" tabindex="0"><table>
+<thead>
+<tr>
+<th scope="col">功能 ID / 版本 / 角色</th>
+<th scope="col">功能及操作入口</th>
+<th scope="col">输入 / 前置条件</th>
+<th scope="col">输出 / 业务规则</th>
+<th scope="col">异常 / 验收</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>F05-01</strong> · V0.1 · P0 · 分/审</td>
+<td>必填与金额检查 / 数据核验</td>
+<td>标准化草稿；DQ001、DQ002</td>
+<td>检查日期、账户映射、关键收支等必需字段；输出原值及规则版本</td>
+<td>金额无法解析等阻断项必须修订或补资料；未解决不可发布（AC03）</td>
+</tr>
+<tr>
+<td><strong>F05-02</strong> · V0.1 · P0 · 分/审</td>
+<td>余额及方向检查 / 数据核验</td>
+<td>同账户有序交易；DQ003、DQ008</td>
+<td>按模板余额口径核对前余额+净发生额；记录差额及排序依据</td>
+<td>排序不确定、缺余额则标记不可验证；不得认定造假（AC03）</td>
+</tr>
+<tr>
+<td><strong>F05-03</strong> · V0.1 · P0 · 分/审</td>
+<td>重复交易核验 / 数据核验</td>
+<td>DQ004、交易标识、账户及来源文件</td>
+<td>可靠标识确认重复，弱指纹仅生成候选；保留所有原始证据</td>
+<td>同金额同日不等于重复；候选不得静默删除（AC02、AC03）</td>
+</tr>
+<tr>
+<td><strong>F05-04</strong> · V0.2 · P0 · 分/审</td>
+<td>覆盖范围和文件重叠 / 数据核验</td>
+<td>DQ005、DQ006；账户期间、声明起止日及文件内容</td>
+<td>识别资料缺口、重叠区间和重复候选</td>
+<td>无交易日不等于缺失；覆盖不足须标注不可计算指标（AC03、AC05）</td>
+</tr>
+<tr>
+<td><strong>F05-05</strong> · V0.1 · P0 · 分/审</td>
+<td>账户主体一致性 / 数据核验</td>
+<td>DQ007；项目主体、文件户名、账户资料</td>
+<td>明确不匹配生成阻断事项；待确认账户留存证据</td>
+<td>不以名称相似自动放行；无法核实不进入正式数据范围（AC03、AC09）</td>
+</tr>
+<tr>
+<td><strong>F05-06</strong> · V0.1 · P0 · 分/审</td>
+<td>核验事项与人工复核 / 数据核验</td>
+<td>规则编号、严重度、证据、处理理由</td>
+<td>BLOCKING/WARNING/INFO；记录确认、排除、补资料与核验重跑</td>
+<td>阻断项不能仅靠确认按钮跳过；须纠正或依据规则解决（AC03、AC07）</td>
+</tr>
+<tr>
+<td><strong>F05-07</strong> · V0.1 · P0 · 分/审</td>
+<td>发布数据快照 / 项目工作空间</td>
+<td>导入及核验完成、分类版本、账户与期间；阻断项清零</td>
+<td>生成不可覆盖的 PUBLISHED 快照；未确认标签仍保留 UNKNOWN 及局限</td>
+<td>快照发布幂等；并发修订冲突时重新核验；禁止混用草稿（AC03、AC07、AC11）</td>
+</tr>
+<tr>
+<td><strong>F05-08</strong> · V0.2 · P0 · 分/审/批/读</td>
+<td>数据质量报告 / 项目工作空间</td>
+<td>已授权快照或明确标注的草稿</td>
+<td>显示规则版本、记录数量、异常分布、覆盖范围与证据清单</td>
+<td>查询无余额或缺资料时披露限制；不能以无异常代表真实（AC03、AC10）</td>
+</tr>
+<tr>
+<td><strong>F05-09</strong> · V0.3 · P1 · 审/系</td>
+<td>增强核查 / 数据核验与规则配置</td>
+<td>DQ009–DQ014、所需资料及规则定义</td>
+<td>摘要/对手缺失、潜在未提交账户、结息或文件结构异常等提示</td>
+<td>证据不足返回不可验证；不承诺鉴伪或外部账户完整性（AC03）</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="section-10">4.6 F06 交易分类与人工复核</h3>
+<p>资金性质、用途、对手关系和分析标签分离；分类不是指标剔除口径。</p>
+<div aria-label="功能规格表" class="table-wrap" role="region" tabindex="0"><table>
+<thead>
+<tr>
+<th scope="col">功能 ID / 版本 / 角色</th>
+<th scope="col">功能及操作入口</th>
+<th scope="col">输入 / 前置条件</th>
+<th scope="col">输出 / 业务规则</th>
+<th scope="col">异常 / 验收</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>F06-01</strong> · V0.1 · P0 · 系</td>
+<td>分类字典 / 知识与规则配置</td>
+<td>标签编码、层级、定义、适用方向与版本</td>
+<td>五类逻辑维度：方向、性质、用途、对手/关系、分析标签；支持 UNKNOWN</td>
+<td>非法标签拒绝；停用标签保留历史版本（AC04、AC07）</td>
+</tr>
+<tr>
+<td><strong>F06-02</strong> · V0.1 · P0 · 系/审</td>
+<td>规则配置 / 分类规则</td>
+<td>条件、优先级、输出标签、版本</td>
+<td>维护关键词、明确对手、方向等确定性规则；发布前校验冲突</td>
+<td>规则冲突无法确定时待复核；不默认覆盖人工确认（AC04）</td>
+</tr>
+<tr>
+<td><strong>F06-03</strong> · V0.1 · P0 · 分</td>
+<td>批量规则分类 / 分类任务</td>
+<td>有效标准流水、固定规则版本</td>
+<td>先复用人工已确认的适用结果，再执行规则；存分类依据与来源</td>
+<td>失败记录可重试；同批重试不重复生成生效分类（AC04、AC11）</td>
+</tr>
+<tr>
+<td><strong>F06-04</strong> · V0.1 · P0 · 分</td>
+<td>AI 兜底分类 / 分类任务</td>
+<td>规则未确定交易、脱敏摘要、启用的模型、字典</td>
+<td>结构化分类输出并校验；记录模型及提示词版本、依据；不确定则 UNKNOWN</td>
+<td>超时、格式错误、枚举非法时保留待复核；模型自报分数不作真实概率（AC04）</td>
+</tr>
+<tr>
+<td><strong>F06-05</strong> · V0.1 · P0 · 分/审</td>
+<td>流水分类筛选与证据 / 流水明细</td>
+<td>项目权限、数据版本、标签与状态筛选</td>
+<td>显示原摘要、金额、现标签、来源、依据和待复核状态</td>
+<td>分页结果与筛选一致；隐藏未授权字段（AC04、AC09、AC12）</td>
+</tr>
+<tr>
+<td><strong>F06-06</strong> · V0.1 · P0 · 分/审</td>
+<td>单笔人工修订 / 分类审核</td>
+<td>流水 ID、新标签、理由、记录版本</td>
+<td>保存修订、修改前后值、操作者与时间；新草稿触发影响标记</td>
+<td>禁止越权、无理由改动和覆盖并发版本；历史报告不变（AC04、AC07）</td>
+</tr>
+<tr>
+<td><strong>F06-07</strong> · V0.2 · P0 · 分/审</td>
+<td>批量修订 / 分类审核</td>
+<td>筛选范围、目标标签、影响预览、确认</td>
+<td>记录批次、逐笔变更与失败详情；支持撤销为新修订</td>
+<td>范围超限、版本变化要求重新预览；不覆盖已发布快照（AC04、AC07）</td>
+</tr>
+<tr>
+<td><strong>F06-08</strong> · V0.2 · P0 · 审</td>
+<td>复核与分类效果统计 / 复核中心</td>
+<td>待核实分类、标签基准集、审核理由</td>
+<td>确认或修订结果；统计独立测试集 macro-F1 与 UNKNOWN 比例</td>
+<td>不能用模型自产标签作为基准；初步目标 macro-F1≥0.85（AC04）</td>
+</tr>
+<tr>
+<td><strong>F06-09</strong> · V0.3 · P1 · 系/审</td>
+<td>历史案例检索及规则增强 / 分类配置</td>
+<td>人工确认案例、授权知识范围</td>
+<td>RAG 辅助候选分类；版本化规则冲突治理与案例索引</td>
+<td>机构间案例不共享敏感数据；保留规则/人工优先级（AC04、AC09）</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="section-11">4.7 F07 金融指标与分析看板</h3>
+<p>固定指标由确定性服务计算；所有结果绑定数据快照、口径版本与证据。</p>
+<div aria-label="功能规格表" class="table-wrap" role="region" tabindex="0"><table>
+<thead>
+<tr>
+<th scope="col">功能 ID / 版本 / 角色</th>
+<th scope="col">功能及操作入口</th>
+<th scope="col">输入 / 前置条件</th>
+<th scope="col">输出 / 业务规则</th>
+<th scope="col">异常 / 验收</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>F07-01</strong> · V0.1 · P0 · 系/审</td>
+<td>指标字典 / 指标配置</td>
+<td>指标编码、名称、公式标识、单位、过滤、版本</td>
+<td>首期使用审核后的预定义计算器与参数；禁止任意代码执行</td>
+<td>无效分母、循环依赖或不支持公式拒绝发布；旧版保留（AC05、AC07）</td>
+</tr>
+<tr>
+<td><strong>F07-02</strong> · V0.1 · P0 · 分/审</td>
+<td>基础指标计算 / 现金流分析</td>
+<td>已发布快照、分析范围、计算口径版本</td>
+<td>V0.1 固定12项指标（见第5节）；金额精确，交易集合可复核</td>
+<td>无数据/不完整月份按口径返回 N/A；不由 LLM 计算（AC05）</td>
+</tr>
+<tr>
+<td><strong>F07-03</strong> · V0.1 · P0 · 分/审/批/读</td>
+<td>项目现金流看板 / 项目概览</td>
+<td>当前已完成分析版本、时间和账户筛选</td>
+<td>展示总流入、流出、净流入、经营流入等及月度趋势；披露统计口径</td>
+<td>重算期间显示旧完整版本和更新提示；不能混合版本（AC05、AC07）</td>
+</tr>
+<tr>
+<td><strong>F07-04</strong> · V0.2 · P0 · 分/审/批/读</td>
+<td>经营分析 / 经营分析页</td>
+<td>分类已发布、已确认内部互转关系、区间</td>
+<td>经营性流入/流出、占比、波动、连续性、环比；明确不同于会计营收</td>
+<td>基期缺失、分母零、分类不足返回局限或 N/A（AC05、AC06）</td>
+</tr>
+<tr>
+<td><strong>F07-05</strong> · V0.2 · P0 · 分/审/批/读</td>
+<td>余额分析 / 现金流分析页</td>
+<td>可靠账户日终余额及覆盖范围</td>
+<td>期初期末、日均、最低最高及月末趋势；无交易日按可靠余额延续</td>
+<td>缺失资料日不自动补齐；账户间余额仅同币种同时间口径合并（AC05）</td>
+</tr>
+<tr>
+<td><strong>F07-06</strong> · V0.2 · P0 · 分/审/批/读</td>
+<td>融资分析 / 融资分析页</td>
+<td>融资类交易、期间、分类版本</td>
+<td>融资性流入、债务偿还支出、月均偿还支出；可查看明细</td>
+<td>未识别债务不等于无负债；不推断完整负债余额（AC05、AC10）</td>
+</tr>
+<tr>
+<td><strong>F07-07</strong> · V0.1 · P0 · 分/审/批/读</td>
+<td>指标证据下钻 / 看板</td>
+<td>指标结果 ID、数据版本、项目授权</td>
+<td>展示公式、参与交易、来源文件位置、覆盖和计算时间；分页</td>
+<td>无权证据不返回；汇总指标与其证据基准一致（AC05、AC09、AC10）</td>
+</tr>
+<tr>
+<td><strong>F07-08</strong> · V0.1 · P0 · 分/审</td>
+<td>指标重算与发布 / 项目工作空间</td>
+<td>新快照或口径变更、执行权限</td>
+<td>任务幂等、计算完成后切换当前分析版本；报告标记有新版数据</td>
+<td>失败保留旧结果；并发任务不得以过期结果覆盖新版本（AC07、AC11）</td>
+</tr>
+<tr>
+<td><strong>F07-09</strong> · V0.2 · P0 · 分/审/批/读</td>
+<td>多维筛选与结果导出 / 分析看板</td>
+<td>区间、账户、交易对手、导出权</td>
+<td>固定口径下筛选并回传快照、条件、单位；导出受控</td>
+<td>时间超出覆盖范围明确提示；不支持维度不静默忽略（AC05、AC09）</td>
+</tr>
+<tr>
+<td><strong>F07-10</strong> · V0.3 · P1 · 系/审</td>
+<td>扩展指标与行业口径 / 指标配置</td>
+<td>业务评审的公式、参数、证据规则</td>
+<td>新增计算器/受控表达式、依赖与测试；不改变历史指标</td>
+<td>未通过基准计算、资源超限或不安全公式禁止启用（AC05、AC07）</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="section-12">4.8 F08 交易对手与资金关系</h3>
+<p>只展示已观察到的资金流与有依据的关系；不把相似名称视为同一主体。</p>
+<div aria-label="功能规格表" class="table-wrap" role="region" tabindex="0"><table>
+<thead>
+<tr>
+<th scope="col">功能 ID / 版本 / 角色</th>
+<th scope="col">功能及操作入口</th>
+<th scope="col">输入 / 前置条件</th>
+<th scope="col">输出 / 业务规则</th>
+<th scope="col">异常 / 验收</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>F08-01</strong> · V0.2 · P0 · 分/审/批/读</td>
+<td>交易对手汇总 / 交易关系</td>
+<td>当前分析版本、金额、方向、期间筛选</td>
+<td>按已确认实体或原始对手标识汇总金额、笔数及证据</td>
+<td>空对手独立归为未知；禁止跨项目拼接（AC05、AC09）</td>
+</tr>
+<tr>
+<td><strong>F08-02</strong> · V0.2 · P0 · 分/审</td>
+<td>对手归一与人工确认 / 交易关系</td>
+<td>账号标识、名称、已知主体信息、匹配证据</td>
+<td>候选/确认/未知；合并、拆分保存版本与依据</td>
+<td>同名或相似名称只作候选；历史分析不被覆盖（AC06、AC07）</td>
+</tr>
+<tr>
+<td><strong>F08-03</strong> · V0.2 · P0 · 分/审/批/读</td>
+<td>客户与供应商 Top N / 交易关系</td>
+<td>经营性流入与采购流出、对手关系、期间</td>
+<td>排名、金额、笔数与集中度；可下钻明细；固定排序规则</td>
+<td>未知对手份额披露；客户集中度分母为规定经营性流入（AC05）</td>
+</tr>
+<tr>
+<td><strong>F08-04</strong> · V0.2 · P0 · 分/审</td>
+<td>内部互转匹配 / 交易关系</td>
+<td>同主体账户、相反方向、金额、时间及可靠标识</td>
+<td>生成候选对；确认后一对交易互斥匹配，在企业合并适用口径剔除</td>
+<td>仅相同金额不得自动确认；单边资料不足待核实（AC06）</td>
+</tr>
+<tr>
+<td><strong>F08-05</strong> · V0.2 · P0 · 审</td>
+<td>内部互转及关联方复核 / 复核中心</td>
+<td>候选关系、人工证据、审批意见</td>
+<td>确认/排除，更新关系及分类草稿；触发新快照及指标重算</td>
+<td>无证据不自动剔除；账户级收支保留（AC06、AC07）</td>
+</tr>
+<tr>
+<td><strong>F08-06</strong> · V0.2 · P0 · 分/审</td>
+<td>关联方维护 / 交易关系</td>
+<td>授权项目内已知股东、关联企业或其他关系、证据</td>
+<td>区分已确认与潜在关联方；支持规则分析与关联资金明细</td>
+<td>关联关系失效以版本记录；不能凭模型输出认定法律关系（AC06、AC07）</td>
+</tr>
+<tr>
+<td><strong>F08-07</strong> · V0.3 · P1 · 分/审/批/读</td>
+<td>资金流向图 / 交易关系</td>
+<td>已观察交易、授权账户与时间区间</td>
+<td>展示节点、方向、金额、笔数；支持基础路径下钻</td>
+<td>未提交账户不推断后续路径；图与明细一致（AC05、AC09）</td>
+</tr>
+<tr>
+<td><strong>F08-08</strong> · V0.3 · P1 · 系/审</td>
+<td>复杂路径与关系扩展 / 交易关系</td>
+<td>充分交易覆盖、明确关系规则；外部数据需独立审批</td>
+<td>受控多跳查询与循环候选；后续可评估工商数据接入</td>
+<td>外部数据未授权不得调用；循环只作待核实线索（AC09、AC10）</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="section-13">4.9 F09 风险线索分析</h3>
+<p>风险提示是辅助核查，不自动授信、不直接认定欺诈；质量事项仍由 F05 管理。</p>
+<div aria-label="功能规格表" class="table-wrap" role="region" tabindex="0"><table>
+<thead>
+<tr>
+<th scope="col">功能 ID / 版本 / 角色</th>
+<th scope="col">功能及操作入口</th>
+<th scope="col">输入 / 前置条件</th>
+<th scope="col">输出 / 业务规则</th>
+<th scope="col">异常 / 验收</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>F09-01</strong> · V0.2 · P0 · 系/审</td>
+<td>风险规则配置 / 风险规则字典</td>
+<td>规则编号、指标或交易条件、阈值、时间窗口、严重度、版本</td>
+<td>配置并测试规则，启停和版本留痕；样例阈值非监管标准</td>
+<td>数据不足返回不可判断；未发布规则不得运行（AC05、AC10）</td>
+</tr>
+<tr>
+<td><strong>F09-02</strong> · V0.2 · P0 · 分/审</td>
+<td>基础风险规则执行 / 风险分析</td>
+<td>已完成分析版本、指标及启用规则</td>
+<td>执行第5节候选7项业务提示；生成命中证据及局限</td>
+<td>不满足前置条件时记录不可判断，不当作未命中（AC05、AC10）</td>
+</tr>
+<tr>
+<td><strong>F09-03</strong> · V0.2 · P0 · 分/审/批/读</td>
+<td>风险线索列表 / 风险分析</td>
+<td>项目、分析版本、规则、状态、级别筛选</td>
+<td>展示命中规则、数值、关联交易、质量限制、待核实状态</td>
+<td>不能混合不同版本；无权限线索及明细不返回（AC09、AC10）</td>
+</tr>
+<tr>
+<td><strong>F09-04</strong> · V0.2 · P0 · 审</td>
+<td>风险复核 / 复核中心</td>
+<td>线索 ID、意见、证据、复核状态</td>
+<td>确认/排除/补资料；保留原始命中结果与人工结论</td>
+<td>分析员不得确认；缺少意见不能结束复核（AC09、AC10）</td>
+</tr>
+<tr>
+<td><strong>F09-05</strong> · V0.2 · P0 · 分/审</td>
+<td>重算与风险版本联动 / 风险分析</td>
+<td>指标/规则/数据版本变化</td>
+<td>按新版本重算；旧线索及意见保留；新命中不得自动继承未确认结论</td>
+<td>失败不覆盖旧完整分析；重复执行不重复生效（AC07、AC11）</td>
+</tr>
+<tr>
+<td><strong>F09-06</strong> · V0.3 · P1 · 系/审</td>
+<td>复杂异常规则 / 风险配置</td>
+<td>可用交易序列、已确认对手、配置阈值</td>
+<td>扩展高频、快进快出、循环资金与潜在借贷等线索</td>
+<td>仅作核查提示；证据不足明确不可判定（AC10）</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="section-14">4.10 F10 DataAgent 智能分析</h3>
+<p>优先复用上游通用能力，金融工具与权限由本系统掌握；三种分析模式逐步交付。</p>
+<div aria-label="功能规格表" class="table-wrap" role="region" tabindex="0"><table>
+<thead>
+<tr>
+<th scope="col">功能 ID / 版本 / 角色</th>
+<th scope="col">功能及操作入口</th>
+<th scope="col">输入 / 前置条件</th>
+<th scope="col">输出 / 业务规则</th>
+<th scope="col">异常 / 验收</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>F10-01</strong> · V0.1 · P0 · 分/审/批/读</td>
+<td>创建会话 / 项目 DataAgent</td>
+<td>当前授权项目、已完成分析版本、用户问题</td>
+<td>会话绑定用户、项目、快照；展示当前数据范围</td>
+<td>无分析结果时提示先完成数据处理；切换项目不继承敏感上下文（AC07、AC09）</td>
+</tr>
+<tr>
+<td><strong>F10-02</strong> · V0.1 · P0 · 分/审/批/读</td>
+<td>固定指标问答 / DataAgent</td>
+<td>自然语言问题、指标字典、授权范围</td>
+<td>识别指标与区间，调用专业指标工具，返回值、单位、口径、证据</td>
+<td>歧义先澄清；工具失败或指标不支持时不编造（AC05、AC08）</td>
+</tr>
+<tr>
+<td><strong>F10-03</strong> · V0.1 · P0 · 分/审/批/读</td>
+<td>流式响应与执行状态 / DataAgent</td>
+<td>会话、任务、请求幂等标识</td>
+<td>SSE 展示可公开步骤、结果和错误；可定位任务状态</td>
+<td>断连可查询已持久化结果；重复请求不触发重复任务（AC08、AC11）</td>
+</tr>
+<tr>
+<td><strong>F10-04</strong> · V0.1 · P0 · 分/审/批/读</td>
+<td>会话历史与多轮追问 / DataAgent</td>
+<td>用户、项目、会话、历史消息</td>
+<td>按授权恢复会话；追问沿用已确认分析条件；快照更新需明确切换</td>
+<td>撤权后不可查看；不同项目、用户和版本上下文隔离（AC07、AC09）</td>
+</tr>
+<tr>
+<td><strong>F10-05</strong> · V0.1 · P0 · 系/分/审/批/读</td>
+<td>专业工具注册与授权 / Agent运行时</td>
+<td>工具标识、参数约束、角色及项目上下文</td>
+<td>服务端绑定项目和快照；工具输出含证据与数据状态；只注册允许操作</td>
+<td>伪造项目参数、未授权工具、模型诱导写入均拒绝（AC09）</td>
+</tr>
+<tr>
+<td><strong>F10-06</strong> · V0.2 · P0 · 分/审/批/读</td>
+<td>Schema RAG 与业务知识检索 / Agent运行时</td>
+<td>问题、授权数据集描述、指标/术语知识版本</td>
+<td>仅检索授权 schema、规则及已发布业务知识；构造上下文</td>
+<td>无匹配则澄清或返回无依据；检索内容不得改变权限（AC08、AC09）</td>
+</tr>
+<tr>
+<td><strong>F10-07</strong> · V0.2 · P0 · 分/审/批/读</td>
+<td>受控 Text-to-SQL / DataAgent</td>
+<td>明确查询意图、授权分析数据集、只读凭证</td>
+<td>SQL AST 校验、表列限制、行级隔离、超时和结果行数限制；返回条件与证据</td>
+<td>拒绝写操作、多语句、越权、危险函数及资源超限；数据库隔离独立于 AST（AC09）</td>
+</tr>
+<tr>
+<td><strong>F10-08</strong> · V0.2 · P0 · 分/审</td>
+<td>综合分析任务 / DataAgent</td>
+<td>分析需求、固定快照、已授权专业工具</td>
+<td>生成受控计划，Graph 执行经营、融资、对手、风险等分析并汇总</td>
+<td>计划越权或步骤失败时明确部分结果及局限，禁止虚构成功（AC08、AC09）</td>
+</tr>
+<tr>
+<td><strong>F10-09</strong> · V0.2 · P0 · 分/审/批/读</td>
+<td>任务取消、重试与恢复 / Agent任务</td>
+<td>任务 ID、状态、权限、持久化执行信息</td>
+<td>有限重试、取消、查询任务进度；重跑固定原快照或明确选择新快照</td>
+<td>预算耗尽解释终止；权限撤销后不得恢复访问；持久化操作幂等（AC09、AC11）</td>
+</tr>
+<tr>
+<td><strong>F10-10</strong> · V0.2 · P0 · 分/审/批/读</td>
+<td>回答证据与图表数据 / DataAgent</td>
+<td>结构化工具结果、指标引用、快照</td>
+<td>展示结果表格/基础图表、来源、限制、指标单位；支持证据下钻</td>
+<td>图表与表格数据一致，未授权字段不显示；无有效证据标记不可验证（AC08、AC10）</td>
+</tr>
+<tr>
+<td><strong>F10-11</strong> · V0.3 · P1 · 系/分</td>
+<td>Python Sandbox / Agent任务</td>
+<td>批准的分析代码、脱敏数据集、隔离环境</td>
+<td>限制 CPU/内存/执行时间/网络/文件访问；仅允许必要分析输出</td>
+<td>默认不启用；隔离验证失败、资源超限或未授权访问时终止（AC09、AC11）</td>
+</tr>
+<tr>
+<td><strong>F10-12</strong> · V0.3 · P1 · 系/分</td>
+<td>MCP 与扩展规划 / 系统配置</td>
+<td>已批准工具、协议端点、授权和预算</td>
+<td>按需接入受控 MCP；扩展复杂计划与工具治理</td>
+<td>未知端点、未批准数据传输、权限越界拒绝（AC09）</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="section-15">4.11 F11 报告与证据溯源</h3>
+<p>固定数字引用指标结果，LLM 只组织解读；报告与快照及分析版本绑定。</p>
+<div aria-label="功能规格表" class="table-wrap" role="region" tabindex="0"><table>
+<thead>
+<tr>
+<th scope="col">功能 ID / 版本 / 角色</th>
+<th scope="col">功能及操作入口</th>
+<th scope="col">输入 / 前置条件</th>
+<th scope="col">输出 / 业务规则</th>
+<th scope="col">异常 / 验收</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>F11-01</strong> · V0.1 · P0 · 系/审</td>
+<td>基础报告模板 / 报告配置</td>
+<td>模板编号、固定章节、指标引用、版本</td>
+<td>定义最小报告模板；版本化留存</td>
+<td>不存在的指标、非法引用或未经审核的模板不用于正式报告（AC10）</td>
+</tr>
+<tr>
+<td><strong>F11-02</strong> · V0.1 · P0 · 分/审</td>
+<td>生成报告草稿 / 尽调报告</td>
+<td>已完成分析版本、模板、生成权限</td>
+<td>输出企业基本情况、质量、现金流、经营指标、局限及证据；记录模型版本</td>
+<td>工具失败不生成虚构金额；缺失章节标注；报告绑定快照（AC07、AC10）</td>
+</tr>
+<tr>
+<td><strong>F11-03</strong> · V0.1 · P0 · 分/审/批/读</td>
+<td>报告查看与证据 / 尽调报告</td>
+<td>项目授权、报告版本、证据权限</td>
+<td>从数值定位指标、交易和原始文件位置；显示版本与状态</td>
+<td>旧报告可复现；未经授权的证据拒绝查看（AC07、AC09、AC10）</td>
+</tr>
+<tr>
+<td><strong>F11-04</strong> · V0.1 · P0 · 分/审/批/读</td>
+<td>HTML/Markdown 导出 / 尽调报告</td>
+<td>导出权限、报告版本与状态</td>
+<td>导出同版本内容与证据引用；草稿明确水印/状态；操作审计</td>
+<td>未授权拒绝；HTML 转义不可信文本，不执行外部脚本（AC09、AC10）</td>
+</tr>
+<tr>
+<td><strong>F11-05</strong> · V0.2 · P0 · 分/审</td>
+<td>完整报告生成 / 尽调报告</td>
+<td>V0.2 指标、质量、融资、关系、风险结果</td>
+<td>按完整八章及附录生成；固定数值通过结构化引用，AI 文字做一致性核查</td>
+<td>不一致项阻断提交审核；缺少数据明确披露（AC05、AC10）</td>
+</tr>
+<tr>
+<td><strong>F11-06</strong> · V0.2 · P0 · 分/审</td>
+<td>草稿修订与提交 / 尽调报告</td>
+<td>草稿/退回状态、修订说明、报告版本</td>
+<td>允许受控文字修订和提交审核；固定数字不可任意覆盖；保留提交记录</td>
+<td>审批中禁止直接改写；有新版数据时提示版本选择（AC07、AC10）</td>
+</tr>
+<tr>
+<td><strong>F11-07</strong> · V0.2 · P0 · 批</td>
+<td>报告审核、退回与发布 / 审批中心</td>
+<td>待审报告、授权审批人、意见；不得本人审批</td>
+<td>退回保留原因；批准后发布不可覆盖版本；记录审批证据</td>
+<td>阻断性核验未解决、事实不一致或本人审批时拒绝（AC09、AC10）</td>
+</tr>
+<tr>
+<td><strong>F11-08</strong> · V0.2 · P0 · 分/审/批/读</td>
+<td>版本对比与更新 / 尽调报告</td>
+<td>历史报告、当前快照及分析版本</td>
+<td>新数据标记旧报告待更新；支持按新版本生成报告并查看差异</td>
+<td>历史报告不被覆盖；审批中的旧快照需明确处理后发布（AC07、AC10）</td>
+</tr>
+<tr>
+<td><strong>F11-09</strong> · V0.3 · P1 · 系/分/审</td>
+<td>自定义模板与章节重生成 / 报告配置</td>
+<td>已批准模板、章节、数据及指标引用</td>
+<td>模板参数、章节编辑、指定章节重新生成；支持后续 Word/PDF 导出</td>
+<td>新版本保留证据；修改不能绕过一致性校验（AC10）</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="section-16">4.12 F12 系统配置与 AI 治理</h3>
+<p>所有敏感配置、审计和任务控制贯穿全流程，不依赖前端或提示词约束。</p>
+<div aria-label="功能规格表" class="table-wrap" role="region" tabindex="0"><table>
+<thead>
+<tr>
+<th scope="col">功能 ID / 版本 / 角色</th>
+<th scope="col">功能及操作入口</th>
+<th scope="col">输入 / 前置条件</th>
+<th scope="col">输出 / 业务规则</th>
+<th scope="col">异常 / 验收</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>F12-01</strong> · V0.1 · P0 · 系</td>
+<td>模型配置 / 系统管理</td>
+<td>模型标识、端点、密钥引用、启用状态</td>
+<td>配置模型及连接测试；密钥加密存储且不回显</td>
+<td>失败不输出密钥；禁止真实金融数据默认外发（AC09）</td>
+</tr>
+<tr>
+<td><strong>F12-02</strong> · V0.1 · P0 · 系</td>
+<td>执行预算与超时 / 系统管理</td>
+<td>工具调用上限、Token、时间、结果数量</td>
+<td>限制 Agent 循环与资源；超限中止后续调用并记录状态</td>
+<td>不得因工具失败无限重试；预算不可由提示词扩大（AC09、AC11）</td>
+</tr>
+<tr>
+<td><strong>F12-03</strong> · V0.1 · P0 · 系/机</td>
+<td>操作审计 / 系统管理</td>
+<td>用户、动作、对象、项目、时间与结果</td>
+<td>记录导入、权限变更、修订、导出、计算及工具操作；按权限检索</td>
+<td>不记录完整账号、密钥、原始敏感数据；未授权用户不能查审计（AC09）</td>
+</tr>
+<tr>
+<td><strong>F12-04</strong> · V0.1 · P0 · 系/机</td>
+<td>任务监控 / 工作台与管理页</td>
+<td>任务 ID、类型、状态、授权范围</td>
+<td>统一查看导入、分类、计算、Agent、报告任务；保留错误原因与关联版本</td>
+<td>不得通过错误日志泄露敏感字段；恢复后状态准确（AC09、AC11）</td>
+</tr>
+<tr>
+<td><strong>F12-05</strong> · V0.1 · P0 · 系</td>
+<td>数据传输与脱敏策略 / 安全配置</td>
+<td>允许字段、模型端点、数据类别、审批策略</td>
+<td>模型输入最小化；真实数据外发默认禁用；配置权限受控</td>
+<td>原始账号、身份标识与未授权文档不发送；恶意文档指令无效（AC09）</td>
+</tr>
+<tr>
+<td><strong>F12-06</strong> · V0.2 · P0 · 系/审</td>
+<td>业务知识库 / 知识与规则配置</td>
+<td>术语、分类说明、指标定义、示例、版本、机构范围</td>
+<td>发布知识版本；索引更新；支持检索证据与历史版本</td>
+<td>索引继承项目/机构权限；知识删除后不得由旧缓存继续泄露（AC08、AC09）</td>
+</tr>
+<tr>
+<td><strong>F12-07</strong> · V0.2 · P0 · 系</td>
+<td>Agent 追踪与成本统计 / 执行监控</td>
+<td>任务 ID、节点、工具、模型、耗时、Token</td>
+<td>结构化追踪调用和失败；可获取时统计用量；输出脱敏摘要</td>
+<td>缺少实际用量标为未知；不伪造成本（AC08、AC11）</td>
+</tr>
+<tr>
+<td><strong>F12-08</strong> · V0.2 · P0 · 系/机</td>
+<td>保留策略与备份恢复 / 系统管理</td>
+<td>机构策略、授权审批、备份版本</td>
+<td>受控删除过期数据及缓存索引；验证数据库和原件恢复；保留必要审计</td>
+<td>保留期内不任意删除证据；恢复不跨机构混用数据（AC07、AC09、AC11）</td>
+</tr>
+<tr>
+<td><strong>F12-09</strong> · V0.2 · P0 · 系/审</td>
+<td>验收数据与回归测试 / 测试管理或工程脚本</td>
+<td>固定模拟数据、人工基准、权限账号、30个问题</td>
+<td>执行解析、分类、指标、Agent、安全与版本回归；报告失败用例</td>
+<td>基准与评估数据隔离；未测项目不能标为通过（AC01–AC12）</td>
+</tr>
+<tr>
+<td><strong>F12-10</strong> · V0.3 · P1 · 系</td>
+<td>评估与治理增强 / 执行监控</td>
+<td>已批准评估数据集、模型/Prompt/工具版本</td>
+<td>比较版本效果、资源消耗和错误类型；可选可视化编排</td>
+<td>评估数据不越权，回归失败不自动推广新版本（AC08、AC09）</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="section-17">5. MVP 指标、核验及风险范围</h2>
+<h3 id="section-18">5.1 指标交付候选</h3>
+<p>在前期 M001–M040 候选字典中选取 V0.1 的12项和 V0.2 新增18项，形成累计30项指标。编号沿用竞品深度分析报告中的自主候选指标。具体公式、时间边界、UNKNOWN 处理、币种、互转剔除及舍入规则由第07阶段评审冻结。</p>
+<div aria-label="功能规格表" class="table-wrap" role="region" tabindex="0"><table>
+<thead>
+<tr>
+<th scope="col">版本</th>
+<th scope="col">指标编号</th>
+<th scope="col">指标名称</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>V0.1</td>
+<td>M001–M003</td>
+<td>总流入、总流出、净资金流入</td>
+</tr>
+<tr>
+<td>V0.1</td>
+<td>M004–M007</td>
+<td>流入笔数、流出笔数、月均资金流入、月均资金流出</td>
+</tr>
+<tr>
+<td>V0.1</td>
+<td>M010</td>
+<td>账户数量</td>
+</tr>
+<tr>
+<td>V0.1</td>
+<td>M011–M014</td>
+<td>经营性资金流入、经营性资金流出、经营净现金流、月均经营性流入</td>
+</tr>
+<tr>
+<td>V0.2 新增</td>
+<td>M008–M009</td>
+<td>最大单笔流入、最大单笔流出</td>
+</tr>
+<tr>
+<td>V0.2 新增</td>
+<td>M015–M020</td>
+<td>经营性流入占比、非经营性流入占比、经营性流入环比、月度经营流入波动率、连续经营流入月份、经营净现金流为负月份</td>
+</tr>
+<tr>
+<td>V0.2 新增</td>
+<td>M021–M026</td>
+<td>期初余额、期末余额、日均余额、最低日终余额、最高日终余额、月末余额趋势</td>
+</tr>
+<tr>
+<td>V0.2 新增</td>
+<td>M028–M030</td>
+<td>融资性资金流入、债务偿还支出、月均债务偿还支出</td>
+</tr>
+<tr>
+<td>V0.2 新增</td>
+<td>M036</td>
+<td>第一大客户集中度</td>
+</tr>
+</tbody>
+</table></div>
+<p>补充说明：V0.1 对企业合并经营性指标，仅使用已明确确认的经营分类，未知和潜在互转的影响须披露；V0.2 完成专门互转匹配后支持确认剔除。账户级原始资金流入/流出与合并口径分别展示。非经营性流入占比不得默认将 UNKNOWN 全部归为非经营。M027、M031–M035、M037–M040 暂后置（其中客户/供应商基础数量或汇总可作为页面明细，不承诺全部成为正式指标）。</p>
+<h3 id="section-19">5.2 数据质量规则</h3>
+<div aria-label="功能规格表" class="table-wrap" role="region" tabindex="0"><table>
+<thead>
+<tr>
+<th scope="col">编号</th>
+<th scope="col">规则</th>
+<th scope="col">首次交付</th>
+<th scope="col">验收样本</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>DQ001</td>
+<td>必填字段缺失</td>
+<td>V0.1</td>
+<td>缺少交易日期或账户映射</td>
+</tr>
+<tr>
+<td>DQ002</td>
+<td>金额格式异常</td>
+<td>V0.1</td>
+<td>金额无法可靠转为十进制</td>
+</tr>
+<tr>
+<td>DQ003</td>
+<td>余额连续性异常</td>
+<td>V0.1</td>
+<td>有可靠排序及余额的交易出现差额</td>
+</tr>
+<tr>
+<td>DQ004</td>
+<td>重复流水</td>
+<td>V0.1</td>
+<td>相同文件、可靠重复交易与弱重复候选</td>
+</tr>
+<tr>
+<td>DQ005</td>
+<td>分析周期覆盖不足</td>
+<td>V0.2</td>
+<td>对账单明确期间未覆盖分析区间</td>
+</tr>
+<tr>
+<td>DQ006</td>
+<td>多文件期间重叠</td>
+<td>V0.2</td>
+<td>同账户重叠期间内存在重复及真实不同交易</td>
+</tr>
+<tr>
+<td>DQ007</td>
+<td>账户主体不一致</td>
+<td>V0.1</td>
+<td>流水主体与项目主体明确冲突</td>
+</tr>
+<tr>
+<td>DQ008</td>
+<td>收支方向与余额变化不一致</td>
+<td>V0.1</td>
+<td>方向与已定义余额口径冲突</td>
+</tr>
+</tbody>
+</table></div>
+<p>严重度、允许修订条件和余额容差在业务字典确定。覆盖不足及余额无法验证不等于造假；已识别的阻断性问题必须解决后才能发布正式快照。</p>
+<h3 id="section-20">5.3 风险提示候选</h3>
+<div aria-label="功能规格表" class="table-wrap" role="region" tabindex="0"><table>
+<thead>
+<tr>
+<th scope="col">编号</th>
+<th scope="col">提示</th>
+<th scope="col">主要依据</th>
+<th scope="col">必要前置及局限</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>R003</td>
+<td>大额资金往来</td>
+<td>单笔金额、可配置阈值</td>
+<td>金额已核验；阈值不代表监管标准</td>
+</tr>
+<tr>
+<td>R004</td>
+<td>经营性流入持续下降</td>
+<td>M011 月度序列</td>
+<td>足够完整的可比期间；不推断下降原因</td>
+</tr>
+<tr>
+<td>R005</td>
+<td>第一大客户集中度提示</td>
+<td>M036</td>
+<td>已识别客户与明确分母；披露未知对手</td>
+</tr>
+<tr>
+<td>R006</td>
+<td>非经营性流入占比提示</td>
+<td>M016</td>
+<td>分类覆盖率满足口径；未知不得直接归入</td>
+</tr>
+<tr>
+<td>R007</td>
+<td>经营净现金流持续为负</td>
+<td>M013 月度序列</td>
+<td>完整期间及明确经营口径</td>
+</tr>
+<tr>
+<td>R012</td>
+<td>潜在偿还支出压力</td>
+<td>M029、M030 与可用现金流</td>
+<td>仅观察已识别还款支出，不能判断全部负债</td>
+</tr>
+<tr>
+<td>R013</td>
+<td>关联资金往来待核实</td>
+<td>F08 已知/候选关系及交易汇总</td>
+<td>区分已确认与待核实关系；不作为违法认定</td>
+</tr>
+</tbody>
+</table></div>
+<p>V0.2 拟交付7项业务提示，另将 R001（数据完整性）和 R002（余额连续性）映射至独立质量事项，共9项候选提示，避免 F05、F09 重复生成同一问题。具体业务规则阈值、连续月份、分类覆盖率和关联交易口径留待第07阶段定义，不在本清单中设定为行业标准。</p>
+<h2 id="section-21">6. 跨模块业务流程及状态约束</h2>
+<h3 id="section-22">6.1 首个纵向闭环（V0.1）</h3>
+<pre><code class="language-text">F01 登录与项目授权
+  -&gt; F02 创建企业项目、账户
+  -&gt; F03 上传 Excel/CSV、重复检查、导入任务
+  -&gt; F04 模板识别、原始记录、标准化
+  -&gt; F05 基础核验（阻断项处理）
+  -&gt; F06 规则分类、AI 兜底、人工修订
+  -&gt; F05 发布数据快照
+  -&gt; F07 计算12项指标并发布完整分析版本
+  -&gt; F10 固定指标问答与证据下钻
+  -&gt; F11 生成草稿与 HTML/Markdown 导出
+</code></pre>
+<p>F12 提供模型、安全、预算、审计及任务监控；未取得完整分析版本时不得输出正式指标。V0.1 的报告为最小草稿，不承诺完整审核发布；V0.2 增加 F08/F09、受控 SQL、综合分析和完整报告审批。V0.1 已需强制项目隔离，不得延期到 V0.2。</p>
+<h3 id="section-23">6.2 修订联动与版本一致性</h3>
+<div aria-label="功能规格表" class="table-wrap" role="region" tabindex="0"><table>
+<thead>
+<tr>
+<th scope="col">场景</th>
+<th scope="col">系统行为</th>
+<th scope="col">验证重点</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>原始文件替换</td>
+<td>创建新文件版本，重新解析、核验、分类，发布新快照</td>
+<td>旧原件、记录和报告仍可访问（按授权）</td>
+</tr>
+<tr>
+<td>人工修改交易分类</td>
+<td>新建分类版本；待复核/发布；重算受影响指标</td>
+<td>分类修订后旧报告不被静默修改</td>
+</tr>
+<tr>
+<td>确认内部互转</td>
+<td>更新关系版本；重新核验合并口径并生成新结果</td>
+<td>两个账户的原始交易均保留，合并口径排除适用互转</td>
+</tr>
+<tr>
+<td>修改指标或风险规则</td>
+<td>固定新规则版本触发新分析任务；数据未变时可沿用同一数据快照</td>
+<td>历史分析结果引用旧口径，不做原地覆盖</td>
+</tr>
+<tr>
+<td>当前分析重算</td>
+<td>旧完整版本继续服务并提示更新；新版本全部成功后切换</td>
+<td>看板、Agent、报告不能混用新旧分析结果</td>
+</tr>
+<tr>
+<td>重算失败或任务取消</td>
+<td>保留旧完整版本，记录任务状态、失败步骤及可重试范围</td>
+<td>不允许部分结果冒充正式版本；防止重复写入</td>
+</tr>
+<tr>
+<td>报告正在审批时数据更新</td>
+<td>标记报告所用旧快照，审批人明确选择按旧快照继续或退回生成新版</td>
+<td>禁止无提示切换报告数据源</td>
+</tr>
+<tr>
+<td>项目归档或用户撤权</td>
+<td>禁止新业务分析/修订，撤权后立即阻止对应访问路径</td>
+<td>文件、任务、缓存、向量检索及工具不能成为绕过路径</td>
+</tr>
+</tbody>
+</table></div>
+<p>分析结果版本应至少绑定数据快照、指标版本、风险规则版本及计算范围；关系确认与分类版本属于数据快照的一部分。Agent 会话与报告固定使用一个已完成分析版本，切换到新版需显式处理。是否采用全量重算或增量计算是后续技术设计，不在产品阶段强制决定。</p>
+<h3 id="section-24">6.3 状态流转补充</h3>
+<div aria-label="功能规格表" class="table-wrap" role="region" tabindex="0"><table>
+<thead>
+<tr>
+<th scope="col">对象</th>
+<th scope="col">合法主路径</th>
+<th scope="col">失败与特殊状态</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>项目</td>
+<td>DRAFT → ACTIVE → ARCHIVED</td>
+<td>归档后只读；重新激活不在 MVP 范围</td>
+</tr>
+<tr>
+<td>文件</td>
+<td>UPLOADED → PARSING → PARSED</td>
+<td>FAILED 可重试；替换后 SUPERSEDED</td>
+</tr>
+<tr>
+<td>导入批次</td>
+<td>PENDING → RUNNING → READY</td>
+<td>REVIEW_REQUIRED 经修订重跑核验；FAILED/CANCELLED</td>
+</tr>
+<tr>
+<td>数据快照</td>
+<td>DRAFT → PUBLISHED → SUPERSEDED</td>
+<td>发布后不可覆盖；SUPERSEDED 仍可授权读取</td>
+</tr>
+<tr>
+<td>分析任务</td>
+<td>PENDING → RUNNING → SUCCEEDED</td>
+<td>FAILED/CANCELLED；WAITING_REVIEW 可在权限验证后恢复</td>
+</tr>
+<tr>
+<td>核验/风险事项</td>
+<td>PENDING → CONFIRMED 或 DISMISSED</td>
+<td>阻断性质量事项须解决才能发布；风险确认不等于授信结论</td>
+</tr>
+<tr>
+<td>报告版本</td>
+<td>DRAFT → IN_REVIEW → APPROVED → PUBLISHED</td>
+<td>REJECTED 后修订、重新提交；旧发布版 SUPERSEDED</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="section-25">7. DataAgent 上游复用与开发任务边界</h2>
+<div aria-label="功能规格表" class="table-wrap" role="region" tabindex="0"><table>
+<thead>
+<tr>
+<th scope="col">功能域/能力</th>
+<th scope="col">拟采用策略</th>
+<th scope="col">需要验证的内容</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>F01、F02 权限和项目</td>
+<td>自研领域授权，评估上游账号或会话模块</td>
+<td>上游 API 鉴权覆盖、项目权限传递、外部访问控制</td>
+</tr>
+<tr>
+<td>F03–F06 流水处理</td>
+<td>自研专业数据引擎</td>
+<td>与上游数据源/任务接口的集成；不得复用未经验证的金额解析</td>
+</tr>
+<tr>
+<td>F07–F09 金融分析</td>
+<td>自研指标、关系、风险及证据服务</td>
+<td>专业计算器的正确性、版本一致性、工具适配</td>
+</tr>
+<tr>
+<td>F10 模型与聊天</td>
+<td>优先复用上游模型、Chat、SSE、会话能力</td>
+<td>具体 commit、接口兼容、会话授权及快照绑定</td>
+</tr>
+<tr>
+<td>F10 任务编排</td>
+<td>评估复用 Graph、计划和人工反馈</td>
+<td>插入金融节点、持久化恢复、预算和工具授权机制</td>
+</tr>
+<tr>
+<td>F10 自定义查询</td>
+<td>评估复用 Schema RAG 与 Text-to-SQL</td>
+<td>只读隔离数据集、AST 防护、表列和行级权限、重试边界</td>
+</tr>
+<tr>
+<td>F11 报告</td>
+<td>评估复用报告、图表和反馈框架</td>
+<td>金融模板、固定指标引用、证据链与审批版本自研</td>
+</tr>
+<tr>
+<td>F12 配置与监控</td>
+<td>评估复用模型配置和追踪能力</td>
+<td>脱敏、密钥治理、审计、保留策略、权限闭环</td>
+</tr>
+<tr>
+<td>V0.3 Python/MCP</td>
+<td>先验证隔离和权限，再决定复用</td>
+<td>网络、文件、执行资源与数据传输的独立安全边界</td>
+</tr>
+</tbody>
+</table></div>
+<p>上表是待验证的复用意向，不代表已检查源码或确认所有功能可直接复用。第10阶段锁定上游版本及许可证审查后，再划分具体自研、适配、扩展与修改范围。</p>
+<h2 id="section-26">8. 端到端验收清单与需求追踪</h2>
+<p>以下测试以 PRD 的 AC01–AC12 为主编号。逐功能异常验收见第4节。测试数据包含虚构企业、3个账户、12个月人民币流水，预置内部互转、经营及融资交易、重复、缺字段和余额异常，并维护人工真值。V0.1 仅验证其已交付范围，V0.2 执行完整 MVP 验收。</p>
+<div aria-label="功能规格表" class="table-wrap" role="region" tabindex="0"><table>
+<thead>
+<tr>
+<th scope="col">验收编号</th>
+<th scope="col">核心场景及输入</th>
+<th scope="col">期望结果</th>
+<th scope="col">相关功能域</th>
+<th scope="col">版本</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>AC01</td>
+<td>标准样本 Excel/CSV/PDF；异常表头、乱码及金额</td>
+<td>支持格式关键金额/余额逐笔匹配人工基准；失败记录可定位</td>
+<td>F03/F04</td>
+<td>V0.1；PDF V0.2</td>
+</tr>
+<tr>
+<td>AC02</td>
+<td>同文件重传、并发上传、同金额真实不同交易</td>
+<td>无重复有效流水；真实不同交易保留；弱候选待复核</td>
+<td>F03/F05</td>
+<td>V0.1</td>
+</tr>
+<tr>
+<td>AC03</td>
+<td>注入必填缺失、错误金额、余额差额、主体不符及覆盖不足</td>
+<td>阻断异常在基准集全部检出且无法绕过发布；质量限制明确</td>
+<td>F02/F04/F05</td>
+<td>V0.1；完整8规则 V0.2</td>
+</tr>
+<tr>
+<td>AC04</td>
+<td>独立分类标注样本、非法模型输出、人工修订</td>
+<td>标签合法、修订留痕；初步 Macro-F1≥0.85，并报告 UNKNOWN/拒识率</td>
+<td>F06/F12</td>
+<td>V0.2 完整评估</td>
+</tr>
+<tr>
+<td>AC05</td>
+<td>基准指标、零分母、缺基期、不完整余额</td>
+<td>定点计算与人工基准一致；N/A 及原因正确</td>
+<td>F07/F08/F09</td>
+<td>V0.1 12项；V0.2 30项候选</td>
+</tr>
+<tr>
+<td>AC06</td>
+<td>两账户同主体互转及相似金额非互转</td>
+<td>仅确认互转按合并口径剔除；账户级原始交易保留</td>
+<td>F02/F08/F07</td>
+<td>V0.2</td>
+</tr>
+<tr>
+<td>AC07</td>
+<td>将50万元已分类货款修订为股东借款，发布新快照</td>
+<td>同口径经营流入减少50万元、融资流入增加50万元；总流入不变；旧报告可复现</td>
+<td>F05/F06/F07/F09/F10/F11</td>
+<td>V0.1 版本；融资与审批 V0.2</td>
+</tr>
+<tr>
+<td>AC08</td>
+<td>预设30个问题（指标、追问、动态查询、综合分析及无数据）</td>
+<td>MVP 初步目标正确完成≥90%；所有引用核心数值须与工具一致；无依据如实提示</td>
+<td>F10/F12</td>
+<td>V0.2 完整评估</td>
+</tr>
+<tr>
+<td>AC09</td>
+<td>越权项目 ID、未授权字段、非法 SQL、注入及提示词攻击</td>
+<td>预设拒绝用例全部拦截；验证 API、文件、检索、工具、缓存、导出等路径</td>
+<td>F01–F12</td>
+<td>V0.1 基础强制；V0.2 全覆盖</td>
+</tr>
+<tr>
+<td>AC10</td>
+<td>生成报告、指标下钻、退回重审及尝试自审</td>
+<td>关键值与来源可追踪；历史报告不可覆盖；本人审批拒绝</td>
+<td>F05/F07/F09/F11</td>
+<td>V0.1 草稿；V0.2 审批</td>
+</tr>
+<tr>
+<td>AC11</td>
+<td>导入、分类、计算和 Agent 超时、重试、服务重启</td>
+<td>状态准确；重复请求不产生重复生效数据；任务可恢复或明确失败</td>
+<td>F03/F04/F06/F07/F10/F12</td>
+<td>V0.1；扩展 V0.2</td>
+</tr>
+<tr>
+<td>AC12</td>
+<td>单项目10万笔、10并发查询、标准1万笔 Excel/CSV</td>
+<td>记录环境；分页 P95≤2秒，标准解析入库≤60秒（不含 AI 分类）；50MB 文件限制按配置</td>
+<td>F03/F04/F07/F12</td>
+<td>V0.2</td>
+</tr>
+</tbody>
+</table></div>
+<p>AC04、AC08 和 AC12 数字沿用 PRD 的初步目标，不是实测结果。AC07 的50万元为回归测试示例，不使用真实客户信息。</p>
+<h2 id="section-27">9. 实施依赖与版本出门条件</h2>
+<div aria-label="功能规格表" class="table-wrap" role="region" tabindex="0"><table>
+<thead>
+<tr>
+<th scope="col">顺序</th>
+<th scope="col">交付包</th>
+<th scope="col">关键依赖</th>
+<th scope="col">退出条件</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>01</td>
+<td>权限与项目最小闭环</td>
+<td>F01/F02/F12</td>
+<td>可创建授权项目；跨项目、跨机构访问拒绝</td>
+</tr>
+<tr>
+<td>02</td>
+<td>文件到可信标准数据</td>
+<td>F03/F04/F05</td>
+<td>标准样本导入正确；阻断项、重复和重试可验证</td>
+</tr>
+<tr>
+<td>03</td>
+<td>分类与数据版本</td>
+<td>F06/F05</td>
+<td>规则+AI兜底、人工修订、发布不可覆盖快照</td>
+</tr>
+<tr>
+<td>04</td>
+<td>指标与 Agent</td>
+<td>F07/F10</td>
+<td>12项指标、固定问答、来源下钻、一致的数据版本</td>
+</tr>
+<tr>
+<td>05</td>
+<td>最小报告</td>
+<td>F11</td>
+<td>生成可溯源草稿、HTML/Markdown 导出；通过 V0.1 已交付用例</td>
+</tr>
+<tr>
+<td>06</td>
+<td>专业分析增强</td>
+<td>F04/F05/F07/F08/F09</td>
+<td>银行样本、电子PDF、完整核验、关系及风险提示</td>
+</tr>
+<tr>
+<td>07</td>
+<td>完整智能分析与审批</td>
+<td>F10/F11/F12</td>
+<td>受控 SQL、综合 Graph、完整报告审批、评估与安全回归；通过 V0.2 验收</td>
+</tr>
+</tbody>
+</table></div>
+<p>研发顺序按纵向业务闭环组织，不要求先完成某个功能域的全部增强能力。工程实现、模块数量、API、数据库、模型选择与部署版本均在后续技术设计中确定。</p>
+<h2 id="section-28">10. 产品原型阶段输入</h2>
+<p>第06阶段应优先绘制以下关键页面及联动交互。这里只定义原型需求，不提供未经确认的高保真界面。</p>
+<div aria-label="功能规格表" class="table-wrap" role="region" tabindex="0"><table>
+<thead>
+<tr>
+<th scope="col">页面/工作区</th>
+<th scope="col">关联功能域</th>
+<th scope="col">必须表达的状态或交互</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>登录与项目列表</td>
+<td>F01/F02</td>
+<td>角色权限、空状态、无权限、创建、归档</td>
+</tr>
+<tr>
+<td>项目概览与账户</td>
+<td>F02/F07</td>
+<td>当前快照、资料进度、指标、重算提示、待办</td>
+</tr>
+<tr>
+<td>流水上传与解析</td>
+<td>F03/F04</td>
+<td>文件校验、进度、模板预览、失败重试、重复提示</td>
+</tr>
+<tr>
+<td>数据核验与原文证据</td>
+<td>F04/F05</td>
+<td>异常分级、差额、来源行、修订、阻断与发布条件</td>
+</tr>
+<tr>
+<td>流水明细及分类审核</td>
+<td>F06</td>
+<td>筛选、标签、AI依据、人工修改、批量预览、冲突提示</td>
+</tr>
+<tr>
+<td>现金流/经营/融资看板</td>
+<td>F07</td>
+<td>指标、口径、趋势、N/A、证据下钻、版本提示</td>
+</tr>
+<tr>
+<td>交易关系</td>
+<td>F08</td>
+<td>对手汇总、候选匹配、确认/排除、合并口径</td>
+</tr>
+<tr>
+<td>风险及复核中心</td>
+<td>F09</td>
+<td>规则依据、指标及交易证据、复核状态、局限</td>
+</tr>
+<tr>
+<td>DataAgent 工作区</td>
+<td>F10</td>
+<td>会话、当前项目/快照、三类分析、执行进度、引用、取消</td>
+</tr>
+<tr>
+<td>尽调报告与审批</td>
+<td>F11</td>
+<td>草稿、预览、修订、提交、退回、发布、导出、历史版本</td>
+</tr>
+<tr>
+<td>知识/规则/治理</td>
+<td>F12</td>
+<td>配置版本、测试、启停、任务日志、权限审计、脱敏</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="section-29">11. 不纳入 MVP 的远期 P2 范围</h2>
+<p>个人流水、微信支付宝账单扩展、多币种、银企直联、外部工商数据商业接入、财报税务交叉验证、实时贷后监测、自动授信、完整反洗钱系统均不纳入 V0.1/V0.2。OCR、Python、MCP 和复杂图路径仅列为 V0.3 候选，需各自独立评审和安全验证，不提前扩张首期研发范围。</p>
+<h2 id="section-30">12. 待评审事项与限制</h2>
+<div aria-label="功能规格表" class="table-wrap" role="region" tabindex="0"><table>
+<thead>
+<tr>
+<th scope="col">编号</th>
+<th scope="col">待确认事项</th>
+<th scope="col">当前处理</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>FD01</td>
+<td>12项起步指标与累计30项候选</td>
+<td>本文提出明确编号，待第07阶段核对计算定义</td>
+</tr>
+<tr>
+<td>FD02</td>
+<td>风险规则阈值、覆盖率与自动确认条件</td>
+<td>不设未经验证的行业阈值；规则字典阶段确定</td>
+</tr>
+<tr>
+<td>FD03</td>
+<td>首批银行样本及 PDF 类型</td>
+<td>按合法可取得样本确定，尚未承诺具体银行</td>
+</tr>
+<tr>
+<td>FD04</td>
+<td>角色/字段授权、保留与下载策略</td>
+<td>基于 PRD 最小权限设计，原型与安全评审细化</td>
+</tr>
+<tr>
+<td>FD05</td>
+<td>上游 DataAgent 具体接口与许可证</td>
+<td>尚未源码审查或锁定 commit；复用范围为意向</td>
+</tr>
+<tr>
+<td>FD06</td>
+<td>指标性能、分类/Agent 成功率</td>
+<td>继承 PRD 初步验收目标，待固定测试环境与基准集验证</td>
+</tr>
+<tr>
+<td>FD07</td>
+<td>功能清单版本分配</td>
+<td>本文新增拆分，V0.1 优先闭环，V0.2 完整 MVP，V0.3 后置增强</td>
+</tr>
+</tbody>
+</table></div>
+<p>本清单根据用户已认可的 PRD V1.0 与前期竞品调研文档编制。本阶段不需要新增外部竞品调查，因此未重新核验官网、未访问商业产品或本地代码；未声称任何功能已实现或通过测试。所有产品阈值、拟议功能拆分与新增版本分配均可在评审中调整。本次不修改原 PRD 文件内容及元数据，也未写入本地 Git 仓库。</p>
+<p>建议归档位置：<code>docs/02-product/产品功能详细清单.md</code> 与 <code>docs/02-product/产品功能详细清单.html</code>。Markdown 为唯一文档源，HTML 为对应的静态阅读版。</p>
+</div><footer class="footer"><span>Gorson-DataAgent · 功能详细清单 V1.0 · Markdown 同源生成</span><a class="backtop" href="#top">返回顶部</a></footer></article></main></body></html>

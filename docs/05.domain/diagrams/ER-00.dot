@@ -1,0 +1,23 @@
+// ADR-09: all edges are logical relationships, not physical foreign keys.
+digraph G { graph [rankdir=LR, bgcolor="white", pad="0.25", nodesep="0.35", ranksep="0.55", fontname="Noto Sans CJK SC", fontsize=18, labelloc=t, label="ER-00  数据库总体关系（分域）"];
+node [fontname="Noto Sans CJK SC", fontsize=11, shape=box, style="rounded,filled", color="#7290a2", fillcolor="#eef5f7", margin="0.15,0.10"]; edge [fontname="Noto Sans CJK SC", fontsize=9, color="#587889", arrowsize=0.7];
+"a" [label="机构 / 用户 / 项目"];
+"b" [label="账户 / 原件 / 导入批次"];
+"c" [label="原始行 / 标准记录 / 分类"];
+"d" [label="草稿 / 核验 / 快照"];
+"e" [label="分析版本 / 计算范围 / 证据"];
+"f" [label="指标 / 风险"];
+"g" [label="报告 / 会话"];
+"h" [label="持久化任务 / 审计"];
+"i" [label="配置版本"];
+"a" -> "b" [label="1:N"];
+"b" -> "c" [label="1:N"];
+"c" -> "d" [label="版本引用"];
+"d" -> "e" [label="S:A 1:N"];
+"e" -> "f" [label="1:N"];
+"e" -> "g" [label="A 固定"];
+"a" -> "h" [label="范围"];
+"i" -> "c" [label="规则"];
+"i" -> "f" [label="定义"];
+"h" -> "e" [label="执行"];
+}

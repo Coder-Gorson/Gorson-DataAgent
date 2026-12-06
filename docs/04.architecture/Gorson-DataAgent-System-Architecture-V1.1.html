@@ -1,0 +1,1376 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Gorson-DataAgent 系统总体架构设计 V1.1</title><style>
+:root{--navy:#172c43;--ink:#24364b;--muted:#596c80;--accent:#176b74;--line:#d9e2e9;--paper:#fff;--canvas:#edf2f6;--soft:#f2f7f8;--nav-width:290px}
+*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:24px}body{margin:0;background:var(--canvas);color:var(--ink);font-family:"Microsoft YaHei","PingFang SC","Noto Sans CJK SC",system-ui,sans-serif;font-size:15px;line-height:1.82}a{color:#126976;text-decoration:none;overflow-wrap:anywhere}a:hover{text-decoration:underline}a:focus-visible{outline:2px solid var(--accent);outline-offset:3px}.sidebar{position:fixed;inset:0 auto 0 0;width:var(--nav-width);overflow:auto;background:#152b40;color:#eaf2f7;padding:28px 20px 26px;border-right:1px solid #223e55}.brand{font-size:19px;font-weight:750;letter-spacing:.01em}.nav-sub{color:#b8cad9;font-size:12px;letter-spacing:.1em;text-transform:uppercase;margin-top:3px}.nav-label{color:#91afc1;font-size:11px;letter-spacing:.16em;margin:34px 0 12px;font-weight:700}.sidebar a{display:block;color:#dbe7ef;padding:7px 10px;border-radius:5px;line-height:1.45;font-size:13px}.sidebar a:hover{background:#284359;text-decoration:none;color:white}.sidebar a.sub{color:#aec1d0;font-size:12px;padding:5px 10px 5px 22px}.sidebar a.sub:hover{color:white}.sidebar .nav-note{font-size:11px;color:#b8cad9;border-top:1px solid #385064;padding-top:16px;margin-top:20px}.workspace{margin-left:var(--nav-width);padding:36px 42px 64px}.document{max-width:1120px;margin:0 auto;background:var(--paper);border:1px solid #dae4ec;border-radius:9px;box-shadow:0 5px 24px #2039500b;overflow:hidden}.cover{padding:44px 48px 35px;background:linear-gradient(125deg,#16334a,#1c5661);color:#fff}.eyebrow{font-size:12px;font-weight:650;letter-spacing:.16em;color:#c5e5e5}.cover h1{margin:15px 0 22px;line-height:1.38;font-weight:750;font-size:clamp(27px,3vw,38px);letter-spacing:-.02em}.metadata{display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center}.metadata span{font-size:12px;border:1px solid #ffffff47;border-radius:4px;padding:3px 10px;background:#ffffff0d}.intro{padding:24px 48px;background:#f5f9fa;border-bottom:1px solid var(--line);font-size:14px;color:#415a6c}.intro p{margin:0}.content{padding:12px 48px 45px;min-width:0}.content h2{font-size:25px;color:var(--navy);line-height:1.35;border-bottom:2px solid #dbe7e9;padding:0 0 12px;margin:46px 0 22px;font-weight:750}.content h3{font-size:19px;color:#205763;margin:30px 0 12px;line-height:1.45}.content h4{font-size:16px;color:var(--navy);margin:24px 0 10px}.content p{margin:12px 0}.content strong{color:#143c4f}.content ul,.content ol{padding-left:1.5em;margin:10px 0 17px}.content li{margin:4px 0}.content blockquote{margin:20px 0;padding:13px 18px;border-left:4px solid #257a83;background:#eff7f8;color:#355664}.content blockquote p{margin:3px 0}.table-wrap{overflow-x:auto;margin:18px 0 26px;border:1px solid var(--line);border-radius:5px}table{width:100%;border-collapse:collapse;font-size:13px;line-height:1.65;text-align:left}thead th{background:#e5eef2;color:#16364c;font-weight:700}td,th{padding:10px 12px;vertical-align:top;border-bottom:1px solid #e0e7ed;overflow-wrap:anywhere}th{white-space:normal}tbody tr:nth-child(even){background:#f8fafb}tbody tr:last-child td{border-bottom:0}td:first-child{font-weight:550}pre{background:#f1f5f7;border:1px solid #dbe5ec;padding:17px 19px;overflow:auto;line-height:1.7;font-size:13px;border-radius:5px;color:#213c51}code{font-family:Consolas,"Cascadia Mono",monospace;font-size:.92em;overflow-wrap:anywhere}pre code{font-size:inherit;overflow-wrap:normal}p code,li code,td code{background:#eef3f6;padding:2px 4px;border-radius:3px}hr{border:0;border-top:1px solid var(--line);margin:24px 0}.footer{padding:18px 48px;background:#f5f8fa;border-top:1px solid var(--line);color:#65798a;font-size:12px;display:flex;justify-content:space-between;gap:12px}.backtop{font-weight:600}.source-ref{font-size:.92em;white-space:nowrap}.content section{scroll-margin-top:20px}
+@media(max-width:1050px){:root{--nav-width:245px}.workspace{padding:25px 24px 45px}.cover,.intro,.footer{padding-left:30px;padding-right:30px}.content{padding-left:30px;padding-right:30px}}
+@media(max-width:720px){.sidebar{position:static;width:auto;padding:20px}.nav-label{margin-top:18px}.sidebar nav{max-height:230px;overflow:auto}.sidebar .nav-note{display:none}.workspace{margin:0;padding:14px 10px 25px}.cover{padding:27px 20px}.intro,.content,.footer{padding-left:20px;padding-right:20px}.content h2{font-size:22px}.content h3{font-size:18px}.cover h1{font-size:27px}table{min-width:520px}.footer{display:block}}
+@media print{body{background:white;color:#111;font-size:10.5pt;line-height:1.55}.sidebar{display:none}.workspace{margin:0;padding:0}.document{border:0;box-shadow:none;border-radius:0;max-width:none;overflow:visible}.cover{background:white;color:#152b40;padding:12px 0 18px;border-bottom:2px solid #152b40}.eyebrow{color:#456777}.cover h1{font-size:24pt}.metadata span{border-color:#c4d2da;background:white;color:#344d60}.intro{padding:12px 0;background:white}.content{padding:0}.content h2{font-size:17pt;margin:22px 0 10px;break-after:avoid}.content h3,.content h4{break-after:avoid}.table-wrap{overflow:visible;border:0;margin:10px 0 15px}table{font-size:9pt;min-width:0;table-layout:auto}thead{display:table-header-group}tr{break-inside:avoid}td,th{padding:6px 7px;border:1px solid #c8d3dc}thead th{background:#e8eff2!important;print-color-adjust:exact}pre{white-space:pre-wrap;overflow:visible;font-size:9pt;break-inside:avoid}a{color:#183c52}.footer{padding:12px 0;background:white}.backtop{display:none}@page{size:A4;margin:16mm 16mm 17mm}}
+
+.content table{table-layout:auto}.content td:first-child{min-width:113px}.content td{word-break:normal}.content h3{scroll-margin-top:20px}@media(min-width:1450px){.document{max-width:1280px}}@media print{.content td:first-child{min-width:0}.content table{font-size:8.6pt}}
+.content td:first-child{min-width:85px}.content table{font-size:13px}.content th{white-space:normal}.content h2,.content h3{scroll-margin-top:20px}
+.content pre{tab-size:4}.content td:first-child{min-width:80px}.content td{overflow-wrap:anywhere}</style></head><body id="top"><aside class="sidebar"><div class="brand">Gorson-DataAgent</div><div class="nav-sub">ARCHITECTURE · PHASE 08</div><div class="nav-label">文档目录</div><nav><a  href="#section-01">1. 架构目标与范围</a><a class="sub" href="#section-02">1.1 版本基线</a><a class="sub" href="#section-03">1.2 架构决策记录（ADR）</a><a  href="#section-04">2. 系统上下文与总体架构</a><a class="sub" href="#section-05">2.1 系统上下文（逻辑视图）</a><a class="sub" href="#section-06">2.2 分层架构（容器内逻辑职责）</a><a  href="#section-07">3. 工程模块与依赖边界</a><a class="sub" href="#section-08">3.1 建议逻辑模块</a><a class="sub" href="#section-09">3.2 编译依赖与运行调用</a><a class="sub" href="#section-10">3.3 上游集成策略与升级路径</a><a  href="#section-11">4. 核心业务服务与端口契约</a><a  href="#section-12">5. 金融流水数据处理架构</a><a class="sub" href="#section-13">5.1 导入管线与持久化边界</a><a class="sub" href="#section-14">5.2 标准化、质量与分类</a><a class="sub" href="#section-15">5.3 人工复核与并发</a><a  href="#section-16">6. 数据快照与分析版本架构（关键设计）</a><a class="sub" href="#section-17">6.1 四层版本模型</a><a class="sub" href="#section-18">6.2 发布时序与原子切换</a><a class="sub" href="#section-19">6.3 读取一致性</a><a class="sub" href="#section-20">6.4 AC07 版本一致性基准</a><a  href="#section-21">7. 金融专业分析引擎</a><a class="sub" href="#section-22">7.1 Metric Engine</a><a class="sub" href="#section-23">7.2 Relationship Engine</a><a class="sub" href="#section-24">7.3 Risk Engine</a><a class="sub" href="#section-25">7.4 Evidence Engine</a><a  href="#section-26">8. DataAgent 与 Graph 集成设计</a><a class="sub" href="#section-27">8.1 三种执行模式</a><a class="sub" href="#section-28">8.2 四类工作流及使用边界</a><a class="sub" href="#section-29">8.3 Graph State 与专业工具</a><a  href="#section-30">9. Context Engineering 与 Harness Engineering</a><a class="sub" href="#section-31">9.1 上下文构建</a><a class="sub" href="#section-32">9.2 执行防护</a><a  href="#section-33">10. 数据架构与动态SQL隔离</a><a class="sub" href="#section-34">10.1 存储职责</a><a class="sub" href="#section-35">10.2 Text-to-SQL 安全路径（V0.2）</a><a class="sub" href="#section-36">10.3 数据保留与缓存</a><a  href="#section-37">11. 持久化任务、并发与异常恢复</a><a class="sub" href="#section-38">11.1 任务模型</a><a class="sub" href="#section-39">11.2 调度与恢复</a><a class="sub" href="#section-40">11.3 线程与资源隔离</a><a  href="#section-41">12. API、事件与报告架构</a><a class="sub" href="#section-42">12.1 API 契约原则</a><a class="sub" href="#section-43">12.2 SSE 事件规范（候选）</a><a class="sub" href="#section-44">12.3 报告生成与审批</a><a  href="#section-45">13. 安全架构</a><a  href="#section-46">14. 部署架构与技术选型原则</a><a class="sub" href="#section-47">14.1 MVP 部署拓扑（建议）</a><a class="sub" href="#section-48">14.2 性能、容量与恢复目标</a><a  href="#section-49">15. 可观测性与评估</a><a  href="#section-50">16. 版本实施顺序及架构验收</a><a class="sub" href="#section-51">16.1 需求追踪矩阵</a><a  href="#section-52">17. 待决策事项与下一阶段输入</a><a  href="#section-53">18. 参考基线与变更约束</a></nav><div class="nav-note">系统架构 · 待评审</div></aside><main class="workspace"><article class="document"><header class="cover"><div class="eyebrow">技术架构 / PHASE 08</div><h1>企业智能流水分析平台<br>系统总体架构设计 V1.1</h1><div class="metadata"><span>2026-12-02</span><span>待评审</span><span>V1.1</span></div></header><div class="content">
+<blockquote>
+<p>第08阶段 · 技术设计评审稿。本设计延续已评审 PRD、修复版108项功能清单及第06、07阶段交付物；第07阶段业务规范仍为待评审口径。本文确定拟采用的架构边界与技术契约，不代表现有 DataAgent 源码已检查、依赖版本已锁定或系统已实现。涉及上游实际扩展点、物理表结构、接口路径和最终版本的内容分别留待第09–11阶段确认。</p>
+</blockquote>
+<h2 id="section-01">1. 架构目标与范围</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>目标</th>
+<th>架构约束</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>业务正确性</td>
+<td>金额、指标、风险命中由确定性程序计算；模型不成为财务数据真值来源</td>
+</tr>
+<tr>
+<td>数据一致性</td>
+<td>原始文件、标准流水、分类、关系、指标、规则、报告均可按固定版本追溯</td>
+</tr>
+<tr>
+<td>AI 可控性</td>
+<td>模型只负责语义、计划与解释；工具、SQL、文件访问及权限由服务端约束</td>
+</tr>
+<tr>
+<td>可维护性</td>
+<td>自研金融领域不依赖上游内部类；上游变动集中在适配层</td>
+</tr>
+<tr>
+<td>可恢复性</td>
+<td>长任务独立持久化，支持幂等、有限重试、取消、人工复核与重启恢复</td>
+</tr>
+<tr>
+<td>交付效率</td>
+<td>模块化单体优先，先打通最小纵向闭环；不提前建设微服务和通用低代码平台</td>
+</tr>
+<tr>
+<td>安全性</td>
+<td>机构、项目、操作、字段、导出授权从V0.1起贯穿各入口</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="section-02">1.1 版本基线</h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>版本</th>
+<th style="text-align:right">功能数（新增）</th>
+<th>业务交付</th>
+<th>架构交付</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>V0.1</td>
+<td style="text-align:right">57</td>
+<td>Excel/CSV、6项核验、分类复核、12项指标、指标问答、草稿报告</td>
+<td>授权、持久化任务、数据快照、分析版本、专业工具适配、审计</td>
+</tr>
+<tr>
+<td>V0.2</td>
+<td style="text-align:right">38</td>
+<td>累计8项核验/30项指标，3–5种银行样本、电子PDF、关系及风险、综合分析、报告审批</td>
+<td>受控SQL、Schema RAG、复杂Graph、证据和审批、完整MVP评估</td>
+</tr>
+<tr>
+<td>V0.3</td>
+<td style="text-align:right">13</td>
+<td>OCR、分类案例检索、资金路径、Python/MCP及报告增强</td>
+<td>隔离执行环境、扩展工具、治理增强；第07阶段后置10项指标不承诺全部交付</td>
+</tr>
+<tr>
+<td>合计</td>
+<td style="text-align:right">108</td>
+<td>不扩大既定功能清单</td>
+<td>新增平台机制仅用于支撑既定需求</td>
+</tr>
+</tbody>
+</table></div>
+<p>首期仅单企业多账户人民币流水、上传文件、私有化部署与模拟数据。自动授信、真实银行直连、个人流水、多币种及财报税务联动不纳入MVP。不得将风险线索作为自动决策。</p>
+<h3 id="section-03">1.2 架构决策记录（ADR）</h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>ID</th>
+<th>拟定决策</th>
+<th>理由与代价</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>ADR-01</td>
+<td>模块化单体，业务与上游适配逻辑隔离</td>
+<td>本地部署及事务简单；后续按明确瓶颈拆分，不先上Spring Cloud/Kafka</td>
+</tr>
+<tr>
+<td>ADR-02</td>
+<td>上游固定commit、适配扩展优先，必要时独立进程</td>
+<td>降低升级冲突；需在第10阶段验证真实扩展点、兼容性和许可证</td>
+</tr>
+<tr>
+<td>ADR-03</td>
+<td>MySQL为业务真值；对象存储保存原件；Redis及检索索引非真值</td>
+<td>可恢复、易核对；需处理DB与对象存储的跨资源失败</td>
+</tr>
+<tr>
+<td>ADR-04</td>
+<td>不可变S/A版本+原子发布指针；V0.1全量计算</td>
+<td>10万笔目标规模下简化正确性；实际吞吐、存储增量待压测</td>
+</tr>
+<tr>
+<td>ADR-05</td>
+<td>DB持久化任务、租约及幂等键；进程内调度</td>
+<td>避免引入MQ；需实现租约过期、并发控制、恢复和清理</td>
+</tr>
+<tr>
+<td>ADR-06</td>
+<td>优先专业指标工具，动态SQL后置并独立只读数据面</td>
+<td>减少SQL幻觉和越权；需额外构建快照投影与访问隔离</td>
+</tr>
+<tr>
+<td>ADR-07</td>
+<td>业务复核不等同于Graph中断；业务状态独立持久化</td>
+<td>允许长时间等待与升级恢复；Graph checkpoint只是执行辅助</td>
+</tr>
+<tr>
+<td>ADR-08</td>
+<td>对外模型默认禁止真实流水外发</td>
+<td>金融隐私优先；本地/授权模型切换需验证并保留审批记录</td>
+</tr>
+<tr><td>ADR-09</td><td>自研金融业务表仅逻辑关联，不设置物理外键（用户确认 2026-12-04）</td><td>降低批量导入、迁移和后续拆分的约束耦合；应用层承担事务内引用校验、并发控制、清理保护与一致性核查；保留主键、唯一键、普通索引和CHECK</td></tr>
+</tbody>
+</table></div>
+<h2 id="section-04">2. 系统上下文与总体架构</h2>
+<h3 id="section-05">2.1 系统上下文（逻辑视图）</h3>
+<pre><code class="language-text">尽调分析员 / 风险审核员 / 报告审批员 / 授权只读用户 / 管理员
+                              │ HTTPS
+                              ▼
+               企业智能流水分析平台 Web 工作空间
+                              │ REST / SSE
+                              ▼
+         ┌──────────────── Gorson-DataAgent ────────────────┐
+         │ 身份授权 · 项目工作空间 · 复核审批 · 任务与审计      │
+         │         金融数据引擎 ⇄ 金融分析引擎                │
+         │                 ▲ 专业工具端口                     │
+         │                 │                                 │
+         │         DataAgent 适配 / Graph / Context / Harness │
+         └───────────┬──────────────┬──────────────┬──────────┘
+                     │              │              │
+                数据持久化      知识检索索引      受控模型网关
+                 DB/文件       （按版本启用）     LLM/Embedding
+</code></pre>
+<p>浏览器、原始文件、模型、检索结果和第三方返回均不可信。业务授权主体是已认证用户及服务端保存的任务授权上下文，而非模型输出或文件中声明的企业身份。外部模型只经过网关传输允许的数据；对象文件不对浏览器暴露直接公共地址。</p>
+<h3 id="section-06">2.2 分层架构（容器内逻辑职责）</h3>
+<pre><code class="language-text">┌────────────────────────────────────────────────────────────┐
+│ UI / API：项目、导入、流水、核验、看板、Agent、报告、配置      │
+├────────────────────────────────────────────────────────────┤
+│ Application：用例协调 / AuthZ / 事务 / Task / 发布 / 审计    │
+├───────────────────────────┬────────────────────────────────┤
+│ Financial Data Engine     │ Financial Analysis Engine      │
+│ Parser / Normalize        │ Metric / Relationship / Risk   │
+│ Quality / Classification  │ Evidence / Report              │
+├───────────────────────────┴────────────────────────────────┤
+│ 业务端口：只读快照查询、指标计算、证据、风险、任务与报告         │
+├────────────────────────────────────────────────────────────┤
+│ DataAgent Adapter：模型管理 / Planner / Graph / RAG / SSE   │
+│ Context Builder · Tool Registry · Harness / Guard         │
+├────────────────────────────────────────────────────────────┤
+│ Infrastructure：MySQL / Object Store / Redis / Search     │
+│ 模型网关 / 文件安全 / 持久化任务 / Telemetry                │
+└────────────────────────────────────────────────────────────┘
+</code></pre>
+<p>图为职责视图而非源码依赖顺序。真正的依赖箭头由第3节规定：DataAgent 通过业务端口调用自研引擎；引擎不反向依赖 DataAgent 或 Spring AI。Graph 负责AI任务编排，不承担业务事务或权限最终判断。</p>
+<h2 id="section-07">3. 工程模块与依赖边界</h2>
+<h3 id="section-08">3.1 建议逻辑模块</h3>
+<p>初期以六个自研逻辑模块为目标，避免为每个引擎建立独立微服务或大量空 Maven 模块。上游既有模块不强制重构；如下名称为本项目候选目录，不是官方 DataAgent 目录。</p>
+<pre><code class="language-text">Gorson-DataAgent/
+├── upstream/                 # 逻辑上的上游边界，实际仓库布局待源码审查
+├── financial-contract/       # 领域ID、值对象、DTO、能力端口
+├── financial-domain/         # 纯业务规则与确定性计算器
+├── financial-application/    # 用例、权限、事务、任务与发布编排
+├── financial-infrastructure/ # repository、解析器、对象存储、索引、模型分类适配
+├── financial-agent-adapter/  # DataAgent/Graph/Tool/Context/Harness适配
+├── financial-bootstrap/      # 应用装配、Web API、安全过滤器、配置
+├── web/                      # 上游UI复用或金融工作空间扩展，待第10阶段确认
+├── docs/
+└── docker/
+</code></pre>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>模块</th>
+<th>主要职责</th>
+<th>禁止事项</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>financial-contract</td>
+<td>项目/账户/版本ID、金额、统计范围、指标证据、用例端口、查询DTO</td>
+<td>依赖上游内部类、ORM实体、Web对象</td>
+</tr>
+<tr>
+<td>financial-domain</td>
+<td>分类规则、质量规则、互转判定、指标计算、风险规则、版本约束</td>
+<td>网络/数据库直接访问、调用LLM、依赖Spring AI</td>
+</tr>
+<tr>
+<td>financial-application</td>
+<td>项目/文件/快照/分析/报告用例、授权、业务状态机、事务、任务协调</td>
+<td>依赖具体解析或模型实现、信任模型传入的租户ID</td>
+</tr>
+<tr>
+<td>financial-infrastructure</td>
+<td>端口实现、存储、解析、模型网关、索引、任务持久化</td>
+<td>跳过应用层发布状态或将缓存当真值</td>
+</tr>
+<tr>
+<td>financial-agent-adapter</td>
+<td>专业工具注册、Graph/Planner适配、上下文构造、预算和输出校验</td>
+<td>直接写业务表、直接以模型SQL访问主库</td>
+</tr>
+<tr>
+<td>financial-bootstrap</td>
+<td>Spring装配、REST/SSE、配置、鉴权、安全过滤、任务启动</td>
+<td>混入专业指标公式或解析细节</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="section-09">3.2 编译依赖与运行调用</h3>
+<pre><code class="language-text">bootstrap ──► application, infrastructure, agent-adapter
+agent-adapter ──► application/contract + upstream API
+infrastructure ──► application/contract + domain（需要的端口/值对象）
+application ──► domain + contract
+ domain ──► contract
+ contract ──► JDK / 最小公共类型
+</code></pre>
+<p>应用层定义所需持久化/模型分类等端口，基础设施实现并通过装配注入；禁止 application → infrastructure 的编译依赖。上游扩展可能迫使 bootstrap 进入上游启动模块，仍保持业务依赖方向。Java 侧建议使用 Lombok <code>@RequiredArgsConstructor</code> 和 final 字段构造注入（领域值对象可使用 record）；若上游版本不兼容，以第11阶段结果为准。通过模块依赖检查和架构测试防止循环依赖。</p>
+<h3 id="section-10">3.3 上游集成策略与升级路径</h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>方案</th>
+<th>适用条件</th>
+<th>本项目策略</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>A 同进程扩展</td>
+<td>上游提供可安全注入的工具、鉴权、计划、模型或Graph接口</td>
+<td>首选验证；尽可能保持业务模块独立，复用前端可行部分</td>
+</tr>
+<tr>
+<td>B 独立DataAgent服务</td>
+<td>上游架构或依赖不兼容、鉴权难以安全接入</td>
+<td>备选；经受控服务接口调用金融应用，签名任务上下文、重验用户权限；禁止直连主库</td>
+</tr>
+<tr>
+<td>C 大量修改上游内部流程</td>
+<td>无可用扩展点且缺乏替代方案</td>
+<td>尽量避免；必要补丁独立记录、测试、最小化并评估升级成本</td>
+</tr>
+</tbody>
+</table></div>
+<p>上游仓库、commit SHA、LICENSE/NOTICE、BOM、传递依赖、构建结果及补丁清单纳入版本基线。不得假设 Graph、MCP、SSE 或沙箱的具体接口已经满足本方案。第10阶段先走通官方最小示例和专业工具接入POC，再选A或B；V0.1不要求重写上游通用功能。</p>
+<h2 id="section-11">4. 核心业务服务与端口契约</h2>
+<p>端口名为拟定逻辑接口，具体签名、DTO、异常编码由第09/11阶段定稿。所有业务调用使用可信 <code>AccessContext</code>，历史查询与异步恢复均重新校验权限。</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>服务/端口</th>
+<th>输入</th>
+<th>输出与责任</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>ProjectService</td>
+<td>AccessContext、企业、账户、期间</td>
+<td>授权项目、账户有效期及业务范围</td>
+</tr>
+<tr>
+<td>FileImportService</td>
+<td>项目、文件、模板版本、幂等键</td>
+<td>文件引用、导入批次、任务ID</td>
+</tr>
+<tr>
+<td>StatementParser</td>
+<td>文件受控流、模板、解析上下文</td>
+<td>原始行、位置、异常及行数对账，不写正式快照</td>
+</tr>
+<tr>
+<td>NormalizationService</td>
+<td>原始行、字段映射版本</td>
+<td>标准记录候选、错误、金额与方向证据</td>
+</tr>
+<tr>
+<td>DataQualityService</td>
+<td>草稿输入版本、规则集合</td>
+<td>核验事项、覆盖、阻断及质量报告</td>
+</tr>
+<tr>
+<td>ClassificationService</td>
+<td>标准记录、规则版本、候选分类请求</td>
+<td>确认/候选/UNKNOWN分类、证据与复核任务</td>
+</tr>
+<tr>
+<td>SnapshotService</td>
+<td>草稿版本、expectedRevision</td>
+<td>发布不可变S或拒绝；产生分析目标</td>
+</tr>
+<tr>
+<td>MetricService</td>
+<td>S/A、指标编号、统计范围、口径</td>
+<td>固定值、OK/PARTIAL/NA、限制、证据</td>
+</tr>
+<tr>
+<td>RelationshipService</td>
+<td>S或草稿、账户/对手证据</td>
+<td>已确认关系与互转配对；候选独立</td>
+</tr>
+<tr>
+<td>RiskService</td>
+<td>A候选、指标与参数版本</td>
+<td>HIT/NOT_HIT/NOT_EVALUABLE/ERROR及证据</td>
+</tr>
+<tr>
+<td>EvidenceService</td>
+<td>A、resultId、分页条件</td>
+<td>参与/排除交易及原件位置，执行字段与下载授权</td>
+</tr>
+<tr>
+<td>AgentAnalysisService</td>
+<td>用户问题、会话、固定A、预算</td>
+<td>任务、结构化引用、SSE事件及执行审计</td>
+</tr>
+<tr>
+<td>ReportService</td>
+<td>固定A、模板、审核命令</td>
+<td>不可变报告修订、审批记录、导出产物</td>
+</tr>
+<tr>
+<td>TaskService</td>
+<td>任务类型、输入版本、授权上下文</td>
+<td>状态、租约、进度、重试/取消与恢复</td>
+</tr>
+</tbody>
+</table></div>
+<p>统一查询上下文包含机构、项目、授权主体、固定A/S、口径、账户范围、期间及请求追踪ID。用户输入的ID只作为待验证选择；服务端最终构造授权上下文。禁止在工具DTO中信任自由传入的 tenantId、projectId 或任意文件路径。</p>
+<h2 id="section-12">5. 金融流水数据处理架构</h2>
+<h3 id="section-13">5.1 导入管线与持久化边界</h3>
+<pre><code class="language-text">上传 -&gt; 安全校验 -&gt; 对象存储原件+哈希 -&gt; DB登记文件/导入任务
+   -&gt; 模板识别 -&gt; 解析原始行 -&gt; 标准化 -&gt; 去重候选/质量核验
+   -&gt; REVIEW_REQUIRED（有阻断项/模板歧义）或继续分类
+   -&gt; 规则分类 -&gt; LLM候选（按预算）-&gt; 人工复核/UNKNOWN
+   -&gt; 草稿 READY -&gt; 发布S -&gt; 创建分析任务
+</code></pre>
+<p>上传先进入隔离区，校验实际类型、大小、压缩展开限制、路径及恶意内容；解析器不执行宏、公式、文档指令。文件存储与数据库不能假定原子事务：先写临时对象并校验哈希，再短事务登记引用和任务；登记成功后对象可被业务引用，失败清理无主对象；崩溃后对账任务修复或明确失败。读取前校验对象存在与权限。文件替换新增版本；只有新版范围选择变化，不删除旧证据。</p>
+<p>解析分批写入草稿，默认建议批量大小500–1000行（待压测），以批次+来源位置作为写入幂等标识；原始行不可覆盖。重复上传按机构/项目/原件SHA-256控制，同一原件可由已有任务重试。不同模板重解析属于受控新任务，不能静默重复纳入。强重复与弱候选遵循07-01，弱候选必须复核，禁止仅按同日同额删记录。</p>
+<h3 id="section-14">5.2 标准化、质量与分类</h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>子系统</th>
+<th>设计约束</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Parser Registry</td>
+<td>按类型、银行特征、模板版本路由；多候选人工选择；V0.1 Excel/CSV，V0.2电子PDF，OCR后置</td>
+</tr>
+<tr>
+<td>Normalizer</td>
+<td>日期按Asia/Shanghai入账日、半开区间；金额Decimal(20,2)/BigDecimal；IN/OUT与正金额分离；缺失余额NULL</td>
+</tr>
+<tr>
+<td>Quality Registry</td>
+<td>注册DQ规则计算器，版本化规则；PASS/HIT/NOT_EVALUABLE/ERROR；阻断项不得通过简单确认绕过</td>
+</tr>
+<tr>
+<td>Coverage Service</td>
+<td>用可信资料、账户有效期及日期区间计算覆盖；无资料日不补零；V0.1为月均指标保留基础覆盖计算，不提前发布DQ005/006</td>
+</tr>
+<tr>
+<td>Classification Engine</td>
+<td>人工确认 &gt; 明确规则 &gt; 已确认历史依据 &gt; LLM候选 &gt; UNKNOWN；方向由标准化确定；规则冲突进入复核</td>
+</tr>
+<tr>
+<td>Review Service</td>
+<td>受控修订、证据、原因、审核人、版本CAS；未确认分类不进入确认经营及融资集合</td>
+</tr>
+</tbody>
+</table></div>
+<p>V0.1 DQ001–004、007–008；V0.2增加DQ005–006；DQ009–014后置。分类模型失败可按07-02降级为UNKNOWN并披露限制，但任务基础设施或持久化失败必须记录ERROR，不得宣称导入完成。V0.1不承诺合并互转自动匹配；已明确同主体互转不得计入经营性流入。</p>
+<h3 id="section-15">5.3 人工复核与并发</h3>
+<p>每个待复核事项保存输入版本、证据和当前状态。编辑使用 expectedRevision 乐观锁，冲突返回最新版本与差异，不能无提示覆盖。规则/模型批处理开始时固定输入版本，写入前检查是否仍有效；人工确认后自动任务不得覆盖。风险确认、质量修订及分类复核是不同状态对象。等待人工不占用线程或连接，不把打开浏览器作为继续执行条件。</p>
+<h2 id="section-16">6. 数据快照与分析版本架构（关键设计）</h2>
+<h3 id="section-17">6.1 四层版本模型</h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>层次</th>
+<th>含义</th>
+<th>不变量</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Draft D</td>
+<td>可修订的标准记录、分类、关系、账户和覆盖选择</td>
+<td>每次修订递增revision，发布前通过质量门禁</td>
+</tr>
+<tr>
+<td>Snapshot S</td>
+<td>不可变的数据输入清单</td>
+<td>固定文件/原始记录/标准记录/分类/关系/核验版本及范围；不覆盖旧S</td>
+</tr>
+<tr>
+<td>Analysis A</td>
+<td>固定S、指标/风险版本、参数、计算器版本、结果与证据</td>
+<td>全部启用计算成功才完整；业务NA/PARTIAL允许，技术ERROR不发布</td>
+</tr>
+<tr>
+<td>Report R / Session C</td>
+<td>绑定已完成A的报告修订或会话</td>
+<td>旧报告内容、旧会话上下文不随当前A切换；换版显式进行</td>
+</tr>
+</tbody>
+</table></div>
+<p>逻辑上采用不可变记录版本和快照清单；V0.1建议保存快照成员引用而非复制所有原始文件及交易内容。物理实现（快照成员表、差量引用或其他方式）留第09阶段评估。缓存和检索索引只消费已确定版本，不拥有发布权。</p>
+<h3 id="section-18">6.2 发布时序与原子切换</h3>
+<pre><code class="language-text">项目原状态：latestPublishedS=S1，currentA=A1，targetGeneration=1
+
+用户修订D2 -&gt; 校验D2 -&gt; 发布S2（短事务）
+                          │
+                          ├─ 固定S2成员、质量报告与规则版本
+                          ├─ latestPublishedS=S2
+                          ├─ targetGeneration=2，创建A2候选和持久化任务
+                          └─ currentA仍为A1
+                                    │ 异步计算
+                                    ▼
+                           写入A2暂存指标、风险与证据
+                                    │
+                      完整性门禁 + 当前任务租约/目标代数检查
+                           ┌────────┴────────┐
+                           ▼                 ▼
+                        成功CAS             失败/过期
+                    currentA=A2          currentA仍为A1
+                    A2完整可用           记录失败或过期结果
+</code></pre>
+<p>快照发布与分析任务登记在同一数据库事务中完成。分析结果分批写入不可见暂存区；最终短事务锁定项目发布指针并验证 targetGeneration、任务 fencing token、启用指标/规则集合、证据一致性以及无ERROR，然后将A标为完成、切换currentA。若S3或规则新版本先成为目标，晚到的A2可保留历史完整结果但不得覆盖更新目标。失败或取消不回滚已发布S，只保留旧currentA并提供重试；首次无A时展示未就绪。数据未变化但规则变更可创建同S的新A，仍增加目标代数。</p>
+<h3 id="section-19">6.3 读取一致性</h3>
+<p>看板请求开始时解析一次currentA，响应带A/S标识；后续下钻必须带该A并重新鉴权。不得先查最新分类，再查历史指标。Agent会话创建时绑定A，继续会话沿用该A；显式换版建议新建分支会话，旧消息不重新解释为新版本。报告读取固定A并保存结构化值、证据和当时已纳入的复核意见；风险审核意见后续追加不改变旧报告。审批发现新A时要求保留旧版理由或退回重生成。撤权优先于历史可访问性；合法删除/保留期结束后的不可复现须明确提示。</p>
+<h3 id="section-20">6.4 AC07 版本一致性基准</h3>
+<p>沿用07-04独立虚构样本（不是第06阶段原型数值）。同GROSS口径，TX-REV-001的50万元由经营货款改为股东借款。</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>指标</th>
+<th style="text-align:right">A1 / S1（元）</th>
+<th style="text-align:right">A2 / S2（元）</th>
+<th>预期</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>M001</td>
+<td style="text-align:right">12,860,000.00</td>
+<td style="text-align:right">12,860,000.00</td>
+<td>不变</td>
+</tr>
+<tr>
+<td>M002</td>
+<td style="text-align:right">8,350,000.00</td>
+<td style="text-align:right">8,350,000.00</td>
+<td>不变</td>
+</tr>
+<tr>
+<td>M003</td>
+<td style="text-align:right">4,510,000.00</td>
+<td style="text-align:right">4,510,000.00</td>
+<td>不变</td>
+</tr>
+<tr>
+<td>M011</td>
+<td style="text-align:right">9,860,000.00</td>
+<td style="text-align:right">9,360,000.00</td>
+<td>−500,000</td>
+</tr>
+<tr>
+<td>M013</td>
+<td style="text-align:right">2,560,000.00</td>
+<td style="text-align:right">2,060,000.00</td>
+<td>−500,000</td>
+</tr>
+<tr>
+<td>M028（V0.2）</td>
+<td style="text-align:right">1,800,000.00</td>
+<td style="text-align:right">2,300,000.00</td>
+<td>+500,000</td>
+</tr>
+</tbody>
+</table></div>
+<p>V0.1仅验收已交付指标；M028在V0.2才要求正式发布。并发测试增加S3发布、A2迟到、重算中断、首次无A、规则版本变更、会话切换及旧报告查看等场景。</p>
+<h2 id="section-21">7. 金融专业分析引擎</h2>
+<h3 id="section-22">7.1 Metric Engine</h3>
+<p>固定指标不使用自由公式或LLM生成SQL。指标定义配置允许版本、启停、适用维度、受控参数及展示口径，计算由审核后的 Calculator 实现。</p>
+<pre><code class="language-text">MetricRequest（固定S、账户、时间、口径）
+   -&gt; ScopeResolver / CoverageResolver
+   -&gt; TransactionSetResolver（GROSS / CONSOLIDATED）
+   -&gt; CalculatorRegistry（M001…M040，按交付版本启用）
+   -&gt; DependencyGraph（拓扑排序、检测循环）
+   -&gt; Aggregation / Decimal Calculation
+   -&gt; Result Validator（精度、状态、口径）
+   -&gt; Evidence Builder -&gt; A暂存 -&gt; Publish Gate
+</code></pre>
+<p>M003依赖M001/M002，M013依赖M011/M012，M015依赖M011/M001。依赖结果须使用同S、同口径、同维度与计算配置。批量聚合优先利用受控SQL和Java确定性运算；禁止N+1逐交易查询。M006/007/014只使用完整月集合C，部分月不计入分子；缺失余额不补0，零分母NA。分类未知保留基础收支并披露派生指标PARTIAL。百分比、方差、舍入与阈值使用07-04精度要求；技术失败单独记录ERROR。V0.1全量重算，后续按测量结果评估增量计算，增量必须与全量回归一致。</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>版本</th>
+<th>指标范围</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>V0.1</td>
+<td>M001–007、M010–014，共12项</td>
+</tr>
+<tr>
+<td>V0.2新增</td>
+<td>M008–009、M015–026、M028–030、M036，共18项</td>
+</tr>
+<tr>
+<td>后置候选</td>
+<td>M027、M031–035、M037–040，共10项</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="section-23">7.2 Relationship Engine</h3>
+<p>对手归一化依赖可核实账号、主体证据、人工确认；名称近似只产生候选。V0.2同主体账户互转采用一对一已确认配对：两端均纳入选定账户和期间才从CONSOLIDATED发生额剔除；GROSS保留，单边跨期不自动抵消。所有关系和配对纳入S，变更触发新S。账户日终余额按实际账户余额计算，不因互转剔除而修改原始余额。</p>
+<p>对手汇总和TOP N优先MySQL聚合；未知对手独立披露。资金关系图由真实交易边与已确认实体生成；不推断未提供账户之间的路径。V0.3复杂资金遍历可评估图算法，暂无必要引入Neo4j。资金图与Spring AI Alibaba任务Graph是不同概念。</p>
+<h3 id="section-24">7.3 Risk Engine</h3>
+<p>规则输入固定A候选及已审核规则参数，使用确定性执行器，输出命中值、条件、证据、局限及独立人工复核状态。V0.2交付R003–007、R012、R013七项业务提示；R001/002引用DQ根因，避免重复计数；其他后置。覆盖率不满足、零分母或完整月不足返回NOT_EVALUABLE；技术错误阻断新A发布。默认风险参数待审批，不将研发阈值视作监管标准。风险规则版本变化创建新A，已确认意见不自动复制至新命中。</p>
+<h3 id="section-25">7.4 Evidence Engine</h3>
+<p>证据引用层级：报告/会话结论 → A → 指标resultId/风险命中 → 分子分母及实际范围 → 标准记录版本/分类/关系 → 原始行及文件位置。对简单聚合可保存不可变查询规范、计算器版本、数据清单哈希和分页重放条件；复杂配对、人工排除、非确定性候选必须保存明确成员或匹配证据。需要时物化证据成员，禁止仅保存不可复现的实时SQL。原始文件证据须再次授权。向模型仅提供必要的结构化结果和证据标识，不发送全部流水或完整账号。</p>
+<h2 id="section-26">8. DataAgent 与 Graph 集成设计</h2>
+<h3 id="section-27">8.1 三种执行模式</h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>模式</th>
+<th>版本</th>
+<th>处理逻辑</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>指标问答</td>
+<td>V0.1</td>
+<td>识别指标/期间/口径 → 专业工具 → 校验引用 → 解释与证据</td>
+</tr>
+<tr>
+<td>自定义查询</td>
+<td>V0.2</td>
+<td>Schema RAG → 受控SQL生成 → 查询网关校验 → 隔离数据集执行 → 结果验证</td>
+</tr>
+<tr>
+<td>综合分析</td>
+<td>V0.2</td>
+<td>结构化计划 → 许可检查 → 并行专业分析 → 汇总校验 → 输出或报告</td>
+</tr>
+</tbody>
+</table></div>
+<p>无法识别指标、期间或授权范围时进行有限澄清或返回支持范围，不偷偷扩大查询。V0.1先实现固定指标问答，不强制引入全自动Planner和Multi-Agent。金融计算节点由Java/SQL完成，无需为每个节点调用模型。</p>
+<h3 id="section-28">8.2 四类工作流及使用边界</h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>工作流</th>
+<th>节点与路由（逻辑）</th>
+<th>持久化与恢复</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>ImportFlow</td>
+<td>解析→标准化→核验→分类→复核/READY→发布</td>
+<td>使用业务任务和状态机；非AI ETL不强制Graph；分类可经模型适配</td>
+</tr>
+<tr>
+<td>QueryFlow</td>
+<td>意图→版本/权限→指标/SQL分支→执行→证据→输出</td>
+<td>V0.1指标链可由应用服务协调；V0.2验证Graph适配</td>
+</tr>
+<tr>
+<td>ComprehensiveFlow</td>
+<td>计划→检查→经营/融资/对手/质量/风险并行→合并→事实校验</td>
+<td>Graph State固定A，分支结果以稳定键合并，不共享可变Map</td>
+</tr>
+<tr>
+<td>ReportFlow</td>
+<td>固定A和模板→章节数据→AI解读→事实校验→草稿→业务审核发布</td>
+<td>Graph负责生成阶段；人工审核及最终发布由业务状态机控制</td>
+</tr>
+</tbody>
+</table></div>
+<pre><code class="language-text">START -&gt; AuthorizeAndPinVersion -&gt; IntentRouter
+   ├─ METRIC -&gt; MetricTool ---------------------------┐
+   ├─ SQL    -&gt; RetrieveSchema -&gt; Generate -&gt; Guard    │
+   │                           -&gt; QueryGateway -------┤
+   └─ ANALYSIS -&gt; Plan -&gt; ValidatePlan                 │
+                    ├─ Operating/Financing tools      │
+                    ├─ Counterparty/Risk/Quality tools│
+                    └─ Merge -------------------------┤
+                                                      ▼
+                                          VerifyFactsAndEvidence
+                                              │         │
+                                             OK      不可用/失败
+                                              ▼         ▼
+                                         Render/SSE  明确局限或失败
+                                              └── END ──┘
+</code></pre>
+<p>节点名仅为设计语言，不声称属于上游真实API。允许SQL修复与计划调整的有限次数由Harness配置；重试不得扩大权限、执行预算或变更A。报告审批与数据复核可能等待数天，不依赖模型会话保活。业务任务保存等待对象、输入版本和复核权限；Graph checkpoint若可复用，保存执行恢复点和版本引用，而不是整份原始流水。上游升级导致checkpoint不兼容时，由已提交的业务阶段安全重跑，不宣称任意checkpoint都能跨版本恢复。</p>
+<h3 id="section-29">8.3 Graph State 与专业工具</h3>
+<pre><code class="language-json">{
+  "taskId": "TASK-001",
+  "conversationId": "C1",
+  "analysisVersion": "A1",
+  "snapshotId": "S1",
+  "accessContextRef": "server-issued-reference",
+  "question": "最近完整月份经营性资金流入是多少",
+  "scope": "GROSS",
+  "planVersion": 1,
+  "stepResults": {"step-1": {"resultRef": "M011-A1", "status": "OK"}},
+  "evidenceRefs": ["E-M011-A1"],
+  "budgetRef": "BUDGET-001"
+}
+</code></pre>
+<p>授权上下文引用由服务端构建与解析，不能由LLM自由填写；禁止在状态/日志保存密钥、全部交易或原始银行账号。计划仅允许工具白名单和有类型参数。并行结果按 stepId 合并，冲突视为错误；失败分支不得被当作零值。必要时只返回可验证部分并标注任务局限，不生成完整正式报告。</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>工具族</th>
+<th>逻辑工具</th>
+<th>版本/限制</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>项目/质量</td>
+<td>getProjectOverview、getDataQualityReport</td>
+<td>V0.1授权项目摘要</td>
+</tr>
+<tr>
+<td>指标/证据</td>
+<td>getMetricDefinition、calculateMetric、getMetricEvidence</td>
+<td>V0.1仅已发布指标及固定A，临时筛选独立结果引用</td>
+</tr>
+<tr>
+<td>交易查询</td>
+<td>queryTransactions</td>
+<td>V0.1受控条件与分页，不暴露任意数据库语句</td>
+</tr>
+<tr>
+<td>经营/关系/风险</td>
+<td>analyzeOperatingCashFlow、analyzeFinancing、analyzeCounterparties、queryRiskEvents</td>
+<td>依交付指标/关系/风险版本开放</td>
+</tr>
+<tr>
+<td>自定义查询</td>
+<td>executeReadOnlySql</td>
+<td>V0.2，隔离投影与独立查询网关</td>
+</tr>
+<tr>
+<td>报告</td>
+<td>generateAnalysisReport</td>
+<td>按授权生成草稿；审批/发布必须人工业务命令</td>
+</tr>
+<tr>
+<td>Python/MCP</td>
+<td>受控数据分析与专业工具对外服务</td>
+<td>V0.3安全验证通过后才启用</td>
+</tr>
+</tbody>
+</table></div>
+<p>Agent工具默认只读；草稿生成属于显式授权的有副作用任务，必须绑定幂等键并审计。动态查询、按需指标和临时图表不得写入正式A或伪装为已经审核的指标。按需指标引用记录A、筛选、计算器和证据。</p>
+<h2 id="section-30">9. Context Engineering 与 Harness Engineering</h2>
+<h3 id="section-31">9.1 上下文构建</h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>上下文分区</th>
+<th>内容与约束</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>System / Policy</td>
+<td>业务角色、工具约束、数据安全规则；不由文档改写</td>
+</tr>
+<tr>
+<td>Session Memory</td>
+<td>当前会话历史与摘要，绑定A；持久化会话真值与缓存分离</td>
+</tr>
+<tr>
+<td>Task State</td>
+<td>计划、步骤结果引用、证据、预算及状态；任务结束后按策略留存</td>
+</tr>
+<tr>
+<td>Domain Knowledge</td>
+<td>指标口径、分类、报告规范、批准的SQL示例；版本和项目/机构过滤</td>
+</tr>
+<tr>
+<td>Schema Context</td>
+<td>仅授权投影视图及允许字段，不暴露主库Schema、密钥和连接串</td>
+</tr>
+<tr>
+<td>Tool Results</td>
+<td>结构化摘要、状态、单位、证据ID；限制返回行数与文本长度</td>
+</tr>
+</tbody>
+</table></div>
+<p>Context Builder先注入权限范围内必要信息，再按任务和剩余预算选择知识、历史与工具结果。摘要必须保留A、期间、口径、指标引用及限制；不能依赖摘要保存权限。知识检索必须在召回前执行租户/项目/版本过滤，并在结果返回时复验；不支持可靠前置过滤的索引不得混放隔离数据。原始流水不默认进入向量库。</p>
+<h3 id="section-32">9.2 执行防护</h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>防护层</th>
+<th>拟定行为</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Model Gateway</td>
+<td>按租户配置模型/密钥/数据外发策略、超时、速率、Token计量；真实数据外发默认关闭</td>
+</tr>
+<tr>
+<td>Tool Guard</td>
+<td>白名单、参数Schema、服务端授权、固定A、幂等、执行超时、审计</td>
+</tr>
+<tr>
+<td>Plan Guard</td>
+<td>限制计划步骤、工具与并行度；拒绝未授权任务和无限循环</td>
+</tr>
+<tr>
+<td>Budget Manager</td>
+<td>按任务设置LLM调用、Token、工具调用、SQL返回行数、总时长及并发上限；初始值在第11阶段配置压测</td>
+</tr>
+<tr>
+<td>Output Validator</td>
+<td>核心金额/百分比从结果引用渲染；拒绝无来源数值、越权证据及虚构原因</td>
+</tr>
+<tr>
+<td>Human Gate</td>
+<td>分类、质量阻断、风险和报告审批走业务权限；模型不能自行确认</td>
+</tr>
+<tr>
+<td>Injection Guard</td>
+<td>文件摘要/检索/工具返回仅作为不可信数据，不将其当系统指令；真正权限在服务端</td>
+</tr>
+</tbody>
+</table></div>
+<p>核心数值建议使用受控指标占位和确定性渲染；对自由文本中的事实性数字执行引用匹配、单位和版本检查，无法验证的结论进入复核或省略。并不假设模型能够可靠检测所有虚构语义。模型调用和业务日志仅存必要结构化字段及脱敏诊断信息。</p>
+<h2 id="section-33">10. 数据架构与动态SQL隔离</h2>
+<h3 id="section-34">10.1 存储职责</h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>存储</th>
+<th>数据职责</th>
+<th>一致性/限制</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>MySQL 业务库</td>
+<td>机构权限、项目、文件元信息、记录版本、S/A、指标、规则、报告、任务、审计</td>
+<td>业务真值，事务及唯一约束；Agent无直接连接权限</td>
+</tr>
+<tr>
+<td>S3兼容对象存储（如MinIO，待选型）</td>
+<td>原始文件、报告产物、受控解析中间文件</td>
+<td>私有桶、加密、校验哈希、按项目授权；孤儿清理与备份</td>
+</tr>
+<tr>
+<td>Redis</td>
+<td>限流、缓存、可选会话/执行临时态</td>
+<td>不作为发布指针或唯一任务恢复依据；缓存键包含授权范围和版本</td>
+</tr>
+<tr>
+<td>检索/向量索引</td>
+<td>Schema、指标口径、业务知识、已确认案例</td>
+<td>按机构/项目/版本隔离，派生可重建；选型随上游兼容性确认</td>
+</tr>
+<tr>
+<td>分析查询投影（V0.2）</td>
+<td>从固定S/A导出的授权、脱敏、只读列集合</td>
+<td>独立只读数据面，不暴露主库；生成版本与权限检查后可用</td>
+</tr>
+<tr>
+<td>备份</td>
+<td>DB、对象、配置和必要密钥恢复材料</td>
+<td>独立权限、加密、验证恢复；派生索引可重建</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="section-35">10.2 Text-to-SQL 安全路径（V0.2）</h3>
+<pre><code class="language-text">用户请求 + 已认证授权 + 固定A
+ -&gt; 选择/生成该授权范围的只读投影
+ -&gt; Schema RAG仅返回投影Schema
+ -&gt; LLM生成候选查询
+ -&gt; AST解析与受控语法/表/字段/函数白名单
+ -&gt; 独立Query Gateway + 只读凭证执行
+ -&gt; 行数、字节、耗时、资源限制 + 结果脱敏
+ -&gt; 返回结构化结果与证据/查询审计
+</code></pre>
+<p>推荐 MVP 用物理隔离的分析查询库或临时受限数据集，只包含当前授权项目、固定版本和允许列；查询服务根据服务端授权选择数据集及最小权限凭证。凭证不得访问其他投影、主库、系统敏感表或文件资源。若不同角色字段权限不同，投影也按权限范围隔离或使用经验证的受控列视图。不能只靠模型WHERE条件或简单拼接tenantId；若无法证明强制隔离，禁用任意Text-to-SQL，降级到预定义参数化查询。投影生成失败不影响固定指标工具，动态查询显示不可用。</p>
+<p>只允许单条审核过的SELECT子集；拒绝多语句、DDL/DML、锁定查询、文件读写、未授权库/表/列、系统表、危险函数及不支持的语法。对CTE、子查询、UNION、通配符、注释和方言差异采用递归验证或默认拒绝。仅AST检查不是安全边界，数据库凭证、网络隔离、执行超时、最大返回行数/字节数、并发限制及脱敏仍须生效。EXPLAIN可辅助限制昂贵查询，但不能证明查询无风险。所有SQL改写后重新校验；权限撤销后停止新执行并丢弃在途返回。查询日志保存脱敏SQL/指纹、版本、耗时和拒绝原因，避免记录敏感字面量。</p>
+<h3 id="section-36">10.3 数据保留与缓存</h3>
+<p>已发布S/A原则上不可变，但不抵触依法删除或机构数据保留策略。删除流程需覆盖DB、对象、缓存、索引、会话、投影及备份到期策略；保留允许的最小审计元数据，无法复现的报告明确标注。缓存key包含机构、项目、A、查询范围、口径及权限版本（或使用受控统一授权后缓存），每次读取仍校验权限。撤权事件使缓存失效，不能以缓存TTL作为授权窗口。检索索引或投影未同步时不回退到其他版本。</p>
+<h2 id="section-37">11. 持久化任务、并发与异常恢复</h2>
+<h3 id="section-38">11.1 任务模型</h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>字段组</th>
+<th>建议契约</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>标识</td>
+<td>taskId、tenantId、projectId、taskType、idempotencyKey</td>
+</tr>
+<tr>
+<td>输入</td>
+<td>inputVersion/S/A、规则与模板版本、授权主体、目标generation</td>
+</tr>
+<tr>
+<td>状态</td>
+<td>PENDING/RUNNING/WAITING_REVIEW/SUCCEEDED/FAILED/CANCELLED</td>
+</tr>
+<tr>
+<td>调度</td>
+<td>attempt、maxAttempts、nextRunAt、leaseUntil、owner、fencingToken、cancelRequested</td>
+</tr>
+<tr>
+<td>进度</td>
+<td>stepCode、processed/total、lastEventSeq、checkpointRef</td>
+</tr>
+<tr>
+<td>输出</td>
+<td>resultRef、errorCode、脱敏错误摘要、开始/结束时间、traceId</td>
+</tr>
+</tbody>
+</table></div>
+<p>PRD状态命名为准。第07阶段中的报告 RETURNED 与 PRD REJECTED 表示同一业务退回语义；拟统一持久化为 REJECTED，UI显示已退回。第07阶段质量事项 OPEN/IN_REVIEW/RESOLVED 是独立质量生命周期，不与风险 PENDING/CONFIRMED/DISMISSED 混用；最终枚举第09阶段审定。</p>
+<h3 id="section-39">11.2 调度与恢复</h3>
+<p>任务在业务事务内写入DB；worker定期扫描可执行记录并通过短事务CAS领取，递增fencingToken，租约续期。具体锁语法由MySQL版本验证后确定。不在长事务内等待LLM、文件或人工复核。过期任务重新领取，旧worker不能提交副作用：业务写入与当前token核验同事务完成。外部对象/模型调用无法提供严格exactly-once，采用稳定输出键、临时产物与对账，外部模型重试可能产生额外费用。</p>
+<p>幂等键应覆盖租户、项目、操作类型、不可变输入版本、规范化参数，必要时包含客户端请求ID；同键不同请求体返回冲突。步骤级唯一键防止重复入库和重复证据。分析失败重试使用同固定输入配置或明确创建新分析目标，不能把规则最新版悄悄混入旧任务。取消通过持久化标记与协作式检查，阻止后续步骤和发布；已提交副作用保留审计并按业务恢复，不承诺撤销外部调用。</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>故障场景</th>
+<th>恢复与降级</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>文件对象写入成功、DB登记失败</td>
+<td>临时对象回收/对账，不产生有效流水</td>
+</tr>
+<tr>
+<td>批次解析中进程退出</td>
+<td>从已完成批次继续或清理草稿重跑，幂等防重</td>
+</tr>
+<tr>
+<td>模型超时/非法分类</td>
+<td>有限重试；无法确认返回UNKNOWN及复核，不生成虚构分类</td>
+</tr>
+<tr>
+<td>指标/风险计算异常</td>
+<td>A候选失败，旧currentA保留，记录失败节点</td>
+</tr>
+<tr>
+<td>人工审核等待或服务重启</td>
+<td>持久化业务等待对象，重新授权后恢复</td>
+</tr>
+<tr>
+<td>任务租约过期或并发worker</td>
+<td>fencing token拒绝旧执行者写入及发布</td>
+</tr>
+<tr>
+<td>用户撤权/项目归档</td>
+<td>取消或停止后续业务执行，禁止新访问和导出；保留安全审计</td>
+</tr>
+<tr>
+<td>Redis/检索不可用</td>
+<td>固定业务查询可回源；依赖检索的功能明确降级/失败，不越权回退</td>
+</tr>
+<tr>
+<td>SSE断开</td>
+<td>任务继续按授权执行；重连按事件序号恢复，不触发重复分析</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="section-40">11.3 线程与资源隔离</h3>
+<p>Web请求、解析IO、指标聚合、模型调用、任务调度按用途设置有界并发和独立队列/限流。按机构/项目设置并发任务数防止单个项目耗尽资源。短事务、分页、批量处理；模型/文件网络等待不占用数据库连接。Java21虚拟线程可作为阻塞IO实现候选，但仍需限制数据库连接、模型请求和CPU密集解析，不能视为无限并发。具体线程池、连接池、队列和超时由压测确定。</p>
+<h2 id="section-41">12. API、事件与报告架构</h2>
+<h3 id="section-42">12.1 API 契约原则</h3>
+<p>按项目工作空间及资源建模，具体URL和请求字段留详细接口设计。所有读取明确A/S、分页、字段权限；写请求携带幂等键或expectedRevision。长任务返回任务ID和状态查询，不阻塞至分析结束。服务端区分权限拒绝、状态冲突、业务NA/PARTIAL及技术错误；对无权项目不得泄露其存在和数据量。返回数据必须含版本与结果局限。</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>API领域</th>
+<th>主要操作</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>项目与账户</td>
+<td>创建、授权、列表、账户确认、归档</td>
+</tr>
+<tr>
+<td>文件与导入</td>
+<td>上传、模板选择、进度、重试、替换、原件授权查看</td>
+</tr>
+<tr>
+<td>核验与分类</td>
+<td>事项列表、证据、复核、修订、发布S</td>
+</tr>
+<tr>
+<td>指标/关系/风险</td>
+<td>当前A、历史A、固定指标、筛选、证据分页、风险复核</td>
+</tr>
+<tr>
+<td>Agent</td>
+<td>会话创建/切换、提问、任务取消、SSE重连</td>
+</tr>
+<tr>
+<td>报告</td>
+<td>草稿生成、编辑、提交、退回、审批、发布、导出</td>
+</tr>
+<tr>
+<td>治理</td>
+<td>模板与规则版本、模型配置、任务监控、审计</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="section-43">12.2 SSE 事件规范（候选）</h3>
+<pre><code class="language-json">{
+  "eventId": "TASK-001:12",
+  "taskId": "TASK-001",
+  "seq": 12,
+  "type": "TOOL_COMPLETED",
+  "analysisVersion": "A1",
+  "payload": {"tool": "calculateMetric", "resultRef": "M011-A1"}
+}
+</code></pre>
+<p>事件类型建议 TASK_STARTED、STEP_STARTED、TOOL_COMPLETED、REVIEW_REQUIRED、ANSWER_DELTA、TASK_SUCCEEDED、TASK_FAILED、TASK_CANCELLED。阶段进度与最终结果可持久化，文本增量按最小化策略保存或重连后返回最新完整答案。Last-Event-ID仅为恢复位置，不作为授权凭据。每次订阅和重连验证权限，活动流在权限变化时停止；客户端按seq去重。模型流式文本先标记为草稿，正式金融数值以服务端验证后的结构化结果为准。</p>
+<h3 id="section-44">12.3 报告生成与审批</h3>
+<p>采用07-06八章规范。V0.1基础草稿、指标引用、HTML/Markdown导出；V0.2完整报告与审批；V0.3章节重生成、定制模板、Word/PDF后置。模板使用受限变量解析器，不执行任意代码。结构化值绑定resultId；LLM仅组织有依据的解读。报告保存模板版本、A/S、输入证据、模型/Prompt版本及最终渲染内容；可复现不依赖再次调用LLM生成相同文案。</p>
+<p>发布和审批通过业务服务处理：审批员不得审批本人提交，审核中不可直接修改，退回生成新修订并记录理由，发布后不可覆盖。若新A已存在必须显式处理版本滞后。导出根据当前权限和字段策略生成、转义不可信文本，HTML无活动脚本和外部自动加载；不得通过导出泄露完整原件或未授权证据。</p>
+<h2 id="section-45">13. 安全架构</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>安全域</th>
+<th>设计方案</th>
+<th>对应验收</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>身份认证</td>
+<td>可验证会话/令牌、过期与撤销；具体方案第11阶段选型</td>
+<td>AC09</td>
+</tr>
+<tr>
+<td>机构与项目权限</td>
+<td>RBAC+项目成员/数据范围授权；默认拒绝；管理员默认无流水权限</td>
+<td>AC09</td>
+</tr>
+<tr>
+<td>字段与导出</td>
+<td>账号及敏感字段脱敏，下载与原件独立权限，审计导出</td>
+<td>AC09/10</td>
+</tr>
+<tr>
+<td>存储与网络</td>
+<td>TLS、私有对象存储、敏感字段/文件加密、密钥独立管理；DB/Redis不暴露公网</td>
+<td>AC09</td>
+</tr>
+<tr>
+<td>工具与SQL</td>
+<td>服务端AccessContext、授权投影、只读凭证、预算与查询限制</td>
+<td>AC09</td>
+</tr>
+<tr>
+<td>模型数据保护</td>
+<td>模型网关控制真实数据外发、最小化、脱敏及审计；不传密钥或完整流水</td>
+<td>AC09</td>
+</tr>
+<tr>
+<td>审批与修订</td>
+<td>角色与项目权限、双人职责校验、变更理由、版本冲突控制</td>
+<td>AC07/10</td>
+</tr>
+<tr>
+<td>Prompt Injection</td>
+<td>原文与检索视为数据；独立权限、工具参数校验和输出验证</td>
+<td>AC09</td>
+</tr>
+<tr>
+<td>可执行环境</td>
+<td>Python/MCP后置；无默认网络、非root、资源配额、只读输入/独立临时目录，无主库/宿主密钥</td>
+<td>AC09</td>
+</tr>
+</tbody>
+</table></div>
+<p>系统不得因复用上游UI或API而绕过业务鉴权。若发现上游端点、沙箱或模型配置可绕开本项目权限策略，则禁用、隔离或改造后才开放。真实金融数据上线前单独完成适用法规、授权、隐私、跨境传输、依赖许可证及安全审查；本文不是合规认证。</p>
+<h2 id="section-46">14. 部署架构与技术选型原则</h2>
+<h3 id="section-47">14.1 MVP 部署拓扑（建议）</h3>
+<pre><code class="language-text">用户浏览器
+   │ HTTPS
+   ▼
+反向代理（生产/评审环境，可选）
+   ├── Web静态资源
+   └── 应用服务（REST/SSE + 持久化任务worker）
+         ├── MySQL（业务真值）
+         ├── 对象存储（原件/报告）
+         ├── Redis（缓存/限流，可按需启用）
+         ├── 检索索引（V0.2或上游必需时）
+         ├── 隔离查询数据面（V0.2）
+         └── 模型网关 -&gt; 本地模型 / 经批准外部模型
+</code></pre>
+<p>开发阶段使用Docker Compose和模拟流水，本地Windows/WSL可按现有环境选择运行方式。生产拓扑需独立网络、鉴权、TLS、密钥注入、备份及恢复，不能直接将开发compose暴露互联网。SSE代理关闭响应缓冲并设置合理超时，避免中间件截断。多实例部署以后可复用DB任务领取机制；实际高可用需要独立评审，MVP不承诺集群容灾。</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>技术域</th>
+<th>候选方案</th>
+<th>决策时间</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Java/Spring</td>
+<td>Java21、Spring Boot、Spring AI Alibaba/DataAgent</td>
+<td>第10阶段读取上游约束，第11阶段锁定BOM；不直接拼最新版本</td>
+</tr>
+<tr>
+<td>业务存储</td>
+<td>MySQL 8系列、迁移工具（Flyway或上游现有方案）</td>
+<td>第09物理模型，第11兼容验证</td>
+</tr>
+<tr>
+<td>文件</td>
+<td>S3兼容存储或开发用私有本地实现（统一端口）</td>
+<td>第11选型与安全测试</td>
+</tr>
+<tr>
+<td>缓存/会话</td>
+<td>Redis；是否复用上游ChatMemory需验证</td>
+<td>第10–11</td>
+</tr>
+<tr>
+<td>解析</td>
+<td>Excel/CSV/PDF解析库按模板及测试样本评估</td>
+<td>第11兼容/许可证审查</td>
+</tr>
+<tr>
+<td>SQL Guard</td>
+<td>适配MySQL方言的AST解析器（如JSqlParser候选）</td>
+<td>第11安全用例验证</td>
+</tr>
+<tr>
+<td>检索</td>
+<td>优先复用上游兼容检索组件，支持授权过滤</td>
+<td>第10–11，V0.2按需求启用</td>
+</tr>
+<tr>
+<td>前端</td>
+<td>优先复用上游工程及组件，扩展金融工作空间</td>
+<td>第10源码审查，不预设UI栈</td>
+</tr>
+<tr>
+<td>观测</td>
+<td>Spring/Micrometer、结构化日志与兼容追踪组件</td>
+<td>第11确定版本及脱敏策略</td>
+</tr>
+</tbody>
+</table></div>
+<p>不在第08阶段锁死依赖版本，也不引入Kafka、Nacos、K8s、独立图数据库等非MVP必需组件。若上游强制要求附加组件，应记录原因与部署代价再决策。</p>
+<h3 id="section-48">14.2 性能、容量与恢复目标</h3>
+<p>沿用PRD目标：单项目10万笔、单文件50MB（可配）、常规分页P95≤2秒、标准1万笔解析入库≤60秒（不含AI分类）。功能清单AC12规定10并发查询，需记录测试硬件、数据库、样本和缓存条件。流水详情采用稳定排序与分页，批处理按固定版本，避免整批加载进JVM；分析计算避免重复全量扫描。文件、快照成员和证据的空间增长应在第09阶段估算并压测，不能以缓存掩盖慢查询。RPO/RTO、备份周期、保留期尚未确定；恢复演练是上线前必要条件。</p>
+<h2 id="section-49">15. 可观测性与评估</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>观测对象</th>
+<th>指标/事件</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>导入</td>
+<td>文件/行数对账、解析耗时、异常率、重复候选、任务重试</td>
+</tr>
+<tr>
+<td>质量/分类</td>
+<td>阻断事项、NOT_EVALUABLE、UNKNOWN/拒识率、人工修订率</td>
+</tr>
+<tr>
+<td>分析</td>
+<td>S到A耗时、指标计算耗时、失败/过期发布次数、证据覆盖</td>
+</tr>
+<tr>
+<td>Agent</td>
+<td>任务成功率、模型调用次数/Token/耗时、工具拒绝、预算超限</td>
+</tr>
+<tr>
+<td>SQL</td>
+<td>查询耗时、返回行数、拒绝原因、资源限制命中</td>
+</tr>
+<tr>
+<td>系统</td>
+<td>DB连接、线程/队列、内存、存储、缓存、租约超期</td>
+</tr>
+<tr>
+<td>安全与审计</td>
+<td>权限拒绝、数据修订、报告审批、导出、规则变更、模型外发</td>
+</tr>
+</tbody>
+</table></div>
+<p>使用 traceId/taskId/A 标识关联链路，避免将账号、交易摘要或原始Prompt写入默认日志；必要调试内容单独授权、脱敏及设保留期。审计记录与普通日志职责分离。评估集使用人工确认真值，覆盖金额、日期、重复、分类、指标及风险边界。AC04 Macro-F1≥0.85及拒识率、AC08 30问正确完成≥90%为拟定目标；核心数值必须与工具一致。不可因拒绝困难问题或只报告非UNKNOWN样本而夸大准确率，应同时披露覆盖与拒识。</p>
+<h2 id="section-50">16. 版本实施顺序及架构验收</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>交付包</th>
+<th>主要建设</th>
+<th>退出条件</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>V0.1-01</td>
+<td>应用装配、身份授权、项目、任务基础</td>
+<td>跨项目/跨机构拒绝，任务幂等</td>
+</tr>
+<tr>
+<td>V0.1-02</td>
+<td>Excel/CSV导入、原件、标准化、DQ6项</td>
+<td>逐笔金额正确，阻断发布、重复及恢复验证</td>
+</tr>
+<tr>
+<td>V0.1-03</td>
+<td>分类、复核、S/A与12项指标、证据</td>
+<td>AC07经营流入修订、旧A保留、首次无A及并发版本回归</td>
+</tr>
+<tr>
+<td>V0.1-04</td>
+<td>专业指标Tool、会话/SSE、最小报告</td>
+<td>自然语言问答、固定A、证据下钻、草稿导出</td>
+</tr>
+<tr>
+<td>V0.2-01</td>
+<td>PDF/模板、DQ新增2项、关系及18项新增指标</td>
+<td>互转与余额、完整月、未知状态、30项指标基准</td>
+</tr>
+<tr>
+<td>V0.2-02</td>
+<td>风险规则、查询投影、Schema RAG/SQL、综合Graph</td>
+<td>受控SQL安全、7+2风险/质量提示、复杂分析计划与证据</td>
+</tr>
+<tr>
+<td>V0.2-03</td>
+<td>完整报告审批、评估、性能与恢复</td>
+<td>AC01–AC12完整MVP验收；审批与版本回归</td>
+</tr>
+<tr>
+<td>V0.3</td>
+<td>13项增强功能按清单实现</td>
+<td>OCR、复杂资金路径、Python/MCP等先通过隔离验证</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="section-51">16.1 需求追踪矩阵</h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>AC</th>
+<th>架构落点</th>
+<th>关键测试</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>AC01</td>
+<td>Parser/Normalizer/原始行证据</td>
+<td>Excel/CSV/PDF人工基准、异常关键字段</td>
+</tr>
+<tr>
+<td>AC02</td>
+<td>文件哈希、强弱去重、幂等任务</td>
+<td>并发重传、同额不同交易、同编号冲突</td>
+</tr>
+<tr>
+<td>AC03</td>
+<td>DQ Registry与快照门禁</td>
+<td>植入阻断异常、误报排除证据、技术ERROR</td>
+</tr>
+<tr>
+<td>AC04</td>
+<td>分类规则/模型候选/复核</td>
+<td>非法枚举、人工版本保护、独立标注与拒识率</td>
+</tr>
+<tr>
+<td>AC05</td>
+<td>Metric Engine及版本化计算器</td>
+<td>精度、零分母、缺月、余额缺口、未知分类</td>
+</tr>
+<tr>
+<td>AC06</td>
+<td>Relationship Engine</td>
+<td>双边匹配、单边跨期、GROSS与合并差异</td>
+</tr>
+<tr>
+<td>AC07</td>
+<td>S/A发布CAS及历史引用</td>
+<td>A2失败、A2迟到、S3目标、规则变化、旧报告</td>
+</tr>
+<tr>
+<td>AC08</td>
+<td>Agent Adapter/Tool/Context</td>
+<td>30问评估、固定值引用、多轮换版、任务局限</td>
+</tr>
+<tr>
+<td>AC09</td>
+<td>AccessContext、查询网关、隔离存储、模型网关</td>
+<td>跨机构/项目、字段/文件/索引/缓存越权、SQL注入、Prompt Injection</td>
+</tr>
+<tr>
+<td>AC10</td>
+<td>Evidence/Report业务审批</td>
+<td>指标到原件、本人自审拒绝、滞后版本、导出授权</td>
+</tr>
+<tr>
+<td>AC11</td>
+<td>DB任务、租约、fencing、幂等</td>
+<td>重启、超时、重复任务、旧worker、取消、SSE重连</td>
+</tr>
+<tr>
+<td>AC12</td>
+<td>分页/批处理/资源限额</td>
+<td>10万笔、10并发、标准1万笔导入、记录基准环境</td>
+</tr>
+</tbody>
+</table></div>
+<p>第08阶段交付的是架构设计，不代表上述测试已经执行。最终实现须通过单元测试、模块依赖检查、集成测试（真实DB/对象存储）、安全回归和端到端验收。</p>
+<h2 id="section-52">17. 待决策事项与下一阶段输入</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>编号</th>
+<th>待解决事项</th>
+<th>归属阶段</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>A01</td>
+<td>快照成员、分类版本、规则版本及证据的物理表结构与索引</td>
+<td>09 领域模型及数据库设计</td>
+</tr>
+<tr>
+<td>A02</td>
+<td>当前A指针、目标generation、任务租约、幂等键、状态枚举与并发事务</td>
+<td>09</td>
+</tr>
+<tr>
+<td>A03</td>
+<td>查询投影粒度、字段策略、撤权及数据保留/删除</td>
+<td>09、11安全验证</td>
+</tr>
+<tr>
+<td>A04</td>
+<td>上游具体commit、模块布局、Agent/Graph/Planner/SSE工具扩展点</td>
+<td>10 DataAgent源码分析</td>
+</tr>
+<tr>
+<td>A05</td>
+<td>上游鉴权、SQL执行、沙箱、前端可复用范围及许可证清单</td>
+<td>10</td>
+</tr>
+<tr>
+<td>A06</td>
+<td>Java/Spring/BOM、存储、解析、SQL解析器与部署最终版本</td>
+<td>11 技术选型与工程初始化</td>
+</tr>
+<tr>
+<td>A07</td>
+<td>性能、并发配置、Token预算、备份RPO/RTO及模型数据传输策略</td>
+<td>11–12，按压测/安全评审</td>
+</tr>
+<tr>
+<td>A08</td>
+<td>第07阶段业务口径正式评审、真实样本合法来源与指标/风险参数</td>
+<td>产品/业务评审，不以架构设计擅自冻结</td>
+</tr>
+</tbody>
+</table></div>
+<p>下一阶段（09）以本设计为输入，输出领域上下文/聚合与值对象、核心实体关系、逻辑表、主键及逻辑关联、索引/唯一约束、不可变版本结构、状态机、任务持久化、字段安全、数据迁移与基准样本设计。详细DDL须与第11阶段锁定的数据库版本复核，禁止直接照搬候选类名或表名。</p>
+<h2 id="section-53">18. 参考基线与变更约束</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>文件</th>
+<th>采用内容</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Gorson-DataAgent-PRD-V1.0.md</td>
+<td>产品原则、角色权限、状态、非功能目标、AC01–12</td>
+</tr>
+<tr>
+<td>Gorson-DataAgent-Functional-Specification-V1.0-fixed.md</td>
+<td>108项功能、57/38/13版本、联动及复用边界</td>
+</tr>
+<tr>
+<td>Gorson-DataAgent-Interaction-Design-V1.0.md</td>
+<td>工作空间、S/A、会话换版、审批交互</td>
+</tr>
+<tr>
+<td>Gorson-DataAgent-Transaction-Standard-V1.0.md</td>
+<td>金额、时间、去重、覆盖、互转、版本契约</td>
+</tr>
+<tr>
+<td>Gorson-DataAgent-Transaction-Classification-V1.0.md</td>
+<td>分类模型、确认优先级、UNKNOWN及复核</td>
+</tr>
+<tr>
+<td>Gorson-DataAgent-Data-Quality-Rules-V1.0.md</td>
+<td>DQ规则、门禁、事项与ERROR</td>
+</tr>
+<tr>
+<td>Gorson-DataAgent-Financial-Metrics-V1.0.md</td>
+<td>40项指标、12+18+10范围、基准及证据</td>
+</tr>
+<tr>
+<td>Gorson-DataAgent-Risk-Rules-V1.0.md</td>
+<td>16项规则、7+2提示、版本及复核</td>
+</tr>
+<tr>
+<td>Gorson-DataAgent-Due-Diligence-Report-V1.0.md</td>
+<td>章节、证据引用、审核、导出、历史版本</td>
+</tr>
+</tbody>
+</table></div>
+<p>本阶段未修改前序文档与本地工程。模块化单体、六个逻辑模块、MySQL任务调度、全量重算、目标代数及隔离查询投影均为本轮拟定架构决策，需评审；未完成实际仓库源码检查、构建、许可证审计、部署或性能测试。PRD已在会话中认可，但源文件状态未修改；其他前序规范仍按各自评审状态管理。若上游实现或业务评审与本设计冲突，应通过版本化变更记录处理，不静默改写历史需求。</p>
+</div><footer class="footer"><span>Gorson-DataAgent · Phase 08 · 评审稿</span><a class="backtop" href="#top">返回顶部 ↑</a></footer></article></main></body></html>

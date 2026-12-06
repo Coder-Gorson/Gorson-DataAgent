@@ -1,0 +1,352 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>流水标准化规范 V1.0</title><style>
+:root{--navy:#172c43;--ink:#24364b;--muted:#596c80;--accent:#176b74;--line:#d9e2e9;--paper:#fff;--canvas:#edf2f6;--soft:#f2f7f8;--nav-width:290px}
+*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:24px}body{margin:0;background:var(--canvas);color:var(--ink);font-family:"Microsoft YaHei","PingFang SC","Noto Sans CJK SC",system-ui,sans-serif;font-size:15px;line-height:1.82}a{color:#126976;text-decoration:none;overflow-wrap:anywhere}a:hover{text-decoration:underline}a:focus-visible{outline:2px solid var(--accent);outline-offset:3px}.sidebar{position:fixed;inset:0 auto 0 0;width:var(--nav-width);overflow:auto;background:#152b40;color:#eaf2f7;padding:28px 20px 26px;border-right:1px solid #223e55}.brand{font-size:19px;font-weight:750;letter-spacing:.01em}.nav-sub{color:#b8cad9;font-size:12px;letter-spacing:.1em;text-transform:uppercase;margin-top:3px}.nav-label{color:#91afc1;font-size:11px;letter-spacing:.16em;margin:34px 0 12px;font-weight:700}.sidebar a{display:block;color:#dbe7ef;padding:7px 10px;border-radius:5px;line-height:1.45;font-size:13px}.sidebar a:hover{background:#284359;text-decoration:none;color:white}.sidebar a.sub{color:#aec1d0;font-size:12px;padding:5px 10px 5px 22px}.sidebar a.sub:hover{color:white}.sidebar .nav-note{font-size:11px;color:#b8cad9;border-top:1px solid #385064;padding-top:16px;margin-top:20px}.workspace{margin-left:var(--nav-width);padding:36px 42px 64px}.document{max-width:1120px;margin:0 auto;background:var(--paper);border:1px solid #dae4ec;border-radius:9px;box-shadow:0 5px 24px #2039500b;overflow:hidden}.cover{padding:44px 48px 35px;background:linear-gradient(125deg,#16334a,#1c5661);color:#fff}.eyebrow{font-size:12px;font-weight:650;letter-spacing:.16em;color:#c5e5e5}.cover h1{margin:15px 0 22px;line-height:1.38;font-weight:750;font-size:clamp(27px,3vw,38px);letter-spacing:-.02em}.metadata{display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center}.metadata span{font-size:12px;border:1px solid #ffffff47;border-radius:4px;padding:3px 10px;background:#ffffff0d}.intro{padding:24px 48px;background:#f5f9fa;border-bottom:1px solid var(--line);font-size:14px;color:#415a6c}.intro p{margin:0}.content{padding:12px 48px 45px;min-width:0}.content h2{font-size:25px;color:var(--navy);line-height:1.35;border-bottom:2px solid #dbe7e9;padding:0 0 12px;margin:46px 0 22px;font-weight:750}.content h3{font-size:19px;color:#205763;margin:30px 0 12px;line-height:1.45}.content h4{font-size:16px;color:var(--navy);margin:24px 0 10px}.content p{margin:12px 0}.content strong{color:#143c4f}.content ul,.content ol{padding-left:1.5em;margin:10px 0 17px}.content li{margin:4px 0}.content blockquote{margin:20px 0;padding:13px 18px;border-left:4px solid #257a83;background:#eff7f8;color:#355664}.content blockquote p{margin:3px 0}.table-wrap{overflow-x:auto;margin:18px 0 26px;border:1px solid var(--line);border-radius:5px}table{width:100%;border-collapse:collapse;font-size:13px;line-height:1.65;text-align:left}thead th{background:#e5eef2;color:#16364c;font-weight:700}td,th{padding:10px 12px;vertical-align:top;border-bottom:1px solid #e0e7ed;overflow-wrap:anywhere}th{white-space:normal}tbody tr:nth-child(even){background:#f8fafb}tbody tr:last-child td{border-bottom:0}td:first-child{font-weight:550}pre{background:#f1f5f7;border:1px solid #dbe5ec;padding:17px 19px;overflow:auto;line-height:1.7;font-size:13px;border-radius:5px;color:#213c51}code{font-family:Consolas,"Cascadia Mono",monospace;font-size:.92em;overflow-wrap:anywhere}pre code{font-size:inherit;overflow-wrap:normal}p code,li code,td code{background:#eef3f6;padding:2px 4px;border-radius:3px}hr{border:0;border-top:1px solid var(--line);margin:24px 0}.footer{padding:18px 48px;background:#f5f8fa;border-top:1px solid var(--line);color:#65798a;font-size:12px;display:flex;justify-content:space-between;gap:12px}.backtop{font-weight:600}.source-ref{font-size:.92em;white-space:nowrap}.content section{scroll-margin-top:20px}
+@media(max-width:1050px){:root{--nav-width:245px}.workspace{padding:25px 24px 45px}.cover,.intro,.footer{padding-left:30px;padding-right:30px}.content{padding-left:30px;padding-right:30px}}
+@media(max-width:720px){.sidebar{position:static;width:auto;padding:20px}.nav-label{margin-top:18px}.sidebar nav{max-height:230px;overflow:auto}.sidebar .nav-note{display:none}.workspace{margin:0;padding:14px 10px 25px}.cover{padding:27px 20px}.intro,.content,.footer{padding-left:20px;padding-right:20px}.content h2{font-size:22px}.content h3{font-size:18px}.cover h1{font-size:27px}table{min-width:520px}.footer{display:block}}
+@media print{body{background:white;color:#111;font-size:10.5pt;line-height:1.55}.sidebar{display:none}.workspace{margin:0;padding:0}.document{border:0;box-shadow:none;border-radius:0;max-width:none;overflow:visible}.cover{background:white;color:#152b40;padding:12px 0 18px;border-bottom:2px solid #152b40}.eyebrow{color:#456777}.cover h1{font-size:24pt}.metadata span{border-color:#c4d2da;background:white;color:#344d60}.intro{padding:12px 0;background:white}.content{padding:0}.content h2{font-size:17pt;margin:22px 0 10px;break-after:avoid}.content h3,.content h4{break-after:avoid}.table-wrap{overflow:visible;border:0;margin:10px 0 15px}table{font-size:9pt;min-width:0;table-layout:auto}thead{display:table-header-group}tr{break-inside:avoid}td,th{padding:6px 7px;border:1px solid #c8d3dc}thead th{background:#e8eff2!important;print-color-adjust:exact}pre{white-space:pre-wrap;overflow:visible;font-size:9pt;break-inside:avoid}a{color:#183c52}.footer{padding:12px 0;background:white}.backtop{display:none}@page{size:A4;margin:16mm 16mm 17mm}}
+
+.content table{table-layout:auto}.content td:first-child{min-width:113px}.content td{word-break:normal}.content h3{scroll-margin-top:20px}@media(min-width:1450px){.document{max-width:1280px}}@media print{.content td:first-child{min-width:0}.content table{font-size:8.6pt}}
+.content td:first-child{min-width:85px}.content table{font-size:13px}.content th{white-space:normal}.content h2,.content h3{scroll-margin-top:20px}</style></head><body id="top"><aside class="sidebar"><div class="brand">Gorson-DataAgent</div><div class="nav-sub">BUSINESS · PHASE 07</div><div class="nav-label">文档目录</div><nav><a  href="#section-01">1. 适用范围与统一口径</a><a  href="#section-02">2. 标准字段规范</a><a  href="#section-03">3. 金额、日期与排序</a><a  href="#section-04">4. 文件、模板及重复处理</a><a  href="#section-05">5. 账户覆盖和互转</a><a  href="#section-06">6. 版本及交付契约</a><a  href="#section-07">7. 样本及验收</a><a  href="#section-08">参考基线与变更约束</a></nav><div class="nav-note">业务设计 · 待评审</div></aside><main class="workspace"><article class="document"><header class="cover"><div class="eyebrow">业务规范 / PHASE 07</div><h1>企业智能流水分析平台<br>流水标准化规范 V1.0</h1><div class="metadata"><span>2026-12-02</span><span>待评审</span><span>V1.0</span></div></header><div class="content"><blockquote>
+<p>第07阶段业务设计，待评审。依据已认可的 PRD V1.0、第05阶段修复版功能清单（57 / 38 / 13，共108项）及第06阶段交互设计。本文定义本项目自主业务口径，不是竞品内部规则、会计准则或监管标准；不改变已约定的功能编号与版本范围。所有样本与阈值均为模拟或候选设计，正式启用需通过评审及基准测试。</p>
+</blockquote>
+<h2 id="section-01">1. 适用范围与统一口径</h2>
+<p>对应 F02–F05、AC01/02/03/05/06/07/09/10/11。首期单企业、多账户、人民币。V0.1 支持 Excel/CSV，V0.2 增加电子 PDF 和3–5种银行样本模板；扫描件/OCR 为 V0.3。原始文件、原始记录、标准记录分别留存，任何纠错均新增版本。</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>概念</th>
+<th>定义</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>交易日</td>
+<td>银行模板明确的入账日期；默认中国业务时区 Asia/Shanghai；原始时间和时区证据保留</td>
+</tr>
+<tr>
+<td>期间</td>
+<td>用户输入起止日（均含）；计算转换为本地日期半开区间 [起日, 终日次日)</td>
+</tr>
+<tr>
+<td>资金方向</td>
+<td>IN/OUT，以被分析账户视角为准，不以借/贷字样直接推断</td>
+</tr>
+<tr>
+<td>账户口径</td>
+<td>原始账户发生额，包括已确认互转；按选定账户汇总时称 GROSS</td>
+</tr>
+<tr>
+<td>合并口径</td>
+<td>CONSOLIDATED，只排除同主体已确认、两端均在选定账户和期间内的互转；V0.2 支持完整匹配；V0.1 默认 GROSS</td>
+</tr>
+<tr>
+<td>有效记录</td>
+<td>已解析、关键字段有效、账户归属确认、非已确认重复、纳入指定快照；未分类不等于无效</td>
+</tr>
+<tr>
+<td>数据覆盖</td>
+<td>依据对账单明确起止日、账户有效期及经核验资料，不从首末交易日期推断</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="section-02">2. 标准字段规范</h2>
+<p>字段命名为逻辑契约，后续可映射为 Java / SQL 类型；不是已冻结的物理表。必需表示发布有效交易前必需，原始抽取阶段允许缺失但必须留异常。</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>字段</th>
+<th>逻辑类型</th>
+<th>要求</th>
+<th>规范</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>tenantId / projectId</td>
+<td>String</td>
+<td>必需</td>
+<td>服务端绑定，不由模型或文件内容授权</td>
+</tr>
+<tr>
+<td>accountId</td>
+<td>String</td>
+<td>必需</td>
+<td>已核实账户标识；不同银行、账户主体及币种不得错误归并</td>
+</tr>
+<tr>
+<td>transactionId</td>
+<td>String</td>
+<td>必需</td>
+<td>业务交易稳定标识，不以行号单独生成跨文件身份</td>
+</tr>
+<tr>
+<td>recordVersion</td>
+<td>Integer</td>
+<td>必需</td>
+<td>修订递增；快照选择明确版本</td>
+</tr>
+<tr>
+<td>sourceFileId / fileVersion</td>
+<td>String / Integer</td>
+<td>必需</td>
+<td>原件内容哈希、版本及原始位置可查</td>
+</tr>
+<tr>
+<td>rawRecordId</td>
+<td>String</td>
+<td>必需</td>
+<td>原始抽取记录不可覆盖</td>
+</tr>
+<tr>
+<td>sourceLocation</td>
+<td>Object</td>
+<td>必需</td>
+<td>XLSX 工作表+1基行号；CSV 逻辑记录号及物理行范围；PDF 1基页码+行/区域</td>
+</tr>
+<tr>
+<td>templateCode / templateVersion</td>
+<td>String</td>
+<td>必需</td>
+<td>固定映射及解析规则版本</td>
+</tr>
+<tr>
+<td>bankTransactionNo</td>
+<td>String</td>
+<td>可空</td>
+<td>银行流水号，保留前导零；可靠性依银行模板</td>
+</tr>
+<tr>
+<td>bookingDate</td>
+<td>LocalDate</td>
+<td>必需</td>
+<td>ISO 日期；不能推断缺失日期</td>
+</tr>
+<tr>
+<td>bookingTime</td>
+<td>LocalTime</td>
+<td>可空</td>
+<td>保留原精度；只有日期时不虚构午夜交易时间</td>
+</tr>
+<tr>
+<td>valueDate</td>
+<td>LocalDate</td>
+<td>可空</td>
+<td>起息日独立字段，默认不参与统计时间筛选</td>
+</tr>
+<tr>
+<td>sequenceNo</td>
+<td>String</td>
+<td>可空</td>
+<td>银行序列，顺序规则依模板；无可靠顺序标记不确定</td>
+</tr>
+<tr>
+<td>currency</td>
+<td>String</td>
+<td>必需</td>
+<td>CNY；仅在模板或资料明确币种时默认，外币不进入首期正式数据</td>
+</tr>
+<tr>
+<td>direction</td>
+<td>Enum</td>
+<td>必需</td>
+<td>IN 或 OUT；不可识别方向阻断</td>
+</tr>
+<tr>
+<td>amount</td>
+<td>Decimal(20,2)</td>
+<td>必需</td>
+<td>正绝对金额；零金额非资金事件保留原始记录，不计有效交易笔数</td>
+</tr>
+<tr>
+<td>balanceAfter</td>
+<td>Decimal(20,2)</td>
+<td>可空</td>
+<td>交易后账面余额，可负；缺失 NULL，不以0代替；可用余额不混入</td>
+</tr>
+<tr>
+<td>balanceKind</td>
+<td>Enum</td>
+<td>条件必需</td>
+<td>BOOK / AVAILABLE / UNKNOWN；仅可信 BOOK 参与日终余额</td>
+</tr>
+<tr>
+<td>counterpartyNameRaw</td>
+<td>String</td>
+<td>可空</td>
+<td>原始对手名称；可显示脱敏值</td>
+</tr>
+<tr>
+<td>counterpartyAccountRef</td>
+<td>String</td>
+<td>可空</td>
+<td>加密原值/受控引用；匹配用机构内受控 HMAC，不使用尾号确认身份</td>
+</tr>
+<tr>
+<td>counterpartyEntityId</td>
+<td>String</td>
+<td>可空</td>
+<td>已确认主体；候选不当作确认</td>
+</tr>
+<tr>
+<td>descriptionRaw / descriptionNormalized</td>
+<td>String</td>
+<td>可空</td>
+<td>原始摘要与归一摘要分开；不可信文本仅作数据</td>
+</tr>
+<tr>
+<td>reversalOfTransactionId</td>
+<td>String</td>
+<td>可空</td>
+<td>有证据的冲正关联；不删除原交易</td>
+</tr>
+<tr>
+<td>validityStatus</td>
+<td>Enum</td>
+<td>必需</td>
+<td>VALID / INVALID / DUPLICATE / EXCLUDED；排除原因及审核人留存</td>
+</tr>
+<tr>
+<td>classificationVersion</td>
+<td>String</td>
+<td>条件必需</td>
+<td>每笔交易分类版本；未识别保留 UNKNOWN</td>
+</tr>
+<tr>
+<td>createdAt / correctedBy / reason</td>
+<td>Timestamp / String</td>
+<td>条件必需</td>
+<td>创建、修订、证据与版本审计；修订必须说明原因</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="section-03">3. 金额、日期与排序</h2>
+<ul>
+<li>金额使用 BigDecimal 等十进制运算；人民币有效金额与账面余额最多两位小数。输入小数多于两位且多余位非零，标记异常而非静默四舍五入。科学计数法、千分隔符、负号、括号金额仅按明确模板处理。账户号必须以文本解析；Excel 已丢失的前导零或精度不猜测。</li>
+<li>同一行借贷两列只有一侧非零时按模板映射；双非零、双零、负值、红字及冲正按模板专门处理，未知模式阻断。原始值完整保留。实际入账的冲正以真实方向纳入发生额，标记 REVERSAL；明确原交易性质时用于经营现金流反向调整，不等同于采购或还款；账单展示性取消行不计真实发生额，需有模板证据。</li>
+<li>日期解析仅使用模板已声明格式。歧义日期、越界日期、缺失日期进入异常；期间外有效记录保留但不计当期指标。按账户、入账日、银行确认的时间或序列排序；同日无可靠顺序不凭 ID 推导余额，允许仅在日终金额可证时计算日终余额。</li>
+</ul>
+<h2 id="section-04">4. 文件、模板及重复处理</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>处理点</th>
+<th>规则</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>文件指纹</td>
+<td>原始字节 SHA-256；项目内重复导入幂等；同文件在不同项目不泄露存在性</td>
+</tr>
+<tr>
+<td>模板选择</td>
+<td>表头/文件结构/银行标识；多候选须人工确认；保存选择理由和模板版本</td>
+</tr>
+<tr>
+<td>行处理</td>
+<td>总候选行 = 成功抽取 + 抽取失败 + 明确排除；标题、页脚、合计、零额行单独计数，不静默丢弃</td>
+</tr>
+<tr>
+<td>强重复</td>
+<td>同账户同可靠银行流水号，关键字段一致且来源核验；确认重复指向主记录</td>
+</tr>
+<tr>
+<td>弱重复</td>
+<td>同日期/金额/方向/对手等仅候选；不自动删除合法同额交易</td>
+</tr>
+<tr>
+<td>字段冲突</td>
+<td>同一可靠编号但金额/日期不一致进入核验，不自动合并</td>
+</tr>
+<tr>
+<td>原件替换</td>
+<td>V0.2 创建新版本，旧文件仅从新版范围排除；旧证据仍可查</td>
+</tr>
+<tr>
+<td>安全</td>
+<td>校验真实文件类型、大小、压缩展开限制；不执行宏、公式或文档内指令；加密存储及最小权限</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="section-05">5. 账户覆盖和互转</h2>
+<p>账户登记信息与原始文件户名、账号、币种一致，主体冲突阻断。单企业多账户；仅尾号相同不认定同一账户。账户开立/销户及纳入分析的有效期必须明确。完整月是自然月全在查询期间且所有纳入账户的有效期内需覆盖的日期均有可信资料；若账户有效期无法核实，不假定未开立日期为零。无交易日若有覆盖证据可记为零发生额；无资料日不可补零。</p>
+<p>V0.2 互转候选需同一主体已核实账户、相反方向、金额一致及可靠流水号/时间或摘要等支持。建议日期窗口最多相差1个自然日，仅作匹配候选；审核员确认一对一匹配，双方金额、币种一致，记录证据。单边、拆分、跨期、含手续费等不自动抵消；超出选定范围的一端保留在发生额中并提示边界交易。两端原始记录不删除；经营性质已确认的互转不得归入经营收入。V0.1 不承诺自动匹配，无法确认的交易不以互转名义剔除，披露 UNKNOWN。</p>
+<h2 id="section-06">6. 版本及交付契约</h2>
+<p>S（数据快照）固定文件/原始记录/标准记录/账户/分类/关系/核验版本和分析范围；A（分析版本）固定 S、指标口径、规则、参数与实际计算结果。导入/修订产生草稿；阻断项清零后发布 S；指标和启用风险计算达到完整可用状态才原子切换 A。N/A 是合法业务结果，任务技术失败不是 N/A；失败继续提供旧 A。历史报告、会话、证据指向指定 A，不能自动切换。任务幂等键应含授权范围、输入版本及执行类型；旧任务完成不得覆盖更新的目标版本。</p>
+<h2 id="section-07">7. 样本及验收</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>场景</th>
+<th>期望</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>金额 100,000.00；模板明确 IN</td>
+<td>amount=100000.00，direction=IN</td>
+</tr>
+<tr>
+<td>余额为空</td>
+<td>balanceAfter=NULL；不当作0</td>
+</tr>
+<tr>
+<td>日期歧义 01/02/26 且无模板</td>
+<td>阻断待核实</td>
+</tr>
+<tr>
+<td>同日同额不同银行编号</td>
+<td>两笔有效交易；不得去重</td>
+</tr>
+<tr>
+<td>同一可靠编号但金额不同</td>
+<td>冲突核验，不静默覆盖</td>
+</tr>
+<tr>
+<td>A转B 200元、双方确认且范围均包含</td>
+<td>GROSS 各计200；CONSOLIDATED 双方剔除</td>
+</tr>
+<tr>
+<td>只选A或只包含一端日期</td>
+<td>保留该端发生额，提示边界</td>
+</tr>
+<tr>
+<td>未覆盖月份</td>
+<td>不补零、不当作完整月</td>
+</tr>
+<tr>
+<td>修订分类/金额并发布S2</td>
+<td>S1/A1及旧报告保持原值；重算成功后切换A2</td>
+</tr>
+</tbody>
+</table></div>
+<p>验收映射：AC01/02/03/05/06/07/09/10/11。正式基准文件及银行模板测试集由后续测试阶段提供。</p>
+<h2 id="section-08">参考基线与变更约束</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>来源文件</th>
+<th>用途</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>Gorson-DataAgent-PRD-V1.0.md</code></td>
+<td>已认可的产品需求、AC01–AC12</td>
+</tr>
+<tr>
+<td><code>Gorson-DataAgent-Functional-Specification-V1.0-fixed.md</code></td>
+<td>第05阶段功能编号、版本分配、指标/规则候选范围</td>
+</tr>
+<tr>
+<td><code>Gorson-DataAgent-Interaction-Design-V1.0.md</code></td>
+<td>项目工作空间、数据快照、分析版本及复核交互</td>
+</tr>
+<tr>
+<td><code>Gorson-DataAgent-Competitive-Research-V2.0.md</code></td>
+<td>前期自主候选字典与业务参考</td>
+</tr>
+</tbody>
+</table></div>
+<p>本阶段不修改这些源文档，不预设数据库表结构、具体 Java 类、DataAgent 扩展点或生产性能。口径变更须新版本、测试、审批及显式重算；历史快照和报告保持不变。</p>
+</div><footer class="footer"><span>Gorson-DataAgent · 第07阶段 · Markdown 同源生成</span><a class="backtop" href="#top">返回顶部</a></footer></article></main></body></html>

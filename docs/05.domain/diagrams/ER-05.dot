@@ -1,0 +1,26 @@
+// ADR-09: all edges are logical relationships, not physical foreign keys.
+digraph G { graph [rankdir=TB, bgcolor="white", pad="0.25", nodesep="0.35", ranksep="0.55", fontname="Noto Sans CJK SC", fontsize=18, labelloc=t, label="ER-05  分析、指标与证据"];
+node [fontname="Noto Sans CJK SC", fontsize=11, shape=box, style="rounded,filled", color="#7290a2", fillcolor="#eef5f7", margin="0.15,0.10"]; edge [fontname="Noto Sans CJK SC", fontsize=9, color="#587889", arrowsize=0.7];
+"fin_analysis" [label="fin_analysis\nPK: tenant_id, project_id, id\nsnapshot_id, generation, config_manifest, expected_results, input_sha256"];
+"fin_analysis_scope" [label="fin_analysis_scope\nPK: tenant_id, project_id, id\nanalysis_id, scope_sha256, scope_kind, period_start, period_end"];
+"fin_config_version" [label="fin_config_version\nPK: tenant_id, id\nconfig_type, config_code, version_no, status, body"];
+"fin_dq_result" [label="fin_dq_result\nPK: tenant_id, project_id, id\nrun_id, rule_version_id, subject_key, outcome, severity"];
+"fin_evidence_member" [label="fin_evidence_member\nPK: tenant_id, project_id, evidence_id, transaction_id, record_version, member_role\nreason"];
+"fin_evidence_set" [label="fin_evidence_set\nPK: tenant_id, project_id, id\nanalysis_id, scope_id, kind, spec_json, manifest_sha256"];
+"fin_metric_result" [label="fin_metric_result\nPK: tenant_id, project_id, id\nanalysis_id, scope_id, metric_code, definition_version_id, calculator_version"];
+"fin_risk_result" [label="fin_risk_result\nPK: tenant_id, project_id, id\nanalysis_id, scope_id, rule_version_id, subject_key, outcome"];
+"fin_risk_review" [label="fin_risk_review\nPK: tenant_id, project_id, id\nrisk_result_id, reviewer_id, status, opinion, evidence"];
+"fin_snapshot" [label="fin_snapshot\nPK: tenant_id, project_id, id\ndraft_id, draft_revision, dq_run_id, dq_review_manifest, subject_scope"];
+"fin_transaction_version" [label="fin_transaction_version\nPK: tenant_id, project_id, transaction_id, version_no\nraw_record_id, booking_date, booking_time, value_date, sequence_no"];
+"fin_snapshot" -> "fin_analysis" [label="1:N"];
+"fin_analysis" -> "fin_analysis_scope" [label="1:N"];
+"fin_analysis_scope" -> "fin_evidence_set" [label="1:N"];
+"fin_evidence_set" -> "fin_evidence_member" [label="1:N"];
+"fin_transaction_version" -> "fin_evidence_member" [label="1:N"];
+"fin_evidence_set" -> "fin_metric_result" [label="1:N"];
+"fin_config_version" -> "fin_metric_result" [label="1:N"];
+"fin_evidence_set" -> "fin_risk_result" [label="1:N"];
+"fin_config_version" -> "fin_risk_result" [label="1:N"];
+"fin_dq_result" -> "fin_risk_result" [label="1:N"];
+"fin_risk_result" -> "fin_risk_review" [label="1:N"];
+}

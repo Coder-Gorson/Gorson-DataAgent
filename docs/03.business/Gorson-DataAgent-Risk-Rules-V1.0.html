@@ -1,0 +1,257 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>风险规则字典 V1.0</title><style>
+:root{--navy:#172c43;--ink:#24364b;--muted:#596c80;--accent:#176b74;--line:#d9e2e9;--paper:#fff;--canvas:#edf2f6;--soft:#f2f7f8;--nav-width:290px}
+*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:24px}body{margin:0;background:var(--canvas);color:var(--ink);font-family:"Microsoft YaHei","PingFang SC","Noto Sans CJK SC",system-ui,sans-serif;font-size:15px;line-height:1.82}a{color:#126976;text-decoration:none;overflow-wrap:anywhere}a:hover{text-decoration:underline}a:focus-visible{outline:2px solid var(--accent);outline-offset:3px}.sidebar{position:fixed;inset:0 auto 0 0;width:var(--nav-width);overflow:auto;background:#152b40;color:#eaf2f7;padding:28px 20px 26px;border-right:1px solid #223e55}.brand{font-size:19px;font-weight:750;letter-spacing:.01em}.nav-sub{color:#b8cad9;font-size:12px;letter-spacing:.1em;text-transform:uppercase;margin-top:3px}.nav-label{color:#91afc1;font-size:11px;letter-spacing:.16em;margin:34px 0 12px;font-weight:700}.sidebar a{display:block;color:#dbe7ef;padding:7px 10px;border-radius:5px;line-height:1.45;font-size:13px}.sidebar a:hover{background:#284359;text-decoration:none;color:white}.sidebar a.sub{color:#aec1d0;font-size:12px;padding:5px 10px 5px 22px}.sidebar a.sub:hover{color:white}.sidebar .nav-note{font-size:11px;color:#b8cad9;border-top:1px solid #385064;padding-top:16px;margin-top:20px}.workspace{margin-left:var(--nav-width);padding:36px 42px 64px}.document{max-width:1120px;margin:0 auto;background:var(--paper);border:1px solid #dae4ec;border-radius:9px;box-shadow:0 5px 24px #2039500b;overflow:hidden}.cover{padding:44px 48px 35px;background:linear-gradient(125deg,#16334a,#1c5661);color:#fff}.eyebrow{font-size:12px;font-weight:650;letter-spacing:.16em;color:#c5e5e5}.cover h1{margin:15px 0 22px;line-height:1.38;font-weight:750;font-size:clamp(27px,3vw,38px);letter-spacing:-.02em}.metadata{display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center}.metadata span{font-size:12px;border:1px solid #ffffff47;border-radius:4px;padding:3px 10px;background:#ffffff0d}.intro{padding:24px 48px;background:#f5f9fa;border-bottom:1px solid var(--line);font-size:14px;color:#415a6c}.intro p{margin:0}.content{padding:12px 48px 45px;min-width:0}.content h2{font-size:25px;color:var(--navy);line-height:1.35;border-bottom:2px solid #dbe7e9;padding:0 0 12px;margin:46px 0 22px;font-weight:750}.content h3{font-size:19px;color:#205763;margin:30px 0 12px;line-height:1.45}.content h4{font-size:16px;color:var(--navy);margin:24px 0 10px}.content p{margin:12px 0}.content strong{color:#143c4f}.content ul,.content ol{padding-left:1.5em;margin:10px 0 17px}.content li{margin:4px 0}.content blockquote{margin:20px 0;padding:13px 18px;border-left:4px solid #257a83;background:#eff7f8;color:#355664}.content blockquote p{margin:3px 0}.table-wrap{overflow-x:auto;margin:18px 0 26px;border:1px solid var(--line);border-radius:5px}table{width:100%;border-collapse:collapse;font-size:13px;line-height:1.65;text-align:left}thead th{background:#e5eef2;color:#16364c;font-weight:700}td,th{padding:10px 12px;vertical-align:top;border-bottom:1px solid #e0e7ed;overflow-wrap:anywhere}th{white-space:normal}tbody tr:nth-child(even){background:#f8fafb}tbody tr:last-child td{border-bottom:0}td:first-child{font-weight:550}pre{background:#f1f5f7;border:1px solid #dbe5ec;padding:17px 19px;overflow:auto;line-height:1.7;font-size:13px;border-radius:5px;color:#213c51}code{font-family:Consolas,"Cascadia Mono",monospace;font-size:.92em;overflow-wrap:anywhere}pre code{font-size:inherit;overflow-wrap:normal}p code,li code,td code{background:#eef3f6;padding:2px 4px;border-radius:3px}hr{border:0;border-top:1px solid var(--line);margin:24px 0}.footer{padding:18px 48px;background:#f5f8fa;border-top:1px solid var(--line);color:#65798a;font-size:12px;display:flex;justify-content:space-between;gap:12px}.backtop{font-weight:600}.source-ref{font-size:.92em;white-space:nowrap}.content section{scroll-margin-top:20px}
+@media(max-width:1050px){:root{--nav-width:245px}.workspace{padding:25px 24px 45px}.cover,.intro,.footer{padding-left:30px;padding-right:30px}.content{padding-left:30px;padding-right:30px}}
+@media(max-width:720px){.sidebar{position:static;width:auto;padding:20px}.nav-label{margin-top:18px}.sidebar nav{max-height:230px;overflow:auto}.sidebar .nav-note{display:none}.workspace{margin:0;padding:14px 10px 25px}.cover{padding:27px 20px}.intro,.content,.footer{padding-left:20px;padding-right:20px}.content h2{font-size:22px}.content h3{font-size:18px}.cover h1{font-size:27px}table{min-width:520px}.footer{display:block}}
+@media print{body{background:white;color:#111;font-size:10.5pt;line-height:1.55}.sidebar{display:none}.workspace{margin:0;padding:0}.document{border:0;box-shadow:none;border-radius:0;max-width:none;overflow:visible}.cover{background:white;color:#152b40;padding:12px 0 18px;border-bottom:2px solid #152b40}.eyebrow{color:#456777}.cover h1{font-size:24pt}.metadata span{border-color:#c4d2da;background:white;color:#344d60}.intro{padding:12px 0;background:white}.content{padding:0}.content h2{font-size:17pt;margin:22px 0 10px;break-after:avoid}.content h3,.content h4{break-after:avoid}.table-wrap{overflow:visible;border:0;margin:10px 0 15px}table{font-size:9pt;min-width:0;table-layout:auto}thead{display:table-header-group}tr{break-inside:avoid}td,th{padding:6px 7px;border:1px solid #c8d3dc}thead th{background:#e8eff2!important;print-color-adjust:exact}pre{white-space:pre-wrap;overflow:visible;font-size:9pt;break-inside:avoid}a{color:#183c52}.footer{padding:12px 0;background:white}.backtop{display:none}@page{size:A4;margin:16mm 16mm 17mm}}
+
+.content table{table-layout:auto}.content td:first-child{min-width:113px}.content td{word-break:normal}.content h3{scroll-margin-top:20px}@media(min-width:1450px){.document{max-width:1280px}}@media print{.content td:first-child{min-width:0}.content table{font-size:8.6pt}}
+.content td:first-child{min-width:85px}.content table{font-size:13px}.content th{white-space:normal}.content h2,.content h3{scroll-margin-top:20px}</style></head><body id="top"><aside class="sidebar"><div class="brand">Gorson-DataAgent</div><div class="nav-sub">BUSINESS · PHASE 07</div><div class="nav-label">文档目录</div><nav><a  href="#section-01">1. 风险线索的业务边界</a><a class="sub" href="#section-02">1.1 执行状态与参数</a><a  href="#section-03">2. R001–R016 字典</a><a  href="#section-04">3. 规则配置、版本及人工复核</a><a  href="#section-05">4. 规则验收样例</a><a  href="#section-06">参考基线与变更约束</a></nav><div class="nav-note">业务设计 · 待评审</div></aside><main class="workspace"><article class="document"><header class="cover"><div class="eyebrow">业务规范 / PHASE 07</div><h1>企业智能流水分析平台<br>风险规则字典 V1.0</h1><div class="metadata"><span>2026-12-02</span><span>待评审</span><span>V1.0</span></div></header><div class="content"><blockquote>
+<p>第07阶段业务设计，待评审。依据已认可的 PRD V1.0、第05阶段修复版功能清单（57 / 38 / 13，共108项）及第06阶段交互设计。本文定义本项目自主业务口径，不是竞品内部规则、会计准则或监管标准；不改变已约定的功能编号与版本范围。所有样本与阈值均为模拟或候选设计，正式启用需通过评审及基准测试。</p>
+</blockquote>
+<h2 id="section-01">1. 风险线索的业务边界</h2>
+<p>对应 F05、F08、F09、F10、F11，AC05/06/07/09/10。规则仅生成需核实的线索，不作自动授信、信用等级、欺诈、洗钱或违法认定。数据核验与企业经营风险分开；R001/R002 映射已有质量事项。V0.2 为7项业务提示和2项质量映射；其他均后置候选，不扩大 MVP。</p>
+<h3 id="section-02">1.1 执行状态与参数</h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>执行结果</th>
+<th>语义</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>HIT</td>
+<td>前置满足、参数阈值命中；生成可核查线索</td>
+</tr>
+<tr>
+<td>NOT_HIT</td>
+<td>前置充分且未达到触发条件</td>
+</tr>
+<tr>
+<td>NOT_EVALUABLE</td>
+<td>证据、完整月份、分类覆盖或分母不足；不等于无风险</td>
+</tr>
+<tr>
+<td>ERROR</td>
+<td>技术执行失败；有限重试，不伪造风险结果</td>
+</tr>
+</tbody>
+</table></div>
+<p>风险规则默认待发布，以下参数均为模拟验证用初始值，非行业标准，机构使用前必须自行审批。严重程度建议以 REVIEW（需复核）和 NOTICE（提示）展示，不引入自动风险评分。所有阈值比较使用未展示舍入值，窗口以自然日或连续自然月明确计算。经营与分类相关规则要求完整资料且对应方向已确认分类金额占比≥90%；未知为0的无发生额完整月份分类覆盖记100%。对手相关规则要求已确认对手金额占对应分母≥90%，未满足返回NOT_EVALUABLE。上述覆盖阈值为候选配置，仍需真实标注数据校验。</p>
+<h2 id="section-03">2. R001–R016 字典</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>编号 / 版本</th>
+<th>规则</th>
+<th>触发逻辑与参数示例</th>
+<th>前置与证据</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>R001 V0.2映射</td>
+<td>流水数据完整性异常</td>
+<td>引用DQ001/DQ005等未解决缺失事项；不创建独立经营线索</td>
+<td>质量报告与缺口；DQ005从V0.2提供</td>
+</tr>
+<tr>
+<td>R002 V0.2映射</td>
+<td>余额连续性异常</td>
+<td>引用DQ003/DQ008同根因质量事项</td>
+<td>差额、两笔来源与排序；不可认定造假</td>
+</tr>
+<tr>
+<td>R003 V0.2</td>
+<td>大额资金往来</td>
+<td>选定口径有效交易单笔金额≥500000元</td>
+<td>金额已核验；记录方向、交易、阈值；大额本身无违法含义</td>
+</tr>
+<tr>
+<td>R004 V0.2</td>
+<td>经营性流入持续下降</td>
+<td>最近连续3个完整自然月经营流入满足后两个月环比均≤−20%</td>
+<td>基期均&gt;0、分类覆盖；提供月序列；不推断原因</td>
+</tr>
+<tr>
+<td>R005 V0.2</td>
+<td>第一大客户集中度提示</td>
+<td>M036&gt;50%</td>
+<td>完整资料、经营流入&gt;0、客户归属覆盖≥90%；客户明细及分母</td>
+</tr>
+<tr>
+<td>R006 V0.2</td>
+<td>非经营性流入占比提示</td>
+<td>M016&gt;40%</td>
+<td>M001&gt;0、分类覆盖；分列融资、投资、互转及其他；口径明确</td>
+</tr>
+<tr>
+<td>R007 V0.2</td>
+<td>经营净现金流持续为负</td>
+<td>最近连续3个完整月每月M013&lt;0</td>
+<td>双向分类覆盖；月度经营收支及证据</td>
+</tr>
+<tr>
+<td>R008 后置</td>
+<td>高频资金往来</td>
+<td>同已确认对手、同方向，任意连续7个自然日内≥20笔有效交易</td>
+<td>明确窗口、记录去重；已知时间或日期；频繁不等于异常用途</td>
+</tr>
+<tr>
+<td>R009 后置</td>
+<td>快进快出资金</td>
+<td>同账户经批准匹配器发现72小时内金额近似的相反资金方向；示例相对差≤2%</td>
+<td>可靠时间、余额与匹配证据；仅候选关联，不认定资金实际路径；不重复分配同一笔</td>
+</tr>
+<tr>
+<td>R010 后置</td>
+<td>疑似循环资金往来</td>
+<td>已观察有向交易关系出现闭合资金往来候选，窗口及金额容差由批准规则指定</td>
+<td>多主体完整可用交易、时间顺序与实体证据；未提交账户不推断路径；不认定虚假交易</td>
+</tr>
+<tr>
+<td>R011 后置</td>
+<td>疑似民间借贷</td>
+<td>非银行对手出现借款/还款用途线索且有重复资金往来证据</td>
+<td>分类及对手关系证据、待核实合同；不凭姓名或摘要作认定</td>
+</tr>
+<tr>
+<td>R012 V0.2</td>
+<td>潜在债务偿还压力</td>
+<td>最近连续3个完整月 M029累计&gt;0，且 M013累计低于 M029累计</td>
+<td>完整资料、经营/还款分类覆盖；只反映已识别还款，不等于完整偿债覆盖率或偿债失败</td>
+</tr>
+<tr>
+<td>R013 V0.2</td>
+<td>关联方资金往来集中/待核实</td>
+<td>已确认RELATED_PARTY在所选方向金额占比&gt;30%；潜在关联方只生成待核实关系提示（有证据且单笔≥500000）</td>
+<td>分母&gt;0；确认和候选分开，基础汇总直接基于F08，不依赖后置M039/040</td>
+</tr>
+<tr>
+<td>R014 后置</td>
+<td>潜在未提交银行账户</td>
+<td>引用DQ011可信候选</td>
+<td>质量/覆盖域；单边对手不能认定未披露账户</td>
+</tr>
+<tr>
+<td>R015 后置</td>
+<td>企业与个人异常资金往来</td>
+<td>已确认个人对手的非工资等未解释往来合计超过经评审阈值；示例单月≥500000元</td>
+<td>交易用途、对手、已知业务解释；合法正常个人往来不作风险认定</td>
+</tr>
+<tr>
+<td>R016 后置</td>
+<td>潜在交易真实性问题</td>
+<td>引用经核实的DQ013/014等文件或数据冲突；独立交易线索需另行规则评审</td>
+<td>原件、比较证据、局限；不证明造假</td>
+</tr>
+</tbody>
+</table></div>
+<p>R009–R011为后置规则概念及业务参数示例，复杂匹配算法和准确性测试后续设计，不承诺已实现。R013 的确认关联占比与潜在关系提示使用不同命中类型；同一交易被多条规则命中可以分别列示，但汇总金额不得重复相加。</p>
+<h2 id="section-04">3. 规则配置、版本及人工复核</h2>
+<pre><code class="language-json">{
+  "ruleCode": "R005",
+  "ruleVersion": "1.0",
+  "enabled": false,
+  "metricCode": "M036",
+  "operator": "GT",
+  "threshold": "0.50",
+  "minCounterpartyCoverage": "0.90",
+  "severity": "REVIEW",
+  "evidenceRequired": true
+}
+</code></pre>
+<p>配置经过草稿、样本测试、发布、停用；已发布规则不可覆盖。命中记录绑定A、规则版本、参数、输入范围、实际值、计算状态、交易或指标证据、执行时间及局限。唯一键至少包含分析版本、规则版本及稳定命中对象/窗口；重试不重复创建。风险线索初始待核实；审核员可确认该线索证据、排除或要求补资料，必须填写意见。确认是确认线索或其业务解释，不是确认犯罪/授信结果。新数据重跑生成新版本命中，不自动继承旧结论；旧报告保持原意见。</p>
+<h2 id="section-05">4. 规则验收样例</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>样例</th>
+<th>输入</th>
+<th>期望</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>K01</td>
+<td>R003 499999.99 / 500000.00</td>
+<td>NOT_HIT / HIT</td>
+</tr>
+<tr>
+<td>K02</td>
+<td>R004 完整月100、80、64</td>
+<td>HIT；若第二月缺资料则NOT_EVALUABLE</td>
+</tr>
+<tr>
+<td>K03</td>
+<td>R005 集中度50% / 50.01%，归属覆盖充分</td>
+<td>NOT_HIT / HIT</td>
+</tr>
+<tr>
+<td>K04</td>
+<td>R005 70%，对手归属覆盖60%</td>
+<td>NOT_EVALUABLE</td>
+</tr>
+<tr>
+<td>K05</td>
+<td>R006 非经营40.01%，分类覆盖95%</td>
+<td>HIT；UNKNOWN不计非经营</td>
+</tr>
+<tr>
+<td>K06</td>
+<td>R007 三月净经营流−1、−2、0</td>
+<td>NOT_HIT；第三月−1则HIT</td>
+</tr>
+<tr>
+<td>K07</td>
+<td>R012 三月累计经营净流80、还款100</td>
+<td>HIT；还款为0则NOT_EVALUABLE（无已识别还款基准）</td>
+</tr>
+<tr>
+<td>K08</td>
+<td>R013 潜在关联单笔50万</td>
+<td>待核实关系提示，不计入确认关联方占比</td>
+</tr>
+<tr>
+<td>K09</td>
+<td>DQ003与DQ008同根因</td>
+<td>R002只引用同一质量事项</td>
+</tr>
+<tr>
+<td>K10</td>
+<td>规则执行异常</td>
+<td>ERROR，不能显示“无风险”</td>
+</tr>
+</tbody>
+</table></div>
+<p>初始阈值应结合行业、企业规模、数据来源及人工基准评审，不以这些例子作为真实客户评价依据。</p>
+<h2 id="section-06">参考基线与变更约束</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>来源文件</th>
+<th>用途</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>Gorson-DataAgent-PRD-V1.0.md</code></td>
+<td>已认可的产品需求、AC01–AC12</td>
+</tr>
+<tr>
+<td><code>Gorson-DataAgent-Functional-Specification-V1.0-fixed.md</code></td>
+<td>第05阶段功能编号、版本分配、指标/规则候选范围</td>
+</tr>
+<tr>
+<td><code>Gorson-DataAgent-Interaction-Design-V1.0.md</code></td>
+<td>项目工作空间、数据快照、分析版本及复核交互</td>
+</tr>
+<tr>
+<td><code>Gorson-DataAgent-Competitive-Research-V2.0.md</code></td>
+<td>前期自主候选字典与业务参考</td>
+</tr>
+</tbody>
+</table></div>
+<p>本阶段不修改这些源文档，不预设数据库表结构、具体 Java 类、DataAgent 扩展点或生产性能。口径变更须新版本、测试、审批及显式重算；历史快照和报告保持不变。</p>
+</div><footer class="footer"><span>Gorson-DataAgent · 第07阶段 · Markdown 同源生成</span><a class="backtop" href="#top">返回顶部</a></footer></article></main></body></html>

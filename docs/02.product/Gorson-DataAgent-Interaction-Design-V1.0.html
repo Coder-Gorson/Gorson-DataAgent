@@ -1,0 +1,434 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>产品原型与交互设计 V1.0</title><style>
+:root{--navy:#172c43;--ink:#24364b;--muted:#596c80;--accent:#176b74;--line:#d9e2e9;--paper:#fff;--canvas:#edf2f6;--soft:#f2f7f8;--nav-width:290px}
+*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:24px}body{margin:0;background:var(--canvas);color:var(--ink);font-family:"Microsoft YaHei","PingFang SC","Noto Sans CJK SC",system-ui,sans-serif;font-size:15px;line-height:1.82}a{color:#126976;text-decoration:none;overflow-wrap:anywhere}a:hover{text-decoration:underline}a:focus-visible{outline:2px solid var(--accent);outline-offset:3px}.sidebar{position:fixed;inset:0 auto 0 0;width:var(--nav-width);overflow:auto;background:#152b40;color:#eaf2f7;padding:28px 20px 26px;border-right:1px solid #223e55}.brand{font-size:19px;font-weight:750;letter-spacing:.01em}.nav-sub{color:#b8cad9;font-size:12px;letter-spacing:.1em;text-transform:uppercase;margin-top:3px}.nav-label{color:#91afc1;font-size:11px;letter-spacing:.16em;margin:34px 0 12px;font-weight:700}.sidebar a{display:block;color:#dbe7ef;padding:7px 10px;border-radius:5px;line-height:1.45;font-size:13px}.sidebar a:hover{background:#284359;text-decoration:none;color:white}.sidebar a.sub{color:#aec1d0;font-size:12px;padding:5px 10px 5px 22px}.sidebar a.sub:hover{color:white}.sidebar .nav-note{font-size:11px;color:#b8cad9;border-top:1px solid #385064;padding-top:16px;margin-top:20px}.workspace{margin-left:var(--nav-width);padding:36px 42px 64px}.document{max-width:1120px;margin:0 auto;background:var(--paper);border:1px solid #dae4ec;border-radius:9px;box-shadow:0 5px 24px #2039500b;overflow:hidden}.cover{padding:44px 48px 35px;background:linear-gradient(125deg,#16334a,#1c5661);color:#fff}.eyebrow{font-size:12px;font-weight:650;letter-spacing:.16em;color:#c5e5e5}.cover h1{margin:15px 0 22px;line-height:1.38;font-weight:750;font-size:clamp(27px,3vw,38px);letter-spacing:-.02em}.metadata{display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center}.metadata span{font-size:12px;border:1px solid #ffffff47;border-radius:4px;padding:3px 10px;background:#ffffff0d}.intro{padding:24px 48px;background:#f5f9fa;border-bottom:1px solid var(--line);font-size:14px;color:#415a6c}.intro p{margin:0}.content{padding:12px 48px 45px;min-width:0}.content h2{font-size:25px;color:var(--navy);line-height:1.35;border-bottom:2px solid #dbe7e9;padding:0 0 12px;margin:46px 0 22px;font-weight:750}.content h3{font-size:19px;color:#205763;margin:30px 0 12px;line-height:1.45}.content h4{font-size:16px;color:var(--navy);margin:24px 0 10px}.content p{margin:12px 0}.content strong{color:#143c4f}.content ul,.content ol{padding-left:1.5em;margin:10px 0 17px}.content li{margin:4px 0}.content blockquote{margin:20px 0;padding:13px 18px;border-left:4px solid #257a83;background:#eff7f8;color:#355664}.content blockquote p{margin:3px 0}.table-wrap{overflow-x:auto;margin:18px 0 26px;border:1px solid var(--line);border-radius:5px}table{width:100%;border-collapse:collapse;font-size:13px;line-height:1.65;text-align:left}thead th{background:#e5eef2;color:#16364c;font-weight:700}td,th{padding:10px 12px;vertical-align:top;border-bottom:1px solid #e0e7ed;overflow-wrap:anywhere}th{white-space:normal}tbody tr:nth-child(even){background:#f8fafb}tbody tr:last-child td{border-bottom:0}td:first-child{font-weight:550}pre{background:#f1f5f7;border:1px solid #dbe5ec;padding:17px 19px;overflow:auto;line-height:1.7;font-size:13px;border-radius:5px;color:#213c51}code{font-family:Consolas,"Cascadia Mono",monospace;font-size:.92em;overflow-wrap:anywhere}pre code{font-size:inherit;overflow-wrap:normal}p code,li code,td code{background:#eef3f6;padding:2px 4px;border-radius:3px}hr{border:0;border-top:1px solid var(--line);margin:24px 0}.footer{padding:18px 48px;background:#f5f8fa;border-top:1px solid var(--line);color:#65798a;font-size:12px;display:flex;justify-content:space-between;gap:12px}.backtop{font-weight:600}.source-ref{font-size:.92em;white-space:nowrap}.content section{scroll-margin-top:20px}
+@media(max-width:1050px){:root{--nav-width:245px}.workspace{padding:25px 24px 45px}.cover,.intro,.footer{padding-left:30px;padding-right:30px}.content{padding-left:30px;padding-right:30px}}
+@media(max-width:720px){.sidebar{position:static;width:auto;padding:20px}.nav-label{margin-top:18px}.sidebar nav{max-height:230px;overflow:auto}.sidebar .nav-note{display:none}.workspace{margin:0;padding:14px 10px 25px}.cover{padding:27px 20px}.intro,.content,.footer{padding-left:20px;padding-right:20px}.content h2{font-size:22px}.content h3{font-size:18px}.cover h1{font-size:27px}table{min-width:520px}.footer{display:block}}
+@media print{body{background:white;color:#111;font-size:10.5pt;line-height:1.55}.sidebar{display:none}.workspace{margin:0;padding:0}.document{border:0;box-shadow:none;border-radius:0;max-width:none;overflow:visible}.cover{background:white;color:#152b40;padding:12px 0 18px;border-bottom:2px solid #152b40}.eyebrow{color:#456777}.cover h1{font-size:24pt}.metadata span{border-color:#c4d2da;background:white;color:#344d60}.intro{padding:12px 0;background:white}.content{padding:0}.content h2{font-size:17pt;margin:22px 0 10px;break-after:avoid}.content h3,.content h4{break-after:avoid}.table-wrap{overflow:visible;border:0;margin:10px 0 15px}table{font-size:9pt;min-width:0;table-layout:auto}thead{display:table-header-group}tr{break-inside:avoid}td,th{padding:6px 7px;border:1px solid #c8d3dc}thead th{background:#e8eff2!important;print-color-adjust:exact}pre{white-space:pre-wrap;overflow:visible;font-size:9pt;break-inside:avoid}a{color:#183c52}.footer{padding:12px 0;background:white}.backtop{display:none}@page{size:A4;margin:16mm 16mm 17mm}}
+
+.content table{table-layout:auto}.content td:first-child{min-width:113px}.content td{word-break:normal}.content h3{scroll-margin-top:20px}@media(min-width:1450px){.document{max-width:1280px}}@media print{.content td:first-child{min-width:0}.content table{font-size:8.6pt}}</style></head><body id="top"><aside class="sidebar"><div class="brand">Gorson-DataAgent</div><div class="nav-sub">PRODUCT · PHASE 06</div><div class="nav-label">文档目录</div><nav><a  href="#section-01">1. 设计目标与边界</a><a  href="#section-02">2. 信息架构与导航</a><a  href="#section-03">3. 页面设计规格</a><a class="sub" href="#section-04">3.1 工作台、项目列表与账户（P01–P02）</a><a class="sub" href="#section-05">3.2 流水导入（P03）</a><a class="sub" href="#section-06">3.3 数据核验与证据（P04）</a><a class="sub" href="#section-07">3.4 流水明细和分类审核（P05）</a><a class="sub" href="#section-08">3.5 指标看板、融资和证据（P06–P07）</a><a class="sub" href="#section-09">3.6 对手关系及风险（P08–P09）</a><a class="sub" href="#section-10">3.7 DataAgent 工作空间（P10）</a><a class="sub" href="#section-11">3.8 报告、复核与审批（P11–P12）</a><a class="sub" href="#section-12">3.9 知识规则及系统治理（P13–P14）</a><a  href="#section-13">4. 关键联动与状态设计</a><a  href="#section-14">5. AC07 重点交互验收剧本</a><a  href="#section-15">6. 交互设计规范</a><a  href="#section-16">7. 原型覆盖与验收映射</a><a  href="#section-17">8. 交付物及评审事项</a></nav><div class="nav-note">PRD 已评审 · 本设计待评审</div></aside><main class="workspace"><article class="document"><header class="cover"><div class="eyebrow">产品设计 / 交互规格 / PHASE 06</div><h1>企业智能流水分析平台<br>产品原型与交互设计 V1.0</h1><div class="metadata"><span>2026-12-01</span><span>待评审</span><span>14 个页面规格</span></div></header><div class="intro"><p>项目工作空间、版本联动、金融指标证据链、智能分析与报告审批。</p></div><div class="content"><blockquote>
+<p>第06阶段交付。以已认可的 PRD V1.0 和第05阶段修复版功能清单为基线。第05阶段继续推进不等于逐项正式验收；本轮不改动108项功能及版本分配。配套交互原型为独立离线 HTML，仅使用虚构数据和浏览器内存模拟流程，不连接任何模型、数据库或外部服务。</p>
+</blockquote>
+<h2 id="section-01">1. 设计目标与边界</h2>
+<p>产品是专业金融分析工作空间，而不是以聊天为唯一入口的机器人。用户先建立可信数据，再使用固定指标、开放查询与综合分析；报告和对话绑定分析版本。V0.1 交付57项、V0.2新增38项、V0.3新增13项。原型表达 V0.1 与 V0.2 的关键路径，V0.3 仅标记后置能力，不模拟已上线。</p>
+<div aria-label="设计规格表" class="table-wrap" role="region" tabindex="0"><table>
+<thead>
+<tr>
+<th scope="col">原则</th>
+<th scope="col">交互约束</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>项目上下文</td>
+<td>项目、主体、期间、角色、当前数据快照与分析版本持续可见</td>
+</tr>
+<tr>
+<td>业务优先</td>
+<td>流水处理和固定指标可独立操作；AI 是分析入口，不替代数据治理</td>
+</tr>
+<tr>
+<td>可追溯</td>
+<td>指标、风险、回答和报告均可定位参与交易及原始文件位置</td>
+</tr>
+<tr>
+<td>可复核</td>
+<td>原始值、修订值、修订理由、来源、审核状态明确展示</td>
+</tr>
+<tr>
+<td>版本一致</td>
+<td>新结果全量成功后切换；旧报告和会话保留原版本</td>
+</tr>
+<tr>
+<td>安全</td>
+<td>默认拒绝；界面禁用仅为提示，真实系统必须服务端鉴权</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="section-02">2. 信息架构与导航</h2>
+<p>全局一级入口：工作台、尽调项目、复核与审批中心、知识与规则配置、系统管理。项目内采用左侧分组导航，顶部固定项目上下文，主区域根据工作任务变化；证据详情以右侧抽屉或独立面板呈现，避免丢失筛选条件。桌面优先，窄屏导航折叠，表格横向滚动。</p>
+<div aria-label="设计规格表" class="table-wrap" role="region" tabindex="0"><table>
+<thead>
+<tr>
+<th scope="col">页面编号</th>
+<th scope="col">页面/入口</th>
+<th scope="col">关联功能域</th>
+<th scope="col">首次交付</th>
+<th scope="col">核心交互</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>P01</td>
+<td>登录、项目列表与工作台</td>
+<td>F01/F02</td>
+<td>V0.1</td>
+<td>登录、项目授权过滤、创建、归档、空状态</td>
+</tr>
+<tr>
+<td>P02</td>
+<td>项目概览与银行账户</td>
+<td>F02/F07</td>
+<td>V0.1</td>
+<td>资料进度、账户尾号、快照、待办、指标摘要</td>
+</tr>
+<tr>
+<td>P03</td>
+<td>流水文件与解析向导</td>
+<td>F03/F04</td>
+<td>V0.1</td>
+<td>上传校验、模板预览、解析状态、重复提示、重试</td>
+</tr>
+<tr>
+<td>P04</td>
+<td>数据核验</td>
+<td>F04/F05</td>
+<td>V0.1</td>
+<td>异常分级、原文对照、修订、发布阻断</td>
+</tr>
+<tr>
+<td>P05</td>
+<td>流水明细与分类</td>
+<td>F06</td>
+<td>V0.1</td>
+<td>筛选、标签、AI依据、单笔修订；批量修订V0.2</td>
+</tr>
+<tr>
+<td>P06</td>
+<td>现金流与经营分析</td>
+<td>F07</td>
+<td>V0.1</td>
+<td>KPI、趋势、口径、证据下钻；高级经营及余额V0.2</td>
+</tr>
+<tr>
+<td>P07</td>
+<td>融资分析</td>
+<td>F07</td>
+<td>V0.2</td>
+<td>融资流入、偿还支出、对手与证据</td>
+</tr>
+<tr>
+<td>P08</td>
+<td>交易关系</td>
+<td>F08</td>
+<td>V0.2</td>
+<td>对手汇总、互转候选、关系确认；多跳图V0.3</td>
+</tr>
+<tr>
+<td>P09</td>
+<td>风险线索</td>
+<td>F09</td>
+<td>V0.2</td>
+<td>规则命中、证据、局限、人工确认或排除</td>
+</tr>
+<tr>
+<td>P10</td>
+<td>DataAgent</td>
+<td>F10</td>
+<td>V0.1</td>
+<td>固定指标问答；受控SQL和综合分析V0.2</td>
+</tr>
+<tr>
+<td>P11</td>
+<td>尽调报告与版本</td>
+<td>F11</td>
+<td>V0.1</td>
+<td>草稿、证据、导出；编辑审批与发布V0.2</td>
+</tr>
+<tr>
+<td>P12</td>
+<td>复核与审批中心</td>
+<td>F05/F06/F08/F09/F11</td>
+<td>V0.1/V0.2</td>
+<td>按角色聚合质量、分类、关系、风险、报告待办</td>
+</tr>
+<tr>
+<td>P13</td>
+<td>知识与规则配置</td>
+<td>F04/F06/F07/F09/F11/F12</td>
+<td>V0.1/V0.2</td>
+<td>模板、标签、指标、风险、报告及知识版本</td>
+</tr>
+<tr>
+<td>P14</td>
+<td>系统管理与任务监控</td>
+<td>F01/F12</td>
+<td>V0.1</td>
+<td>用户角色、任务状态、审计、模型及执行预算</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="section-03">3. 页面设计规格</h2>
+<h3 id="section-04">3.1 工作台、项目列表与账户（P01–P02）</h3>
+<p>项目列表显示企业名称、项目编号、分析期间、账户数、资料状态、分析版本、待办、最后更新时间。项目创建表单包含项目名、主体、起止日期、可选信用代码；非法日期、无授权、重复请求反馈明确。项目状态为 DRAFT / ACTIVE / ARCHIVED，与任务状态独立。归档前检查运行任务；归档后授权历史只读。项目概览展示当前有效版本、资金流入/流出、经营性资金流入、净流入、月度趋势与待复核提示。账户卡展示脱敏账号、银行、户名、币种、期间覆盖；尾号相同不自动归并。</p>
+<h3 id="section-05">3.2 流水导入（P03）</h3>
+<div aria-label="设计规格表" class="table-wrap" role="region" tabindex="0"><table>
+<thead>
+<tr>
+<th scope="col">步骤</th>
+<th scope="col">用户操作与反馈</th>
+<th scope="col">异常分支</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>选择资料</td>
+<td>选择授权账户及文件，显示类型和大小限制</td>
+<td>空文件、超限、格式不符拒绝</td>
+</tr>
+<tr>
+<td>检查重复</td>
+<td>内容指纹检测，显示已有文件引用</td>
+<td>已导入重复不产生新交易；失败可重试</td>
+</tr>
+<tr>
+<td>模板预览</td>
+<td>显示表头、字段映射、日期和金额样例</td>
+<td>未识别模板要求选择或修订，不自动成功</td>
+</tr>
+<tr>
+<td>执行解析</td>
+<td>任务状态、成功及异常行、源文件定位</td>
+<td>失败保留原因与历史，取消阻止后续调度</td>
+</tr>
+<tr>
+<td>核对结果</td>
+<td>导入批次计数与核验入口</td>
+<td>存在异常时保留草稿，禁止发布正式结果</td>
+</tr>
+</tbody>
+</table></div>
+<p>原型采用预置样本演示成功、重复及失败，不读取真实上传文件。真实系统应支持 Excel/CSV；V0.2 增加电子 PDF 与3–5种银行样本模板。</p>
+<h3 id="section-06">3.3 数据核验与证据（P04）</h3>
+<p>顶部显示 BLOCKING / WARNING / INFO 数量。列表列出 DQ 编号、原因、记录位置、差额、处理状态；选中事项打开原值/标准值对照。处理理由必填；关键金额无证据不可任意覆盖。阻断事项必须解决并重新核验，不能直接关闭绕过。草稿和已发布快照分区；发布数据快照与重算分析是独立动作。核验通过不代表证明文件真实。</p>
+<h3 id="section-07">3.4 流水明细和分类审核（P05）</h3>
+<p>筛选项包括日期、账户、方向、性质、交易对手、摘要、分类来源及复核状态。列包含交易编号、日期、脱敏账户、金额、方向、余额（可缺失）、摘要、标签、依据、来源。明细面板呈现原始文件、工作表/行号或页码、旧标签、新标签、理由和修订记录。分类与指标口径分离，人工确认优先，未知不强制归类。批量操作先预览影响和数量再确认；版本冲突必须重新加载。原型提供 AC07 单笔修订、取消、发布和重算失败演示，批量修订仅设计不模拟。</p>
+<h3 id="section-08">3.5 指标看板、融资和证据（P06–P07）</h3>
+<p>账户级原始收支与企业合并口径分开；默认原始账户汇总，确认内部互转后可切换合并口径。核心指标卡展示单位、期间、版本、口径、数据状态，点击下钻显示公式、参与流水及原件位置。没有可靠余额或覆盖资料时显示 N/A 及原因，不填0。趋势按月展示，表格保留可访问数值。融资支出仅代表已识别还款，不代表全部负债。原型使用整数元合成交易动态汇总，非正式第07阶段指标定义。</p>
+<h3 id="section-09">3.6 对手关系及风险（P08–P09）</h3>
+<p>交易对手页显示对手、方向、交易次数、金额与来源；候选关系和确认关系明确区分。互转匹配显示两端交易、金额、日期和证据，审核员确认后进入新快照；两条原始记录均保留。风险页按版本、规则及状态筛选，显示规则参数、命中值和证据、局限，审核员填写意见后确认或排除。质量异常继续由P04维护，不重复制造风险事项。原型仅用大额交易提示样例（50万元含以上，演示阈值而非监管标准），不输出授信/欺诈判定。</p>
+<h3 id="section-10">3.7 DataAgent 工作空间（P10）</h3>
+<p>顶部展示项目、会话绑定分析版本、可用工具与模式；左侧会话区、主区问答、执行步骤及证据入口。固定问答优先调用指标服务；自定义查询需 Schema RAG、受控只读 SQL；综合分析采用规划、工具执行、校验、汇总。状态为待执行、运行、等待复核、成功、失败、取消；界面仅展示公开执行步骤，不展示隐藏思维。重算完成后旧会话提示切换，用户明确选择新版。无结果或歧义时提示限制，不编造数据。原型按预置问题模拟工具输出，不实际调用模型或生成执行 SQL；自由文本不支持的需求明确拒绝模拟。</p>
+<h3 id="section-11">3.8 报告、复核与审批（P11–P12）</h3>
+<p>报告列表包含报告版本、快照、分析版本、模板、创建人、状态和新数据提示。预览固定数值绑定指标引用，文字修订不得覆盖核心数值。V0.1 可生成草稿及 HTML/Markdown；V0.2 完整八章、审核退回、发布。审批者不得是提交人；新版数据出现时，明确选择保留旧版或退回新版。原型使用不同演示角色账号模拟提交与审批、版本对比、历史证据及 Markdown 导出。已发布报告不可覆盖，旧版本可授权访问。复核中心聚合待办并返回具体操作页。</p>
+<h3 id="section-12">3.9 知识规则及系统治理（P13–P14）</h3>
+<p>配置对象展示编码、版本、状态、适用范围、发布人及测试记录；模板和规则修改创建新草稿，测试成功后发布。模型密钥不得回显，实际端点必须经过批准。任务监控包括类型、版本、耗时、失败原因、重试与审计；权限撤销后应阻止相关缓存和工具访问。原型仅展示样例配置、任务及操作记录，不提供真实密钥、网络连接、权限后端或规则发布能力。</p>
+<h2 id="section-13">4. 关键联动与状态设计</h2>
+<div aria-label="设计规格表" class="table-wrap" role="region" tabindex="0"><table>
+<thead>
+<tr>
+<th scope="col">事件</th>
+<th scope="col">界面表现</th>
+<th scope="col">约束</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>文件解析失败</td>
+<td>文件显示失败、原因及重试</td>
+<td>不计入正式数据</td>
+</tr>
+<tr>
+<td>阻断核验事项</td>
+<td>禁止发布并指向来源</td>
+<td>不以简单确认替代修订</td>
+</tr>
+<tr>
+<td>分类修订</td>
+<td>显示草稿待发布、旧指标仍有效</td>
+<td>旧快照保持不变</td>
+</tr>
+<tr>
+<td>发布快照</td>
+<td>创建新数据版本、分析待计算</td>
+<td>正式看板仍绑定旧完整分析</td>
+</tr>
+<tr>
+<td>重算成功</td>
+<td>全部指标切换至新分析版本</td>
+<td>不允许混用新旧指标</td>
+</tr>
+<tr>
+<td>重算失败</td>
+<td>显示失败与重试，旧结果继续可用</td>
+<td>不覆盖旧版本</td>
+</tr>
+<tr>
+<td>会话版本滞后</td>
+<td>显示当前会话版本和新版提示</td>
+<td>显式切换才使用新数据</td>
+</tr>
+<tr>
+<td>报告版本滞后</td>
+<td>标记有新版数据</td>
+<td>保留旧数值和证据</td>
+</tr>
+<tr>
+<td>归档/撤权</td>
+<td>操作拒绝或历史只读</td>
+<td>服务端必须覆盖每条访问路径</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="section-14">5. AC07 重点交互验收剧本</h2>
+<div aria-label="设计规格表" class="table-wrap" role="region" tabindex="0"><table>
+<thead>
+<tr>
+<th scope="col">步骤</th>
+<th scope="col">预期可见结果</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1. 打开预置项目</td>
+<td>当前为 S1/A1；查看 M011、M028 和报告 V1</td>
+</tr>
+<tr>
+<td>2. 打开流水明细</td>
+<td>找到 TX-REV-001，50万元货款（模拟）</td>
+</tr>
+<tr>
+<td>3. 人工修订为股东借款</td>
+<td>填理由后形成草稿；当前 A1 金额不变</td>
+</tr>
+<tr>
+<td>4. 发布草稿</td>
+<td>新快照 S2；A1 仍为当前正式分析</td>
+</tr>
+<tr>
+<td>5. 模拟重算失败</td>
+<td>A1 继续可用，任务显示失败</td>
+</tr>
+<tr>
+<td>6. 重试成功</td>
+<td>A2 生效；经营流入减少50万元，融资流入增加50万元，总流入不变</td>
+</tr>
+<tr>
+<td>7. DataAgent 追问</td>
+<td>旧会话仍读取 A1；显式切换后读取 A2</td>
+</tr>
+<tr>
+<td>8. 查看旧报告</td>
+<td>V1 仍引用 A1，提示新分析版本</td>
+</tr>
+<tr>
+<td>9. 生成新报告</td>
+<td>V2 绑定 A2；切换审批员后审批发布</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="section-15">6. 交互设计规范</h2>
+<div aria-label="设计规格表" class="table-wrap" role="region" tabindex="0"><table>
+<thead>
+<tr>
+<th scope="col">项目</th>
+<th scope="col">规范</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>视觉</td>
+<td>深蓝侧栏、浅灰页面、白色工作区、青色主操作；红/橙仅表示异常与待处理</td>
+</tr>
+<tr>
+<td>数字</td>
+<td>金额统一人民币元、千分位，实际系统小数保留两位；百分比和 N/A 清晰区别</td>
+</tr>
+<tr>
+<td>状态</td>
+<td>文本与颜色共同表达；不可只用颜色传达异常</td>
+</tr>
+<tr>
+<td>按钮</td>
+<td>单一主要操作，危险动作需确认、禁用提示包含原因</td>
+</tr>
+<tr>
+<td>表格</td>
+<td>固定语义表头、可滚动、筛选结果数、空状态；禁止正文管道符代替表格</td>
+</tr>
+<tr>
+<td>原型响应式</td>
+<td>桌面侧栏、移动端换行及横滚；键盘可达，抽屉支持关闭</td>
+</tr>
+<tr>
+<td>安全提示</td>
+<td>原型页面固定展示模拟数据与离线说明；不得输入真实流水或密钥</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="section-16">7. 原型覆盖与验收映射</h2>
+<div aria-label="设计规格表" class="table-wrap" role="region" tabindex="0"><table>
+<thead>
+<tr>
+<th scope="col">场景</th>
+<th scope="col">对应验收</th>
+<th scope="col">原型验证范围</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>样本导入、失败重试、重复提示</td>
+<td>AC01/02/11</td>
+<td>交互及状态，非解析性能或真实去重</td>
+</tr>
+<tr>
+<td>核验阻断与来源定位</td>
+<td>AC03</td>
+<td>人工设置样例并修复；非规则准确率</td>
+</tr>
+<tr>
+<td>分类修订与证据</td>
+<td>AC04/05/07</td>
+<td>标签变更、动态计算、历史版本；非模型分类评估</td>
+</tr>
+<tr>
+<td>确认内部互转</td>
+<td>AC06</td>
+<td>两端记录保留，合并口径排除</td>
+</tr>
+<tr>
+<td>指标问答及版本切换</td>
+<td>AC08</td>
+<td>预置工具模拟；非真实Agent正确率</td>
+</tr>
+<tr>
+<td>角色与越权入口</td>
+<td>AC09</td>
+<td>演示角色限制，不构成真实鉴权测试</td>
+</tr>
+<tr>
+<td>报告草稿、提交、审批、旧版</td>
+<td>AC10</td>
+<td>状态与版本、证据及导出模拟</td>
+</tr>
+<tr>
+<td>性能</td>
+<td>AC12</td>
+<td>本阶段不验证，后续使用基准数据与真实系统</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="section-17">8. 交付物及评审事项</h2>
+<div aria-label="设计规格表" class="table-wrap" role="region" tabindex="0"><table>
+<thead>
+<tr>
+<th scope="col">文件</th>
+<th scope="col">用途</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Gorson-DataAgent-Interaction-Design-V1.0.md</td>
+<td>可纳入 Obsidian/Git 的设计源文档</td>
+</tr>
+<tr>
+<td>Gorson-DataAgent-Interaction-Design-V1.0.html</td>
+<td>同源静态文档，目录导航及打印样式，不含脚本</td>
+</tr>
+<tr>
+<td>Gorson-DataAgent-Interactive-Prototype-V1.0.html</td>
+<td>可交互离线原型，内嵌 JavaScript，不请求外部资源</td>
+</tr>
+</tbody>
+</table></div>
+<p>本阶段的重点评审是项目工作空间布局、角色入口、数据质量处理、版本切换、证据下钻、报告审批和三类分析模式。原型用一个预置企业、三个账户、12个月虚构流水展示核心交互；只在内存中保存状态，刷新恢复初始数据。未实现完整108项功能、真实登录/权限/解析/模型/SQL/数据库、持久化或安全性能测试。配套原型的样本金额、规则阈值、操作控件及布局是演示设计，不改变PRD及第05阶段功能需求。第07阶段再冻结标准化字段、分类字典、指标公式、风险规则与报告规范；第10阶段确认 DataAgent 上游扩展点。未修改本地工程仓库。</p>
+</div><footer class="footer"><span>Gorson-DataAgent · Phase 06 · V1.0</span><a class="backtop" href="#top">返回顶部</a></footer></article></main></body></html>

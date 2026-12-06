@@ -1,0 +1,23 @@
+// ADR-09: all edges are logical relationships, not physical foreign keys.
+digraph G { graph [rankdir=TB, bgcolor="white", pad="0.25", nodesep="0.35", ranksep="0.55", fontname="Noto Sans CJK SC", fontsize=18, labelloc=t, label="ER-06  会话、任务与执行记录"];
+node [fontname="Noto Sans CJK SC", fontsize=11, shape=box, style="rounded,filled", color="#7290a2", fillcolor="#eef5f7", margin="0.15,0.10"]; edge [fontname="Noto Sans CJK SC", fontsize=9, color="#587889", arrowsize=0.7];
+"fin_analysis" [label="fin_analysis\nPK: tenant_id, project_id, id\nsnapshot_id, generation, config_manifest, expected_results, input_sha256"];
+"fin_analysis_scope" [label="fin_analysis_scope\nPK: tenant_id, project_id, id\nanalysis_id, scope_sha256, scope_kind, period_start, period_end"];
+"fin_conversation" [label="fin_conversation\nPK: tenant_id, project_id, id\nanalysis_id, owner_id, parent_id, title, created_at"];
+"fin_draft" [label="fin_draft\nPK: tenant_id, project_id, id\nbase_snapshot_id, revision, subject_scope, status, created_at"];
+"fin_message" [label="fin_message\nPK: tenant_id, project_id, id\nconversation_id, seq, task_id, message_role, content_cipher"];
+"fin_query_projection" [label="fin_query_projection\nPK: tenant_id, project_id, id\nanalysis_id, scope_id, policy_sha256, authz_revision, dataset_ref"];
+"fin_task" [label="fin_task\nPK: tenant_id, project_id, id\ntask_type, idempotency_key, request_sha256, input_manifest, analysis_id"];
+"fin_task_event" [label="fin_task_event\nPK: tenant_id, project_id, task_id, seq\nevent_type, payload, created_at"];
+"fin_task_step" [label="fin_task_step\nPK: tenant_id, project_id, task_id, step_key\ninput_sha256, fencing_token, status, output_ref, created_at"];
+"fin_tool_execution" [label="fin_tool_execution\nPK: tenant_id, project_id, id\ntask_id, call_key, tool_code, input_digest, result_refs"];
+"fin_analysis" -> "fin_task" [label="1:N"];
+"fin_draft" -> "fin_task" [label="1:N"];
+"fin_task" -> "fin_task_step" [label="1:N"];
+"fin_task" -> "fin_task_event" [label="1:N"];
+"fin_analysis" -> "fin_conversation" [label="1:N"];
+"fin_conversation" -> "fin_message" [label="1:N"];
+"fin_task" -> "fin_message" [label="1:N"];
+"fin_task" -> "fin_tool_execution" [label="1:N"];
+"fin_analysis_scope" -> "fin_query_projection" [label="1:N"];
+}

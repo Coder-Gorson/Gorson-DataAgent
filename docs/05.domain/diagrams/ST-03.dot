@@ -1,0 +1,17 @@
+digraph G { graph [rankdir=LR, bgcolor="white", pad="0.25", nodesep="0.35", ranksep="0.55", fontname="Noto Sans CJK SC", fontsize=18, labelloc=t, label="ST-03  报告修订与审批状态"];
+node [fontname="Noto Sans CJK SC", fontsize=11, shape=box, style="rounded,filled", color="#7290a2", fillcolor="#eef5f7", margin="0.15,0.10"]; edge [fontname="Noto Sans CJK SC", fontsize=9, color="#587889", arrowsize=0.7];
+"DRAFT" [label="DRAFT"];
+"IN_REVIEW" [label="IN_REVIEW"];
+"REJECTED" [label="REJECTED"];
+"APPROVED" [label="APPROVED"];
+"PUBLISHED" [label="PUBLISHED"];
+"SUPERSEDED" [label="SUPERSEDED"];
+"NEW_DRAFT" [label="NEW_DRAFT"];
+"DRAFT" -> "IN_REVIEW" [label="提交 V0.2"];
+"IN_REVIEW" -> "REJECTED" [label="退回"];
+"REJECTED" -> "NEW_DRAFT" [label="创建新修订"];
+"IN_REVIEW" -> "APPROVED" [label="非本人审批"];
+"APPROVED" -> "PUBLISHED" [label="版本检查"];
+"PUBLISHED" -> "SUPERSEDED" [label="新版发布"];
+"PUBLISHED" -> "NEW_DRAFT" [label="创建新修订"];
+}

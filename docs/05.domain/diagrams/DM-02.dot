@@ -1,0 +1,17 @@
+digraph G { graph [rankdir=LR, bgcolor="white", pad="0.25", nodesep="0.35", ranksep="0.55", fontname="Noto Sans CJK SC", fontsize=18, labelloc=t, label="DM-02  版本领域模型"];
+node [fontname="Noto Sans CJK SC", fontsize=11, shape=box, style="rounded,filled", color="#7290a2", fillcolor="#eef5f7", margin="0.15,0.10"]; edge [fontname="Noto Sans CJK SC", fontsize=9, color="#587889", arrowsize=0.7];
+"D" [label="Draft 聚合根\nrevision"];
+"S" [label="Snapshot 聚合根\n不可变清单"];
+"A" [label="Analysis 聚合根\n固定规则与范围"];
+"P" [label="ProjectHead\nS 指针 / A 指针 / generation"];
+"R" [label="ReportRevision\n固定 A"];
+"C" [label="Conversation\n固定 A"];
+"M" [label="SnapshotMember\n交易 / 分类 / 对手版本"];
+"D" -> "S" [label="发布"];
+"S" -> "M" [label="1:N"];
+"S" -> "A" [label="1:N"];
+"P" -> "S" [label="latest"];
+"P" -> "A" [label="current"];
+"A" -> "R" [label="1:N"];
+"A" -> "C" [label="1:N"];
+}

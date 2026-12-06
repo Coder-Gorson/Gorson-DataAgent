@@ -1,0 +1,20 @@
+digraph G { graph [rankdir=LR, bgcolor="white", pad="0.25", nodesep="0.35", ranksep="0.55", fontname="Noto Sans CJK SC", fontsize=18, labelloc=t, label="DM-01  领域上下文与业务端口"];
+node [fontname="Noto Sans CJK SC", fontsize=11, shape=box, style="rounded,filled", color="#7290a2", fillcolor="#eef5f7", margin="0.15,0.10"]; edge [fontname="Noto Sans CJK SC", fontsize=9, color="#587889", arrowsize=0.7];
+"auth" [label="授权上下文\n机构 / 项目成员"];
+"ingest" [label="流水数据\n原件 / 批次 / 交易"];
+"review" [label="核验与分类\n规则 / 复核"];
+"version" [label="版本管理\n草稿 D / 快照 S"];
+"analysis" [label="专业分析\n指标 / 证据 / 风险"];
+"agent" [label="DataAgent 适配\n会话 / 工具 / 计划"];
+"report" [label="尽调报告\n修订 / 审批"];
+"task" [label="持久化任务与审计"];
+"auth" -> "ingest" [label="授权"];
+"ingest" -> "review" [label="候选记录"];
+"review" -> "version" [label="质量门禁"];
+"version" -> "analysis" [label="固定 S"];
+"analysis" -> "agent" [label="专业端口"];
+"analysis" -> "report" [label="固定 A"];
+"agent" -> "report" [label="受控解读"];
+"task" -> "ingest" [label="任务"];
+"task" -> "analysis" [label="任务"];
+}

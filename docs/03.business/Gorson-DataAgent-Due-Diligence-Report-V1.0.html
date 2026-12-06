@@ -1,0 +1,263 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>尽调报告规范 V1.0</title><style>
+:root{--navy:#172c43;--ink:#24364b;--muted:#596c80;--accent:#176b74;--line:#d9e2e9;--paper:#fff;--canvas:#edf2f6;--soft:#f2f7f8;--nav-width:290px}
+*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:24px}body{margin:0;background:var(--canvas);color:var(--ink);font-family:"Microsoft YaHei","PingFang SC","Noto Sans CJK SC",system-ui,sans-serif;font-size:15px;line-height:1.82}a{color:#126976;text-decoration:none;overflow-wrap:anywhere}a:hover{text-decoration:underline}a:focus-visible{outline:2px solid var(--accent);outline-offset:3px}.sidebar{position:fixed;inset:0 auto 0 0;width:var(--nav-width);overflow:auto;background:#152b40;color:#eaf2f7;padding:28px 20px 26px;border-right:1px solid #223e55}.brand{font-size:19px;font-weight:750;letter-spacing:.01em}.nav-sub{color:#b8cad9;font-size:12px;letter-spacing:.1em;text-transform:uppercase;margin-top:3px}.nav-label{color:#91afc1;font-size:11px;letter-spacing:.16em;margin:34px 0 12px;font-weight:700}.sidebar a{display:block;color:#dbe7ef;padding:7px 10px;border-radius:5px;line-height:1.45;font-size:13px}.sidebar a:hover{background:#284359;text-decoration:none;color:white}.sidebar a.sub{color:#aec1d0;font-size:12px;padding:5px 10px 5px 22px}.sidebar a.sub:hover{color:white}.sidebar .nav-note{font-size:11px;color:#b8cad9;border-top:1px solid #385064;padding-top:16px;margin-top:20px}.workspace{margin-left:var(--nav-width);padding:36px 42px 64px}.document{max-width:1120px;margin:0 auto;background:var(--paper);border:1px solid #dae4ec;border-radius:9px;box-shadow:0 5px 24px #2039500b;overflow:hidden}.cover{padding:44px 48px 35px;background:linear-gradient(125deg,#16334a,#1c5661);color:#fff}.eyebrow{font-size:12px;font-weight:650;letter-spacing:.16em;color:#c5e5e5}.cover h1{margin:15px 0 22px;line-height:1.38;font-weight:750;font-size:clamp(27px,3vw,38px);letter-spacing:-.02em}.metadata{display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center}.metadata span{font-size:12px;border:1px solid #ffffff47;border-radius:4px;padding:3px 10px;background:#ffffff0d}.intro{padding:24px 48px;background:#f5f9fa;border-bottom:1px solid var(--line);font-size:14px;color:#415a6c}.intro p{margin:0}.content{padding:12px 48px 45px;min-width:0}.content h2{font-size:25px;color:var(--navy);line-height:1.35;border-bottom:2px solid #dbe7e9;padding:0 0 12px;margin:46px 0 22px;font-weight:750}.content h3{font-size:19px;color:#205763;margin:30px 0 12px;line-height:1.45}.content h4{font-size:16px;color:var(--navy);margin:24px 0 10px}.content p{margin:12px 0}.content strong{color:#143c4f}.content ul,.content ol{padding-left:1.5em;margin:10px 0 17px}.content li{margin:4px 0}.content blockquote{margin:20px 0;padding:13px 18px;border-left:4px solid #257a83;background:#eff7f8;color:#355664}.content blockquote p{margin:3px 0}.table-wrap{overflow-x:auto;margin:18px 0 26px;border:1px solid var(--line);border-radius:5px}table{width:100%;border-collapse:collapse;font-size:13px;line-height:1.65;text-align:left}thead th{background:#e5eef2;color:#16364c;font-weight:700}td,th{padding:10px 12px;vertical-align:top;border-bottom:1px solid #e0e7ed;overflow-wrap:anywhere}th{white-space:normal}tbody tr:nth-child(even){background:#f8fafb}tbody tr:last-child td{border-bottom:0}td:first-child{font-weight:550}pre{background:#f1f5f7;border:1px solid #dbe5ec;padding:17px 19px;overflow:auto;line-height:1.7;font-size:13px;border-radius:5px;color:#213c51}code{font-family:Consolas,"Cascadia Mono",monospace;font-size:.92em;overflow-wrap:anywhere}pre code{font-size:inherit;overflow-wrap:normal}p code,li code,td code{background:#eef3f6;padding:2px 4px;border-radius:3px}hr{border:0;border-top:1px solid var(--line);margin:24px 0}.footer{padding:18px 48px;background:#f5f8fa;border-top:1px solid var(--line);color:#65798a;font-size:12px;display:flex;justify-content:space-between;gap:12px}.backtop{font-weight:600}.source-ref{font-size:.92em;white-space:nowrap}.content section{scroll-margin-top:20px}
+@media(max-width:1050px){:root{--nav-width:245px}.workspace{padding:25px 24px 45px}.cover,.intro,.footer{padding-left:30px;padding-right:30px}.content{padding-left:30px;padding-right:30px}}
+@media(max-width:720px){.sidebar{position:static;width:auto;padding:20px}.nav-label{margin-top:18px}.sidebar nav{max-height:230px;overflow:auto}.sidebar .nav-note{display:none}.workspace{margin:0;padding:14px 10px 25px}.cover{padding:27px 20px}.intro,.content,.footer{padding-left:20px;padding-right:20px}.content h2{font-size:22px}.content h3{font-size:18px}.cover h1{font-size:27px}table{min-width:520px}.footer{display:block}}
+@media print{body{background:white;color:#111;font-size:10.5pt;line-height:1.55}.sidebar{display:none}.workspace{margin:0;padding:0}.document{border:0;box-shadow:none;border-radius:0;max-width:none;overflow:visible}.cover{background:white;color:#152b40;padding:12px 0 18px;border-bottom:2px solid #152b40}.eyebrow{color:#456777}.cover h1{font-size:24pt}.metadata span{border-color:#c4d2da;background:white;color:#344d60}.intro{padding:12px 0;background:white}.content{padding:0}.content h2{font-size:17pt;margin:22px 0 10px;break-after:avoid}.content h3,.content h4{break-after:avoid}.table-wrap{overflow:visible;border:0;margin:10px 0 15px}table{font-size:9pt;min-width:0;table-layout:auto}thead{display:table-header-group}tr{break-inside:avoid}td,th{padding:6px 7px;border:1px solid #c8d3dc}thead th{background:#e8eff2!important;print-color-adjust:exact}pre{white-space:pre-wrap;overflow:visible;font-size:9pt;break-inside:avoid}a{color:#183c52}.footer{padding:12px 0;background:white}.backtop{display:none}@page{size:A4;margin:16mm 16mm 17mm}}
+
+.content table{table-layout:auto}.content td:first-child{min-width:113px}.content td{word-break:normal}.content h3{scroll-margin-top:20px}@media(min-width:1450px){.document{max-width:1280px}}@media print{.content td:first-child{min-width:0}.content table{font-size:8.6pt}}
+.content td:first-child{min-width:85px}.content table{font-size:13px}.content th{white-space:normal}.content h2,.content h3{scroll-margin-top:20px}</style></head><body id="top"><aside class="sidebar"><div class="brand">Gorson-DataAgent</div><div class="nav-sub">BUSINESS · PHASE 07</div><div class="nav-label">文档目录</div><nav><a  href="#section-01">1. 产品范围与报告原则</a><a  href="#section-02">2. 报告章节及指标映射</a><a  href="#section-03">3. 数据引用与模板契约</a><a  href="#section-04">4. 生成与审核工作流</a><a  href="#section-05">5. 证据链、导出和安全</a><a  href="#section-06">6. 报告示例（虚构、非真实客户）</a><a  href="#section-07">7. 验收用例</a><a  href="#section-08">参考基线与变更约束</a></nav><div class="nav-note">业务设计 · 待评审</div></aside><main class="workspace"><article class="document"><header class="cover"><div class="eyebrow">业务规范 / PHASE 07</div><h1>企业智能流水分析平台<br>尽调报告规范 V1.0</h1><div class="metadata"><span>2026-12-02</span><span>待评审</span><span>V1.0</span></div></header><div class="content"><blockquote>
+<p>第07阶段业务设计，待评审。依据已认可的 PRD V1.0、第05阶段修复版功能清单（57 / 38 / 13，共108项）及第06阶段交互设计。本文定义本项目自主业务口径，不是竞品内部规则、会计准则或监管标准；不改变已约定的功能编号与版本范围。所有样本与阈值均为模拟或候选设计，正式启用需通过评审及基准测试。</p>
+</blockquote>
+<h2 id="section-01">1. 产品范围与报告原则</h2>
+<p>对应 F11、F07、F09、F10、AC05/07/09/10。V0.1 提供基础草稿、证据查看及 HTML/Markdown 导出；V0.2 提供完整八章、受控文字修订、审核、退回、发布及版本对比；V0.3 候选为自定义模板、章节重生成和 Word/PDF。报告为企业流水分析与尽调辅助材料，不是正式财务审计、自动授信或欺诈判定。</p>
+<h2 id="section-02">2. 报告章节及指标映射</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>章节</th>
+<th>V0.1</th>
+<th>V0.2完整报告内容</th>
+<th>主要证据</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1 企业及账户基本情况</td>
+<td>必需</td>
+<td>主体、银行账户、资料范围、分析期间、账户口径</td>
+<td>F02、M010、账户来源</td>
+</tr>
+<tr>
+<td>2 流水数据质量</td>
+<td>必需</td>
+<td>文件、解析及核验、缺失覆盖、复核事项</td>
+<td>DQ事项、文件/批次、覆盖报告</td>
+</tr>
+<tr>
+<td>3 现金流总体分析</td>
+<td>必需</td>
+<td>流入流出、净流、笔数、月均、极值、余额及趋势</td>
+<td>M001–010、M021–026；按交付版本展示</td>
+</tr>
+<tr>
+<td>4 经营性资金分析</td>
+<td>必需</td>
+<td>经营流入/流出、净现金流、占比、环比、波动、连续性</td>
+<td>M011–020、分类及剔除证据</td>
+</tr>
+<tr>
+<td>5 交易对手分析</td>
+<td>后置</td>
+<td>主要客户、供应商、第一大客户集中度、互转、关联交易</td>
+<td>F08汇总及M036；后置指标不冒充已交付</td>
+</tr>
+<tr>
+<td>6 融资及债务分析</td>
+<td>后置</td>
+<td>融资流入、已识别偿还、月均、融资主体明细</td>
+<td>M028–030、分类证据；M033后置不强制</td>
+</tr>
+<tr>
+<td>7 风险线索</td>
+<td>后置</td>
+<td>业务规则命中、数据质量引用、待核实及已排除线索</td>
+<td>R001–007、R012/013按范围；详见风险字典</td>
+</tr>
+<tr>
+<td>8 综合分析结论</td>
+<td>基础摘要</td>
+<td>事实摘要、经营变化、关键局限、需核实事项</td>
+<td>已验证指标/风险/证据；不输出自动授信意见</td>
+</tr>
+<tr>
+<td>附录</td>
+<td>必需</td>
+<td>指标口径、快照与分析版本、证据索引、复核记录</td>
+<td>版本及授权来源</td>
+</tr>
+</tbody>
+</table></div>
+<p>V0.1 不强行生成未交付章节，可标记“不在当前版本范围”。报告数字、趋势及图表来自同一A；账户级与企业合并口径切换须明确，不可拼接。</p>
+<h2 id="section-03">3. 数据引用与模板契约</h2>
+<p>模板只能引用已发布字典的指标及允许的分析维度，不执行任意脚本。固定数值在结构化数据层绑定 resultId，而不是交给 LLM 自由填写。例如：</p>
+<pre><code class="language-json">{
+  "reportId": "REP-001",
+  "reportVersion": 1,
+  "templateCode": "DUE_DILIGENCE_BASE",
+  "templateVersion": "1.0",
+  "snapshotId": "S1",
+  "analysisVersion": "A1",
+  "sectionCode": "OPERATING_CASHFLOW",
+  "metricRefs": ["M011-A1", "M013-A1"],
+  "evidenceRefs": ["E-M011-A1", "E-M013-A1"],
+  "status": "DRAFT"
+}
+</code></pre>
+<p>建议用占位引用如 <code>{{metric:M011}}</code> 表达模板变量，实际渲染层使用安全白名单解析，数值、单位、精度由指标服务提供，所有未知/部分结果展示状态和原因。模型仅生成基于证据的解释段落或结构化引用，不允许创造未引用的核心数值。趋势结论由已验证时间序列支持，不能仅因同步变化推断原因。若用户编辑文字，核心数据和相关单位仍锁定，事实校验失败阻断提交。</p>
+<h2 id="section-04">4. 生成与审核工作流</h2>
+<pre><code class="language-text">固定项目、快照 S、分析版本 A、报告模板版本
+  -&gt; 检查资料质量和指标结果状态
+  -&gt; 获取授权结构化指标、关系、风险与证据摘要
+  -&gt; 按版本范围组装章节（V0.2 可并行）
+  -&gt; 模型生成受约束解读 / 确定性模板填值
+  -&gt; 数值、口径、证据、章节、隐私校验
+  -&gt; 生成 DRAFT
+  -&gt; SUBMIT -&gt; IN_REVIEW
+  -&gt; RETURNED -&gt; 新修订 -&gt; 再提交
+  -&gt; APPROVED -&gt; PUBLISHED（不可覆盖）
+</code></pre>
+<p>V0.1 到 DRAFT 和导出结束；V0.2 才启用审批链。审批员不得审核本人提交；审核中不能直接编辑。退回保留意见和历史版本；报告已发布后新增修订须创建新版本，不修改已发布内容。若审批期间存在新版A，明确提示并要求授权用户选择保留旧版（记录理由及数据时点）或退回基于新版生成。未解决的阻断性问题、未验证核心数字、无权证据或执行失败阻断正式提交；合法NA/已披露PARTIAL并非技术失败，可按审核规则继续。</p>
+<h2 id="section-05">5. 证据链、导出和安全</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>证据层</th>
+<th>保存及展示</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>报告</td>
+<td>报告编号/版本、章节、引用位置、生成时间、模板、模型/Prompt版本（如使用）</td>
+</tr>
+<tr>
+<td>分析</td>
+<td>分析版本、快照、指标/规则版本、计算参数、覆盖及口径</td>
+</tr>
+<tr>
+<td>指标/风险</td>
+<td>指标resultId、分子分母、命中值、参与/排除集或规则参数</td>
+</tr>
+<tr>
+<td>交易</td>
+<td>标准记录版本、分类及复核、账户、方向、金额</td>
+</tr>
+<tr>
+<td>原件</td>
+<td>文件版本/哈希、页码/行号、原始字段；按授权下钻</td>
+</tr>
+</tbody>
+</table></div>
+<p>导出内容按当前授权脱敏，记录导出者、报告版本和时间，草稿显著标注。HTML 无脚本、无自动外部加载、转义不可信文本；Markdown 禁止未经处理的可执行 HTML。报告证据索引可以是受控标识或授权系统入口，不在离线报告中嵌入完整敏感流水。旧版报告的可复现受数据保留策略和当前授权约束；撤权后不得借报告或缓存绕过权限。历史版本引用固定计算结果及证据，必要时通过同版本输入复算验证，不依赖重新生成相同 LLM 文案。</p>
+<h2 id="section-06">6. 报告示例（虚构、非真实客户）</h2>
+<p>报告 A1 / S1，2026-01，GROSS。以下数据对应《金融指标字典》基准样例，而非第06阶段原型展示数据。</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>项目</th>
+<th style="text-align:right">值</th>
+<th>来源</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>总资金流入</td>
+<td style="text-align:right">12,860,000.00元</td>
+<td>M001</td>
+</tr>
+<tr>
+<td>总资金流出</td>
+<td style="text-align:right">8,350,000.00元</td>
+<td>M002</td>
+</tr>
+<tr>
+<td>净资金流入</td>
+<td style="text-align:right">4,510,000.00元</td>
+<td>M003</td>
+</tr>
+<tr>
+<td>经营性资金流入</td>
+<td style="text-align:right">9,860,000.00元</td>
+<td>M011</td>
+</tr>
+<tr>
+<td>经营净现金流</td>
+<td style="text-align:right">2,560,000.00元</td>
+<td>M013</td>
+</tr>
+<tr>
+<td>融资性资金流入（V0.2）</td>
+<td style="text-align:right">1,800,000.00元</td>
+<td>M028</td>
+</tr>
+</tbody>
+</table></div>
+<p>解读：本月已确认经营性资金流入为986万元；该数值不等同于会计营业收入。账户汇总包含已确认互转的两端，若需要合并发生额应切换到明确的合并口径。该样本只有一个完整月，不支持环比及经营持续性判断。分类修订为股东借款后，新报告 A2 经营流入为936万元，融资性流入为230万元；原A1报告保持原数值与证据。</p>
+<h2 id="section-07">7. 验收用例</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>用例</th>
+<th>通过条件</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>RP01</td>
+<td>固定金额、比率、单位与指标工具结果一致</td>
+</tr>
+<tr>
+<td>RP02</td>
+<td>N/A 与PARTIAL显示原因，不被改写为0或完整结论</td>
+</tr>
+<tr>
+<td>RP03</td>
+<td>核心数值下钻至指标、交易及原件位置</td>
+</tr>
+<tr>
+<td>RP04</td>
+<td>修改文字为与指标矛盾的数字，校验阻止提交</td>
+</tr>
+<tr>
+<td>RP05</td>
+<td>S2/A2切换后，旧报告与旧会话仍引用A1</td>
+</tr>
+<tr>
+<td>RP06</td>
+<td>本人审批、未授权下载/证据访问被服务端拒绝</td>
+</tr>
+<tr>
+<td>RP07</td>
+<td>审核中出现新版数据，须明确选择旧版或退回重生成</td>
+</tr>
+<tr>
+<td>RP08</td>
+<td>HTML/Markdown导出同一报告版本且无活动脚本</td>
+</tr>
+<tr>
+<td>RP09</td>
+<td>模型或工具失败，报告明确失败/限制，不生成虚构结论</td>
+</tr>
+</tbody>
+</table></div>
+<p>实际 API、Graph 节点、存储、模板渲染器和模型校验策略将在第08–10阶段设计；本规范仅冻结候选业务语义和验收边界，尚未验证真实系统。</p>
+<h2 id="section-08">参考基线与变更约束</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>来源文件</th>
+<th>用途</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>Gorson-DataAgent-PRD-V1.0.md</code></td>
+<td>已认可的产品需求、AC01–AC12</td>
+</tr>
+<tr>
+<td><code>Gorson-DataAgent-Functional-Specification-V1.0-fixed.md</code></td>
+<td>第05阶段功能编号、版本分配、指标/规则候选范围</td>
+</tr>
+<tr>
+<td><code>Gorson-DataAgent-Interaction-Design-V1.0.md</code></td>
+<td>项目工作空间、数据快照、分析版本及复核交互</td>
+</tr>
+<tr>
+<td><code>Gorson-DataAgent-Competitive-Research-V2.0.md</code></td>
+<td>前期自主候选字典与业务参考</td>
+</tr>
+</tbody>
+</table></div>
+<p>本阶段不修改这些源文档，不预设数据库表结构、具体 Java 类、DataAgent 扩展点或生产性能。口径变更须新版本、测试、审批及显式重算；历史快照和报告保持不变。</p>
+</div><footer class="footer"><span>Gorson-DataAgent · 第07阶段 · Markdown 同源生成</span><a class="backtop" href="#top">返回顶部</a></footer></article></main></body></html>

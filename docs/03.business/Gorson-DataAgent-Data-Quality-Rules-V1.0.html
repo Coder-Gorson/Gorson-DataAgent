@@ -1,0 +1,289 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>数据核验规则字典 V1.0</title><style>
+:root{--navy:#172c43;--ink:#24364b;--muted:#596c80;--accent:#176b74;--line:#d9e2e9;--paper:#fff;--canvas:#edf2f6;--soft:#f2f7f8;--nav-width:290px}
+*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:24px}body{margin:0;background:var(--canvas);color:var(--ink);font-family:"Microsoft YaHei","PingFang SC","Noto Sans CJK SC",system-ui,sans-serif;font-size:15px;line-height:1.82}a{color:#126976;text-decoration:none;overflow-wrap:anywhere}a:hover{text-decoration:underline}a:focus-visible{outline:2px solid var(--accent);outline-offset:3px}.sidebar{position:fixed;inset:0 auto 0 0;width:var(--nav-width);overflow:auto;background:#152b40;color:#eaf2f7;padding:28px 20px 26px;border-right:1px solid #223e55}.brand{font-size:19px;font-weight:750;letter-spacing:.01em}.nav-sub{color:#b8cad9;font-size:12px;letter-spacing:.1em;text-transform:uppercase;margin-top:3px}.nav-label{color:#91afc1;font-size:11px;letter-spacing:.16em;margin:34px 0 12px;font-weight:700}.sidebar a{display:block;color:#dbe7ef;padding:7px 10px;border-radius:5px;line-height:1.45;font-size:13px}.sidebar a:hover{background:#284359;text-decoration:none;color:white}.sidebar a.sub{color:#aec1d0;font-size:12px;padding:5px 10px 5px 22px}.sidebar a.sub:hover{color:white}.sidebar .nav-note{font-size:11px;color:#b8cad9;border-top:1px solid #385064;padding-top:16px;margin-top:20px}.workspace{margin-left:var(--nav-width);padding:36px 42px 64px}.document{max-width:1120px;margin:0 auto;background:var(--paper);border:1px solid #dae4ec;border-radius:9px;box-shadow:0 5px 24px #2039500b;overflow:hidden}.cover{padding:44px 48px 35px;background:linear-gradient(125deg,#16334a,#1c5661);color:#fff}.eyebrow{font-size:12px;font-weight:650;letter-spacing:.16em;color:#c5e5e5}.cover h1{margin:15px 0 22px;line-height:1.38;font-weight:750;font-size:clamp(27px,3vw,38px);letter-spacing:-.02em}.metadata{display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center}.metadata span{font-size:12px;border:1px solid #ffffff47;border-radius:4px;padding:3px 10px;background:#ffffff0d}.intro{padding:24px 48px;background:#f5f9fa;border-bottom:1px solid var(--line);font-size:14px;color:#415a6c}.intro p{margin:0}.content{padding:12px 48px 45px;min-width:0}.content h2{font-size:25px;color:var(--navy);line-height:1.35;border-bottom:2px solid #dbe7e9;padding:0 0 12px;margin:46px 0 22px;font-weight:750}.content h3{font-size:19px;color:#205763;margin:30px 0 12px;line-height:1.45}.content h4{font-size:16px;color:var(--navy);margin:24px 0 10px}.content p{margin:12px 0}.content strong{color:#143c4f}.content ul,.content ol{padding-left:1.5em;margin:10px 0 17px}.content li{margin:4px 0}.content blockquote{margin:20px 0;padding:13px 18px;border-left:4px solid #257a83;background:#eff7f8;color:#355664}.content blockquote p{margin:3px 0}.table-wrap{overflow-x:auto;margin:18px 0 26px;border:1px solid var(--line);border-radius:5px}table{width:100%;border-collapse:collapse;font-size:13px;line-height:1.65;text-align:left}thead th{background:#e5eef2;color:#16364c;font-weight:700}td,th{padding:10px 12px;vertical-align:top;border-bottom:1px solid #e0e7ed;overflow-wrap:anywhere}th{white-space:normal}tbody tr:nth-child(even){background:#f8fafb}tbody tr:last-child td{border-bottom:0}td:first-child{font-weight:550}pre{background:#f1f5f7;border:1px solid #dbe5ec;padding:17px 19px;overflow:auto;line-height:1.7;font-size:13px;border-radius:5px;color:#213c51}code{font-family:Consolas,"Cascadia Mono",monospace;font-size:.92em;overflow-wrap:anywhere}pre code{font-size:inherit;overflow-wrap:normal}p code,li code,td code{background:#eef3f6;padding:2px 4px;border-radius:3px}hr{border:0;border-top:1px solid var(--line);margin:24px 0}.footer{padding:18px 48px;background:#f5f8fa;border-top:1px solid var(--line);color:#65798a;font-size:12px;display:flex;justify-content:space-between;gap:12px}.backtop{font-weight:600}.source-ref{font-size:.92em;white-space:nowrap}.content section{scroll-margin-top:20px}
+@media(max-width:1050px){:root{--nav-width:245px}.workspace{padding:25px 24px 45px}.cover,.intro,.footer{padding-left:30px;padding-right:30px}.content{padding-left:30px;padding-right:30px}}
+@media(max-width:720px){.sidebar{position:static;width:auto;padding:20px}.nav-label{margin-top:18px}.sidebar nav{max-height:230px;overflow:auto}.sidebar .nav-note{display:none}.workspace{margin:0;padding:14px 10px 25px}.cover{padding:27px 20px}.intro,.content,.footer{padding-left:20px;padding-right:20px}.content h2{font-size:22px}.content h3{font-size:18px}.cover h1{font-size:27px}table{min-width:520px}.footer{display:block}}
+@media print{body{background:white;color:#111;font-size:10.5pt;line-height:1.55}.sidebar{display:none}.workspace{margin:0;padding:0}.document{border:0;box-shadow:none;border-radius:0;max-width:none;overflow:visible}.cover{background:white;color:#152b40;padding:12px 0 18px;border-bottom:2px solid #152b40}.eyebrow{color:#456777}.cover h1{font-size:24pt}.metadata span{border-color:#c4d2da;background:white;color:#344d60}.intro{padding:12px 0;background:white}.content{padding:0}.content h2{font-size:17pt;margin:22px 0 10px;break-after:avoid}.content h3,.content h4{break-after:avoid}.table-wrap{overflow:visible;border:0;margin:10px 0 15px}table{font-size:9pt;min-width:0;table-layout:auto}thead{display:table-header-group}tr{break-inside:avoid}td,th{padding:6px 7px;border:1px solid #c8d3dc}thead th{background:#e8eff2!important;print-color-adjust:exact}pre{white-space:pre-wrap;overflow:visible;font-size:9pt;break-inside:avoid}a{color:#183c52}.footer{padding:12px 0;background:white}.backtop{display:none}@page{size:A4;margin:16mm 16mm 17mm}}
+
+.content table{table-layout:auto}.content td:first-child{min-width:113px}.content td{word-break:normal}.content h3{scroll-margin-top:20px}@media(min-width:1450px){.document{max-width:1280px}}@media print{.content td:first-child{min-width:0}.content table{font-size:8.6pt}}
+.content td:first-child{min-width:85px}.content table{font-size:13px}.content th{white-space:normal}.content h2,.content h3{scroll-margin-top:20px}</style></head><body id="top"><aside class="sidebar"><div class="brand">Gorson-DataAgent</div><div class="nav-sub">BUSINESS · PHASE 07</div><div class="nav-label">文档目录</div><nav><a  href="#section-01">1. 规则总则</a><a  href="#section-02">2. DQ001–DQ014 规则字典</a><a  href="#section-03">3. 事项、复核与发布</a><a  href="#section-04">4. 数据质量报告</a><a  href="#section-05">5. 基准测试场景</a><a  href="#section-06">参考基线与变更约束</a></nav><div class="nav-note">业务设计 · 待评审</div></aside><main class="workspace"><article class="document"><header class="cover"><div class="eyebrow">业务规范 / PHASE 07</div><h1>企业智能流水分析平台<br>数据核验规则字典 V1.0</h1><div class="metadata"><span>2026-12-02</span><span>待评审</span><span>V1.0</span></div></header><div class="content"><blockquote>
+<p>第07阶段业务设计，待评审。依据已认可的 PRD V1.0、第05阶段修复版功能清单（57 / 38 / 13，共108项）及第06阶段交互设计。本文定义本项目自主业务口径，不是竞品内部规则、会计准则或监管标准；不改变已约定的功能编号与版本范围。所有样本与阈值均为模拟或候选设计，正式启用需通过评审及基准测试。</p>
+</blockquote>
+<h2 id="section-01">1. 规则总则</h2>
+<p>对应 F03–F05、AC01/02/03/07/09/10/11。数据核验是可复现的数据质量检查，不等于鉴伪，也不等于企业经营风险。DQ001–004、007–008 为 V0.1；DQ005–006 为 V0.2；DQ009–014 为 V0.3候选，具体资料与能力不足时不得宣称已支持。</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>级别</th>
+<th>处理策略</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>BLOCKING</td>
+<td>关键金额/方向/主体/有效记录存在未解决的重大冲突；不可发布正式快照</td>
+</tr>
+<tr>
+<td>WARNING</td>
+<td>不完整、不可验证或候选疑点；复核并披露影响，受影响指标可 PARTIAL/NA</td>
+</tr>
+<tr>
+<td>INFO</td>
+<td>非异常统计或已确认处理结果；不阻断</td>
+</tr>
+</tbody>
+</table></div>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>执行结论</th>
+<th>说明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>PASS</td>
+<td>规则前置满足且检查通过</td>
+</tr>
+<tr>
+<td>HIT</td>
+<td>有证据命中，按严重度生成事项</td>
+</tr>
+<tr>
+<td>NOT_EVALUABLE</td>
+<td>缺关键证据、顺序或资料；不可等同PASS</td>
+</tr>
+<tr>
+<td>ERROR</td>
+<td>规则执行技术失败；任务不得伪装成功，有限重试</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="section-02">2. DQ001–DQ014 规则字典</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>编号 / 版本</th>
+<th>核验逻辑</th>
+<th>级别及分支</th>
+<th>证据及处理</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>DQ001 V0.1 必填字段缺失</td>
+<td>交易日期、账户映射、币种、金额、方向等发布必填为空</td>
+<td>BLOCKING；非必填不触发</td>
+<td>原字段及位置；补资料或经证据修订</td>
+</tr>
+<tr>
+<td>DQ002 V0.1 金额格式异常</td>
+<td>模板无法精确解析金额；超精度、溢出、非零字段冲突</td>
+<td>BLOCKING；缺可选余额仅提示不可验证</td>
+<td>原金额、解析错误、模板版本；不可猜测</td>
+</tr>
+<tr>
+<td>DQ003 V0.1 余额连续性异常</td>
+<td>同账户同币种可信账面余额且可靠相邻顺序，前余额+有符号金额=本笔余额</td>
+<td>差额不为0且可验证则BLOCKING；缺余额或顺序则WARNING/NOT_EVALUABLE</td>
+<td>两笔原文、顺序依据、差额；修订或补齐；若证实资料缺口则依据规则转覆盖警告，不隐藏差额</td>
+</tr>
+<tr>
+<td>DQ004 V0.1 重复流水</td>
+<td>文件哈希相同、强交易标识一致、弱指纹候选</td>
+<td>已确认重复INFO并排除；弱候选WARNING；同可靠编号关键字段冲突BLOCKING</td>
+<td>主记录与所有来源；人工核实弱候选；禁止直接删除</td>
+</tr>
+<tr>
+<td>DQ005 V0.2 分析周期覆盖不足</td>
+<td>对比已核实资料区间与所选账户有效期内分析日期，计算缺口</td>
+<td>WARNING；资料主体/关键有效性不明另走DQ007等</td>
+<td>缺口日期、来源声明；补资料；相关指标PARTIAL/NA</td>
+</tr>
+<tr>
+<td>DQ006 V0.2 多文件期间重叠</td>
+<td>同账户文件声明覆盖区间相交；对交集执行DQ004</td>
+<td>WARNING；确认仅重叠无重复可关闭；关键冲突由DQ004阻断</td>
+<td>文件对、交集、重复候选；保留合法交易</td>
+</tr>
+<tr>
+<td>DQ007 V0.1 账户主体不一致</td>
+<td>户名、账号、币种、已知主体与项目/登记不一致或归属无法核实</td>
+<td>BLOCKING（无法确认账户归属亦阻断进入有效范围）</td>
+<td>文件头与主体证据；补资料或合法排除整个不属账户，不以名称相似放行</td>
+</tr>
+<tr>
+<td>DQ008 V0.1 收支方向异常</td>
+<td>借贷映射、符号、方向与可信余额变化矛盾</td>
+<td>BLOCKING；顺序/余额不可证则NOT_EVALUABLE/WARNING</td>
+<td>映射规则、前后余额及原字段；和DQ003关联同一根因</td>
+</tr>
+<tr>
+<td>DQ009 V0.3 摘要缺失</td>
+<td>原始摘要空或模板明确占位符</td>
+<td>WARNING；不阻断有效金额</td>
+<td>原行；分类不确定时UNKNOWN</td>
+</tr>
+<tr>
+<td>DQ010 V0.3 对手缺失</td>
+<td>对手名称及可靠账户标识均缺；需考虑合法无对手交易</td>
+<td>WARNING或INFO（合法无对手）</td>
+<td>原行、类别；对手分析披露未归属份额</td>
+</tr>
+<tr>
+<td>DQ011 V0.3 潜在未提交账户</td>
+<td>已知同主体账号或可信同名候选出现在对手记录但未纳入资料</td>
+<td>WARNING；弱线索仅候选</td>
+<td>账户来源、关联交易、未覆盖范围；补资料或排除</td>
+</tr>
+<tr>
+<td>DQ012 V0.3 结息合理性</td>
+<td>仅在完整计息资料、利率、日期、计息规则可靠时以对应规则重算并比较</td>
+<td>WARNING；参数缺失NOT_EVALUABLE；不使用通用利率猜测</td>
+<td>利率/计息依据、金额及差额</td>
+</tr>
+<tr>
+<td>DQ013 V0.3 文件结构及元数据异常</td>
+<td>对已批准的格式规则检查结构、页码、元数据异常</td>
+<td>WARNING；文件无法安全读取走导入失败</td>
+<td>文件哈希、属性、检查版本；异常不证明篡改</td>
+</tr>
+<tr>
+<td>DQ014 V0.3 跨文件一致性</td>
+<td>同主体/账户/日期的可靠对账单余额或同交易字段对比</td>
+<td>关键冲突BLOCKING；不可比较WARNING/NOT_EVALUABLE</td>
+<td>两个来源及字段差异；核对原件</td>
+</tr>
+</tbody>
+</table></div>
+<p>余额差额默认按人民币分精确比较，容差0.00元；特殊银行舍入或余额口径仅可通过已评审模板规则调整，必须保存容差、理由及证据。DQ003和DQ008可引用同一核验事项根因，不按两次独立问题计算风险。</p>
+<h2 id="section-03">3. 事项、复核与发布</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>字段</th>
+<th>要求</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>issueId / ruleCode / ruleVersion</td>
+<td>稳定编号，规则版本固定</td>
+</tr>
+<tr>
+<td>projectId / draftId / inputVersion</td>
+<td>服务端授权并绑定输入</td>
+</tr>
+<tr>
+<td>outcome / severity / status</td>
+<td>执行结果、严重度、事项状态</td>
+</tr>
+<tr>
+<td>evidenceRefs / actual / expected / difference</td>
+<td>可验证原始证据和计算值；不适用为空及原因</td>
+</tr>
+<tr>
+<td>reviewOpinion / reviewedBy / reviewedAt</td>
+<td>复核理由、权限、时间</td>
+</tr>
+<tr>
+<td>resolution / supersedes</td>
+<td>修订、补资料、明确排除或重新核验；保留历史</td>
+</tr>
+</tbody>
+</table></div>
+<p>事项生命周期 OPEN → IN_REVIEW → RESOLVED；证据不充分保持 OPEN/IN_REVIEW。误报可经证据排除并记录结论；阻断项必须重新执行且证明问题已解决或按规则合法排除受影响数据，不能用确认按钮绕过。新规则/输入产生新执行记录；旧快照事项不覆盖。WARNING 在发布前应有已阅/处理意见，未解决限制随结果展示；技术 ERROR 阻止对应核验任务完成。DQ003/DQ008 依据相同冲突关联展示；R001、R002、R014、R016若对应质量根因，只引用已有质量事项，不重复创建业务风险。</p>
+<h2 id="section-04">4. 数据质量报告</h2>
+<p>显示范围、声明覆盖、已核实覆盖、缺口、账户数、文件数、有效交易数、候选重复和确认重复、异常及排除行数、各规则结果、阻断数及待复核数。计数按唯一事项和原始记录两个维度分别展示；行状态互斥，质量事项可能多条对应同一行。无异常不意味着文件真实。发布时记录质量报告版本与数据快照关联。</p>
+<h2 id="section-05">5. 基准测试场景</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>用例</th>
+<th>输入</th>
+<th>预期</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Q01</td>
+<td>日期缺失</td>
+<td>DQ001 BLOCKING</td>
+</tr>
+<tr>
+<td>Q02</td>
+<td>金额“1O0.00”或100.001</td>
+<td>DQ002 BLOCKING</td>
+</tr>
+<tr>
+<td>Q03</td>
+<td>前余额1000，OUT100，后余额899</td>
+<td>DQ003差额−1，阻断；若方向亦矛盾关联同根因</td>
+</tr>
+<tr>
+<td>Q04</td>
+<td>同日同额但不同可靠流水号</td>
+<td>不自动确认重复</td>
+</tr>
+<tr>
+<td>Q05</td>
+<td>文件声明1月、3月覆盖，2月无资料</td>
+<td>DQ005缺口；2月不作0</td>
+</tr>
+<tr>
+<td>Q06</td>
+<td>两份相交文件，各有合法不同交易</td>
+<td>DQ006提示，不丢合法交易</td>
+</tr>
+<tr>
+<td>Q07</td>
+<td>文件明确另一企业账户</td>
+<td>DQ007阻断纳入，需合法排除或补证</td>
+</tr>
+<tr>
+<td>Q08</td>
+<td>明确OUT，可信余额增加100</td>
+<td>DQ008阻断；DQ003如同时命中关联根因</td>
+</tr>
+<tr>
+<td>Q09</td>
+<td>同日无可靠顺序、无可用余额</td>
+<td>NOT_EVALUABLE；不得断言余额异常</td>
+</tr>
+<tr>
+<td>Q10</td>
+<td>核验服务超时</td>
+<td>ERROR；任务失败，保留旧分析版本</td>
+</tr>
+</tbody>
+</table></div>
+<p>AC03 的“全部检出”仅针对已定义且可验证的阻断性测试样本，不能外推为实际资料100%异常检出率。</p>
+<h2 id="section-06">参考基线与变更约束</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>来源文件</th>
+<th>用途</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>Gorson-DataAgent-PRD-V1.0.md</code></td>
+<td>已认可的产品需求、AC01–AC12</td>
+</tr>
+<tr>
+<td><code>Gorson-DataAgent-Functional-Specification-V1.0-fixed.md</code></td>
+<td>第05阶段功能编号、版本分配、指标/规则候选范围</td>
+</tr>
+<tr>
+<td><code>Gorson-DataAgent-Interaction-Design-V1.0.md</code></td>
+<td>项目工作空间、数据快照、分析版本及复核交互</td>
+</tr>
+<tr>
+<td><code>Gorson-DataAgent-Competitive-Research-V2.0.md</code></td>
+<td>前期自主候选字典与业务参考</td>
+</tr>
+</tbody>
+</table></div>
+<p>本阶段不修改这些源文档，不预设数据库表结构、具体 Java 类、DataAgent 扩展点或生产性能。口径变更须新版本、测试、审批及显式重算；历史快照和报告保持不变。</p>
+</div><footer class="footer"><span>Gorson-DataAgent · 第07阶段 · Markdown 同源生成</span><a class="backtop" href="#top">返回顶部</a></footer></article></main></body></html>

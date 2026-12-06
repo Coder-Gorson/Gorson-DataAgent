@@ -1,0 +1,1479 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="color-scheme" content="light"><title>Gorson-DataAgent
+企业智能流水分析平台竞品调研报告 V2.0</title><style>
+:root{--navy:#172c43;--ink:#24364b;--muted:#596c80;--accent:#176b74;--line:#d9e2e9;--paper:#fff;--canvas:#edf2f6;--soft:#f2f7f8;--nav-width:290px}
+*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:24px}body{margin:0;background:var(--canvas);color:var(--ink);font-family:"Microsoft YaHei","PingFang SC","Noto Sans CJK SC",system-ui,sans-serif;font-size:15px;line-height:1.82}a{color:#126976;text-decoration:none;overflow-wrap:anywhere}a:hover{text-decoration:underline}a:focus-visible{outline:2px solid var(--accent);outline-offset:3px}.sidebar{position:fixed;inset:0 auto 0 0;width:var(--nav-width);overflow:auto;background:#152b40;color:#eaf2f7;padding:28px 20px 26px;border-right:1px solid #223e55}.brand{font-size:19px;font-weight:750;letter-spacing:.01em}.nav-sub{color:#b8cad9;font-size:12px;letter-spacing:.1em;text-transform:uppercase;margin-top:3px}.nav-label{color:#91afc1;font-size:11px;letter-spacing:.16em;margin:34px 0 12px;font-weight:700}.sidebar a{display:block;color:#dbe7ef;padding:7px 10px;border-radius:5px;line-height:1.45;font-size:13px}.sidebar a:hover{background:#284359;text-decoration:none;color:white}.sidebar a.sub{color:#aec1d0;font-size:12px;padding:5px 10px 5px 22px}.sidebar a.sub:hover{color:white}.sidebar .nav-note{font-size:11px;color:#b8cad9;border-top:1px solid #385064;padding-top:16px;margin-top:20px}.workspace{margin-left:var(--nav-width);padding:36px 42px 64px}.document{max-width:1120px;margin:0 auto;background:var(--paper);border:1px solid #dae4ec;border-radius:9px;box-shadow:0 5px 24px #2039500b;overflow:hidden}.cover{padding:44px 48px 35px;background:linear-gradient(125deg,#16334a,#1c5661);color:#fff}.eyebrow{font-size:12px;font-weight:650;letter-spacing:.16em;color:#c5e5e5}.cover h1{margin:15px 0 22px;line-height:1.38;font-weight:750;font-size:clamp(27px,3vw,38px);letter-spacing:-.02em}.metadata{display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center}.metadata span{font-size:12px;border:1px solid #ffffff47;border-radius:4px;padding:3px 10px;background:#ffffff0d}.intro{padding:24px 48px;background:#f5f9fa;border-bottom:1px solid var(--line);font-size:14px;color:#415a6c}.intro p{margin:0}.content{padding:12px 48px 45px;min-width:0}.content h2{font-size:25px;color:var(--navy);line-height:1.35;border-bottom:2px solid #dbe7e9;padding:0 0 12px;margin:46px 0 22px;font-weight:750}.content h3{font-size:19px;color:#205763;margin:30px 0 12px;line-height:1.45}.content h4{font-size:16px;color:var(--navy);margin:24px 0 10px}.content p{margin:12px 0}.content strong{color:#143c4f}.content ul,.content ol{padding-left:1.5em;margin:10px 0 17px}.content li{margin:4px 0}.content blockquote{margin:20px 0;padding:13px 18px;border-left:4px solid #257a83;background:#eff7f8;color:#355664}.content blockquote p{margin:3px 0}.table-wrap{overflow-x:auto;margin:18px 0 26px;border:1px solid var(--line);border-radius:5px}table{width:100%;border-collapse:collapse;font-size:13px;line-height:1.65;text-align:left}thead th{background:#e5eef2;color:#16364c;font-weight:700}td,th{padding:10px 12px;vertical-align:top;border-bottom:1px solid #e0e7ed;overflow-wrap:anywhere}th{white-space:normal}tbody tr:nth-child(even){background:#f8fafb}tbody tr:last-child td{border-bottom:0}td:first-child{font-weight:550}pre{background:#f1f5f7;border:1px solid #dbe5ec;padding:17px 19px;overflow:auto;line-height:1.7;font-size:13px;border-radius:5px;color:#213c51}code{font-family:Consolas,"Cascadia Mono",monospace;font-size:.92em;overflow-wrap:anywhere}pre code{font-size:inherit;overflow-wrap:normal}p code,li code,td code{background:#eef3f6;padding:2px 4px;border-radius:3px}hr{border:0;border-top:1px solid var(--line);margin:24px 0}.footer{padding:18px 48px;background:#f5f8fa;border-top:1px solid var(--line);color:#65798a;font-size:12px;display:flex;justify-content:space-between;gap:12px}.backtop{font-weight:600}.source-ref{font-size:.92em;white-space:nowrap}.content section{scroll-margin-top:20px}
+@media(max-width:1050px){:root{--nav-width:245px}.workspace{padding:25px 24px 45px}.cover,.intro,.footer{padding-left:30px;padding-right:30px}.content{padding-left:30px;padding-right:30px}}
+@media(max-width:720px){.sidebar{position:static;width:auto;padding:20px}.nav-label{margin-top:18px}.sidebar nav{max-height:230px;overflow:auto}.sidebar .nav-note{display:none}.workspace{margin:0;padding:14px 10px 25px}.cover{padding:27px 20px}.intro,.content,.footer{padding-left:20px;padding-right:20px}.content h2{font-size:22px}.content h3{font-size:18px}.cover h1{font-size:27px}table{min-width:520px}.footer{display:block}}
+@media print{body{background:white;color:#111;font-size:10.5pt;line-height:1.55}.sidebar{display:none}.workspace{margin:0;padding:0}.document{border:0;box-shadow:none;border-radius:0;max-width:none;overflow:visible}.cover{background:white;color:#152b40;padding:12px 0 18px;border-bottom:2px solid #152b40}.eyebrow{color:#456777}.cover h1{font-size:24pt}.metadata span{border-color:#c4d2da;background:white;color:#344d60}.intro{padding:12px 0;background:white}.content{padding:0}.content h2{font-size:17pt;margin:22px 0 10px;break-after:avoid}.content h3,.content h4{break-after:avoid}.table-wrap{overflow:visible;border:0;margin:10px 0 15px}table{font-size:9pt;min-width:0;table-layout:auto}thead{display:table-header-group}tr{break-inside:avoid}td,th{padding:6px 7px;border:1px solid #c8d3dc}thead th{background:#e8eff2!important;print-color-adjust:exact}pre{white-space:pre-wrap;overflow:visible;font-size:9pt;break-inside:avoid}a{color:#183c52}.footer{padding:12px 0;background:white}.backtop{display:none}@page{size:A4;margin:16mm 16mm 17mm}}
+</style></head>
+<body id="top"><aside class="sidebar" aria-label="文档目录"><div class="brand">Gorson-DataAgent</div><div class="nav-sub">竞品调研报告 · V2.0</div><div class="nav-label">文档目录 / CONTENTS</div><nav><a class="main" href="#section-01">1. 执行摘要</a><a class="main" href="#section-02">2. 调研方法及证据口径</a><a class="main" href="#section-03">3. 竞品全景与研究优先级</a><a class="main" href="#section-04">4. 国内核心竞品深度分析</a><a class="sub" href="#section-05">4.1 见知数据：完整业务基线</a><a class="sub" href="#section-06">4.2
+合合信息：数据入口及关系识别</a><a class="sub" href="#section-07">4.3
+天阳科技：经营口径与动态重算</a><a class="sub" href="#section-08">4.4 小融科技：智能尽调演进</a><a class="sub" href="#section-09">4.5
+百融百察：证据审核与人机协作</a><a class="sub" href="#section-10">4.6 其他国内专项竞品</a><a class="main" href="#section-11">5. 海外竞品与公开技术文档</a><a class="sub" href="#section-12">5.1
+Ocrolus：重点参考数据模型与操作交互</a><a class="sub" href="#section-13">5.2 海外专项竞品</a><a class="main" href="#section-14">6. 金融机构采购需求验证</a><a class="main" href="#section-15">7. 竞争能力与产品功能映射</a><a class="main" href="#section-16">8. 八大业务模块：自主需求基线</a><a class="sub" href="#section-17">8.1 M01 流水解析与标准化</a><a class="sub" href="#section-18">8.2 M02 数据质量核验</a><a class="sub" href="#section-19">8.3 M03 智能交易分类</a><a class="sub" href="#section-20">8.4 M04 专业金融指标引擎</a><a class="sub" href="#section-21">8.5 M05 交易关系与资金流向</a><a class="sub" href="#section-22">8.6 M06 风险线索分析</a><a class="sub" href="#section-23">8.7 M07 尽调报告和证据链</a><a class="sub" href="#section-24">8.8 M08 DataAgent 智能分析</a><a class="main" href="#section-25">9. 开源 DataAgent
+复用与自主建设边界</a><a class="main" href="#section-26">10. 产品形态与核心交互</a><a class="main" href="#section-27">11. MVP 范围与验收映射</a><a class="main" href="#section-28">12. 产品技术策略及实施路线</a><a class="main" href="#section-29">13. 待验证事项与决策记录</a><a class="main" href="#section-30">14. 公开资料索引</a></nav><div class="nav-note">独立静态 HTML · 无外部资源加载<br>浏览器内置查找：Ctrl+F<br>打印或保存 PDF：Ctrl+P</div></aside>
+<main class="workspace"><article class="document"><header class="cover"><div class="eyebrow">GORSON-DATAAGENT &nbsp; / &nbsp; RESEARCH / 01</div><h1>Gorson-DataAgent
+企业智能流水分析平台竞品调研报告 V2.0</h1><div class="metadata"><span>版本 V2.0</span><span>状态：待评审</span><span>2026-12-01</span><span>企业现金流分析与智能尽调</span></div></header><div class="intro">
+<p>文档性质：产品调研与自主需求设计基线。汇总前期两轮竞品讨论，并于
+2026-12-01
+复核主要公开资料。未取得商业产品试用权限；功能描述来自厂商公开信息，采购公告反映采购方需求或候选结果，不代表实测性能、最终中标或市场份额。本文的模块、指标、规则、优先级及技术设计为本项目建议，不属于竞品内部规格。</p>
+</div><div class="content">
+
+<h2 id="section-01">1. 执行摘要</h2>
+<div aria-label="数据表" class="table-wrap" role="region" tabindex="0"><table>
+<thead>
+<tr class="header">
+<th>项目</th>
+<th>结论</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>产品方向</td>
+<td>企业智能流水分析与现金流尽调辅助平台</td>
+</tr>
+<tr class="even">
+<td>首期用户</td>
+<td>银行对公信贷、中小微企业尽调及风险审核人员</td>
+</tr>
+<tr class="odd">
+<td>主要竞品</td>
+<td>见知、合合信息、天阳科技、小融科技、百融百察、Ocrolus</td>
+</tr>
+<tr class="even">
+<td>补充竞品</td>
+<td>致宇信息、达观数据、Perfios、Heron Data、Inscribe</td>
+</tr>
+<tr class="odd">
+<td>技术底座</td>
+<td>Spring AI Alibaba DataAgent（Apache-2.0，拟二次开发）</td>
+</tr>
+<tr class="even">
+<td>核心差异化设计</td>
+<td>固定金融指标与 Agent
+自主分析共享可信数据、口径和证据；人工修订触发版本化重算</td>
+</tr>
+<tr class="odd">
+<td>建设原则</td>
+<td>确定性金融计算、规则与 AI 结合、权限独立、证据可复现</td>
+</tr>
+<tr class="even">
+<td>首期产品</td>
+<td>单企业多银行账户、人民币、文件导入、专业分析、智能问答及尽调报告</td>
+</tr>
+</tbody>
+</table></div>
+<p>建议以见知的业务范围为主基线，结合合合的文档处理、天阳的经营口径、百融的证据审核及
+Ocrolus 的交易交互和数据模型。开源 DataAgent
+负责通用智能分析能力，专业金融引擎独立自研。避免在没有可靠数据与指标口径的情况下直接构建多
+Agent 或动态 SQL 系统。</p>
+<h2 id="section-02">2. 调研方法及证据口径</h2>
+<div aria-label="数据表" class="table-wrap" role="region" tabindex="0"><table>
+<thead>
+<tr class="header">
+<th>证据类型</th>
+<th>用途</th>
+<th>局限</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>金融机构采购公示（A）</td>
+<td>验证采购需求、参与厂商、项目范围</td>
+<td>候选人及 POC 征集不能视为最终成交或生产验收</td>
+</tr>
+<tr class="even">
+<td>官方产品和客户案例（B）</td>
+<td>识别公开产品定位、能力及厂商自述案例</td>
+<td>营销效果未独立验证</td>
+</tr>
+<tr class="odd">
+<td>官方开发者文档和开源代码说明（C）</td>
+<td>参考公开数据模型、交互和技术边界</td>
+<td>文档版本可能变化；不等同于实际代码审计</td>
+</tr>
+<tr class="even">
+<td>自主需求推导（D）</td>
+<td>确定本项目功能、指标、风险与验收方案</td>
+<td>必须通过业务评审、样本测试后冻结</td>
+</tr>
+</tbody>
+</table></div>
+<p>正文使用 <a class="source-ref" href="#source-S01">[S01]</a>
+等来源编号，文末附原始入口。公开资料未披露的能力标记为未核实，不判定为不支持。未复刻竞品非公开模板、专利算法、品牌和商业数据。</p>
+<h2 id="section-03">3. 竞品全景与研究优先级</h2>
+<div aria-label="数据表" class="table-wrap" role="region" tabindex="0"><table>
+<thead>
+<tr class="header">
+<th>厂商</th>
+<th>产品或公开方向</th>
+<th>研究重点</th>
+<th>优先级</th>
+<th>证据</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>见知数据 Xencio</td>
+<td>现金流尽调系统</td>
+<td>多银行汇总、经营与关联分析、报告</td>
+<td>S</td>
+<td>S01–S03</td>
+</tr>
+<tr class="even">
+<td>合合信息</td>
+<td>银行流水智能识别分析系统</td>
+<td>OCR、结构化、核验、关联方</td>
+<td>S</td>
+<td>S04</td>
+</tr>
+<tr class="odd">
+<td>天阳科技</td>
+<td>资金流水分析 AI 助手</td>
+<td>经营指标、非经营资金剔除</td>
+<td>S</td>
+<td>S05</td>
+</tr>
+<tr class="even">
+<td>小融科技</td>
+<td>AI 流水分析、智慧尽调</td>
+<td>AI 文档处理和信贷分析协同</td>
+<td>S</td>
+<td>S06–S07</td>
+</tr>
+<tr class="odd">
+<td>百融云创</td>
+<td>百融百察</td>
+<td>智能审核、证据链、人机复核</td>
+<td>S</td>
+<td>S08</td>
+</tr>
+<tr class="even">
+<td>Ocrolus</td>
+<td>Analyze</td>
+<td>账户模型、标签、指标、API 与交互</td>
+<td>S</td>
+<td>S09–S13</td>
+</tr>
+<tr class="odd">
+<td>致宇信息</td>
+<td>银行流水智能审核与分析系统</td>
+<td>流水核查与资金关系</td>
+<td>A</td>
+<td>S14</td>
+</tr>
+<tr class="even">
+<td>达观数据</td>
+<td>信贷流水核查系统</td>
+<td>文档处理、信贷作业衔接</td>
+<td>A</td>
+<td>S15</td>
+</tr>
+<tr class="odd">
+<td>Perfios</td>
+<td>Bank Statement Analyser</td>
+<td>金融资料数字化和信贷分析</td>
+<td>A</td>
+<td>S16</td>
+</tr>
+<tr class="even">
+<td>Heron Data</td>
+<td>Cashflow Analytics</td>
+<td>收入定义、融资交易与偿债线索</td>
+<td>A</td>
+<td>S17</td>
+</tr>
+<tr class="odd">
+<td>Inscribe</td>
+<td>Bank Statement Analyzer</td>
+<td>文档异常及跨资料核查</td>
+<td>A</td>
+<td>S18</td>
+</tr>
+</tbody>
+</table></div>
+<p>S 为本项目深度研究对象，A
+为专项补充研究对象，并非厂商综合实力排名。</p>
+<h2 id="section-04">4. 国内核心竞品深度分析</h2>
+<h3 id="section-05">4.1 见知数据：完整业务基线</h3>
+<p>见知公开定位面向金融机构的流水尽调和资金核查，涉及贷前、贷后及 IPO
+等场景。<a class="source-ref" href="#source-S01">[S01]</a> 湖南银行 2026-01-28
+的单一来源续购公示描述了多银行流水自动识别、完整性及准确性校验、关联交易核查、分类统计、统一报告，并说明既有本地部署和行内系统对接情况。<a class="source-ref" href="#source-S02">[S02]</a>
+四川天府银行厂商案例还提供分析结果经 API 回流的实践线索。<a class="source-ref" href="#source-S03">[S03]</a></p>
+<div aria-label="数据表" class="table-wrap" role="region" tabindex="0"><table>
+<thead>
+<tr class="header">
+<th>研究维度</th>
+<th>本项目设计启示</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>多来源资料</td>
+<td>可扩展解析模板与统一交易模型</td>
+</tr>
+<tr class="even">
+<td>可信流水</td>
+<td>原始文件、原始记录、标准化记录分层；核验问题单独复核</td>
+</tr>
+<tr class="odd">
+<td>经营与融资</td>
+<td>建立专业指标服务和业务口径版本</td>
+</tr>
+<tr class="even">
+<td>交易关系</td>
+<td>多账户合并、内部互转、交易对手及关联方证据</td>
+</tr>
+<tr class="odd">
+<td>报告和集成</td>
+<td>报告留档、指标结构化输出、后续信贷 API</td>
+</tr>
+</tbody>
+</table></div>
+<p>未确认：完整银行模板覆盖数量、指标公式、实际风险阈值、底层算法、产品界面和交互式
+Agent 能力。不将宣传的模板覆盖或效果直接作为本项目目标。</p>
+<h3 id="section-06">4.2
+合合信息：数据入口及关系识别</h3>
+<p>其公开流水分析介绍强调文档识别、数据核查、关联方与隐性风险发现。<a class="source-ref" href="#source-S04">[S04]</a>
+对本项目最有价值的是将智能文档处理和交易主体识别作为独立业务能力，而不是由单个聊天模型完成全部处理。</p>
+<p>设计启示：对已知格式优先采用确定性模板，OCR
+与多模态用于复杂资料；账户及主体名称需要归一化，关联关系需要证据和人工确认。外部工商数据适配器后置，不能仅凭名称相似认定法律主体相同。</p>
+<h3 id="section-07">4.3
+天阳科技：经营口径与动态重算</h3>
+<p>公开产品面向对公信贷尽调，支持多格式流水处理，并提供非经营资金识别及按机构需求调整剔除规则的思路。<a class="source-ref" href="#source-S05">[S05]</a></p>
+<div aria-label="数据表" class="table-wrap" role="region" tabindex="0"><table>
+<thead>
+<tr class="header">
+<th>对标方向</th>
+<th>自主建设方案</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>经营性流入</td>
+<td>指标条件、交易标签与剔除口径分离</td>
+</tr>
+<tr class="even">
+<td>经营稳定性</td>
+<td>月度经营流入、波动、负经营净现金流月份</td>
+</tr>
+<tr class="odd">
+<td>上下游分析</td>
+<td>客户、供应商和集中度统计</td>
+</tr>
+<tr class="even">
+<td>异常资金</td>
+<td>可配置规则与人工复核</td>
+</tr>
+<tr class="odd">
+<td>规则调整</td>
+<td>分类与口径修订后版本化重算</td>
+</tr>
+</tbody>
+</table></div>
+<p>经营性资金流入不等同于财务报表营业收入；若要做正式会计或偿债口径验证，需取得额外资料。</p>
+<h3 id="section-08">4.4 小融科技：智能尽调演进</h3>
+<p>厂商公开展示智慧尽调、流水、财报及金融分析方向。<a class="source-ref" href="#source-S06">[S06]</a> 湖南银行
+2025-06-23
+的交易流水解析项目候选公示中，小融列第一、见知第二、致宇第三。<a class="source-ref" href="#source-S07">[S07]</a>
+该项目证明三者存在直接采购竞争，但不是全市场排名。</p>
+<p>自主设计：第一期专注流水，逐步预留财报、税务、工商、综合尽调的扩展接口。分析角色可由业务服务、Graph
+节点或 Agent 承担，不强制每个角色单独调用模型。</p>
+<h3 id="section-09">4.5
+百融百察：证据审核与人机协作</h3>
+<p>官方产品说明将流水、财报等审核任务组织为智能审核角色，强调从识别、核验到报告的处理与原文证据定位。<a class="source-ref" href="#source-S08">[S08]</a></p>
+<p>本项目参考审核工作台：每条分类或异常线索保存来源、规则、证据、版本、复核状态和操作记录；报告重要结论可点击追踪。模型只提供辅助分析，不自动作出信用决策或认定欺诈。</p>
+<h3 id="section-10">4.6 其他国内专项竞品</h3>
+<div aria-label="数据表" class="table-wrap" role="region" tabindex="0"><table>
+<thead>
+<tr class="header">
+<th>竞品</th>
+<th>公开能力</th>
+<th>本项目借鉴</th>
+<th>证据</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>致宇信息</td>
+<td>流水影像结构化、核验、关联交易、经营分析</td>
+<td>质量审核与交易线索的分层</td>
+<td>S14</td>
+</tr>
+<tr class="even">
+<td>达观数据</td>
+<td>流水核查、智能文档、信贷作业自动化</td>
+<td>资料处理与现有业务流程衔接</td>
+<td>S15</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="section-11">5. 海外竞品与公开技术文档</h2>
+<h3 id="section-12">5.1
+Ocrolus：重点参考数据模型与操作交互</h3>
+<p>Ocrolus
+官方文档分别介绍账户汇总、交易列表、标签管理、现金流统计与导出。[S09–S13]
+借鉴方向是业务对象与交互设计，而非照搬美国信贷口径。</p>
+<div aria-label="数据表" class="table-wrap" role="region" tabindex="0"><table>
+<thead>
+<tr class="header">
+<th>公开资料主题</th>
+<th>本项目拟对应对象</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Book/账户及文件组织</td>
+<td>analysis_project、bank_account、statement_file</td>
+</tr>
+<tr class="even">
+<td>交易与标签</td>
+<td>transaction_record、transaction_tag、classification_review</td>
+</tr>
+<tr class="odd">
+<td>余额及收支分析</td>
+<td>日终余额序列、月度指标、账户级/企业级汇总</td>
+</tr>
+<tr class="even">
+<td>分类或收入定义编辑</td>
+<td>classification_version、metric_definition_version、重算任务</td>
+</tr>
+<tr class="odd">
+<td>导出数据</td>
+<td>指标快照、交易证据、报告及标准化导出</td>
+</tr>
+<tr class="even">
+<td>交易来源</td>
+<td>关联原文件及页码/行号、提取版本</td>
+</tr>
+</tbody>
+</table></div>
+<p>产品交互建议：用户在交易详情修改分类后，可看到受影响的经营和融资指标；新版分析与历史报告隔离，旧报告保持可复现。</p>
+<h3 id="section-13">5.2 海外专项竞品</h3>
+<div aria-label="数据表" class="table-wrap" role="region" tabindex="0"><table>
+<thead>
+<tr class="header">
+<th>产品</th>
+<th>可参考的公开定位</th>
+<th>自主建设启示</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Perfios [S16]</td>
+<td>银行流水数字化与信贷分析，并扩展到财报等资料</td>
+<td>标准化分析结果和未来多资料交叉核验</td>
+</tr>
+<tr class="even">
+<td>Heron Data [S17]</td>
+<td>企业融资现金流分析、收入定义、融资收支识别</td>
+<td>收入规则可配置，潜在债务交易人工核实</td>
+</tr>
+<tr class="odd">
+<td>Inscribe [S18]</td>
+<td>金融文件数据提取及异常核验</td>
+<td>独立文档质量模块；可疑文件结构或跨文件不一致只作核查提示</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="section-14">6. 金融机构采购需求验证</h2>
+<div aria-label="数据表" class="table-wrap" role="region" tabindex="0"><table>
+<thead>
+<tr class="header">
+<th>日期</th>
+<th>公告/采购方</th>
+<th>公开事实</th>
+<th>对产品的启示</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>2025-06-23</td>
+<td>湖南银行交易流水解析系统候选公示 [S07]</td>
+<td>小融 95.30 万元、见知 79.80 万元、致宇 115.00
+万元，按公告候选顺序列出</td>
+<td>解析模块可独立建设；报价仅针对该项目</td>
+</tr>
+<tr class="even">
+<td>2026-01-28</td>
+<td>湖南银行流水分析服务续购公示 [S02]</td>
+<td>拟单一来源向见知续购，公告称已有本地部署及信贷系统对接</td>
+<td>标准化、报告、集成和持续维护具有真实业务需求</td>
+</tr>
+<tr class="odd">
+<td>2026-06-05</td>
+<td>上海农商银行信贷智能尽调 POC [S19]</td>
+<td>提出材料解析、报告模板配置、交互编辑、溯源及版本管理要求</td>
+<td>报告和复核不应仅作为 AI 文本输出</td>
+</tr>
+<tr class="even">
+<td>2026-07-17</td>
+<td>长江联合金融租赁智能租赁尽调 POC [S20]</td>
+<td>采购方提出流水多账户分析、与财报比对、报告来源及版本、Agent
+模块化编排和 MCP 等需求</td>
+<td>首期实现流水，其他资料、MCP 与可视化编排按阶段扩展</td>
+</tr>
+<tr class="odd">
+<td>2026-08-11</td>
+<td>成都银行智能流水分析系统评标结果 [S21]</td>
+<td>项目预算 60 万元；见知、达观、合合依次为候选人</td>
+<td>传统尽调与智能文档厂商在同一采购场景竞争</td>
+</tr>
+</tbody>
+</table></div>
+<p>注意：长江联合金融租赁公告发布在上海农商银行供应商门户，但采购方为长江联合金融租赁有限公司，与上海农商银行自身
+POC
+为两个不同项目。上述预算及报价不用于直接推算产品定价、市场规模或收入。</p>
+<h2 id="section-15">7. 竞争能力与产品功能映射</h2>
+<p>下表表示重点参考方向（●），空白表示本次未作为重点研究，并非不支持。DataAgent
+列为公开技术底座能力方向，不参与商业竞品排名。</p>
+<div aria-label="数据表" class="table-wrap" role="region" tabindex="0"><table>
+<thead>
+<tr class="header">
+<th>产品</th>
+<th>解析核验</th>
+<th>分类</th>
+<th>经营指标</th>
+<th>关系分析</th>
+<th>证据复核</th>
+<th>AI 分析</th>
+<th>API/技术文档</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>见知</td>
+<td>●</td>
+<td>●</td>
+<td>●</td>
+<td>●</td>
+<td>●</td>
+<td></td>
+<td></td>
+</tr>
+<tr class="even">
+<td>合合信息</td>
+<td>●</td>
+<td></td>
+<td></td>
+<td>●</td>
+<td>●</td>
+<td></td>
+<td></td>
+</tr>
+<tr class="odd">
+<td>天阳科技</td>
+<td>●</td>
+<td>●</td>
+<td>●</td>
+<td></td>
+<td></td>
+<td>●</td>
+<td></td>
+</tr>
+<tr class="even">
+<td>小融科技</td>
+<td>●</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td>●</td>
+<td></td>
+</tr>
+<tr class="odd">
+<td>百融百察</td>
+<td>●</td>
+<td></td>
+<td></td>
+<td></td>
+<td>●</td>
+<td>●</td>
+<td></td>
+</tr>
+<tr class="even">
+<td>Ocrolus</td>
+<td>●</td>
+<td>●</td>
+<td>●</td>
+<td></td>
+<td>●</td>
+<td></td>
+<td>●</td>
+</tr>
+<tr class="odd">
+<td>致宇信息</td>
+<td>●</td>
+<td></td>
+<td>●</td>
+<td>●</td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr class="even">
+<td>达观数据</td>
+<td>●</td>
+<td></td>
+<td></td>
+<td></td>
+<td>●</td>
+<td></td>
+<td></td>
+</tr>
+<tr class="odd">
+<td>Perfios</td>
+<td>●</td>
+<td></td>
+<td>●</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr class="even">
+<td>Heron Data</td>
+<td></td>
+<td>●</td>
+<td>●</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr class="odd">
+<td>Inscribe</td>
+<td>●</td>
+<td></td>
+<td></td>
+<td></td>
+<td>●</td>
+<td></td>
+<td></td>
+</tr>
+<tr class="even">
+<td>开源 DataAgent</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td>●</td>
+<td>●</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="section-16">8. 八大业务模块：自主需求基线</h2>
+<h3 id="section-17">8.1 M01 流水解析与标准化</h3>
+<p><strong>目标：</strong>
+从多银行、多账户文件中获得可计算、可溯源的数据。首期支持
+Excel、CSV、部分电子 PDF；扫描件
+OCR、个人流水、支付平台账单及银企直联后置。</p>
+<pre class="text"><code>文件上传 → 格式与模板识别 → 解析器路由 → 原始记录提取
+        → 字段映射 → 标准化 → 质量核验 → 必要的人工确认 → 发布数据</code></pre>
+<p>模板包括文件类型、表头位置、字段映射、日期金额转换、行过滤、匹配条件及版本。保留原始文件和提取记录，标准化字段建议包括交易时间、账户、币种、收支金额、余额、交易对手、摘要、交易号、文件位置。原始文件不可覆盖；修订通过版本留痕。金额采用十进制定点精度。</p>
+<p>验收建议：累计 3–5 种合法样本模板及一种电子
+PDF；样本关键金额、余额逐笔与人工基准一致；无法解析的记录进入异常清单；重复上传不增加有效流水。该范围对应完整
+MVP V0.2，V0.1 先完成通用 Excel/CSV。</p>
+<h3 id="section-18">8.2 M02 数据质量核验</h3>
+<div aria-label="数据表" class="table-wrap" role="region" tabindex="0"><table>
+<thead>
+<tr class="header">
+<th>编号</th>
+<th>候选规则</th>
+<th>优先级</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>DQ001</td>
+<td>必填字段缺失</td>
+<td>P0</td>
+</tr>
+<tr class="even">
+<td>DQ002</td>
+<td>金额格式异常</td>
+<td>P0</td>
+</tr>
+<tr class="odd">
+<td>DQ003</td>
+<td>余额连续性异常</td>
+<td>P0</td>
+</tr>
+<tr class="even">
+<td>DQ004</td>
+<td>重复流水</td>
+<td>P0</td>
+</tr>
+<tr class="odd">
+<td>DQ005</td>
+<td>分析周期覆盖不足</td>
+<td>P0</td>
+</tr>
+<tr class="even">
+<td>DQ006</td>
+<td>多文件期间重叠</td>
+<td>P0</td>
+</tr>
+<tr class="odd">
+<td>DQ007</td>
+<td>账户主体不一致</td>
+<td>P0</td>
+</tr>
+<tr class="even">
+<td>DQ008</td>
+<td>收支方向与余额变化不一致</td>
+<td>P0</td>
+</tr>
+<tr class="odd">
+<td>DQ009</td>
+<td>摘要缺失</td>
+<td>P1</td>
+</tr>
+<tr class="even">
+<td>DQ010</td>
+<td>交易对手缺失</td>
+<td>P1</td>
+</tr>
+<tr class="odd">
+<td>DQ011</td>
+<td>潜在未提交账户</td>
+<td>P1</td>
+</tr>
+<tr class="even">
+<td>DQ012</td>
+<td>结息金额合理性检查</td>
+<td>P2</td>
+</tr>
+<tr class="odd">
+<td>DQ013</td>
+<td>文件结构及元数据异常</td>
+<td>P2</td>
+</tr>
+<tr class="even">
+<td>DQ014</td>
+<td>跨文件数据一致性</td>
+<td>P2</td>
+</tr>
+</tbody>
+</table></div>
+<p>余额校验基本公式为上笔交易后余额 + 本笔收入 − 本笔支出 =
+当前交易后余额；需先确定排序、冲正、币种、余额字段口径及缺页情况。缺交易日期不等同于缺流水。记录异常规则、版本、原始证据、影响范围、复核状态与意见。数据质量问题不等同于经营风险或文件造假。</p>
+<p>验收建议：基准测试中所有植入的阻断性异常均被检出；禁止带阻断性异常的数据静默发布；可定位原始记录并人工复核。</p>
+<h3 id="section-19">8.3 M03 智能交易分类</h3>
+<div aria-label="数据表" class="table-wrap" role="region" tabindex="0"><table>
+<thead>
+<tr class="header">
+<th>标签维度</th>
+<th>候选分类</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>资金方向</td>
+<td>流入、流出</td>
+</tr>
+<tr class="even">
+<td>资金性质</td>
+<td>经营、投资、融资、内部互转、其他、未知</td>
+</tr>
+<tr class="odd">
+<td>交易用途</td>
+<td>货款、采购、工资、税费、租金、贷款、还款、理财、退款等</td>
+</tr>
+<tr class="even">
+<td>对手与业务关系</td>
+<td>企业、个人、金融机构；客户、供应商、股东、员工、关联方、未知</td>
+</tr>
+<tr class="odd">
+<td>风险及质量标签</td>
+<td>大额、高频、快进快出、疑似借贷、待复核等</td>
+</tr>
+</tbody>
+</table></div>
+<p>分类策略：人工确认结果优先；再使用确定性规则、已确认案例及 RAG
+检索，LLM
+结构化输出作为兜底。未知类别可以保留，自动接受条件需用人工标注集校准，不把
+LLM 自报置信度当作可靠概率。支持分类修改、批量审核、规则版本及审计。</p>
+<p>必须将交易分类与指标是否纳入计算分开。例如股东借款可以属于融资流入，但不纳入经营性流入。分类修订触发指标重算并创建新快照，而非覆盖历史报告。</p>
+<h3 id="section-20">8.4 M04 专业金融指标引擎</h3>
+<p>指标由 Java/SQL
+或经验证的确定性计算执行，模型不得自行估算金额。以下是前期提出的 40
+项候选指标，V0.1 优先选择 12 项，V0.2 约 30
+项；最终编号、公式和入选范围由业务字典评审确认。</p>
+<div aria-label="数据表" class="table-wrap" role="region" tabindex="0"><table>
+<thead>
+<tr class="header">
+<th>编号</th>
+<th>指标</th>
+<th>计算口径草案</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>M001</td>
+<td>总资金流入</td>
+<td>有效流入之和；指定账户/合并口径</td>
+</tr>
+<tr class="even">
+<td>M002</td>
+<td>总资金流出</td>
+<td>有效流出之和</td>
+</tr>
+<tr class="odd">
+<td>M003</td>
+<td>净资金流入</td>
+<td>总流入减总流出</td>
+</tr>
+<tr class="even">
+<td>M004</td>
+<td>收入交易笔数</td>
+<td>流入笔数</td>
+</tr>
+<tr class="odd">
+<td>M005</td>
+<td>支出交易笔数</td>
+<td>流出笔数</td>
+</tr>
+<tr class="even">
+<td>M006</td>
+<td>月均资金流入</td>
+<td>完整统计月流入之和除完整月数</td>
+</tr>
+<tr class="odd">
+<td>M007</td>
+<td>月均资金流出</td>
+<td>完整统计月流出之和除完整月数</td>
+</tr>
+<tr class="even">
+<td>M008</td>
+<td>最大单笔流入</td>
+<td>最大流入金额</td>
+</tr>
+<tr class="odd">
+<td>M009</td>
+<td>最大单笔流出</td>
+<td>最大流出金额</td>
+</tr>
+<tr class="even">
+<td>M010</td>
+<td>账户数量</td>
+<td>有效分析账户数</td>
+</tr>
+<tr class="odd">
+<td>M011</td>
+<td>经营性资金流入</td>
+<td>符合经营口径的流入合计</td>
+</tr>
+<tr class="even">
+<td>M012</td>
+<td>经营性资金流出</td>
+<td>符合经营口径的流出合计</td>
+</tr>
+<tr class="odd">
+<td>M013</td>
+<td>经营净现金流</td>
+<td>M011 − M012</td>
+</tr>
+<tr class="even">
+<td>M014</td>
+<td>月均经营性流入</td>
+<td>完整统计月经营流入之和除完整月数</td>
+</tr>
+<tr class="odd">
+<td>M015</td>
+<td>经营性流入占比</td>
+<td>M011 / M001</td>
+</tr>
+<tr class="even">
+<td>M016</td>
+<td>非经营性流入占比</td>
+<td>已确认非经营流入 / M001；未知单独呈现</td>
+</tr>
+<tr class="odd">
+<td>M017</td>
+<td>经营性流入环比</td>
+<td>本月和上月比较；基期为零单独处理</td>
+</tr>
+<tr class="even">
+<td>M018</td>
+<td>月度经营流入波动率</td>
+<td>标准差 / 平均值；完整月数及算法待定</td>
+</tr>
+<tr class="odd">
+<td>M019</td>
+<td>连续经营流入月份</td>
+<td>连续满足有效经营流入条件的月份</td>
+</tr>
+<tr class="even">
+<td>M020</td>
+<td>经营净现金流为负月份</td>
+<td>满足条件的完整月份数</td>
+</tr>
+<tr class="odd">
+<td>M021</td>
+<td>期初余额</td>
+<td>期初时点可验证余额</td>
+</tr>
+<tr class="even">
+<td>M022</td>
+<td>期末余额</td>
+<td>期末时点可验证余额</td>
+</tr>
+<tr class="odd">
+<td>M023</td>
+<td>日均余额</td>
+<td>可靠日终余额序列平均值</td>
+</tr>
+<tr class="even">
+<td>M024</td>
+<td>最低日终余额</td>
+<td>日终余额最小值</td>
+</tr>
+<tr class="odd">
+<td>M025</td>
+<td>最高日终余额</td>
+<td>日终余额最大值</td>
+</tr>
+<tr class="even">
+<td>M026</td>
+<td>月末余额趋势</td>
+<td>各月末余额序列</td>
+</tr>
+<tr class="odd">
+<td>M027</td>
+<td>低余额天数</td>
+<td>低于配置阈值的有效天数</td>
+</tr>
+<tr class="even">
+<td>M028</td>
+<td>融资性资金流入</td>
+<td>已确认融资流入合计</td>
+</tr>
+<tr class="odd">
+<td>M029</td>
+<td>债务偿还支出</td>
+<td>已确认债务还款合计</td>
+</tr>
+<tr class="even">
+<td>M030</td>
+<td>月均债务偿还支出</td>
+<td>完整月份债务还款平均值</td>
+</tr>
+<tr class="odd">
+<td>M031</td>
+<td>融资交易对手数量</td>
+<td>已识别融资主体去重计数</td>
+</tr>
+<tr class="even">
+<td>M032</td>
+<td>债务偿还支出占比</td>
+<td>M029 / M002</td>
+</tr>
+<tr class="odd">
+<td>M033</td>
+<td>现金流偿债覆盖参考值</td>
+<td>经确认的现金流口径 / M029；非正式 DSCR</td>
+</tr>
+<tr class="even">
+<td>M034</td>
+<td>有效客户数量</td>
+<td>已确认经营客户去重数</td>
+</tr>
+<tr class="odd">
+<td>M035</td>
+<td>有效供应商数量</td>
+<td>已确认采购供应商去重数</td>
+</tr>
+<tr class="even">
+<td>M036</td>
+<td>第一大客户集中度</td>
+<td>最大客户经营流入 / M011</td>
+</tr>
+<tr class="odd">
+<td>M037</td>
+<td>前五大客户集中度</td>
+<td>前五客户经营流入 / M011</td>
+</tr>
+<tr class="even">
+<td>M038</td>
+<td>前五大供应商集中度</td>
+<td>前五供应商采购支出 / 总采购支出</td>
+</tr>
+<tr class="odd">
+<td>M039</td>
+<td>关联方资金流入占比</td>
+<td>已确认关联方流入 / M001</td>
+</tr>
+<tr class="even">
+<td>M040</td>
+<td>关联方资金流出占比</td>
+<td>已确认关联方流出 / M002</td>
+</tr>
+</tbody>
+</table></div>
+<p>指标定义应包含
+code、version、scope、时间、过滤条件、单位、精度、缺失与除零策略、适用账户、数据质量及证据定位。合并口径明确剔除已确认内部互转，账户原始收支保留。对于不完整月份、余额缺失、无法确认的交易及分母为零，应显示限制或
+N/A，不默认填零。</p>
+<h3 id="section-21">8.5 M05 交易关系与资金流向</h3>
+<p>先实现对手归一化、交易金额汇总、客户供应商 TOP
+N、多账户互转识别。主体匹配优先使用确认的账号和主体标识，金额及时间只能作为匹配线索，疑似互转待复核。关联方人工维护及基础资金图后置；工商数据与多层穿透进一步扩展。初期
+MySQL 加 Java 处理即可，待验证复杂图查询需求再引入图数据库。</p>
+<p>验收建议：已确认互转不重复计入企业合并经营流入；账户级流水保留；疑似关系不能直接自动合并成已确认主体；交易对手统计可下钻到明细。</p>
+<h3 id="section-22">8.6 M06 风险线索分析</h3>
+<div aria-label="数据表" class="table-wrap" role="region" tabindex="0"><table>
+<thead>
+<tr class="header">
+<th>编号</th>
+<th>候选核查项</th>
+<th>优先级</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>R001</td>
+<td>流水数据完整性异常（质量域）</td>
+<td>P0</td>
+</tr>
+<tr class="even">
+<td>R002</td>
+<td>余额连续性异常（质量域）</td>
+<td>P0</td>
+</tr>
+<tr class="odd">
+<td>R003</td>
+<td>大额资金往来</td>
+<td>P0</td>
+</tr>
+<tr class="even">
+<td>R004</td>
+<td>经营性资金流入持续下降</td>
+<td>P0</td>
+</tr>
+<tr class="odd">
+<td>R005</td>
+<td>客户集中度过高</td>
+<td>P0</td>
+</tr>
+<tr class="even">
+<td>R006</td>
+<td>非经营性流入占比过高</td>
+<td>P0</td>
+</tr>
+<tr class="odd">
+<td>R007</td>
+<td>经营净现金流持续为负</td>
+<td>P0</td>
+</tr>
+<tr class="even">
+<td>R008</td>
+<td>高频资金往来</td>
+<td>P1</td>
+</tr>
+<tr class="odd">
+<td>R009</td>
+<td>快进快出资金</td>
+<td>P1</td>
+</tr>
+<tr class="even">
+<td>R010</td>
+<td>疑似循环资金往来</td>
+<td>P1</td>
+</tr>
+<tr class="odd">
+<td>R011</td>
+<td>疑似民间借贷</td>
+<td>P1</td>
+</tr>
+<tr class="even">
+<td>R012</td>
+<td>潜在债务偿还压力</td>
+<td>P1</td>
+</tr>
+<tr class="odd">
+<td>R013</td>
+<td>关联方资金往来集中</td>
+<td>P1</td>
+</tr>
+<tr class="even">
+<td>R014</td>
+<td>潜在未提交账户（质量/覆盖域）</td>
+<td>P1</td>
+</tr>
+<tr class="odd">
+<td>R015</td>
+<td>企业与个人异常资金往来</td>
+<td>P1</td>
+</tr>
+<tr class="even">
+<td>R016</td>
+<td>潜在交易真实性问题（核查线索）</td>
+<td>P2</td>
+</tr>
+</tbody>
+</table></div>
+<p>风险规则具有版本、配置阈值、适用范围、触发证据、状态、复核人员和说明。质量类提示引用
+DQ 结果而非重复定义业务风险。例：客户集中度阈值 50%
+仅为配置示例，不是监管标准。风险线索不能作为自动拒贷或欺诈定论。V0.2
+候选约 7–10 项提示，按业务评审选择并分域展示。</p>
+<h3 id="section-23">8.7 M07 尽调报告和证据链</h3>
+<p>建议标准报告包含企业账户信息、数据质量、总体现金流、经营分析、交易对手、融资债务、风险线索、综合结论以及指标口径与证据附录。</p>
+<pre class="text"><code>固定指标 + 风险线索 + 交易关系 + 数据质量 + 报告模板
+    → 按章节生成文字解读 → 数值与证据核验 → 人工审核 → 发布版本
+报告结论 → 指标版本与数据快照 → 交易集合 → 标准化记录 → 原始文件位置</code></pre>
+<p>支持人工编辑、章节重生成、审核退回、历史版本和导出。模型负责语言组织，不编造原始数据。报告版本绑定输入快照、规则、指标版本，历史报告可复现。首期
+HTML/Markdown，后续根据需求扩展 Word/PDF。</p>
+<h3 id="section-24">8.8 M08 DataAgent 智能分析</h3>
+<div aria-label="数据表" class="table-wrap" role="region" tabindex="0"><table>
+<thead>
+<tr class="header">
+<th>模式</th>
+<th>处理方式</th>
+<th>示例</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>固定指标问答</td>
+<td>意图识别 → Metric Tool → 证据</td>
+<td>最近六个月经营性流入是多少</td>
+</tr>
+<tr class="even">
+<td>自定义查询</td>
+<td>Schema RAG → 受控 SQL → 查询结果</td>
+<td>查询特定客户的大额交易</td>
+</tr>
+<tr class="odd">
+<td>综合分析</td>
+<td>Planner + Graph → 专业工具 → 结果校验</td>
+<td>分析经营趋势、融资和待核查事项</td>
+</tr>
+</tbody>
+</table></div>
+<p>候选工具：getProjectOverview、getDataQualityReport、queryTransactions、getMetricDefinition、calculateMetric、getMetricEvidence、analyzeOperatingCashFlow、analyzeFinancing、analyzeCounterparties、detectInternalTransfers、analyzeRelatedParties、queryRiskEvents、executeReadOnlySql、generateAnalysisReport。</p>
+<p>服务端绑定用户权限、项目范围和数据快照。禁止模型任意指定越权项目；SQL
+使用只读账号、白名单、权限隔离、超时与限行；文档、摘要及查询结果均作为不可信输入。记录任务执行、工具调用、预算、失败原因和证据。V0.1
+先实现固定指标问答，V0.2 再增加动态 SQL 和综合分析。</p>
+<h2 id="section-25">9. 开源 DataAgent
+复用与自主建设边界</h2>
+<p>官方仓库 README、架构文档及快速开始文档公开介绍 Text-to-SQL、任务级
+Python 沙箱、图表报告、检索增强与高级接入能力，并标示 Apache-2.0
+许可证。[S22–S25] 具体接口和扩展点待固定 commit
+后审查，以下均为拟定处理策略。</p>
+<div aria-label="数据表" class="table-wrap" role="region" tabindex="0"><table>
+<thead>
+<tr class="header">
+<th>领域</th>
+<th>复用策略</th>
+<th>自研或强化</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>模型接入、流式交互</td>
+<td>优先复用上游</td>
+<td>模型外发审批、数据脱敏</td>
+</tr>
+<tr class="even">
+<td>Graph、Planner</td>
+<td>扩展金融工作流</td>
+<td>确定性指标工具、人工复核状态</td>
+</tr>
+<tr class="odd">
+<td>Schema RAG、知识库</td>
+<td>复用检索机制</td>
+<td>金融术语、分类案例、指标与规则版本</td>
+</tr>
+<tr class="even">
+<td>Text-to-SQL</td>
+<td>复用能力，先过安全审查</td>
+<td>项目隔离、字段白名单、SQL 审核</td>
+</tr>
+<tr class="odd">
+<td>Python Sandbox</td>
+<td>后置到专业增强，验证隔离</td>
+<td>数据出入权限、网络、资源限制</td>
+</tr>
+<tr class="even">
+<td>图表及报告</td>
+<td>复用适用前后端模块</td>
+<td>尽调报告模板、证据引用及版本</td>
+</tr>
+<tr class="odd">
+<td>MCP/访问 API</td>
+<td>后续按需接入</td>
+<td>认证、授权、审计及工具范围</td>
+</tr>
+<tr class="even">
+<td>流水专业处理</td>
+<td>自研</td>
+<td>模板、标准化、核验、标签、指标、关系、风险</td>
+</tr>
+</tbody>
+</table></div>
+<p>上游快速开始文档提示部分 Access API 尚不完整。<a class="source-ref" href="#source-S25">[S25]</a>
+因此不能假设现有鉴权足以处理金融资料。正式上线前应审计所有数据访问路径，包括数据库、RAG、缓存、Checkpoint、对象存储、Python、导出与日志。</p>
+<p>开源许可证边界：Apache-2.0
+允许商业使用、修改与闭源扩展，但需遵循分发、版权、修改声明与 NOTICE
+等条款。<a class="source-ref" href="#source-S26">[S26]</a> 尚未对
+Maven/npm/Python/镜像进行完整许可证清单审查，不能据此断言全部依赖均可无条件商用。保留上游源码及自研业务模块边界，避免复制竞品非公开资产。</p>
+<h2 id="section-26">10. 产品形态与核心交互</h2>
+<pre class="text"><code>项目工作空间
+├── 项目概览 / 企业与账户
+├── 流水文件 / 解析任务 / 数据核验
+├── 流水明细 / 交易分类与复核
+├── 现金流 / 经营 / 融资 / 交易关系 / 风险线索
+├── DataAgent（与看板共享项目与快照）
+└── 尽调报告 / 审核 / 版本 / 导出</code></pre>
+<p>关键联动案例（虚构示例）：总流入 1,286 万元，经营性流入 986
+万元，融资性流入 180 万元。审核员将其中 50
+万元货款修订为股东借款后，经营性流入变为 936 万元、融资性流入变为 230
+万元，总流入不变。系统记录分类版本，重算受影响指标与风险，刷新新版看板，提示报告待更新；旧报告保留原快照。</p>
+<p>目标是形成一体化分析工作台，而不是将聊天、指标和数据管理拆成彼此不一致的系统。</p>
+<h2 id="section-27">11. MVP 范围与验收映射</h2>
+<div aria-label="数据表" class="table-wrap" role="region" tabindex="0"><table>
+<thead>
+<tr class="header">
+<th>功能域</th>
+<th>V0.1 纵向切片</th>
+<th>V0.2 完整 MVP</th>
+<th>后续</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>F01 用户与权限</td>
+<td>最小鉴权、项目隔离</td>
+<td>机构/角色/审批权限</td>
+<td>外部身份集成</td>
+</tr>
+<tr class="even">
+<td>F02 企业及账户</td>
+<td>企业、多账户</td>
+<td>完善分析范围</td>
+<td>外部企业信息</td>
+</tr>
+<tr class="odd">
+<td>F03 文件管理</td>
+<td>上传、去重、进度</td>
+<td>替换、版本、复核</td>
+<td>更多来源</td>
+</tr>
+<tr class="even">
+<td>F04 解析标准化</td>
+<td>Excel/CSV</td>
+<td>3–5 种样本模板、电子 PDF</td>
+<td>OCR、支付账单</td>
+</tr>
+<tr class="odd">
+<td>F05 数据核验</td>
+<td>基础必填与余额等</td>
+<td>至少 8 项候选规则</td>
+<td>深度文档核查</td>
+</tr>
+<tr class="even">
+<td>F06 分类</td>
+<td>基础规则及 AI 兜底</td>
+<td>多维标签与复核</td>
+<td>专业行业分类</td>
+</tr>
+<tr class="odd">
+<td>F07 指标</td>
+<td>12 项拟选基础指标</td>
+<td>约 30 项</td>
+<td>复杂行业与交叉指标</td>
+</tr>
+<tr class="even">
+<td>F08 交易关系</td>
+<td>账户基本汇总</td>
+<td>对手、互转、集中度</td>
+<td>多层图路径</td>
+</tr>
+<tr class="odd">
+<td>F09 风险</td>
+<td>基础质量提示</td>
+<td>约 7–10 项候选质量/风险提示</td>
+<td>深度异常分析</td>
+</tr>
+<tr class="even">
+<td>F10 Agent</td>
+<td>固定指标问答</td>
+<td>受控 SQL、综合分析</td>
+<td>Python、MCP</td>
+</tr>
+<tr class="odd">
+<td>F11 报告</td>
+<td>最小报告与来源</td>
+<td>审核、版本及证据链</td>
+<td>模板组合及更多导出</td>
+</tr>
+<tr class="even">
+<td>F12 系统治理</td>
+<td>日志、配置</td>
+<td>规则版本、权限审计与预算</td>
+<td>企业级治理扩展</td>
+</tr>
+</tbody>
+</table></div>
+<p>首期边界：企业对公、人民币、上传文件、模拟或合法授权脱敏数据。暂不开展实时银企直联、完整反洗钱、自动授信、跨币种及真实工商数据采购。目标非功能要求与分类评估标准以
+PRD V1.0 为后续基线，均待测试，不代表产品已经达标。</p>
+<h2 id="section-28">12. 产品技术策略及实施路线</h2>
+<p>三个引擎独立分责：</p>
+<pre class="text"><code>金融流水数据引擎：Parser / ETL / Data Quality / Classification
+                        ↓ 可信数据快照
+金融专业分析引擎：Metric / Relationship / Risk / Evidence
+                        ↓ 受控业务工具
+DataAgent 智能体引擎：Graph / RAG / Tool Calling / Text-to-SQL / Report
+                        ↓
+统一项目工作台 / 分析看板 / 复核中心 / 智能助手 / 尽调报告</code></pre>
+<p>建议投入比例为数据治理 25%、分类 20%、指标风险 25%、Agent 与 Graph
+15%、交互报告 10%、基础设施
+5%。该比例仅为规划建议，并非开发工时测算。先完成纵向闭环，再持续增强专业能力。</p>
+<div aria-label="数据表" class="table-wrap" role="region" tabindex="0"><table>
+<thead>
+<tr class="header">
+<th>阶段</th>
+<th>交付物</th>
+<th>状态</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>01–03</td>
+<td>初步调研、采购需求及核心竞品拆解</td>
+<td>本文整合，待评审</td>
+</tr>
+<tr class="even">
+<td>04</td>
+<td>PRD V1.0</td>
+<td>已形成草案</td>
+</tr>
+<tr class="odd">
+<td>05</td>
+<td>详细产品功能清单</td>
+<td>下一阶段</td>
+</tr>
+<tr class="even">
+<td>06–07</td>
+<td>产品原型、规则及指标字典</td>
+<td>待开展</td>
+</tr>
+<tr class="odd">
+<td>08–09</td>
+<td>系统架构、领域模型和数据库</td>
+<td>待开展</td>
+</tr>
+<tr class="even">
+<td>10–11</td>
+<td>DataAgent 源码审查、技术选型及工程初始化</td>
+<td>待开展</td>
+</tr>
+<tr class="odd">
+<td>12</td>
+<td>分阶段实现、回归测试与验收</td>
+<td>待开展</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="section-29">13. 待验证事项与决策记录</h2>
+<div aria-label="数据表" class="table-wrap" role="region" tabindex="0"><table>
+<thead>
+<tr class="header">
+<th>事项</th>
+<th>当前结论或行动</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>竞品实际交互及指标公式</td>
+<td>未取得试用账号、真实报告及非公开规则；如获得合法授权样本再验证</td>
+</tr>
+<tr class="even">
+<td>银行模板</td>
+<td>按合法可获得的测试样本确定，不承诺覆盖具体银行数量以外的格式</td>
+</tr>
+<tr class="odd">
+<td>分类质量</td>
+<td>建立独立标注集，报告准确率、Macro-F1、拒识率及人工复核负担</td>
+</tr>
+<tr class="even">
+<td>指标及风险</td>
+<td>40 项指标、16 项核查规则均为候选；口径、阈值与样本待评审</td>
+</tr>
+<tr class="odd">
+<td>许可和知识产权</td>
+<td>固定上游 commit 后扫描依赖许可证，独立审查竞品专利及品牌风险</td>
+</tr>
+<tr class="even">
+<td>金融数据安全</td>
+<td>模拟数据优先；真实数据前完成授权、隐私、安全及外部模型传输评审</td>
+</tr>
+<tr class="odd">
+<td>生产可行性</td>
+<td>尚未进行代码审查、真实压测或产品实测；不作生产承诺</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="section-30">14. 公开资料索引</h2>
+<p>检索及复核日期：2026-12-01。以下链接为原始公开入口，非内部资料。厂商资料仅证明其公开描述，不视为独立认证。</p>
+<div aria-label="数据表" class="table-wrap" role="region" tabindex="0"><table>
+<thead>
+<tr class="header">
+<th>编号</th>
+<th>来源</th>
+<th>类型</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd" id="source-S01">
+<td>S01</td>
+<td><a href="https://www.xencio.com/cn/">见知数据官网</a></td>
+<td>B</td>
+</tr>
+<tr class="even" id="source-S02">
+<td>S02</td>
+<td><a href="https://www.hunan-bank.com/96599/2026-01/28/article_2026012810544592337.shtml">湖南银行流水分析服务续购公示（2026-01-28）</a></td>
+<td>A</td>
+</tr>
+<tr class="odd" id="source-S03">
+<td>S03</td>
+<td><a href="https://www.xencio.com/cn/about-3/">见知客户案例及产品信息</a>；<a href="https://www.xencio.com/cn/%E6%88%91%E4%BB%AC%E7%9A%84%E5%AE%A2%E6%88%B7/%E8%A7%81%E7%9F%A5%E6%95%B0%E6%8D%AE%E5%8A%A9%E5%8A%9B%E5%9B%9B%E5%B7%9D%E5%A4%A9%E5%BA%9C%E9%93%B6%E8%A1%8C%EF%BC%8C%E8%BD%BB%E6%9D%BE%E6%8F%90%E9%AB%98%E6%B5%81%E6%B0%B4%E5%B0%BD%E8%B0%83%E6%95%88%E7%8E%87/">四川天府银行案例</a></td>
+<td>B</td>
+</tr>
+<tr class="even" id="source-S04">
+<td>S04</td>
+<td><a href="https://b.intsig.com/news/131">合合信息流水智能识别分析系统</a></td>
+<td>B</td>
+</tr>
+<tr class="odd" id="source-S05">
+<td>S05</td>
+<td><a href="https://www.tansun.com.cn/product/intelligent-cash-flow-analysis">天阳科技智能流水分析</a></td>
+<td>B</td>
+</tr>
+<tr class="even" id="source-S06">
+<td>S06</td>
+<td><a href="https://www.xiaorongtech.com/">小融科技官网</a>；<a href="https://www.xiaorongtech.com/cases">实践案例</a></td>
+<td>B</td>
+</tr>
+<tr class="odd" id="source-S07">
+<td>S07</td>
+<td><a href="https://www.hunan-bank.com/96599/2025-06/23/article_2025062309315771959.shtml">湖南银行交易流水解析候选公示（2025-06-23）</a></td>
+<td>A</td>
+</tr>
+<tr class="even" id="source-S08">
+<td>S08</td>
+<td><a href="https://brgroup.com/products/baicha?locale=zh">百融百察</a></td>
+<td>B</td>
+</tr>
+<tr class="odd" id="source-S09">
+<td>S09</td>
+<td><a href="https://docs.ocrolus.com/docs/analyze">Ocrolus
+Analyze</a></td>
+<td>C</td>
+</tr>
+<tr class="even" id="source-S10">
+<td>S10</td>
+<td><a href="https://docs.ocrolus.com/docs/accounts-section">Ocrolus
+Accounts</a></td>
+<td>C</td>
+</tr>
+<tr class="odd" id="source-S11">
+<td>S11</td>
+<td><a href="https://docs.ocrolus.com/docs/transactions-section">Ocrolus
+Transactions</a></td>
+<td>C</td>
+</tr>
+<tr class="even" id="source-S12">
+<td>S12</td>
+<td><a href="https://docs.ocrolus.com/docs/tag-management">Ocrolus Tag
+Management</a></td>
+<td>C</td>
+</tr>
+<tr class="odd" id="source-S13">
+<td>S13</td>
+<td><a href="https://docs.ocrolus.com/docs/export-cash-flow-analytics">Ocrolus
+Cash Flow Export</a></td>
+<td>C</td>
+</tr>
+<tr class="even" id="source-S14">
+<td>S14</td>
+<td><a href="https://www.hexrpa.com/yhls">致宇信息流水智能审核与分析</a></td>
+<td>B</td>
+</tr>
+<tr class="odd" id="source-S15">
+<td>S15</td>
+<td><a href="https://www.datagrand.com/solutions/bank/Credit-Flow-Audit/">达观数据流水核查</a></td>
+<td>B</td>
+</tr>
+<tr class="even" id="source-S16">
+<td>S16</td>
+<td><a href="https://perfios.ai/products/">Perfios 产品目录</a></td>
+<td>B</td>
+</tr>
+<tr class="odd" id="source-S17">
+<td>S17</td>
+<td><a href="https://www.herondata.co/funders/cashflow-analytics">Heron
+Cashflow Analytics</a></td>
+<td>B</td>
+</tr>
+<tr class="even" id="source-S18">
+<td>S18</td>
+<td><a href="https://www.inscribe.ai/solution-explorer/bank-statement-analyzer">Inscribe
+Bank Statement Analyzer</a></td>
+<td>B</td>
+</tr>
+<tr class="odd" id="source-S19">
+<td>S19</td>
+<td><a href="https://pms2g.shrcb.com/cms/cmspocgg/2b933dc76b5f47caa8ed35ecbbf7681e.html">上海农商银行信贷智能尽调
+POC（2026-06-05）</a></td>
+<td>A</td>
+</tr>
+<tr class="even" id="source-S20">
+<td>S20</td>
+<td><a href="https://pms2g.shrcb.com/cms/cmscaigougg/7f906fdff890430d983e7b20b39abcdf.html">长江联合金融租赁智能租赁尽调
+POC（2026-07-17）</a></td>
+<td>A</td>
+</tr>
+<tr class="odd" id="source-S21">
+<td>S21</td>
+<td><a href="https://pcms.bocd.com.cn/cms/cmszongjggg/0e6807c730ac47c4a45d7dca1662bfc2.html">成都银行智能流水分析评标结果（2026-08-11）</a></td>
+<td>A</td>
+</tr>
+<tr class="even" id="source-S22">
+<td>S22</td>
+<td><a href="https://github.com/spring-ai-alibaba/DataAgent">Spring AI
+Alibaba DataAgent 官方仓库</a></td>
+<td>C</td>
+</tr>
+<tr class="odd" id="source-S23">
+<td>S23</td>
+<td><a href="https://github.com/spring-ai-alibaba/DataAgent/blob/main/docs/ARCHITECTURE.md">DataAgent
+架构文档</a></td>
+<td>C</td>
+</tr>
+<tr class="even" id="source-S24">
+<td>S24</td>
+<td><a href="https://github.com/spring-ai-alibaba/DataAgent/blob/main/docs/ADVANCED_FEATURES.md">DataAgent
+高级功能文档</a></td>
+<td>C</td>
+</tr>
+<tr class="odd" id="source-S25">
+<td>S25</td>
+<td><a href="https://github.com/spring-ai-alibaba/DataAgent/blob/main/docs/QUICK_START-en.md">DataAgent
+快速开始</a></td>
+<td>C</td>
+</tr>
+<tr class="even" id="source-S26">
+<td>S26</td>
+<td><a href="https://www.apache.org/licenses/LICENSE-2.0">Apache License
+2.0 原文</a></td>
+<td>C</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>调研结论：</strong>
+建议以见知为核心业务对标对象，以六家重点竞品的公开能力构建独立需求，并以开源
+DataAgent 为技术底座。以 PRD
+和后续业务字典作为正式开发基线，避免将竞品宣传或本报告候选规则直接视作已批准的产品规范。</p>
+</div><footer class="footer"><span>Gorson-DataAgent · 竞品调研报告 · V2.0 · 待评审</span><a class="backtop" href="#top">返回顶部 ↑</a></footer></article></main></body></html>
