@@ -1,0 +1,7 @@
+digraph G { graph [rankdir=TB, bgcolor="white", pad="0.18", nodesep="0.35", ranksep="0.38", fontname="Noto Sans CJK SC", labelloc=t, fontsize=18]; node [shape=box, style="rounded,filled", fillcolor="#EAF2F6", color="#7697A7", fontname="Noto Sans CJK SC", fontsize=12, margin="0.16,0.10"]; edge [color="#466778", fontname="Noto Sans CJK SC", fontsize=10];
+label="POC 分阶段执行与决策门禁";
+s1 [label="S1 固定提交 / 环境预检"]; s2 [label="S2 原版构建、SQL 基线"]; s3 [label="S3 固定源码逆向与最小变更评审"]; s4 [label="S4 扩展现有 Graph / 确定性测试"]; s5 [label="S5 真实 UI + 普通 SQL 回归"]; gate [shape=diamond,label="P0 全通过且核心复用可证实？",fillcolor="#FFF0D5"]; go [label="GO：评审修订架构
+进入第11阶段",fillcolor="#DCF3E5"]; hold [label="BLOCKED / CONDITIONAL
+补验或修复，不冻结架构",fillcolor="#FCE5E5"]; nogo [label="NO-GO：有证据需重写核心
+重新比较自研 / 集成",fillcolor="#FCE5E5"]; s1->s2->s3->s4->s5->gate; gate->go [label="是"]; gate->hold [label="证据不足 / 环境阻塞"]; gate->nogo [label="证实不可合理扩展"]; s2->hold [label="环境失败",style=dashed]; s3->nogo [label="评审确认不可行",style=dashed];
+}

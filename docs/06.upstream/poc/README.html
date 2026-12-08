@@ -1,0 +1,50 @@
+<!DOCTYPE html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>第10.1阶段 · POC 交付说明</title><style>
+    *{box-sizing:border-box}body{margin:0;font:15px/1.75 system-ui,"Microsoft YaHei",sans-serif;background:#f4f7f9;color:#203441}aside{position:fixed;inset:0 auto 0 0;width:270px;overflow:auto;background:#173344;color:#e7f0f4;padding:24px 17px}aside strong{display:block;font-size:17px;margin:0 0 16px}aside a{display:block;color:#d6e4eb;text-decoration:none;padding:5px 8px;font-size:13px;border-radius:4px}aside a:hover{background:#2c4c60}aside .h3{padding-left:22px;font-size:12px}main{max-width:1430px;margin-left:270px;padding:38px 44px 70px}h1{font-size:29px;line-height:1.4;color:#13364a}h2{font-size:23px;border-bottom:1px solid #c6d6df;padding-bottom:8px;margin-top:36px}h3{font-size:18px;margin-top:26px}.meta{color:#526978;font-size:13px;letter-spacing:.02em}table{width:100%;border-collapse:collapse;margin:18px 0;font-size:14px;background:white}td,th{border:1px solid #d2dfe5;padding:9px 11px;text-align:left;vertical-align:top;overflow-wrap:anywhere}th{background:#dfebef;color:#123449}tr:nth-child(even){background:#edf3f6}code{font-family:Consolas,monospace;color:#155e75;font-size:.93em}pre{padding:18px;border-radius:7px;background:#e6edf1;overflow:auto}blockquote{border-left:4px solid #488095;margin:18px 0;padding:8px 17px;background:#e7f0f4}a{color:#146781}svg{display:block;max-width:100%;height:auto;margin:22px auto;background:#fff;border:1px solid #d5e0e6;border-radius:5px}@media(max-width:800px){aside{position:static;width:100%;max-height:250px}main{margin:0;padding:20px}}@media print{aside{display:none}main{margin:0;padding:0}body{background:white;color:#111}table{font-size:10px}tr,svg{break-inside:avoid}h2,h3{break-after:avoid}@page{size:A4;margin:15mm}}
+    
+.table-scroll{overflow-x:auto}@media print{pre{white-space:pre-wrap;overflow-wrap:anywhere}}</style></head><body><aside><strong>Gorson-DataAgent / Phase 10.1</strong><a class="h1" href="#section-1">第10.1阶段 · POC 交付说明</a><a class="h2" href="#section-2">使用方式</a></aside><main><div class="meta">V1.0 · 2026-12-06 · 待执行</div><h1 id="section-1">第10.1阶段 · POC 交付说明</h1>
+<h2 id="section-2">使用方式</h2>
+<p>将 ZIP 解压至 Gorson-DataAgent 工程根目录（包含 docs/06-upstream/poc/），或保留在文档仓库并告知 Codex 绝对路径。该包不覆盖第08–10阶段文档及任何源码。第10-02 中独立金融 Graph 的候选方向暂停执行，以本次 POC 方案为准。先打开 Codex 任务文档，仅执行 S1 并反馈结果。</p>
+<table>
+<thead>
+<tr>
+<th>文档</th>
+<th>用途</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="Gorson-DataAgent-POC-Plan-V1.0.html">POC 实施方案</a></td>
+<td>验证假设、目标、边界、阶段门禁</td>
+</tr>
+<tr>
+<td><a href="Gorson-DataAgent-POC-Codex-Tasks.html">Codex 分阶段任务</a></td>
+<td>每次只执行一个阶段</td>
+</tr>
+<tr>
+<td><a href="Gorson-DataAgent-POC-Acceptance.html">POC 验收标准</a></td>
+<td>POC-01–12、TC01–13、证据要求</td>
+</tr>
+<tr>
+<td><a href="Gorson-DataAgent-POC-Result.html">POC 结果模板</a></td>
+<td>未执行的记录表</td>
+</tr>
+<tr>
+<td><code>fixtures/transactions.csv</code></td>
+<td>五笔模拟交易，同源数据</td>
+</tr>
+<tr>
+<td><code>fixtures/01-poc-transactions.sql</code></td>
+<td>专用 demo 库初始化候选脚本，需授权执行</td>
+</tr>
+<tr>
+<td><code>fixtures/expected.json</code></td>
+<td>独立预期结果，仅供测试断言</td>
+</tr>
+<tr>
+<td><code>diagrams/</code></td>
+<td>2张候选图纸及 DOT 源文件</td>
+</tr>
+</tbody>
+</table>
+<p>所有正式文档提供 HTML 离线阅读版本。POC 图是目标设计，不是从本地代码逆向得到的实际拓扑。第11阶段在 P0 实测通过及架构修订评审前暂缓。无真实金融数据，无密钥，无自动执行脚本。</p>
+</main></body></html>

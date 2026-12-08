@@ -1,0 +1,18 @@
+digraph G { graph [rankdir=TB, bgcolor="white", pad="0.18", nodesep="0.35", ranksep="0.38", fontname="Noto Sans CJK SC", labelloc=t, fontsize=18]; node [shape=box, style="rounded,filled", fillcolor="#EAF2F6", color="#7697A7", fontname="Noto Sans CJK SC", fontsize=12, margin="0.16,0.10"]; edge [color="#466778", fontname="Noto Sans CJK SC", fontsize=10];
+label="现有 DataAgent Graph 增量扩展（候选逻辑）";
+ui [label="原有 UI / GraphController"];
+context [label="原有 GraphService / 上下文"];
+planner [label="原有 Planner
+增量扩展计划协议",fillcolor="#FFF0D5"];
+exec [label="原有 PlanExecutor
+白名单 / 路由 / 推进",fillcolor="#FFF0D5"];
+sql [label="原有 SQL 节点"];
+metric [label="新增 FinancialMetricNode",fillcolor="#DCF3E5"];
+service [label="新增 Java 指标服务
+BigDecimal + 模拟流水",fillcolor="#DCF3E5"];
+state [label="原有 Step Result / Graph State"];
+report [label="原有 ReportGenerator
+结构化金额引用与校验",fillcolor="#FFF0D5"];
+output [label="原有 SSE / UI"];
+ui->context->planner->exec; exec->sql [label="SQL"]; exec->metric [label="金融步骤"]; metric->service->state; sql->state; state->exec [label="下一步骤",constraint=false,style=dashed]; state->report [label="步骤完成"]; report->output; {rank=same;sql;metric;}
+}
