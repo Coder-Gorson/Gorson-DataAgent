@@ -67,7 +67,7 @@ class PromptConstantTest {
 				contract("new-sql-generate", PromptConstant::getNewSqlGeneratorPromptTemplate, "dialect",
 						"execution_description", "schema_info", "question", "evidence", "previous_step_results"),
 				contract("planner", PromptConstant::getPlannerPromptTemplate, "user_question", "evidence", "schema",
-						"semantic_model", "plan_validation_error", "format"),
+						"semantic_model", "plan_validation_error", "format", "financial_tool_contract"),
 				contract("report-generator-plain", PromptConstant::getReportGeneratorPlainPromptTemplate,
 						"user_requirements_and_plan", "analysis_steps_and_data", "summary_and_recommendations",
 						"optimization_section", "json_example"),

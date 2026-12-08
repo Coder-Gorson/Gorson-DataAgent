@@ -1,0 +1,32 @@
+{
+  "fixture_id": "POC-202601-v1",
+  "period": "2026-01",
+  "scope": "GROSS",
+  "currency": "CNY",
+  "metrics": {
+    "M001": {
+      "value": "1500000.00",
+      "evidence_ids": ["T001", "T002", "T003"]
+    },
+    "M002": {
+      "value": "400000.00",
+      "evidence_ids": ["T004", "T005"]
+    },
+    "M011": {
+      "value": "1000000.00",
+      "evidence_ids": ["T001", "T002"]
+    },
+    "M012": {
+      "value": "400000.00",
+      "evidence_ids": ["T004", "T005"]
+    },
+    "M013": {
+      "value": "600000.00",
+      "evidence_ids": ["T001", "T002", "T004", "T005"]
+    },
+    "M028": {
+      "value": "500000.00",
+      "evidence_ids": ["T003"]
+    }
+  }
+}

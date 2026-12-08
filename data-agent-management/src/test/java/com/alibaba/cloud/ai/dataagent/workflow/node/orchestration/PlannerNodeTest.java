@@ -37,6 +37,7 @@ import org.mockito.junit.jupiter.MockitoExtension;
 
 import com.alibaba.cloud.ai.dataagent.support.GraphNodeTestSupport.NodeExecution;
 import com.alibaba.cloud.ai.dataagent.service.llm.LlmService;
+import com.alibaba.cloud.ai.dataagent.properties.FinancialPocProperties;
 import com.alibaba.cloud.ai.dataagent.dto.planner.Plan;
 import com.alibaba.cloud.ai.dataagent.util.ChatResponseUtil;
 import com.alibaba.cloud.ai.dataagent.util.JsonUtil;
@@ -119,7 +120,7 @@ class PlannerNodeTest {
 
 	@BeforeEach
 	void setUp() {
-		plannerNode = new PlannerNode(llmService);
+		plannerNode = new PlannerNode(llmService, new FinancialPocProperties());
 	}
 
 	private OverAllState createTestState() {

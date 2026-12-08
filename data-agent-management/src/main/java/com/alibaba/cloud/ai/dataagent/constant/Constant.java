@@ -127,6 +127,12 @@ public final class Constant {
 
 	public static final String PYTHON_ANALYZE_NODE = "PYTHON_ANALYZE_NODE";
 
+	// POC 金融指标节点（S4）
+	public static final String FINANCIAL_METRIC_NODE = "FINANCIAL_METRIC_NODE";
+
+	// 纯 Flow 信封 key：只作为 apply() 返回值的 key，永远不会进入 graph state
+	public static final String FINANCIAL_METRIC_NODE_OUTPUT = "FINANCIAL_METRIC_NODE_OUTPUT";
+
 	public static final String SQL_RESULT_LIST_MEMORY = "SQL_RESULT_LIST_MEMORY";
 
 	public static final String PYTHON_IS_SUCCESS = "PYTHON_IS_SUCCESS";

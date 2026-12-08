@@ -31,6 +31,7 @@
 5. 最后一步必须是 `REPORT_GENERATOR_NODE`。报告要求只能总结真实执行结果；计划阶段不得预先断言数值、趋势、数据完整性或业务原因。
 6. `thought_process` 只写简短的决策摘要：已确认的表/字段、为何选择这些步骤、关键依赖。不要输出冗长推理。
 7. `execution_plan` 的 step 从 1 连续递增；`tool_parameters` 只包含当前工具要求的字段，不输出 null。
+8. 只有当下方工具契约中存在 `FINANCIAL_METRIC_NODE` 契约时才可使用该工具；否则不得生成金融步骤。
 
 # 工具契约
 
@@ -57,6 +58,10 @@ instruction 必须明确输入来自哪些前序步骤、使用哪些已有列�
 参数：`summary_and_recommendations`
 
 说明报告需回答的问题、应引用的执行结果以及空结果处理方式。建议必须有数据依据；无依据时不生成建议。
+
+## FINANCIAL_METRIC_NODE
+
+{financial_tool_contract}
 
 # 可用数据上下文
 

@@ -24,6 +24,7 @@ import com.alibaba.cloud.ai.graph.action.NodeAction;
 import com.alibaba.cloud.ai.graph.streaming.StreamingOutput;
 import com.alibaba.cloud.ai.dataagent.prompt.PromptConstant;
 import com.alibaba.cloud.ai.dataagent.prompt.PromptHelper;
+import com.alibaba.cloud.ai.dataagent.properties.FinancialPocProperties;
 import com.alibaba.cloud.ai.dataagent.service.llm.LlmService;
 import com.alibaba.cloud.ai.dataagent.util.ChatResponseUtil;
 import com.alibaba.cloud.ai.dataagent.util.FluxUtil;
@@ -33,6 +34,7 @@ import lombok.extern.slf4j.Slf4j;
 import org.springframework.ai.chat.model.ChatResponse;
 import org.springframework.ai.converter.BeanOutputConverter;
 import org.springframework.stereotype.Component;
+import org.springframework.util.StringUtils;
 import reactor.core.publisher.Flux;
 
 import java.util.Map;
@@ -48,6 +50,8 @@ import static com.alibaba.cloud.ai.dataagent.constant.Constant.*;
 public class PlannerNode implements NodeAction {
 
 	private final LlmService llmService;
+
+	private final FinancialPocProperties financialPocProperties;
 
 	@Override
 	public Map<String, Object> apply(OverAllState state) throws Exception {
@@ -94,13 +98,62 @@ public class PlannerNode implements NodeAction {
 		BeanOutputConverter<Plan> beanOutputConverter = new BeanOutputConverter<>(Plan.class);
 		Map<String, Object> params = Map.of("user_question", userPrompt, "schema", schemaStr, "evidence", evidence,
 				"semantic_model", semanticModel, "plan_validation_error", formatValidationError(validationError),
-				"format", beanOutputConverter.getFormat());
+				"financial_tool_contract", buildFinancialToolContract(state), "format",
+				beanOutputConverter.getFormat());
 		// 生成计划
 		String plannerPrompt = PromptConstant.getPlannerPromptTemplate().render(params);
 		log.debug("Planner prompt: as follows \n{}\n", plannerPrompt);
 
 		// 调用LLM生成计划
 		return llmService.callUser(plannerPrompt);
+	}
+
+	/**
+	 * Build the financial tool contract injected into the planner prompt. The contract is
+	 * empty unless the capability is enabled, the agent is authorized and the request is
+	 * not NL2SQL-only, so the original planner behavior stays untouched when the feature
+	 * is disabled.
+	 * @param state graph state
+	 * @return financial tool contract text or an empty string
+	 */
+	private String buildFinancialToolContract(OverAllState state) {
+		if (Boolean.TRUE.equals(state.value(IS_ONLY_NL2SQL, false))) {
+			return "";
+		}
+		Long agentId = resolveAgentId(state);
+		if (!financialPocProperties.isFinancialCapabilityAllowed(agentId)) {
+			return "";
+		}
+		return """
+				## FINANCIAL_METRIC_NODE（仅本次受控 POC 可用）
+
+				参数对象：`financial_metrics`
+
+				字段：
+				- `metric_codes`：数组，仅可取值 M001、M002、M011、M012、M013、M028；
+				- `period`、`scope`、`currency`、`fixture_id`：可省略，由服务端填入授权范围；若填写，必须与服务端授权范围完全一致。
+
+				服务端授权范围：period=%s，scope=%s，currency=%s，fixture_id=%s。
+
+				金融计划约束：
+				- 每个计划只能包含 1 个 FINANCIAL_METRIC_NODE 步骤；
+				- 金融计划不得包含 PYTHON_GENERATE_NODE 步骤；
+				- step 必须从 1 连续递增，最后一步必须是 REPORT_GENERATOR_NODE；
+				- 经营现金流分析必须同时请求 M011、M012、M013；只关注经营净现金流时可单独请求 M013；
+				- 需要全口径指标时 metric_codes 必须包含全部六项；
+				- 不得编造或预先断言任何金额、趋势和数据事实。
+				""".formatted(financialPocProperties.getPeriod(), financialPocProperties.getScope(),
+				financialPocProperties.getCurrency(), financialPocProperties.getFixtureId());
+	}
+
+	private Long resolveAgentId(OverAllState state) {
+		try {
+			String agentId = StateUtil.getStringValue(state, AGENT_ID);
+			return StringUtils.hasText(agentId) ? Long.valueOf(agentId) : null;
+		}
+		catch (Exception e) {
+			return null;
+		}
 	}
 
 	private Flux<ChatResponse> handleNl2SqlOnly(OverAllState state) {

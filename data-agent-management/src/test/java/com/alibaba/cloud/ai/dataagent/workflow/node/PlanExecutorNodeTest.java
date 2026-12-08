@@ -30,6 +30,7 @@ import org.mockito.junit.jupiter.MockitoExtension;
 
 import com.alibaba.cloud.ai.dataagent.dto.planner.ExecutionStep;
 import com.alibaba.cloud.ai.dataagent.dto.planner.Plan;
+import com.alibaba.cloud.ai.dataagent.properties.FinancialPocProperties;
 import com.alibaba.cloud.ai.graph.OverAllState;
 import com.alibaba.cloud.ai.graph.StateGraph;
 import com.alibaba.cloud.ai.graph.state.strategy.ReplaceStrategy;
@@ -43,7 +44,7 @@ class PlanExecutorNodeTest {
 
 	@BeforeEach
 	void setUp() {
-		planExecutorNode = new PlanExecutorNode();
+		planExecutorNode = new PlanExecutorNode(new FinancialPocProperties());
 	}
 
 	private OverAllState createTestState() {

@@ -15,6 +15,7 @@
  */
 package com.alibaba.cloud.ai.dataagent.dto.planner;
 
+import com.alibaba.cloud.ai.dataagent.dto.financial.FinancialMetricRequest;
 import com.fasterxml.jackson.annotation.JsonInclude;
 import com.fasterxml.jackson.annotation.JsonProperty;
 import com.fasterxml.jackson.annotation.JsonPropertyDescription;
@@ -64,6 +65,12 @@ public class ExecutionStep {
 		@JsonProperty("sql_query")
 		@JsonPropertyDescription("SQL_GENERATE_NODE 运行完后，会把生成的 SQL 塞进来")
 		private String sqlQuery;
+
+		// FINANCIAL_METRIC_NODE 专用，结构化参数对象（POC）。
+		// 只有金融能力启用时 Planner 才会产生该字段；运行态不使用其他字段。
+		@JsonProperty("financial_metrics")
+		@JsonPropertyDescription("FINANCIAL_METRIC_NODE节点专用，结构化金融指标参数：metric_codes、period、scope、currency、fixture_id")
+		private FinancialMetricRequest financialMetrics;
 
 	}
 

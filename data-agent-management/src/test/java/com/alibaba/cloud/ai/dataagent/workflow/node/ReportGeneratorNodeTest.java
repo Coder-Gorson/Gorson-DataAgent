@@ -29,6 +29,8 @@ import java.util.Map;
 import com.alibaba.cloud.ai.dataagent.common.TestFixtures;
 import com.alibaba.cloud.ai.dataagent.dto.prompt.QueryEnhanceOutputDTO;
 import com.alibaba.cloud.ai.dataagent.enums.TextType;
+import com.alibaba.cloud.ai.dataagent.properties.FinancialPocProperties;
+import com.alibaba.cloud.ai.dataagent.service.financial.FinancialMetricService;
 import com.alibaba.cloud.ai.dataagent.service.llm.LlmService;
 import com.alibaba.cloud.ai.dataagent.service.prompt.UserPromptService;
 import com.alibaba.cloud.ai.dataagent.support.GraphNodeTestSupport.NodeExecution;
@@ -52,11 +54,18 @@ class ReportGeneratorNodeTest {
 	@Mock
 	private UserPromptService promptConfigService;
 
+	@Mock
+	private FinancialMetricService financialMetricService;
+
+	@Mock
+	private FinancialPocProperties financialPocProperties;
+
 	private ReportGeneratorNode reportGeneratorNode;
 
 	@BeforeEach
 	void setUp() {
-		reportGeneratorNode = new ReportGeneratorNode(llmService, promptConfigService);
+		reportGeneratorNode = new ReportGeneratorNode(llmService, promptConfigService, financialMetricService,
+				financialPocProperties);
 	}
 
 	private OverAllState createTestState() {

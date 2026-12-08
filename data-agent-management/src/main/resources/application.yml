@@ -53,6 +53,33 @@ spring:
             max-connections: 4096
             package-index-url: ${DATAAGENT_PYPI_INDEX_URL:https://pypi.org/simple}
             dependency-install-timeout: 3m
+        # 金融指标节点受控 POC：默认关闭；仅当服务端显式启用并授权 Agent/数据源后才可执行
+        financial-poc:
+          enabled: ${FINANCIAL_POC_ENABLED:false}
+          allowed-agents:
+            - 5
+          allowed-datasource-ids:
+            - 3
+          # 授权 JDBC 目标身份：数据源 ID 未变但连接配置被改时也必须拒绝
+          allowed-jdbc-hosts:
+            - 127.0.0.1
+            - localhost
+          allowed-jdbc-port: 3306
+          allowed-database: dataagent_poc_demo
+          allowed-jdbc-username: s2_dataagent_ro
+          table-name: poc_transaction
+          account-id: POC_ACCOUNT_01
+          period: 2026-01
+          scope: GROSS
+          currency: CNY
+          fixture-id: POC-202601-v1
+          metric-codes:
+            - M001
+            - M002
+            - M011
+            - M012
+            - M013
+            - M028
         file:
           type: local
           path-prefix: data-agent

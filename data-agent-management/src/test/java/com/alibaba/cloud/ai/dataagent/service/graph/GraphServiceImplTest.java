@@ -51,6 +51,7 @@ import java.util.concurrent.ExecutorService;
 import java.util.concurrent.Executors;
 import java.util.concurrent.TimeUnit;
 
+import static com.alibaba.cloud.ai.dataagent.constant.Constant.HUMAN_FEEDBACK_DATA;
 import static org.junit.jupiter.api.Assertions.*;
 import static org.mockito.ArgumentMatchers.*;
 import static org.mockito.Mockito.*;
@@ -185,6 +186,8 @@ class GraphServiceImplTest {
 			.humanFeedbackContent("approve")
 			.build();
 		RunnableConfig updatedConfig = RunnableConfig.builder().threadId("interrupted-run").build();
+		when(checkpointSaver.list(any(RunnableConfig.class))).thenReturn(List
+			.of(checkpoint("pause-1", "PLAN_EXECUTOR_NODE", "HUMAN_FEEDBACK_NODE", java.util.Map.of())));
 		when(compiledGraph.updateState(any(RunnableConfig.class), anyMap())).thenReturn(updatedConfig);
 		when(compiledGraph.stream(isNull(), any(RunnableConfig.class))).thenReturn(Flux.empty());
 
@@ -193,6 +196,7 @@ class GraphServiceImplTest {
 		var configCaptor = org.mockito.ArgumentCaptor.forClass(RunnableConfig.class);
 		verify(compiledGraph).updateState(configCaptor.capture(), anyMap());
 		assertEquals("interrupted-run", configCaptor.getValue().threadId().orElseThrow());
+		assertEquals("pause-1", configCaptor.getValue().checkPointId().orElseThrow());
 		assertEquals("interrupted-run", request.getThreadId());
 	}
 
@@ -268,6 +272,8 @@ class GraphServiceImplTest {
 			.state(java.util.Map.of())
 			.build();
 		when(checkpointSaver.get(any(RunnableConfig.class))).thenReturn(Optional.of(checkpoint));
+		when(checkpointSaver.list(any(RunnableConfig.class))).thenReturn(List
+			.of(checkpoint("pause-1", "PLANNER_NODE", "HUMAN_FEEDBACK_NODE", java.util.Map.of())));
 		when(compiledGraph.updateState(any(RunnableConfig.class), anyMap()))
 			.thenReturn(RunnableConfig.builder().threadId("interrupted-run").build());
 		when(compiledGraph.stream(isNull(), any(RunnableConfig.class))).thenReturn(Flux.empty());
@@ -534,6 +540,125 @@ class GraphServiceImplTest {
 		when(compiledGraph.invoke(anyMap(), any(RunnableConfig.class))).thenReturn(Optional.empty());
 
 		assertThrowsExactly(NoSuchElementException.class, () -> graphService.nl2sql("test", "1"));
+	}
+
+	@Test
+	void graphStreamProcess_humanFeedback_ambiguousPausePointsRejectsResume() throws Exception {
+		when(checkpointSaver.list(any(RunnableConfig.class)))
+			.thenReturn(List.of(checkpoint("pause-2", "PLAN_EXECUTOR_NODE", "HUMAN_FEEDBACK_NODE", java.util.Map.of()),
+					checkpoint("pause-1", "PLAN_EXECUTOR_NODE", "HUMAN_FEEDBACK_NODE", java.util.Map.of())));
+
+		List<GraphNodeResponse> responses = resumeAndCollect(feedbackRequest());
+
+		assertRejectedWithMessage(responses, "ambiguous");
+		verify(compiledGraph, never()).updateState(any(RunnableConfig.class), anyMap());
+		verify(compiledGraph, never()).stream(any(), any(RunnableConfig.class));
+	}
+
+	@Test
+	void graphStreamProcess_humanFeedback_noCheckpointRejectsResume() throws Exception {
+		when(checkpointSaver.list(any(RunnableConfig.class))).thenReturn(List.of());
+
+		List<GraphNodeResponse> responses = resumeAndCollect(feedbackRequest());
+
+		assertRejectedWithMessage(responses, "no checkpoint exists");
+		verify(compiledGraph, never()).updateState(any(RunnableConfig.class), anyMap());
+	}
+
+	@Test
+	void graphStreamProcess_humanFeedback_checkpointLookupFailureRejectsResume() throws Exception {
+		when(checkpointSaver.list(any(RunnableConfig.class))).thenThrow(new RuntimeException("checkpoint store down"));
+
+		List<GraphNodeResponse> responses = resumeAndCollect(feedbackRequest());
+
+		assertRejectedWithMessage(responses, "failed to read checkpoints");
+		verify(compiledGraph, never()).updateState(any(RunnableConfig.class), anyMap());
+	}
+
+	@Test
+	void graphStreamProcess_humanFeedback_completedRunRejectsResume() throws Exception {
+		when(checkpointSaver.list(any(RunnableConfig.class))).thenReturn(List
+			.of(checkpoint("done-1", "REPORT_GENERATOR_NODE", "__END__", java.util.Map.of())));
+
+		List<GraphNodeResponse> responses = resumeAndCollect(feedbackRequest());
+
+		assertRejectedWithMessage(responses, "is not waiting for human feedback");
+		verify(compiledGraph, never()).updateState(any(RunnableConfig.class), anyMap());
+	}
+
+	@Test
+	void graphStreamProcess_humanFeedback_duplicateFeedbackRejectsResume() throws Exception {
+		when(checkpointSaver.list(any(RunnableConfig.class)))
+			.thenReturn(List.of(checkpoint("pause-1", "PLAN_EXECUTOR_NODE", "HUMAN_FEEDBACK_NODE",
+					java.util.Map.of(HUMAN_FEEDBACK_DATA, java.util.Map.of("feedback", true)))));
+
+		List<GraphNodeResponse> responses = resumeAndCollect(feedbackRequest());
+
+		assertRejectedWithMessage(responses, "already applied");
+		verify(compiledGraph, never()).updateState(any(RunnableConfig.class), anyMap());
+	}
+
+	@Test
+	void graphStreamProcess_humanFeedback_stalePausePointRejectsResume() throws Exception {
+		when(checkpointSaver.list(any(RunnableConfig.class)))
+			.thenReturn(List.of(checkpoint("newest", "PLANNER_NODE", "PLAN_EXECUTOR_NODE", java.util.Map.of()),
+					checkpoint("pause-1", "PLAN_EXECUTOR_NODE", "HUMAN_FEEDBACK_NODE", java.util.Map.of())));
+
+		List<GraphNodeResponse> responses = resumeAndCollect(feedbackRequest());
+
+		assertRejectedWithMessage(responses, "stale pause point");
+		verify(compiledGraph, never()).updateState(any(RunnableConfig.class), anyMap());
+	}
+
+	@Test
+	void graphStreamProcess_humanFeedback_concurrentResumeRejectsSecondAndKeepsFirstRunning() throws Exception {
+		stubStreamDependencies();
+		when(checkpointSaver.list(any(RunnableConfig.class))).thenReturn(List
+			.of(checkpoint("pause-1", "PLAN_EXECUTOR_NODE", "HUMAN_FEEDBACK_NODE", java.util.Map.of())));
+		when(compiledGraph.updateState(any(RunnableConfig.class), anyMap()))
+			.thenReturn(RunnableConfig.builder().threadId("interrupted-run").build());
+		when(compiledGraph.stream(isNull(), any(RunnableConfig.class))).thenReturn(Flux.never());
+
+		Sinks.Many<ServerSentEvent<GraphNodeResponse>> firstSink = Sinks.many().unicast().onBackpressureBuffer();
+		graphService.graphStreamProcess(firstSink, feedbackRequest());
+
+		List<GraphNodeResponse> secondResponses = resumeAndCollect(feedbackRequest());
+
+		assertRejectedWithMessage(secondResponses, "Concurrent human feedback resume rejected");
+		verify(compiledGraph).updateState(any(RunnableConfig.class), anyMap());
+		verify(compiledGraph).stream(isNull(), any(RunnableConfig.class));
+		graphService.stopStreamProcessing("interrupted-run");
+	}
+
+	private List<GraphNodeResponse> resumeAndCollect(GraphRequest request) throws Exception {
+		Sinks.Many<ServerSentEvent<GraphNodeResponse>> sink = Sinks.many().unicast().onBackpressureBuffer();
+		var responsesFuture = sink.asFlux().map(ServerSentEvent::data).collectList().toFuture();
+		graphService.graphStreamProcess(sink, request);
+		return responsesFuture.get(Duration.ofSeconds(2).toMillis(), TimeUnit.MILLISECONDS);
+	}
+
+	private void assertRejectedWithMessage(List<GraphNodeResponse> responses, String expectedFragment) {
+		assertTrue(
+				responses.stream()
+					.anyMatch(response -> response.isError() && response.getText() != null
+							&& response.getText().contains(expectedFragment)),
+				responses.toString());
+	}
+
+	private static Checkpoint checkpoint(String id, String nodeId, String nextNodeId,
+			java.util.Map<String, Object> state) {
+		return Checkpoint.builder().id(id).nodeId(nodeId).nextNodeId(nextNodeId).state(state).build();
+	}
+
+	private static GraphRequest feedbackRequest() {
+		return GraphRequest.builder()
+			.agentId("1")
+			.conversationId("conversation-1")
+			.threadId("interrupted-run")
+			.query("review this plan")
+			.humanFeedback(true)
+			.humanFeedbackContent("approve")
+			.build();
 	}
 
 }

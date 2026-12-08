@@ -26,6 +26,7 @@ import com.alibaba.cloud.ai.dataagent.service.graph.Context.StreamContext;
 import com.alibaba.cloud.ai.dataagent.vo.GraphNodeResponse;
 import com.alibaba.cloud.ai.graph.*;
 import com.alibaba.cloud.ai.graph.checkpoint.BaseCheckpointSaver;
+import com.alibaba.cloud.ai.graph.checkpoint.Checkpoint;
 import com.alibaba.cloud.ai.graph.exception.GraphRunnerException;
 import com.alibaba.cloud.ai.graph.exception.GraphStateException;
 import com.alibaba.cloud.ai.graph.streaming.StreamingOutput;
@@ -38,8 +39,11 @@ import reactor.core.Disposable;
 import reactor.core.publisher.Flux;
 import reactor.core.publisher.Sinks;
 
+import java.util.Collection;
 import java.util.HashMap;
+import java.util.List;
 import java.util.Map;
+import java.util.Set;
 import java.util.UUID;
 import java.util.concurrent.CompletableFuture;
 import java.util.concurrent.ConcurrentHashMap;
@@ -58,6 +62,13 @@ public class GraphServiceImpl implements GraphService {
 	private final BaseCheckpointSaver checkpointSaver;
 
 	private final ConcurrentHashMap<String, StreamContext> streamContextMap = new ConcurrentHashMap<>();
+
+	/**
+	 * Graph run ids whose human feedback was already resumed and whose resumed stream has not
+	 * terminated yet. A second concurrent resume for the same graph run is rejected explicitly
+	 * instead of silently overwriting checkpoints/results.
+	 */
+	private final Set<String> activeHumanFeedbackResumes = ConcurrentHashMap.newKeySet();
 
 	private final MultiTurnContextManager multiTurnContextManager;
 
@@ -110,16 +121,63 @@ public class GraphServiceImpl implements GraphService {
 			graphRequest.setConversationId(graphRequest.getThreadId());
 		}
 		String threadId = graphRequest.getThreadId();
+		RunnableConfig resumeBaseConfig = null;
+		if (resuming) {
+			StreamContext runningContext = streamContextMap.get(threadId);
+			boolean rejected = (runningContext != null && !runningContext.isCleaned())
+					|| !activeHumanFeedbackResumes.add(threadId);
+			if (rejected) {
+				log.warn("Rejected concurrent human feedback resume for threadId: {}", threadId);
+				emitConcurrentResumeRejected(sink, graphRequest, threadId);
+				return;
+			}
+			try {
+				resumeBaseConfig = resolveHumanFeedbackCheckpoint(
+						RunnableConfig.builder().threadId(threadId).build(), threadId);
+			}
+			catch (HumanFeedbackResumeException ex) {
+				activeHumanFeedbackResumes.remove(threadId);
+				log.warn("Rejected human feedback resume for threadId {}: {}", threadId, ex.getMessage());
+				emitHumanFeedbackResumeRejected(sink, graphRequest, threadId, ex.getMessage());
+				return;
+			}
+		}
 		// 创建或获取 StreamContext
 		StreamContext context = streamContextMap.computeIfAbsent(threadId, k -> new StreamContext());
 		context.setConversationId(graphRequest.getConversationId());
 		context.setSink(sink);
-		if (StringUtils.hasText(graphRequest.getHumanFeedbackContent())) {
-			handleHumanFeedback(graphRequest);
+		try {
+			if (StringUtils.hasText(graphRequest.getHumanFeedbackContent())) {
+				handleHumanFeedback(graphRequest, resumeBaseConfig);
+			}
+			else {
+				handleNewProcess(graphRequest);
+			}
 		}
-		else {
-			handleNewProcess(graphRequest);
+		catch (RuntimeException ex) {
+			if (resuming) {
+				activeHumanFeedbackResumes.remove(threadId);
+			}
+			throw ex;
 		}
+	}
+
+	/**
+	 * Explicitly reject a concurrent human feedback resume for a graph run that is already
+	 * executing, so that the second caller receives a deterministic error event instead of the
+	 * two runs silently overwriting each other's checkpoints and results.
+	 */
+	private void emitConcurrentResumeRejected(Sinks.Many<ServerSentEvent<GraphNodeResponse>> sink,
+			GraphRequest graphRequest, String threadId) {
+		if (sink == null) {
+			return;
+		}
+		sink.tryEmitNext(ServerSentEvent
+			.builder(GraphNodeResponse.error(graphRequest.getAgentId(), threadId,
+					"Concurrent human feedback resume rejected: this graph run is already executing."))
+			.event(STREAM_EVENT_ERROR)
+			.build());
+		sink.tryEmitComplete();
 	}
 
 	/**
@@ -133,6 +191,7 @@ public class GraphServiceImpl implements GraphService {
 		}
 		log.info("Stopping stream processing for threadId: {}", threadId);
 		StreamContext context = streamContextMap.remove(threadId);
+		activeHumanFeedbackResumes.remove(threadId);
 		multiTurnContextManager.discardPending(context != null ? context.getConversationId() : threadId);
 		if (context != null) {
 			// 客户端断开，结束根 Langfuse span。必须在 discardThread 清理累加器之前，
@@ -196,7 +255,25 @@ public class GraphServiceImpl implements GraphService {
 		subscribeToFlux(context, nodeOutputFlux, graphRequest, agentId, threadId);
 	}
 
-	private void handleHumanFeedback(GraphRequest graphRequest) {
+	/**
+	 * Explicitly reject a human feedback resume that cannot be mapped to exactly one
+	 * verified pause point, so the caller receives a deterministic error event instead of
+	 * silently replaying from a stale, released or ambiguous checkpoint.
+	 */
+	private void emitHumanFeedbackResumeRejected(Sinks.Many<ServerSentEvent<GraphNodeResponse>> sink,
+			GraphRequest graphRequest, String threadId, String reason) {
+		if (sink == null) {
+			return;
+		}
+		sink.tryEmitNext(ServerSentEvent
+			.builder(GraphNodeResponse.error(graphRequest.getAgentId(), threadId,
+					"Human feedback resume rejected: " + reason))
+			.event(STREAM_EVENT_ERROR)
+			.build());
+		sink.tryEmitComplete();
+	}
+
+	private void handleHumanFeedback(GraphRequest graphRequest, RunnableConfig resumeBaseConfig) {
 		String agentId = graphRequest.getAgentId();
 		String threadId = graphRequest.getThreadId();
 		String conversationId = graphRequest.getConversationId();
@@ -226,10 +303,9 @@ public class GraphServiceImpl implements GraphService {
 		stateUpdate.put(HUMAN_FEEDBACK_DATA, feedbackData);
 		stateUpdate.put(MULTI_TURN_CONTEXT, multiTurnContextManager.buildContext(conversationId));
 
-		RunnableConfig baseConfig = RunnableConfig.builder().threadId(threadId).build();
 		RunnableConfig updatedConfig;
 		try {
-			updatedConfig = compiledGraph.updateState(baseConfig, stateUpdate);
+			updatedConfig = compiledGraph.updateState(resumeBaseConfig, stateUpdate);
 		}
 		catch (Exception e) {
 			throw new IllegalStateException("Failed to update graph state for human feedback", e);
@@ -240,6 +316,78 @@ public class GraphServiceImpl implements GraphService {
 
 		Flux<NodeOutput> nodeOutputFlux = compiledGraph.stream(null, resumeConfig);
 		subscribeToFlux(context, nodeOutputFlux, graphRequest, agentId, threadId);
+	}
+
+	/**
+	 * Resolve the one checkpoint a human feedback submission may resume from.
+	 * <p>
+	 * MysqlSaver orders checkpoints by {@code saved_at DESC}, and the default column
+	 * precision is a second-level TIMESTAMP, so checkpoints written within the same second
+	 * have no defined order. Instead of falling back to that ambiguous framework lookup,
+	 * this method requires exactly one unconsumed pause point before
+	 * {@code HUMAN_FEEDBACK_NODE} that is also the newest checkpoint of the graph run.
+	 * Missing, released, completed, consumed, stale or ambiguous pause points are rejected
+	 * explicitly.
+	 */
+	private RunnableConfig resolveHumanFeedbackCheckpoint(RunnableConfig baseConfig, String threadId) {
+		Collection<Checkpoint> checkpoints;
+		try {
+			checkpoints = checkpointSaver.list(baseConfig);
+		}
+		catch (Exception ex) {
+			throw new HumanFeedbackResumeException("failed to read checkpoints for graph run " + threadId,
+					ex);
+		}
+		if (checkpoints == null || checkpoints.isEmpty()) {
+			throw new HumanFeedbackResumeException("no checkpoint exists for graph run " + threadId
+					+ "; the run may have completed, been released or expired");
+		}
+
+		boolean consumedPausePoint = checkpoints.stream()
+			.filter(checkpoint -> HUMAN_FEEDBACK_NODE.equals(checkpoint.getNextNodeId()))
+			.anyMatch(checkpoint -> checkpoint.getState() != null
+					&& checkpoint.getState().containsKey(HUMAN_FEEDBACK_DATA));
+		List<Checkpoint> pausedCheckpoints = checkpoints.stream()
+			.filter(checkpoint -> HUMAN_FEEDBACK_NODE.equals(checkpoint.getNextNodeId()))
+			.filter(checkpoint -> checkpoint.getState() != null
+					&& !checkpoint.getState().containsKey(HUMAN_FEEDBACK_DATA))
+			.toList();
+		if (pausedCheckpoints.isEmpty()) {
+			if (consumedPausePoint) {
+				throw new HumanFeedbackResumeException("human feedback for graph run " + threadId
+						+ " was already applied; a duplicate feedback submission is rejected");
+			}
+			throw new HumanFeedbackResumeException("graph run " + threadId + " is not waiting for human feedback");
+		}
+		if (pausedCheckpoints.size() > 1) {
+			throw new HumanFeedbackResumeException("graph run " + threadId + " has " + pausedCheckpoints.size()
+					+ " pending pause points before " + HUMAN_FEEDBACK_NODE
+					+ "; the pause point is ambiguous and cannot be resumed");
+		}
+
+		Checkpoint pausePoint = pausedCheckpoints.get(0);
+		Checkpoint newestCheckpoint = checkpoints.iterator().next();
+		if (newestCheckpoint == null || !pausePoint.getId().equals(newestCheckpoint.getId())) {
+			throw new HumanFeedbackResumeException("graph run " + threadId
+					+ " has a stale pause point that is not the newest checkpoint; the run already advanced past it");
+		}
+		return RunnableConfig.builder(baseConfig).checkPointId(pausePoint.getId()).build();
+	}
+
+	/**
+	 * Thrown when a human feedback submission cannot be mapped to exactly one verified pause
+	 * point. The caller gets a deterministic error event and the run is not resumed.
+	 */
+	static class HumanFeedbackResumeException extends IllegalStateException {
+
+		HumanFeedbackResumeException(String message) {
+			super(message);
+		}
+
+		HumanFeedbackResumeException(String message, Throwable cause) {
+			super(message, cause);
+		}
+
 	}
 
 	/**
@@ -284,6 +432,7 @@ public class GraphServiceImpl implements GraphService {
 		String threadId = request.getThreadId();
 		log.error("Error in stream processing for threadId: {}: ", threadId, error);
 		StreamContext context = streamContextMap.remove(threadId);
+		activeHumanFeedbackResumes.remove(threadId);
 		multiTurnContextManager.discardPending(request.getConversationId());
 		releaseCheckpoint(RunnableConfig.builder().threadId(threadId).build());
 		if (context != null && !context.isCleaned()) {
@@ -322,6 +471,7 @@ public class GraphServiceImpl implements GraphService {
 			releaseCheckpoint(config);
 		}
 		StreamContext context = streamContextMap.remove(threadId);
+		activeHumanFeedbackResumes.remove(threadId);
 		if (context != null && !context.isCleaned()) {
 			// 结束 Langfuse span（成功）。必须在清理节点级 accumulator 之前，否则根 span 拿不到 token 汇总。
 			if (context.getSpan() != null) {

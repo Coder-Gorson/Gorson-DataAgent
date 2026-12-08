@@ -40,11 +40,12 @@ public final class NodeIoRegistry {
 	 * 纯 Flux 信封标签：只作为 {@code apply()} 返回值的外层 key 出现，<b>永远不会进入 state</b>。
 	 *
 	 * <p>
-	 * 这两个 key 绝不能出现在任何节点的 output 白名单里。注意 {@code PYTHON_ANALYSIS_NODE_OUTPUT} 虽然在
+	 * 这些 key 绝不能出现在任何节点的 output 白名单里。注意 {@code PYTHON_ANALYSIS_NODE_OUTPUT} 虽然在
 	 * {@code keyStrategyHashMap} 中注册了 {@code KeyStrategy}，但它同样只是信封标签——"已注册 KeyStrategy"
 	 * 并不能证明一个 key 会真正落进 state。
 	 */
-	public static final Set<String> FLUX_ENVELOPE_KEYS = Set.of(SCHEMA_RECALL_NODE_OUTPUT, PYTHON_ANALYSIS_NODE_OUTPUT);
+	public static final Set<String> FLUX_ENVELOPE_KEYS = Set.of(SCHEMA_RECALL_NODE_OUTPUT,
+			PYTHON_ANALYSIS_NODE_OUTPUT, FINANCIAL_METRIC_NODE_OUTPUT);
 
 	private static final Map<String, NodeIo> NODE_IO = buildRegistry();
 
@@ -146,6 +147,12 @@ public final class NodeIoRegistry {
 						List.of(PLANNER_NODE_OUTPUT, QUERY_ENHANCE_NODE_OUTPUT, PLAN_CURRENT_STEP,
 								SQL_EXECUTE_NODE_OUTPUT, AGENT_ID),
 						List.of(RESULT, SQL_EXECUTE_NODE_OUTPUT, PLAN_CURRENT_STEP, PLANNER_NODE_OUTPUT)));
+
+		// 外层信封是 FINANCIAL_METRIC_NODE_OUTPUT；内层真实写入 SQL_EXECUTE_NODE_OUTPUT 与 PLAN_CURRENT_STEP
+		registry.put(FINANCIAL_METRIC_NODE,
+				new NodeIo(
+						List.of(PLANNER_NODE_OUTPUT, PLAN_CURRENT_STEP, SQL_EXECUTE_NODE_OUTPUT, AGENT_ID, INPUT_KEY),
+						List.of(SQL_EXECUTE_NODE_OUTPUT, PLAN_CURRENT_STEP)));
 
 		registry.put(SEMANTIC_CONSISTENCY_NODE,
 				new NodeIo(
