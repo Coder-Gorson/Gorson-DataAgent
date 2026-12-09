@@ -1,0 +1,12 @@
+sequenceDiagram
+ participant N as Existing or Financial Node
+ participant F as FluxUtil / Runtime
+ participant G as GraphService
+ participant U as EventSource / chat store
+ participant D as ChatController / MyBatis
+ N->>F: stream chunks then done(stateDelta)
+ F->>G: StreamingOutput and node completion
+ G->>U: NODE_OUTPUT + textType + stepId
+ G->>U: complete or error
+ U->>D: save timeline / final text
+ Note over U,D: Browser save is separate from Graph checkpoint
