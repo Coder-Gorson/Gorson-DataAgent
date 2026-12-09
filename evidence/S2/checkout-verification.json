@@ -1,0 +1,15 @@
+{
+  "sha": "27e7baa85db868a7364a977031f8f705d5988f1c",
+  "source": {
+    "tracked": 735,
+    "exact": 23,
+    "crlfOnly": 712,
+    "other": []
+  },
+  "linux": {
+    "tracked": 735,
+    "exact": 23,
+    "crlfOnly": 712,
+    "other": []
+  }
+}

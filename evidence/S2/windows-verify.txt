@@ -1,0 +1,9 @@
+[ERROR]   PromptHelperTest.buildAgentKnowledgePrompt_blankContent_usesDefault:265 expected: <true> but was: <false>
+[ERROR]   PromptHelperTest.buildAgentKnowledgePrompt_nullContent_usesDefault:271 expected: <true> but was: <false>
+[ERROR]   PromptHelperTest.buildBusinessKnowledgePrompt_blankContent_usesDefault:246 expected: <true> but was: <false>
+[ERROR]   PromptHelperTest.buildBusinessKnowledgePrompt_nullContent_usesDefault:252 expected: <true> but was: <false>
+[ERROR]   NodeTracingLifecycleListenerTest.concurrentThreads_doNotShareSpansOrCounters:713 expected: <300> but was: <6>
+[ERROR]   PlannerNodeTest.apply_withValidationError_regeneratesPlan:230 expected: <true> but was: <false>
+[ERROR] Tests run: 1712, Failures: 6, Errors: 0, Skipped: 0
+[INFO] BUILD FAILURE
+[INFO] Finished at: 2026-12-06T14:26:36+08:00

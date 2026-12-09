@@ -1,0 +1,10 @@
+digraph G {
+ graph [rankdir=TB, bgcolor="white", pad="0.25", nodesep="0.32", ranksep="0.55", fontname="Noto Sans CJK SC", fontsize=18, labelloc=t, label="AR-01  同进程深度二次开发 · 正式目标"];
+ node [fontname="Noto Sans CJK SC", fontsize=11, shape=box, style="rounded,filled", color="#7290a2", fillcolor="#eef5f7", margin="0.15,0.10"]; edge [fontname="Noto Sans CJK SC", fontsize=9, color="#587889", arrowsize=0.7];
+ui [label="原 Nuxt + 金融工作台"];
+auth [label="服务端统一鉴权 / 版本绑定",fillcolor="#fff2d9"];
+subgraph cluster_up { label="DataAgent 原工程（扩展原链）"; color="#7596b3"; pre [label="原检索 / 意图 / Schema"]; plan [label="Planner / PlanExecutor"]; sql [label="原 SQL 节点 + Guard"]; fin_node [label="新增金融专业节点",fillcolor="#e5f4e8"]; report [label="原 ReportGenerator + 事实约束"]; stream [label="原 SSE / 会话历史"]; pre -> plan; plan -> sql; plan -> fin_node; sql -> plan; fin_node -> plan; plan -> report; report -> stream; }
+app [label="金融 Application / Domain\n项目 · 导入 · DQ · 分类 · S/A · 指标 · 风险",fillcolor="#e5f4e8"];
+fin [label="金融库 fin_*\n不可变版本 / 任务 / 审计",shape=cylinder]; up [label="上游管理库\n会话 / 模型 / Checkpoint",shape=cylinder]; proj [label="V0.2 隔离只读投影",shape=cylinder]; obj [label="私有对象存储",shape=cylinder]; model [label="授权模型网关"];
+ui -> auth; auth -> pre; auth -> app; fin_node -> app [label="授权端口"]; app -> fin; app -> obj; app -> proj [label="发布固定范围"]; sql -> proj [label="独立只读凭证"]; pre -> model; report -> model; stream -> up; plan -> up [label="checkpoint"]; stream -> ui [label="授权结果",constraint=false];
+}

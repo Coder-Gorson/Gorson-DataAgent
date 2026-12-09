@@ -1,0 +1,6 @@
+digraph G {
+ graph [rankdir=TB, bgcolor="white", pad="0.25", nodesep="0.32", ranksep="0.55", fontname="Noto Sans CJK SC", fontsize=18, labelloc=t, label="DFD-02  对话、结果与恢复状态的唯一所有者"];
+ node [fontname="Noto Sans CJK SC", fontsize=11, shape=box, style="rounded,filled", color="#7290a2", fillcolor="#eef5f7", margin="0.15,0.10"]; edge [fontname="Noto Sans CJK SC", fontsize=9, color="#587889", arrowsize=0.7];
+ui [label="分析员 / 原前端"]; gate [label="统一入口\nAuth + 固定 A + C + Task"]; g [label="原 Graph / Planner / Executor"]; c [label="D1 上游会话与消息正文",shape=cylinder]; cp [label="D2 上游 Checkpoint\n非业务真值",shape=cylinder]; biz [label="D3 金融库\nA / 指标 / 证据 / C绑定 / 审计",shape=cylinder]; r [label="事实与证据验证"]; task [label="任务租约 / fencing\n持久化业务进度"]; model [label="受控模型网关"];
+ui -> gate; gate -> task; task -> g; g -> c [label="交互记录"]; g -> cp [label="技术状态"]; g -> biz [label="授权业务端口查询"]; g -> model [label="最小化上下文"]; g -> r; r -> biz [label="经门禁保存报告引用"]; r -> ui [label="原 SSE 结果"]; task -> biz [label="任务与审计"];
+}

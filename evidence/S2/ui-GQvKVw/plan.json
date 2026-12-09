@@ -1,0 +1,12 @@
+{
+  "thought_process": "根据问题生成SQL",
+  "execution_plan": [
+    {
+      "step": 1,
+      "tool_to_use": "SQL_GENERATE_NODE",
+      "tool_parameters": {
+        "instruction": "查询 poc_transaction 表的全部收入合计及支出合计"
+      }
+    }
+  ]
+}

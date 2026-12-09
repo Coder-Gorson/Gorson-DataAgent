@@ -1,0 +1,18 @@
+// ADR-09: all edges are logical relationships, not physical foreign keys.
+digraph G { graph [rankdir=TB, bgcolor="white", pad="0.25", nodesep="0.35", ranksep="0.55", fontname="Noto Sans CJK SC", fontsize=18, labelloc=t, label="ER-03  分类、质量核验与配置"];
+node [fontname="Noto Sans CJK SC", fontsize=11, shape=box, style="rounded,filled", color="#7290a2", fillcolor="#eef5f7", margin="0.15,0.10"]; edge [fontname="Noto Sans CJK SC", fontsize=9, color="#587889", arrowsize=0.7];
+"fin_classification_version" [label="fin_classification_version\nPK: tenant_id, project_id, transaction_id, record_version, version_no\ndictionary_version_id, rule_version_id, cash_flow_type, purpose_code, counterparty_type"];
+"fin_config_version" [label="fin_config_version\nPK: tenant_id, id\nconfig_type, config_code, version_no, status, body"];
+"fin_dq_result" [label="fin_dq_result\nPK: tenant_id, project_id, id\nrun_id, rule_version_id, subject_key, outcome, severity"];
+"fin_dq_review" [label="fin_dq_review\nPK: tenant_id, project_id, id\ndq_result_id, supersedes_id, status, reviewer_id, opinion"];
+"fin_dq_run" [label="fin_dq_run\nPK: tenant_id, project_id, id\ndraft_id, draft_revision, rule_manifest, input_sha256, status"];
+"fin_draft" [label="fin_draft\nPK: tenant_id, project_id, id\nbase_snapshot_id, revision, subject_scope, status, created_at"];
+"fin_transaction_version" [label="fin_transaction_version\nPK: tenant_id, project_id, transaction_id, version_no\nraw_record_id, booking_date, booking_time, value_date, sequence_no"];
+"fin_transaction_version" -> "fin_classification_version" [label="1:N"];
+"fin_config_version" -> "fin_classification_version" [label="1:N"];
+"fin_config_version" -> "fin_classification_version" [label="1:N"];
+"fin_draft" -> "fin_dq_run" [label="1:N"];
+"fin_dq_run" -> "fin_dq_result" [label="1:N"];
+"fin_config_version" -> "fin_dq_result" [label="1:N"];
+"fin_dq_result" -> "fin_dq_review" [label="1:N"];
+}

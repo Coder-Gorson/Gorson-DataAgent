@@ -1,0 +1,59 @@
+Spring AI Alibaba
+DATA AGENT
+
+当前选择智能体
+
+S2 SQL baseline
+数据问答
+提示词配置
+知识库管理
+业务知识配置
+智能体知识库
+语义模型配置
+通用设置
+智能体管理
+数据连接
+模型配置
+新建智能体
+数据问答
+Alibaba Edition
+历史会话
+最近任务
+poc_transaction表收支合计
+12-06 22:19
+新建分析会话
+查询 poc_transaction 表全部收入合计及支出合计（不需要 Python）。
+任务开始
+展开全部
+意图识别
+完成
+证据召回
+完成
+查询增强
+完成
+Schema 召回
+完成
+表关系分析
+完成
+可行性评估
+完成
+制定计划
+完成
+SQL 生成
+完成
+语义一致性校验
+完成
+SQL 执行
+完成
+SQL 生成（第 2 次）
+完成
+语义一致性校验（第 2 次）
+完成
+SQL 执行（第 2 次）
+完成
+S2 poc_transaction
+deepseek-ai/DeepSeek-V3.2
+人工反馈
+仅NL2SQL
+显示SQL结果
+发送

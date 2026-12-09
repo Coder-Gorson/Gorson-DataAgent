@@ -1,0 +1,492 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Gorson-DataAgent 领域模型设计</title><style>*{box-sizing:border-box}body{margin:0;font-family:"Noto Sans CJK SC","Microsoft YaHei",system-ui,sans-serif;color:#203347;background:#f1f5f7;font-size:15px;line-height:1.75}aside{position:fixed;left:0;top:0;bottom:0;width:260px;padding:24px 18px;background:#173349;color:white;overflow:auto}aside a{display:block;color:#dbe9ef;text-decoration:none;padding:5px 0;font-size:13px;line-height:1.5}aside a:hover{color:white}main{margin-left:260px;padding:42px 48px;max-width:1500px;background:white;min-height:100vh}h1{font-size:30px;line-height:1.3;color:#173349;border-bottom:3px solid #2b7b81;padding-bottom:18px}h2{margin-top:36px;font-size:22px;color:#173349;border-bottom:1px solid #cbd8de;padding-bottom:8px}h3{font-size:17px;color:#245b65;margin-top:24px}a{color:#206773}table{width:100%;border-collapse:collapse;margin:16px 0 24px;table-layout:auto;font-size:13px}th{background:#244d64;color:white;text-align:left}td,th{border:1px solid #d6e0e6;padding:9px 11px;vertical-align:top;overflow-wrap:anywhere}tr:nth-child(even){background:#f6f9fa}pre{background:#f0f4f6;border:1px solid #dce4e8;border-radius:6px;padding:14px;white-space:pre-wrap;overflow-wrap:anywhere}code{font-family:Consolas,monospace;font-size:.92em}blockquote{margin:12px 0;padding:10px 18px;background:#eaf4f4;border-left:4px solid #2b7b81}figure{margin:18px 0;border:1px solid #d6e0e6;padding:12px;overflow:auto}figure svg{max-width:100%;height:auto}figcaption{font-size:12px;color:#60717d} .meta{font-size:12px;color:#647682;letter-spacing:.06em} @media(max-width:800px){aside{position:static;width:auto;max-height:240px}main{margin:0;padding:20px}} @page{size:A4;margin:16mm}@media print{body{background:white;font-size:10pt}aside{display:none}main{margin:0;padding:0;max-width:none}h2,h3{break-after:avoid}tr{break-inside:avoid}thead{display:table-header-group}figure{break-inside:avoid}pre{white-space:pre-wrap}a{color:inherit}}</style></head><body><aside><strong>GORSON · PHASE 10.2.1</strong><p>设计评审 / 2026-12-09</p><a href="README.html">交付索引</a><a href="#s002">1. 领域边界与聚合策略</a><a href="#s003">2. 值对象与领域契约</a><a href="#s004">3. 聚合关系与版本</a><a href="#s006">4. 领域命令与事务边界</a><a href="#s007">5. 领域事件与读模型</a><a href="#s008">6. 源码边界与所有权</a><a href="#s009">参考基线</a></aside><main><div class="meta">V2.1 · REVIEW-READY · 2026-12-09</div><h1 id="s001">Gorson-DataAgent 领域模型设计 V2.1</h1>
+<blockquote>
+<p>第09阶段 V2.1；结合 POC 的原 Graph 复用，保留金融聚合、业务版本及权限，调整会话与运行状态所有权。</p>
+</blockquote>
+<h2 id="s002">1. 领域边界与聚合策略</h2>
+<p>采用模块化单体中的逻辑限界上下文，而非八个独立服务。Project 不是持有十万笔交易的巨大聚合；交易、文件、任务、快照及报告分别控制事务。跨聚合使用稳定 ID 和不可变版本引用。权限由应用服务前置并在异步提交时重新验证；领域计算器不直接读取数据库或调用模型。</p>
+<figure><svg width="1180pt" height="173pt"
+ viewBox="0.00 0.00 1180.00 173.00" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+<g id="d1-graph0" class="graph" transform="scale(1 1) rotate(0) translate(18 155)">
+<title>G</title>
+<polygon fill="white" stroke="transparent" points="-18,18 -18,-155 1162,-155 1162,18 -18,18"/>
+<text text-anchor="middle" x="572" y="-118.6" font-family="Noto Sans CJK SC" font-size="18.00">DM&#45;01 &#160;领域上下文与业务端口</text>
+<!-- auth -->
+<g id="d1-node1" class="node">
+<title>auth</title>
+<path fill="#eef5f7" stroke="#7290a2" d="M94,-109C94,-109 19,-109 19,-109 13,-109 7,-103 7,-97 7,-97 7,-83 7,-83 7,-77 13,-71 19,-71 19,-71 94,-71 94,-71 100,-71 106,-77 106,-83 106,-83 106,-97 106,-97 106,-103 100,-109 94,-109"/>
+<text text-anchor="middle" x="56.5" y="-93.2" font-family="Noto Sans CJK SC" font-size="11.00">授权上下文</text>
+<text text-anchor="middle" x="56.5" y="-81.2" font-family="Noto Sans CJK SC" font-size="11.00">机构 / 项目成员</text>
+</g>
+<!-- ingest -->
+<g id="d1-node2" class="node">
+<title>ingest</title>
+<path fill="#eef5f7" stroke="#7290a2" d="M268,-83C268,-83 184,-83 184,-83 178,-83 172,-77 172,-71 172,-71 172,-57 172,-57 172,-51 178,-45 184,-45 184,-45 268,-45 268,-45 274,-45 280,-51 280,-57 280,-57 280,-71 280,-71 280,-77 274,-83 268,-83"/>
+<text text-anchor="middle" x="226" y="-67.2" font-family="Noto Sans CJK SC" font-size="11.00">流水数据</text>
+<text text-anchor="middle" x="226" y="-55.2" font-family="Noto Sans CJK SC" font-size="11.00">原件 / 批次 / 交易</text>
+</g>
+<!-- auth&#45;&gt;ingest -->
+<g id="d1-edge1" class="edge">
+<title>auth&#45;&gt;ingest</title>
+<path fill="none" stroke="#587889" d="M106.4,-82.41C124.72,-79.57 145.74,-76.3 164.95,-73.32"/>
+<polygon fill="#587889" stroke="#587889" points="165.4,-75.73 171.94,-72.24 164.65,-70.89 165.4,-75.73"/>
+<text text-anchor="middle" x="142.5" y="-79.8" font-family="Noto Sans CJK SC" font-size="9.00">授权</text>
+</g>
+<!-- review -->
+<g id="d1-node3" class="node">
+<title>review</title>
+<path fill="#eef5f7" stroke="#7290a2" d="M424,-83C424,-83 369,-83 369,-83 363,-83 357,-77 357,-71 357,-71 357,-57 357,-57 357,-51 363,-45 369,-45 369,-45 424,-45 424,-45 430,-45 436,-51 436,-57 436,-57 436,-71 436,-71 436,-77 430,-83 424,-83"/>
+<text text-anchor="middle" x="396.5" y="-67.2" font-family="Noto Sans CJK SC" font-size="11.00">核验与分类</text>
+<text text-anchor="middle" x="396.5" y="-55.2" font-family="Noto Sans CJK SC" font-size="11.00">规则 / 复核</text>
+</g>
+<!-- ingest&#45;&gt;review -->
+<g id="d1-edge2" class="edge">
+<title>ingest&#45;&gt;review</title>
+<path fill="none" stroke="#587889" d="M280.31,-64C302.66,-64 328.39,-64 349.85,-64"/>
+<polygon fill="#587889" stroke="#587889" points="349.95,-66.45 356.95,-64 349.95,-61.55 349.95,-66.45"/>
+<text text-anchor="middle" x="318.5" y="-66.8" font-family="Noto Sans CJK SC" font-size="9.00">候选记录</text>
+</g>
+<!-- version -->
+<g id="d1-node4" class="node">
+<title>version</title>
+<path fill="#eef5f7" stroke="#7290a2" d="M596,-83C596,-83 525,-83 525,-83 519,-83 513,-77 513,-71 513,-71 513,-57 513,-57 513,-51 519,-45 525,-45 525,-45 596,-45 596,-45 602,-45 608,-51 608,-57 608,-57 608,-71 608,-71 608,-77 602,-83 596,-83"/>
+<text text-anchor="middle" x="560.5" y="-67.2" font-family="Noto Sans CJK SC" font-size="11.00">版本管理</text>
+<text text-anchor="middle" x="560.5" y="-55.2" font-family="Noto Sans CJK SC" font-size="11.00">草稿 D / 快照 S</text>
+</g>
+<!-- review&#45;&gt;version -->
+<g id="d1-edge3" class="edge">
+<title>review&#45;&gt;version</title>
+<path fill="none" stroke="#587889" d="M436.3,-64C457.08,-64 483,-64 505.7,-64"/>
+<polygon fill="#587889" stroke="#587889" points="505.94,-66.45 512.94,-64 505.94,-61.55 505.94,-66.45"/>
+<text text-anchor="middle" x="474.5" y="-66.8" font-family="Noto Sans CJK SC" font-size="9.00">质量门禁</text>
+</g>
+<!-- analysis -->
+<g id="d1-node5" class="node">
+<title>analysis</title>
+<path fill="#eef5f7" stroke="#7290a2" d="M770,-47C770,-47 686,-47 686,-47 680,-47 674,-41 674,-35 674,-35 674,-21 674,-21 674,-15 680,-9 686,-9 686,-9 770,-9 770,-9 776,-9 782,-15 782,-21 782,-21 782,-35 782,-35 782,-41 776,-47 770,-47"/>
+<text text-anchor="middle" x="728" y="-31.2" font-family="Noto Sans CJK SC" font-size="11.00">专业分析</text>
+<text text-anchor="middle" x="728" y="-19.2" font-family="Noto Sans CJK SC" font-size="11.00">指标 / 证据 / 风险</text>
+</g>
+<!-- version&#45;&gt;analysis -->
+<g id="d1-edge4" class="edge">
+<title>version&#45;&gt;analysis</title>
+<path fill="none" stroke="#587889" d="M608.04,-53.88C626.26,-49.91 647.4,-45.31 666.76,-41.1"/>
+<polygon fill="#587889" stroke="#587889" points="667.49,-43.45 673.81,-39.57 666.45,-38.66 667.49,-43.45"/>
+<text text-anchor="middle" x="641" y="-51.8" font-family="Noto Sans CJK SC" font-size="9.00">固定 S</text>
+</g>
+<!-- agent -->
+<g id="d1-node6" class="node">
+<title>agent</title>
+<path fill="#eef5f7" stroke="#7290a2" d="M978,-80C978,-80 871,-80 871,-80 865,-80 859,-74 859,-68 859,-68 859,-54 859,-54 859,-48 865,-42 871,-42 871,-42 978,-42 978,-42 984,-42 990,-48 990,-54 990,-54 990,-68 990,-68 990,-74 984,-80 978,-80"/>
+<text text-anchor="middle" x="924.5" y="-64.2" font-family="Noto Sans CJK SC" font-size="11.00">原 DataAgent 扩展</text>
+<text text-anchor="middle" x="924.5" y="-52.2" font-family="Noto Sans CJK SC" font-size="11.00">会话绑定 / 工具 / 计划</text>
+</g>
+<!-- analysis&#45;&gt;agent -->
+<g id="d1-edge5" class="edge">
+<title>analysis&#45;&gt;agent</title>
+<path fill="none" stroke="#587889" d="M782.15,-37.02C803.66,-40.67 828.81,-44.94 851.9,-48.85"/>
+<polygon fill="#587889" stroke="#587889" points="851.68,-51.3 858.99,-50.05 852.5,-46.47 851.68,-51.3"/>
+<text text-anchor="middle" x="820.5" y="-48.8" font-family="Noto Sans CJK SC" font-size="9.00">专业端口</text>
+</g>
+<!-- report -->
+<g id="d1-node7" class="node">
+<title>report</title>
+<path fill="#eef5f7" stroke="#7290a2" d="M1132,-47C1132,-47 1079,-47 1079,-47 1073,-47 1067,-41 1067,-35 1067,-35 1067,-21 1067,-21 1067,-15 1073,-9 1079,-9 1079,-9 1132,-9 1132,-9 1138,-9 1144,-15 1144,-21 1144,-21 1144,-35 1144,-35 1144,-41 1138,-47 1132,-47"/>
+<text text-anchor="middle" x="1105.5" y="-31.2" font-family="Noto Sans CJK SC" font-size="11.00">尽调报告</text>
+<text text-anchor="middle" x="1105.5" y="-19.2" font-family="Noto Sans CJK SC" font-size="11.00">修订 / 审批</text>
+</g>
+<!-- analysis&#45;&gt;report -->
+<g id="d1-edge6" class="edge">
+<title>analysis&#45;&gt;report</title>
+<path fill="none" stroke="#587889" d="M782.1,-23.99C805.64,-22.41 833.69,-20.78 859,-20 917.19,-18.21 931.81,-17.97 990,-20 1013.08,-20.81 1038.73,-22.52 1059.89,-24.16"/>
+<polygon fill="#587889" stroke="#587889" points="1059.72,-26.6 1066.89,-24.71 1060.1,-21.72 1059.72,-26.6"/>
+<text text-anchor="middle" x="924.5" y="-22.8" font-family="Noto Sans CJK SC" font-size="9.00">固定 A</text>
+</g>
+<!-- agent&#45;&gt;report -->
+<g id="d1-edge7" class="edge">
+<title>agent&#45;&gt;report</title>
+<path fill="none" stroke="#587889" d="M990.12,-49.09C1013.25,-44.82 1038.77,-40.12 1059.84,-36.23"/>
+<polygon fill="#587889" stroke="#587889" points="1060.36,-38.63 1066.8,-34.95 1059.47,-33.81 1060.36,-38.63"/>
+<text text-anchor="middle" x="1028.5" y="-46.8" font-family="Noto Sans CJK SC" font-size="9.00">受控解读</text>
+</g>
+<!-- task -->
+<g id="d1-node8" class="node">
+<title>task</title>
+<path fill="#eef5f7" stroke="#7290a2" d="M101,-36C101,-36 12,-36 12,-36 6,-36 0,-30 0,-24 0,-24 0,-12 0,-12 0,-6 6,0 12,0 12,0 101,0 101,0 107,0 113,-6 113,-12 113,-12 113,-24 113,-24 113,-30 107,-36 101,-36"/>
+<text text-anchor="middle" x="56.5" y="-15.2" font-family="Noto Sans CJK SC" font-size="11.00">持久化任务与审计</text>
+</g>
+<!-- task&#45;&gt;ingest -->
+<g id="d1-edge8" class="edge">
+<title>task&#45;&gt;ingest</title>
+<path fill="none" stroke="#587889" d="M113.28,-33.32C129.76,-37.85 147.88,-42.82 164.65,-47.43"/>
+<polygon fill="#587889" stroke="#587889" points="164.34,-49.88 171.74,-49.37 165.64,-45.16 164.34,-49.88"/>
+<text text-anchor="middle" x="142.5" y="-45.8" font-family="Noto Sans CJK SC" font-size="9.00">任务</text>
+</g>
+<!-- task&#45;&gt;analysis -->
+<g id="d1-edge9" class="edge">
+<title>task&#45;&gt;analysis</title>
+<path fill="none" stroke="#587889" d="M113.27,-12.5C145.82,-9.75 187.7,-7 225,-7 225,-7 225,-7 561.5,-7 596.64,-7 635.64,-11.72 666.96,-16.68"/>
+<polygon fill="#587889" stroke="#587889" points="666.62,-19.11 673.93,-17.81 667.41,-14.27 666.62,-19.11"/>
+<text text-anchor="middle" x="396.5" y="-9.8" font-family="Noto Sans CJK SC" font-size="9.00">任务</text>
+</g>
+</g>
+</svg>
+<figcaption>DM-01 领域上下文与业务端口</figcaption></figure>
+<p><a href="diagrams/DM-01.dot">绘图源文件</a> · <a href="diagrams/DM-01.svg">SVG</a></p>
+<table>
+<thead>
+<tr>
+<th>上下文</th>
+<th>聚合根与实体</th>
+<th>核心不变量</th>
+<th>需求</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>权限</td>
+<td>Tenant、Project、ProjectMember</td>
+<td>项目范围默认拒绝，撤权即失效</td>
+<td>F01/F02</td>
+</tr>
+<tr>
+<td>流水</td>
+<td>Account、StatementFile、ImportBatch、Transaction</td>
+<td>原件与原始行不可变；交易修订新增版本；零额不进入有效交易</td>
+<td>F02–F04</td>
+</tr>
+<tr>
+<td>分类与核验</td>
+<td>ClassificationRevision、QualityRun、QualityIssue</td>
+<td>AI候选不作为已确认经营收入；阻断门禁，错误不能当通过</td>
+<td>F05/F06</td>
+</tr>
+<tr>
+<td>数据版本</td>
+<td>Draft、Snapshot、ProjectHead</td>
+<td>revision控制修改；S发布不可变；当前A仅在完整计算时更新</td>
+<td>F05/F07</td>
+</tr>
+<tr>
+<td>专业分析</td>
+<td>Analysis、AnalysisScope、MetricResult、EvidenceSet</td>
+<td>固定S及规则，范围统一，NA与ERROR分离</td>
+<td>F07/F08/F09</td>
+</tr>
+<tr>
+<td>关系与风险</td>
+<td>CounterpartyRevision、TransferPair、RiskResult、RiskReview</td>
+<td>互转双边确认；候选不能用于确认指标；复核追加</td>
+<td>F08/F09</td>
+</tr>
+<tr>
+<td>智能分析</td>
+<td>ConversationBinding、MessageReference、AnalysisTask、ToolExecution</td>
+<td>会话绑定A，原交互正文由上游维护，金融证据引用及授权由金融域控制</td>
+<td>F10/F12</td>
+</tr>
+<tr>
+<td>报告</td>
+<td>Report、ReportRevision、ApprovalAction</td>
+<td>固定A、禁止本人审批、历史文本及意见不覆盖</td>
+<td>F11</td>
+</tr>
+</tbody>
+</table>
+<h2 id="s003">2. 值对象与领域契约</h2>
+<table>
+<thead>
+<tr>
+<th>值对象</th>
+<th>字段和校验</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>ProjectKey</td>
+<td>tenantId + projectId；不可由模型授予</td>
+</tr>
+<tr>
+<td>Money</td>
+<td>CNY + BigDecimal；正绝对额与 IN/OUT 分离；余额可负</td>
+</tr>
+<tr>
+<td>BookingDate</td>
+<td>本地入账日，时间可空；按 Asia/Shanghai 转换期间</td>
+</tr>
+<tr>
+<td>SourceLocation</td>
+<td>XLSX sheet/1基行；CSV逻辑记录和物理行范围；PDF页码及区域</td>
+</tr>
+<tr>
+<td>RecordRef</td>
+<td>transactionId + recordVersion + scope；分类引用必须匹配记录版本</td>
+</tr>
+<tr>
+<td>ClassificationRef</td>
+<td>recordRef + classificationVersion；未确认按UNKNOWN统计</td>
+</tr>
+<tr>
+<td>Scope</td>
+<td>账户集合、起止日均含、GROSS/CONSOLIDATED、受控筛选</td>
+</tr>
+<tr>
+<td>MetricValue</td>
+<td>数值/序列、unit、OK/PARTIAL/NA、limitations、evidenceId</td>
+</tr>
+<tr>
+<td>EvidenceRef</td>
+<td>A、scope、resultId、成员或固定查询规范</td>
+</tr>
+<tr>
+<td>ConversationBinding</td>
+<td>金融 C、固定 A、owner、上游 namespace/sessionRef、授权版本；换 A 新建 C</td>
+</tr>
+<tr>
+<td>GraphRunRef</td>
+<td>业务 task 与 namespace/threadRef 一对一；feedbackEpoch 与有效 checkpointRef</td>
+</tr>
+<tr>
+<td>FactRef</td>
+<td>A/scope/resultId、单位、证据、事实类型、版本；不以模型文字为真值</td>
+</tr>
+<tr>
+<td>TaskLease</td>
+<td>taskId、owner、leaseUntil、fencingToken</td>
+</tr>
+</tbody>
+</table>
+<h2 id="s004">3. 聚合关系与版本</h2>
+<figure><svg width="709pt" height="206pt"
+ viewBox="0.00 0.00 709.00 206.00" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+<g id="d2-graph0" class="graph" transform="scale(1 1) rotate(0) translate(18 188)">
+<title>G</title>
+<polygon fill="white" stroke="transparent" points="-18,18 -18,-188 691,-188 691,18 -18,18"/>
+<text text-anchor="middle" x="336.5" y="-151.6" font-family="Noto Sans CJK SC" font-size="18.00">DM&#45;02 &#160;版本领域模型</text>
+<!-- D -->
+<g id="d2-node1" class="node">
+<title>D</title>
+<path fill="#eef5f7" stroke="#7290a2" d="M109.5,-142C109.5,-142 49.5,-142 49.5,-142 43.5,-142 37.5,-136 37.5,-130 37.5,-130 37.5,-116 37.5,-116 37.5,-110 43.5,-104 49.5,-104 49.5,-104 109.5,-104 109.5,-104 115.5,-104 121.5,-110 121.5,-116 121.5,-116 121.5,-130 121.5,-130 121.5,-136 115.5,-142 109.5,-142"/>
+<text text-anchor="middle" x="79.5" y="-126.2" font-family="Noto Sans CJK SC" font-size="11.00">Draft 聚合根</text>
+<text text-anchor="middle" x="79.5" y="-114.2" font-family="Noto Sans CJK SC" font-size="11.00">revision</text>
+</g>
+<!-- S -->
+<g id="d2-node2" class="node">
+<title>S</title>
+<path fill="#eef5f7" stroke="#7290a2" d="M319,-127C319,-127 235,-127 235,-127 229,-127 223,-121 223,-115 223,-115 223,-101 223,-101 223,-95 229,-89 235,-89 235,-89 319,-89 319,-89 325,-89 331,-95 331,-101 331,-101 331,-115 331,-115 331,-121 325,-127 319,-127"/>
+<text text-anchor="middle" x="277" y="-111.2" font-family="Noto Sans CJK SC" font-size="11.00">Snapshot 聚合根</text>
+<text text-anchor="middle" x="277" y="-99.2" font-family="Noto Sans CJK SC" font-size="11.00">不可变清单</text>
+</g>
+<!-- D&#45;&gt;S -->
+<g id="d2-edge1" class="edge">
+<title>D&#45;&gt;S</title>
+<path fill="none" stroke="#587889" d="M121.96,-119.82C149.15,-117.73 185.15,-114.97 215.51,-112.64"/>
+<polygon fill="#587889" stroke="#587889" points="215.9,-115.07 222.69,-112.09 215.52,-110.18 215.9,-115.07"/>
+<text text-anchor="middle" x="191" y="-117.8" font-family="Noto Sans CJK SC" font-size="9.00">发布</text>
+</g>
+<!-- A -->
+<g id="d2-node3" class="node">
+<title>A</title>
+<path fill="#eef5f7" stroke="#7290a2" d="M490,-69C490,-69 413,-69 413,-69 407,-69 401,-63 401,-57 401,-57 401,-43 401,-43 401,-37 407,-31 413,-31 413,-31 490,-31 490,-31 496,-31 502,-37 502,-43 502,-43 502,-57 502,-57 502,-63 496,-69 490,-69"/>
+<text text-anchor="middle" x="451.5" y="-53.2" font-family="Noto Sans CJK SC" font-size="11.00">Analysis 聚合根</text>
+<text text-anchor="middle" x="451.5" y="-41.2" font-family="Noto Sans CJK SC" font-size="11.00">固定规则与范围</text>
+</g>
+<!-- S&#45;&gt;A -->
+<g id="d2-edge3" class="edge">
+<title>S&#45;&gt;A</title>
+<path fill="none" stroke="#587889" d="M331.16,-90.12C351.09,-83.43 373.78,-75.79 394,-69"/>
+<polygon fill="#587889" stroke="#587889" points="394.9,-71.28 400.75,-66.73 393.33,-66.64 394.9,-71.28"/>
+<text text-anchor="middle" x="358.5" y="-84.8" font-family="Noto Sans CJK SC" font-size="9.00">1:N</text>
+</g>
+<!-- M -->
+<g id="d2-node7" class="node">
+<title>M</title>
+<path fill="#eef5f7" stroke="#7290a2" d="M505,-142C505,-142 398,-142 398,-142 392,-142 386,-136 386,-130 386,-130 386,-116 386,-116 386,-110 392,-104 398,-104 398,-104 505,-104 505,-104 511,-104 517,-110 517,-116 517,-116 517,-130 517,-130 517,-136 511,-142 505,-142"/>
+<text text-anchor="middle" x="451.5" y="-126.2" font-family="Noto Sans CJK SC" font-size="11.00">SnapshotMember</text>
+<text text-anchor="middle" x="451.5" y="-114.2" font-family="Noto Sans CJK SC" font-size="11.00">交易 / 分类 / 对手版本</text>
+</g>
+<!-- S&#45;&gt;M -->
+<g id="d2-edge2" class="edge">
+<title>S&#45;&gt;M</title>
+<path fill="none" stroke="#587889" d="M331.16,-112.62C346.19,-113.93 362.79,-115.37 378.71,-116.76"/>
+<polygon fill="#587889" stroke="#587889" points="378.79,-119.22 385.97,-117.39 379.21,-114.34 378.79,-119.22"/>
+<text text-anchor="middle" x="358.5" y="-117.8" font-family="Noto Sans CJK SC" font-size="9.00">1:N</text>
+</g>
+<!-- R -->
+<g id="d2-node5" class="node">
+<title>R</title>
+<path fill="#eef5f7" stroke="#7290a2" d="M661,-101C661,-101 584,-101 584,-101 578,-101 572,-95 572,-89 572,-89 572,-75 572,-75 572,-69 578,-63 584,-63 584,-63 661,-63 661,-63 667,-63 673,-69 673,-75 673,-75 673,-89 673,-89 673,-95 667,-101 661,-101"/>
+<text text-anchor="middle" x="622.5" y="-85.2" font-family="Noto Sans CJK SC" font-size="11.00">ReportRevision</text>
+<text text-anchor="middle" x="622.5" y="-73.2" font-family="Noto Sans CJK SC" font-size="11.00">固定 A</text>
+</g>
+<!-- A&#45;&gt;R -->
+<g id="d2-edge6" class="edge">
+<title>A&#45;&gt;R</title>
+<path fill="none" stroke="#587889" d="M502.29,-59.43C521.89,-63.14 544.5,-67.42 564.73,-71.25"/>
+<polygon fill="#587889" stroke="#587889" points="564.44,-73.69 571.77,-72.58 565.35,-68.87 564.44,-73.69"/>
+<text text-anchor="middle" x="544.5" y="-69.8" font-family="Noto Sans CJK SC" font-size="9.00">1:N</text>
+</g>
+<!-- C -->
+<g id="d2-node6" class="node">
+<title>C</title>
+<path fill="#eef5f7" stroke="#7290a2" d="M656.5,-38C656.5,-38 588.5,-38 588.5,-38 582.5,-38 576.5,-32 576.5,-26 576.5,-26 576.5,-12 576.5,-12 576.5,-6 582.5,0 588.5,0 588.5,0 656.5,0 656.5,0 662.5,0 668.5,-6 668.5,-12 668.5,-12 668.5,-26 668.5,-26 668.5,-32 662.5,-38 656.5,-38"/>
+<text text-anchor="middle" x="622.5" y="-22.2" font-family="Noto Sans CJK SC" font-size="11.00">Conversation</text>
+<text text-anchor="middle" x="622.5" y="-10.2" font-family="Noto Sans CJK SC" font-size="11.00">固定 A</text>
+</g>
+<!-- A&#45;&gt;C -->
+<g id="d2-edge7" class="edge">
+<title>A&#45;&gt;C</title>
+<path fill="none" stroke="#587889" d="M502.29,-40.87C523.37,-37 547.94,-32.49 569.28,-28.58"/>
+<polygon fill="#587889" stroke="#587889" points="569.94,-30.95 576.38,-27.28 569.06,-26.13 569.94,-30.95"/>
+<text text-anchor="middle" x="544.5" y="-37.8" font-family="Noto Sans CJK SC" font-size="9.00">1:N</text>
+</g>
+<!-- P -->
+<g id="d2-node4" class="node">
+<title>P</title>
+<path fill="#eef5f7" stroke="#7290a2" d="M147,-69C147,-69 12,-69 12,-69 6,-69 0,-63 0,-57 0,-57 0,-43 0,-43 0,-37 6,-31 12,-31 12,-31 147,-31 147,-31 153,-31 159,-37 159,-43 159,-43 159,-57 159,-57 159,-63 153,-69 147,-69"/>
+<text text-anchor="middle" x="79.5" y="-53.2" font-family="Noto Sans CJK SC" font-size="11.00">ProjectHead</text>
+<text text-anchor="middle" x="79.5" y="-41.2" font-family="Noto Sans CJK SC" font-size="11.00">S 指针 / A 指针 / generation</text>
+</g>
+<!-- P&#45;&gt;S -->
+<g id="d2-edge4" class="edge">
+<title>P&#45;&gt;S</title>
+<path fill="none" stroke="#587889" d="M144.78,-69.07C167.68,-75.86 193.36,-83.48 215.89,-90.17"/>
+<polygon fill="#587889" stroke="#587889" points="215.37,-92.57 222.77,-92.21 216.76,-87.87 215.37,-92.57"/>
+<text text-anchor="middle" x="191" y="-87.8" font-family="Noto Sans CJK SC" font-size="9.00">latest</text>
+</g>
+<!-- P&#45;&gt;A -->
+<g id="d2-edge5" class="edge">
+<title>P&#45;&gt;A</title>
+<path fill="none" stroke="#587889" d="M159.42,-50C229.82,-50 331.18,-50 393.83,-50"/>
+<polygon fill="#587889" stroke="#587889" points="393.9,-52.45 400.9,-50 393.9,-47.55 393.9,-52.45"/>
+<text text-anchor="middle" x="277" y="-52.8" font-family="Noto Sans CJK SC" font-size="9.00">current</text>
+</g>
+</g>
+</svg>
+<figcaption>DM-02 版本领域模型</figcaption></figure>
+<p><a href="diagrams/DM-02.dot">绘图源文件</a> · <a href="diagrams/DM-02.svg">SVG</a></p>
+<p>D为可修订草稿，S固定全部输入清单，A固定配置版本及实际结果，R/C绑定完整A。账户主体、项目期间等历史字段不能从当前项目头回查，写入S.subject_scope及账户版本；覆盖区间及证据在账户成员固化。S成员保留纳入与排除原因，分类候选可保留为输入但指标只使用确认状态。</p>
+<h3 id="s005">3.1 领域不变量补充</h3>
+<ul>
+<li>交易 T 可以有多个不可变标准版本；每个草稿 D 或快照 S 对 T 仅有一条成员记录，选定单一标准/分类版本。不同 D/S 可以固定不同版本，已发布 S 不能覆盖。</li>
+<li>互转两端引用须匹配同 D/S 的成员及记录版本，不能用同一交易的其他历史版本代替。V0.1 不写入对手实体引用，两字段同空；V0.2 才开放已确认实体与互转。</li>
+<li>AgentTask 业务身份由 tenant/project/task_type/idempotency_key 确定；未绑定 Graph 不等于重复任务，绑定后 namespace/threadRef 唯一。C 上的活跃任务不变量由应用事务锁保证。</li>
+<li>ConfigVersion 是已发布的规则/模板/字典及计算配置权威版本；模型 Prompt 和上游自由配置不能替代。绑定版本类型、内容摘要、发布状态及来源，A/R 必须保存固定引用。</li>
+<li>CredentialRef 是基础设施秘密引用而不是业务数据，领域和模型不直接读取秘密；用户身份、项目范围、API Key 身份相互独立，撤权优先于历史版本访问。</li>
+</ul>
+<h2 id="s006">4. 领域命令与事务边界</h2>
+<table>
+<thead>
+<tr>
+<th>命令</th>
+<th>原子变更</th>
+<th>拒绝条件</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>RegisterFile</td>
+<td>原件元数据、任务登记</td>
+<td>重复哈希返回既有记录；权限/类型不符拒绝</td>
+</tr>
+<tr>
+<td>AmendClassification</td>
+<td>新分类版本、草稿成员、revision、审计</td>
+<td>expectedRevision冲突；自动任务不得覆盖人工确认</td>
+</tr>
+<tr>
+<td>ResolveQuality</td>
+<td>新复核记录及必要修订</td>
+<td>阻断项不能仅点确认，必须重新核验</td>
+</tr>
+<tr>
+<td>PublishSnapshot</td>
+<td>S清单与DQ及固定复核意见绑定、head.latest、generation、A和任务</td>
+<td>草稿修订不匹配、核验错误、阻断未解决</td>
+</tr>
+<tr>
+<td>CompleteAnalysis</td>
+<td>校验租约、清单完整、A完成、CAS当前指针</td>
+<td>错误/取消/过期worker；迟到A只保留历史结果</td>
+</tr>
+<tr>
+<td>ConfirmTransfer</td>
+<td>草稿两端配对及revision</td>
+<td>双端非同主体、不同币种/金额、已占用或方向不一致</td>
+</tr>
+<tr>
+<td>CreateConversation</td>
+<td>本地PENDING绑定；原会话创建后核验归属并原子标为BOUND</td>
+<td>无完整A、无授权、歧义或重复上游引用</td>
+</tr>
+<tr>
+<td>StartAgentRun</td>
+<td>固定C/A、服务端计划范围；持久化task及唯一thread映射</td>
+<td>同C有运行/等待任务、绑定无效、撤权</td>
+</tr>
+<tr>
+<td>ResumeAgentRun</td>
+<td>检查当前任务、pause ref、epoch及授权；CAS领取新token</td>
+<td>陈旧/歧义/重复反馈或版本不符</td>
+</tr>
+<tr>
+<td>IndexMessageReference</td>
+<td>核对原消息归属及正文hash，写结构化事实引用</td>
+<td>上游会话不匹配、同引用不同hash、旧token</td>
+</tr>
+<tr>
+<td>SubmitReport / ApproveReport</td>
+<td>修订状态、意见、审计</td>
+<td>自审、无证据、滞后版本未处理</td>
+</tr>
+</tbody>
+</table>
+<h2 id="s007">5. 领域事件与读模型</h2>
+<p><code>FileRegistered</code>、<code>DraftRevised</code>、<code>SnapshotPublished</code>、<code>AnalysisCompleted</code>、<code>ReportSubmitted</code> 是候选业务事件名称，不引入消息队列；首期使用同事务的持久化任务及审计记录，事件重放由任务事件表负责。看板请求固定解析一次A；每个后续下钻携带A、重新授权，拒绝跨版本拼接。V0.1全量计算，V0.2才增加完整互转、动态SQL与风险。</p>
+<h2 id="s008">6. 源码边界与所有权</h2>
+<table>
+<thead>
+<tr>
+<th>对象</th>
+<th>唯一所有者</th>
+<th>不可混用</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>上游 Agent / Datasource / Model / Knowledge</td>
+<td>DataAgent 管理模块</td>
+<td>不作为金融项目、成员、规则发布或数据访问最终授权</td>
+</tr>
+<tr>
+<td>上游 chat_session / chat_message</td>
+<td>原对话历史与正文</td>
+<td>金融库不重复保存聊天正文；原持久化必须满足加密、脱敏、访问与删除策略后才能用真实数据</td>
+</tr>
+<tr>
+<td>金融 C / MessageReference</td>
+<td>fin_conversation / fin_message</td>
+<td>只保存绑定、固定A、内容哈希、结构化证据及审计引用；上游删除需受业务保护，不直接级联删除金融历史</td>
+</tr>
+<tr>
+<td>Graph thread / checkpoint</td>
+<td>原 Graph 技术恢复</td>
+<td>不替代业务 task、审批、S/A 或审计</td>
+</tr>
+<tr>
+<td>金融 A / Evidence / Report</td>
+<td>金融应用及领域</td>
+<td>原聊天报告是交互输出，不是正式已审批报告</td>
+</tr>
+</tbody>
+</table>
+<p>应用层端口负责从已完成A取数；适配器负责原 step_N / ResultSetBO / SSE。金融领域不得依赖原 Graph 对象、模型配置或上游 ORM。实际源文件映射见上游集成基线 V2.1。正式包、类、方法和事务边界在第13阶段细化。</p>
+<h2 id="s009">参考基线</h2>
+<ul>
+<li>PRD V1.0：F01–F12、AC01–AC12。</li>
+<li>Functional-Specification-V1.0：108项功能与版本交付边界。</li>
+<li>Interaction-Design-V1.0：工作区、版本联动与审批。</li>
+<li>Phase07：Transaction-Standard、Transaction-Classification、Data-Quality-Rules、Financial-Metrics、Risk-Rules、Due-Diligence-Report V1.0。</li>
+<li>System-Architecture-V2.1：ADR-01–08，第6、7、10、11、12节及 A01–A03 待决策项。</li>
+</ul>
+<p>本文为正式领域候选设计；POC 已验证核心 Graph 接入，但本轮新增绑定、事务和业务数据模型未实现或实测。</p>
+</main></body></html>

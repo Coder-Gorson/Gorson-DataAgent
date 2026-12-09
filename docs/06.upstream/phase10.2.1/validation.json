@@ -1,0 +1,144 @@
+{
+  "phase": "10.2.1",
+  "version": "2.1",
+  "status": "STATIC_PASS_REVIEW_REQUIRED",
+  "baseline": {
+    "upstream": "27e7baa85db868a7364a977031f8f705d5988f1c",
+    "dev": "68494f10e59d6169167e564568b122fc24156079",
+    "poc_implementation": "4b72626f9de6e806c0dcd732a5f8387b72dafa95",
+    "poc_tag": "poc-v1.0",
+    "poc_commit": "8093bd6a518f3f96aa6ff77141f3345c7e2a344c",
+    "patch_sha256": "ae7968233f551b4b3a8f8705a9b2ba226befa1600fa75185471228a3042bf1ea"
+  },
+  "tables": 51,
+  "columns": 521,
+  "logical_refs": 138,
+  "physical_fks": 0,
+  "version_tables": {
+    "0.1": 45,
+    "0.2": 6
+  },
+  "upstream_static": {
+    "tables": 13,
+    "columns": 145,
+    "physical_fks": 10,
+    "delete_cascade": 10,
+    "update_cascade": 1,
+    "dependency_runtime_ddl": "NOT_VERIFIED"
+  },
+  "v01_candidate_audit": {
+    "reference_checks": 118,
+    "excluded_references": 20,
+    "entity_null_checks": 2,
+    "execution": "NOT_EXECUTED"
+  },
+  "schema_changes_vs_v2_0": 0,
+  "original_files_sha256": {
+    "schema-model.json": "c1a477bb24651124ef7acd97f9f497d2ca95ed964d3819a2eaf6d0eeb5f3829b",
+    "sql/01-schema-candidate.sql": "7841abd0d65f983c0692be454bab0cb5056deefbadd520b1c9ce8891483606a5",
+    "sql/02-dictionary-catalog-demo.sql": "e8223656852e33f0f196516f7921a6876f53695ab3ade9a8e4f498ad35c949d7",
+    "sql/03-logical-reference-audit.sql": "3b820d6cf870a983066d2bc8c32a482d759e271ebb48242ca55b61aac84efc66"
+  },
+  "created_at_position": {
+    "last": 32,
+    "absent": 15,
+    "non_last": 4
+  },
+  "diagrams": 21,
+  "docs": {
+    "Gorson-DataAgent-Domain-Model-V2.1.md": {
+      "markdown_tables": 4,
+      "anchors": 9,
+      "inline_svg": 2,
+      "yaml": "PASS"
+    },
+    "Gorson-DataAgent-Upstream-Integration-Baseline-V2.1.md": {
+      "markdown_tables": 5,
+      "anchors": 9,
+      "inline_svg": 1,
+      "yaml": "PASS"
+    },
+    "Gorson-DataAgent-System-Architecture-V2.1.md": {
+      "markdown_tables": 26,
+      "anchors": 57,
+      "inline_svg": 4,
+      "yaml": "PASS"
+    },
+    "Gorson-DataAgent-Database-Design-V2.1.md": {
+      "markdown_tables": 109,
+      "anchors": 72,
+      "inline_svg": 8,
+      "yaml": "PASS"
+    },
+    "Gorson-DataAgent-ADR-10-POC-Baseline-V1.1.md": {
+      "markdown_tables": 4,
+      "anchors": 7,
+      "inline_svg": 0,
+      "yaml": "PASS"
+    },
+    "Gorson-DataAgent-Version-Task-Design-V2.1.md": {
+      "markdown_tables": 5,
+      "anchors": 10,
+      "inline_svg": 4,
+      "yaml": "PASS"
+    },
+    "Gorson-DataAgent-Data-Flow-Design-V2.1.md": {
+      "markdown_tables": 3,
+      "anchors": 8,
+      "inline_svg": 3,
+      "yaml": "PASS"
+    },
+    "Gorson-DataAgent-Technical-Debt-Register-V2.1.md": {
+      "markdown_tables": 2,
+      "anchors": 2,
+      "inline_svg": 0,
+      "yaml": "PASS"
+    },
+    "Gorson-DataAgent-Phase10.2.1-Revision-Review-V2.1.md": {
+      "markdown_tables": 1,
+      "anchors": 5,
+      "inline_svg": 0,
+      "yaml": "PASS"
+    },
+    "Gorson-DataAgent-Phase11-Inputs-V2.1.md": {
+      "markdown_tables": 4,
+      "anchors": 9,
+      "inline_svg": 0,
+      "yaml": "PASS"
+    },
+    "Gorson-DataAgent-Phase10.2.1-Codex-Verification-Task-V1.0.md": {
+      "markdown_tables": 1,
+      "anchors": 5,
+      "inline_svg": 0,
+      "yaml": "PASS"
+    },
+    "README.md": {
+      "markdown_tables": 1,
+      "anchors": 5,
+      "inline_svg": 0,
+      "yaml": "PASS"
+    }
+  },
+  "technical_debt_count": 19,
+  "review_decisions": 19,
+  "checks": {
+    "yaml": "PASS",
+    "local_links": "PASS",
+    "html_navigation": "PASS",
+    "svg_xml": "PASS",
+    "dictionary_model_columns": "PASS",
+    "model_keys_and_reference_prefixes": "PASS",
+    "physical_files_unchanged": "PASS",
+    "v01_reference_scope": "PASS"
+  },
+  "not_verified": [
+    "MySQL DDL / constraints / audit execution",
+    "Graph and ChatMemory dependency DDL",
+    "dependency license/SBOM",
+    "local workspace verification and user approval",
+    "production authentication/secret migration/security tests",
+    "Maven/model/load re-run",
+    "old local automation state"
+  ],
+  "verification": "Static artifact verification only; no Git mutation, DB execution or business code changes."
+}

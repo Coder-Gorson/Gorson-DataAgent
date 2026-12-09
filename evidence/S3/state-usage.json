@@ -1,0 +1,2557 @@
+{
+  "INPUT_KEY": {
+    "value": "input",
+    "uses": [
+      {
+        "file": "data-agent-management/src/main/java/com/alibaba/cloud/ai/dataagent/config/DataAgentConfiguration.java",
+        "line": 155,
+        "code": "keyStrategyHashMap.put(INPUT_KEY, KeyStrategy.REPLACE);"
+      },
+      {
+        "file": "data-agent-management/src/main/java/com/alibaba/cloud/ai/dataagent/constant/Constant.java",
+        "line": 29,
+        "code": "public static final String INPUT_KEY = \"input\";"
+      },
+      {
+        "file": "data-agent-management/src/main/java/com/alibaba/cloud/ai/dataagent/service/graph/GraphServiceImpl.java",
+        "line": 85,
+        "code": ".invoke(Map.of(IS_ONLY_NL2SQL, true, INPUT_KEY, naturalQuery, AGENT_ID, agentId), config)"
+      },
+      {
+        "file": "data-agent-management/src/main/java/com/alibaba/cloud/ai/dataagent/service/graph/GraphServiceImpl.java",
+        "line": 193,
+        "code": "Map.of(IS_ONLY_NL2SQL, nl2sqlOnly, INPUT_KEY, query, AGENT_ID, agentId, HUMAN_REVIEW_ENABLED,"
+      },
+      {
+        "file": "data-agent-management/src/main/java/com/alibaba/cloud/ai/dataagent/service/langfuse/NodeIoRegistry.java",
+        "line": 68,
+        "code": "registry.put(INTENT_RECOGNITION_NODE, new NodeIo(List.of(INPUT_KEY, MULTI_TURN_CONTEXT),"
+      },
+      {
+        "file": "data-agent-management/src/main/java/com/alibaba/cloud/ai/dataagent/service/langfuse/NodeIoRegistry.java",
+        "line": 73,
+        "code": "new NodeIo(List.of(INPUT_KEY, AGENT_ID, MULTI_TURN_CONTEXT), List.of(EVIDENCE)));"
+      },
+      {
+        "file": "data-agent-management/src/main/java/com/alibaba/cloud/ai/dataagent/service/langfuse/NodeIoRegistry.java",
+        "line": 76,
+        "code": "new NodeIo(List.of(INPUT_KEY, EVIDENCE, MULTI_TURN_CONTEXT), List.of(QUERY_ENHANCE_NODE_OUTPUT)));"
+      },
+      {
+        "file": "data-agent-management/src/main/java/com/alibaba/cloud/ai/dataagent/workflow/node/EvidenceRecallNode.java",
+        "line": 65,
+        "code": "String question = StateUtil.getStringValue(state, INPUT_KEY);"
+      },
+      {
+        "file": "data-agent-management/src/main/java/com/alibaba/cloud/ai/dataagent/workflow/node/IntentRecognitionNode.java",
+        "line": 58,
+        "code": "String userInput = StateUtil.getStringValue(state, INPUT_KEY);"
+      },
+      {
+        "file": "data-agent-management/src/main/java/com/alibaba/cloud/ai/dataagent/workflow/node/QueryEnhanceNode.java",
+        "line": 53,
+        "code": "String userInput = StateUtil.getStringValue(state, INPUT_KEY);"
+      }
+    ]
+  },
+  "AGENT_ID": {
+    "value": "agentId",
+    "uses": [
+      {
+        "file": "data-agent-management/src/main/java/com/alibaba/cloud/ai/dataagent/config/DataAgentConfiguration.java",
+        "line": 157,
+        "code": "keyStrategyHashMap.put(AGENT_ID, KeyStrategy.REPLACE);"
+      },
+      {
+        "file": "data-agent-management/src/main/java/com/alibaba/cloud/ai/dataagent/constant/Constant.java",
+        "line": 31,
+        "code": "public static final String AGENT_ID = \"agentId\";"
+      },
+      {
+        "file": "data-agent-management/src/main/java/com/alibaba/cloud/ai/dataagent/service/business/BusinessKnowledgeServiceImpl.java",
+        "line": 192,
+        "code": "metadata.put(Constant.AGENT_ID, knowledge.getAgentId().toString());"
+      },
+      {
+        "file": "data-agent-management/src/main/java/com/alibaba/cloud/ai/dataagent/service/business/BusinessKnowledgeServiceImpl.java",
+        "line": 228,
+        "code": "agentVectorStoreService.replaceDocumentsByMetadata(Map.of(Constant.AGENT_ID, agentId,"
+      },
+      {
+        "file": "data-agent-management/src/main/java/com/alibaba/cloud/ai/dataagent/service/graph/GraphServiceImpl.java",
+        "line": 85,
+        "code": ".invoke(Map.of(IS_ONLY_NL2SQL, true, INPUT_KEY, naturalQuery, AGENT_ID, agentId), config)"
+      },
+      {
+        "file": "data-agent-management/src/main/java/com/alibaba/cloud/ai/dataagent/service/graph/GraphServiceImpl.java",
+        "line": 193,
+        "code": "Map.of(IS_ONLY_NL2SQL, nl2sqlOnly, INPUT_KEY, query, AGENT_ID, agentId, HUMAN_REVIEW_ENABLED,"
+      },
+      {
+        "file": "data-agent-management/src/main/java/com/alibaba/cloud/ai/dataagent/service/knowledge/AgentKnowledgeResourceManager.java",
+        "line": 96,
+        "code": "metadata.put(Constant.AGENT_ID, knowledge.getAgentId().toString());"
+      },
+      {
+        "file": "data-agent-management/src/main/java/com/alibaba/cloud/ai/dataagent/service/knowledge/AgentKnowledgeResourceManager.java",
+        "line": 127,
+        "code": "metadata.put(Constant.AGENT_ID, agentId.toString());"
+      },
+      {
+        "file": "data-agent-management/src/main/java/com/alibaba/cloud/ai/dataagent/service/langfuse/LangfuseService.java",
+        "line": 48,
+        "code": "private static final AttributeKey<String> ATTR_AGENT_ID = AttributeKey.stringKey(\"data_agent.agent_id\");"
+      },
+      {
+        "file": "data-agent-management/src/main/java/com/alibaba/cloud/ai/dataagent/service/langfuse/LangfuseService.java",
+        "line": 116,
+        "code": "span.setAttribute(ATTR_AGENT_ID, request.getAgentId() != null ? request.getAgentId() : \"\");"
+      },
+      {
+        "file": "data-agent-management/src/main/java/com/alibaba/cloud/ai/dataagent/service/langfuse/NodeIoRegistry.java",
+        "line": 73,
+        "code": "new NodeIo(List.of(INPUT_KEY, AGENT_ID, MULTI_TURN_CONTEXT), List.of(EVIDENCE)));"
+      },
+      {
+        "file": "data-agent-management/src/main/java/com/alibaba/cloud/ai/dataagent/service/langfuse/NodeIoRegistry.java",
+        "line": 79,
+        "code": "registry.put(SCHEMA_RECALL_NODE, new NodeIo(List.of(QUERY_ENHANCE_NODE_OUTPUT, AGENT_ID),"
+      },
+      {
+        "file": "data-agent-management/src/main/java/com/alibaba/cloud/ai/dataagent/service/langfuse/NodeIoRegistry.java",
+        "line": 86,
+        "code": "COLUMN_DOCUMENTS__FOR_SCHEMA_OUTPUT, AGENT_ID, SQL_GENERATE_SCHEMA_MISSING_ADVICE),"
+      },
+      {
+        "file": "data-agent-management/src/main/java/com/alibaba/cloud/ai/dataagent/service/langfuse/NodeIoRegistry.java",
+        "line": 119,
+        "code": "List.of(PLAN_CURRENT_STEP, SQL_GENERATE_OUTPUT, AGENT_ID, SQL_EXECUTE_NODE_OUTPUT,"
+      },
+      {
+        "file": "data-agent-management/src/main/java/com/alibaba/cloud/ai/dataagent/service/langfuse/NodeIoRegistry.java",
+        "line": 147,
+        "code": "SQL_EXECUTE_NODE_OUTPUT, AGENT_ID),"
+      },
+      {
+        "file": "data-agent-management/src/main/java/com/alibaba/cloud/ai/dataagent/service/vectorstore/AgentVectorStoreServiceImpl.java",
+        "line": 111,
+        "code": "Map<String, Object> metadata = new HashMap<>(Map.ofEntries(Map.entry(Constant.AGENT_ID, agentId),"
+      },
+      {
+        "file": "data-agent-management/src/main/java/com/alibaba/cloud/ai/dataagent/service/vectorstore/AgentVectorStoreServiceImpl.java",
+        "line": 143,
+        "code": "Assert.isTrue(document.getMetadata().containsKey(Constant.AGENT_ID),"
+      },
+      {
+        "file": "data-agent-management/src/main/java/com/alibaba/cloud/ai/dataagent/service/vectorstore/AgentVectorStoreServiceImpl.java",
+        "line": 145,
+        "code": "Assert.isTrue(document.getMetadata().get(Constant.AGENT_ID).equals(ownerId),"
+      },
+      {
+        "file": "data-agent-management/src/main/java/com/alibaba/cloud/ai/dataagent/service/vectorstore/AgentVectorStoreServiceImpl.java",
+        "line": 188,
+        "code": "scopedMetadata.put(Constant.AGENT_ID, agentId);"
+      },
+      {
+        "file": "data-agent-management/src/main/java/com/alibaba/cloud/ai/dataagent/service/vectorstore/AgentVectorStoreServiceImpl.java",
+        "line": 333,
+        "code": "Object ownerId = metadata.getOrDefault(Constant.AGENT_ID, metadata.get(Constant.DATASOURCE_ID));"
+      },
+      {
+        "file": "data-agent-management/src/main/java/com/alibaba/cloud/ai/dataagent/service/vectorstore/DynamicFilterService.java",
+        "line": 47,
+        "code": "conditions.add(b.eq(Constant.AGENT_ID, agentId).build());"
+      },
+      {
+        "file": "data-agent-management/src/main/java/com/alibaba/cloud/ai/dataagent/util/DocumentConverterUtil.java",
+        "line": 118,
+        "code": "metadata.put(Constant.AGENT_ID, businessKnowledge.getAgentId().toString());"
+      },
+      {
+        "file": "data-agent-management/src/main/java/com/alibaba/cloud/ai/dataagent/util/DocumentConverterUtil.java",
+        "line": 129,
+        "code": "metadata.put(Constant.AGENT_ID, knowledge.getAgentId().toString());"
+      },
+      {
+        "file": "data-agent-management/src/main/java/com/alibaba/cloud/ai/dataagent/util/DocumentConverterUtil.java",
+        "line": 151,
+        "code": "metadata.put(Constant.AGENT_ID, knowledge.getAgentId().toString());"
+      },
+      {
+        "file": "data-agent-management/src/main/java/com/alibaba/cloud/ai/dataagent/workflow/node/EvidenceRecallNode.java",
+        "line": 66,
+        "code": "String agentId = StateUtil.getStringValue(state, AGENT_ID);"
+      },
+      {
+        "file": "data-agent-management/src/main/java/com/alibaba/cloud/ai/dataagent/workflow/node/ReportGeneratorNode.java",
+        "line": 89,
+        "code": "String agentIdStr = StateUtil.getStringValue(state, AGENT_ID);"
+      },
+      {
+        "file": "data-agent-management/src/main/java/com/alibaba/cloud/ai/dataagent/workflow/node/SchemaRecallNode.java",
+        "line": 68,
+        "code": "String agentId = StateUtil.getStringValue(state, AGENT_ID);"
+      },
+      {
+        "file": "data-agent-management/src/main/java/com/alibaba/cloud/ai/dataagent/workflow/node/SqlExecuteNode.java",
+        "line": 102,
+        "code": "String agentIdStr = StateUtil.getStringValue(state, Constant.AGENT_ID);"
+      },
+      {
+        "file": "data-agent-management/src/main/java/com/alibaba/cloud/ai/dataagent/workflow/node/TableRelationNode.java",
+        "line": 102,
+        "code": "String agentIdStr = StateUtil.getStringValue(state, AGENT_ID);"
+      }
+    ]
+  },
+  "MULTI_TURN_CONTEXT": {
+    "value": "MULTI_TURN_CONTEXT",
+    "uses": [
+      {
+        "file": "data-agent-management/src/main/java/com/alibaba/cloud/ai/dataagent/config/DataAgentConfiguration.java",
+        "line": 159,
+        "code": "keyStrategyHashMap.put(MULTI_TURN_CONTEXT, KeyStrategy.REPLACE);"
+      },
+      {
+        "file": "data-agent-management/src/main/java/com/alibaba/cloud/ai/dataagent/constant/Constant.java",
+        "line": 35,
+        "code": "public static final String MULTI_TURN_CONTEXT = \"MULTI_TURN_CONTEXT\";"
+      },
+      {
+        "file": "data-agent-management/src/main/java/com/alibaba/cloud/ai/dataagent/service/graph/GraphServiceImpl.java",
+        "line": 194,
+        "code": "humanReviewEnabled, MULTI_TURN_CONTEXT, multiTurnContext, TRACE_THREAD_ID, threadId),"
+      },
+      {
+        "file": "data-agent-management/src/main/java/com/alibaba/cloud/ai/dataagent/service/graph/GraphServiceImpl.java",
+        "line": 227,
+        "code": "stateUpdate.put(MULTI_TURN_CONTEXT, multiTurnContextManager.buildContext(conversationId));"
+      },
+      {
+        "file": "data-agent-management/src/main/java/com/alibaba/cloud/ai/dataagent/service/langfuse/NodeIoRegistry.java",
+        "line": 68,
+        "code": "registry.put(INTENT_RECOGNITION_NODE, new NodeIo(List.of(INPUT_KEY, MULTI_TURN_CONTEXT),"
+      },
+      {
+        "file": "data-agent-management/src/main/java/com/alibaba/cloud/ai/dataagent/service/langfuse/NodeIoRegistry.java",
+        "line": 73,
+        "code": "new NodeIo(List.of(INPUT_KEY, AGENT_ID, MULTI_TURN_CONTEXT), List.of(EVIDENCE)));"
+      },
+      {
+        "file": "data-agent-management/src/main/java/com/alibaba/cloud/ai/dataagent/service/langfuse/NodeIoRegistry.java",
+        "line": 76,
+        "code": "new NodeIo(List.of(INPUT_KEY, EVIDENCE, MULTI_TURN_CONTEXT), List.of(QUERY_ENHANCE_NODE_OUTPUT)));"
+      },
+      {
+        "file": "data-agent-management/src/main/java/com/alibaba/cloud/ai/dataagent/service/langfuse/NodeIoRegistry.java",
+        "line": 91,
+        "code": "new NodeIo(List.of(QUERY_ENHANCE_NODE_OUTPUT, TABLE_RELATION_OUTPUT, EVIDENCE, MULTI_TURN_CONTEXT),"
+      },
+      {
+        "file": "data-agent-management/src/main/java/com/alibaba/cloud/ai/dataagent/workflow/node/EvidenceRecallNode.java",
+        "line": 72,
+        "code": "String multiTurn = StateUtil.getStringValue(state, MULTI_TURN_CONTEXT, \"(无)\");"
+      },
+      {
+        "file": "data-agent-management/src/main/java/com/alibaba/cloud/ai/dataagent/workflow/node/FeasibilityAssessmentNode.java",
+        "line": 62,
+        "code": "String multiTurn = StateUtil.getStringValue(state, MULTI_TURN_CONTEXT, \"(无)\");"
+      },
+      {
+        "file": "data-agent-management/src/main/java/com/alibaba/cloud/ai/dataagent/workflow/node/IntentRecognitionNode.java",
+        "line": 61,
+        "code": "String multiTurn = StateUtil.getStringValue(state, MULTI_TURN_CONTEXT, \"(无)\");"
+      },
+      {
+        "file": "data-agent-management/src/main/java/com/alibaba/cloud/ai/dataagent/workflow/node/QueryEnhanceNode.java",
+        "line": 57,
+        "code": "String multiTurn = StateUtil.getStringValue(state, MULTI_TURN_CONTEXT, \"(无)\");"
+      }
+    ]
+  },
+  "INTENT_RECOGNITION_NODE_OUTPUT": {
+    "value": "INTENT_RECOGNITION_NODE_OUTPUT",
+    "uses": [
+      {
+        "file": "data-agent-management/src/main/java/com/alibaba/cloud/ai/dataagent/config/DataAgentConfiguration.java",
+        "line": 161,
+        "code": "keyStrategyHashMap.put(INTENT_RECOGNITION_NODE_OUTPUT, KeyStrategy.REPLACE);"
+      },
+      {
+        "file": "data-agent-management/src/main/java/com/alibaba/cloud/ai/dataagent/constant/Constant.java",
+        "line": 43,
+        "code": "public static final String INTENT_RECOGNITION_NODE_OUTPUT = \"INTENT_RECOGNITION_NODE_OUTPUT\";"
+      },
+      {
+        "file": "data-agent-management/src/main/java/com/alibaba/cloud/ai/dataagent/service/langfuse/NodeIoRegistry.java",
+        "line": 69,
+        "code": "List.of(INTENT_RECOGNITION_NODE_OUTPUT, FINAL_ANSWER)));"
+      },
+      {
+        "file": "data-agent-management/src/main/java/com/alibaba/cloud/ai/dataagent/workflow/dispatcher/IntentRecognitionDispatcher.java",
+        "line": 37,
+        "code": "IntentRecognitionOutputDTO intentResult = StateUtil.getObjectValue(state, INTENT_RECOGNITION_NODE_OUTPUT,"
+      },
+      {
+        "file": "data-agent-management/src/main/java/com/alibaba/cloud/ai/dataagent/workflow/node/IntentRecognitionNode.java",
+        "line": 79,
+        "code": "output.put(INTENT_RECOGNITION_NODE_OUTPUT, intent);"
+      },
+      {
+        "file": "data-agent-management/src/main/java/com/alibaba/cloud/ai/dataagent/workflow/node/IntentRecognitionNode.java",
+        "line": 86,
+        "code": "return Map.of(INTENT_RECOGNITION_NODE_OUTPUT, generator);"
+      }
+    ]
+  },
+  "QUERY_ENHANCE_NODE_OUTPUT": {
+    "value": "QUERY_ENHANCE_NODE_OUTPUT",
+    "uses": [
+      {
+        "file": "data-agent-management/src/main/java/com/alibaba/cloud/ai/dataagent/config/DataAgentConfiguration.java",
+        "line": 163,
+        "code": "keyStrategyHashMap.put(QUERY_ENHANCE_NODE_OUTPUT, KeyStrategy.REPLACE);"
+      },
+      {
+        "file": "data-agent-management/src/main/java/com/alibaba/cloud/ai/dataagent/constant/Constant.java",
+        "line": 45,
+        "code": "public static final String QUERY_ENHANCE_NODE_OUTPUT = \"QUERY_ENHANCE_NODE_OUTPUT\";"
+      },
+      {
+        "file": "data-agent-management/src/main/java/com/alibaba/cloud/ai/dataagent/service/langfuse/NodeIoRegistry.java",
+        "line": 76,
+        "code": "new NodeIo(List.of(INPUT_KEY, EVIDENCE, MULTI_TURN_CONTEXT), List.of(QUERY_ENHANCE_NODE_OUTPUT)));"
+      },
+      {
+        "file": "data-agent-management/src/main/java/com/alibaba/cloud/ai/dataagent/service/langfuse/NodeIoRegistry.java",
+        "line": 79,
+        "code": "registry.put(SCHEMA_RECALL_NODE, new NodeIo(List.of(QUERY_ENHANCE_NODE_OUTPUT, AGENT_ID),"
+      },
+      {
+        "file": "data-agent-management/src/main/java/com/alibaba/cloud/ai/dataagent/service/langfuse/NodeIoRegistry.java",
+        "line": 85,
+        "code": "List.of(QUERY_ENHANCE_NODE_OUTPUT, EVIDENCE, TABLE_DOCUMENTS_FOR_SCHEMA_OUTPUT,"
+      },
+      {
+        "file": "data-agent-management/src/main/java/com/alibaba/cloud/ai/dataagent/service/langfuse/NodeIoRegistry.java",
+        "line": 91,
+        "code": "new NodeIo(List.of(QUERY_ENHANCE_NODE_OUTPUT, TABLE_RELATION_OUTPUT, EVIDENCE, MULTI_TURN_CONTEXT),"
+      },
+      {
+        "file": "data-agent-management/src/main/java/com/alibaba/cloud/ai/dataagent/service/langfuse/NodeIoRegistry.java",
+        "line": 98,
+        "code": "SQL_GENERATE_OUTPUT, EVIDENCE, TABLE_RELATION_OUTPUT, QUERY_ENHANCE_NODE_OUTPUT,"
+      },
+      {
+        "file": "data-agent-management/src/main/java/com/alibaba/cloud/ai/dataagent/service/langfuse/NodeIoRegistry.java",
+        "line": 105,
+        "code": "List.of(IS_ONLY_NL2SQL, QUERY_ENHANCE_NODE_OUTPUT, PLAN_VALIDATION_ERROR,"
+      },
+      {
+        "file": "data-agent-management/src/main/java/com/alibaba/cloud/ai/dataagent/service/langfuse/NodeIoRegistry.java",
+        "line": 120,
+        "code": "PLANNER_NODE_OUTPUT, IS_ONLY_NL2SQL, QUERY_ENHANCE_NODE_OUTPUT),"
+      },
+      {
+        "file": "data-agent-management/src/main/java/com/alibaba/cloud/ai/dataagent/service/langfuse/NodeIoRegistry.java",
+        "line": 127,
+        "code": "QUERY_ENHANCE_NODE_OUTPUT, PLANNER_NODE_OUTPUT, PLAN_CURRENT_STEP,"
+      },
+      {
+        "file": "data-agent-management/src/main/java/com/alibaba/cloud/ai/dataagent/service/langfuse/NodeIoRegistry.java",
+        "line": 139,
+        "code": "List.of(QUERY_ENHANCE_NODE_OUTPUT, PYTHON_EXECUTE_NODE_OUTPUT, PLAN_CURRENT_STEP,"
+      },
+      {
+        "file": "data-agent-management/src/main/java/com/alibaba/cloud/ai/dataagent/service/langfuse/NodeIoRegistry.java",
+        "line": 146,
+        "code": "List.of(PLANNER_NODE_OUTPUT, QUERY_ENHANCE_NODE_OUTPUT, PLAN_CURRENT_STEP,"
+      },
+      {
+        "file": "data-agent-management/src/main/java/com/alibaba/cloud/ai/dataagent/service/langfuse/NodeIoRegistry.java",
+        "line": 153,
+        "code": "QUERY_ENHANCE_NODE_OUTPUT, PLANNER_NODE_OUTPUT, PLAN_CURRENT_STEP),"
+      },
+      {
+        "file": "data-agent-management/src/main/java/com/alibaba/cloud/ai/dataagent/util/StateUtil.java",
+        "line": 131,
+        "code": "QueryEnhanceOutputDTO queryEnhanceOutputDTO = getObjectValue(state, QUERY_ENHANCE_NODE_OUTPUT,"
+      },
+      {
+        "file": "data-agent-management/src/main/java/com/alibaba/cloud/ai/dataagent/workflow/dispatcher/QueryEnhanceDispatcher.java",
+        "line": 37,
+        "code": "QueryEnhanceOutputDTO queryProcessOutput = StateUtil.getObjectValue(state, QUERY_ENHANCE_NODE_OUTPUT,"
+      },
+      {
+        "file": "data-agent-management/src/main/java/com/alibaba/cloud/ai/dataagent/workflow/node/QueryEnhanceNode.java",
+        "line": 74,
+        "code": "return Map.of(QUERY_ENHANCE_NODE_OUTPUT, generator);"
+      },
+      {
+        "file": "data-agent-management/src/main/java/com/alibaba/cloud/ai/dataagent/workflow/node/QueryEnhanceNode.java",
+        "line": 95,
+        "code": "return Map.of(QUERY_ENHANCE_NODE_OUTPUT, queryEnhanceOutputDTO);"
+      },
+      {
+        "file": "data-agent-management/src/main/java/com/alibaba/cloud/ai/dataagent/workflow/node/SchemaRecallNode.java",
+        "line": 65,
+        "code": "QueryEnhanceOutputDTO queryEnhanceOutputDTO = StateUtil.getObjectValue(state, QUERY_ENHANCE_NODE_OUTPUT,"
+      }
+    ]
+  },
+  "GENEGRATED_SEMANTIC_MODEL_PROMPT": {
+    "value": "GENEGRATED_SEMANTIC_MODEL_PROMPT",
+    "uses": [
+      {
+        "file": "data-agent-management/src/main/java/com/alibaba/cloud/ai/dataagent/config/DataAgentConfiguration.java",
+        "line": 165,
+        "code": "keyStrategyHashMap.put(GENEGRATED_SEMANTIC_MODEL_PROMPT, KeyStrategy.REPLACE);"
+      },
+      {
+        "file": "data-agent-management/src/main/java/com/alibaba/cloud/ai/dataagent/constant/Constant.java",
+        "line": 63,
+        "code": "public static final String GENEGRATED_SEMANTIC_MODEL_PROMPT = \"GENEGRATED_SEMANTIC_MODEL_PROMPT\";"
+      },
+      {
+        "file": "data-agent-management/src/main/java/com/alibaba/cloud/ai/dataagent/service/langfuse/NodeIoRegistry.java",
+        "line": 87,
+        "code": "List.of(TABLE_RELATION_OUTPUT, GENEGRATED_SEMANTIC_MODEL_PROMPT, DB_DIALECT_TYPE,"
+      },
+      {
+        "file": "data-agent-management/src/main/java/com/alibaba/cloud/ai/dataagent/service/langfuse/NodeIoRegistry.java",
+        "line": 106,
+        "code": "GENEGRATED_SEMANTIC_MODEL_PROMPT, TABLE_RELATION_OUTPUT, EVIDENCE, PLANNER_NODE_OUTPUT),"
+      },
+      {
+        "file": "data-agent-management/src/main/java/com/alibaba/cloud/ai/dataagent/workflow/node/PlannerNode.java",
+        "line": 85,
+        "code": "String semanticModel = (String) state.value(GENEGRATED_SEMANTIC_MODEL_PROMPT).orElse(\"\");"
+      },
+      {
+        "file": "data-agent-management/src/main/java/com/alibaba/cloud/ai/dataagent/workflow/node/TableRelationNode.java",
+        "line": 133,
+        "code": "resultMap.put(GENEGRATED_SEMANTIC_MODEL_PROMPT, semanticModelPrompt);"
+      }
+    ]
+  },
+  "EVIDENCE": {
+    "value": "EVIDENCE",
+    "uses": [
+      {
+        "file": "data-agent-management/src/main/java/com/alibaba/cloud/ai/dataagent/config/DataAgentConfiguration.java",
+        "line": 166,
+        "code": "// EVIDENCE节点输出"
+      },
+      {
+        "file": "data-agent-management/src/main/java/com/alibaba/cloud/ai/dataagent/config/DataAgentConfiguration.java",
+        "line": 167,
+        "code": "keyStrategyHashMap.put(EVIDENCE, KeyStrategy.REPLACE);"
+      },
+      {
+        "file": "data-agent-management/src/main/java/com/alibaba/cloud/ai/dataagent/config/DataAgentConfiguration.java",
+        "line": 218,
+        "code": ".addNode(EVIDENCE_RECALL_NODE, nodeBeanUtil.getNodeBeanAsync(EvidenceRecallNode.class))"
+      },
+      {
+        "file": "data-agent-management/src/main/java/com/alibaba/cloud/ai/dataagent/config/DataAgentConfiguration.java",
+        "line": 236,
+        "code": "Map.of(EVIDENCE_RECALL_NODE, EVIDENCE_RECALL_NODE, END, END))"
+      },
+      {
+        "file": "data-agent-management/src/main/java/com/alibaba/cloud/ai/dataagent/config/DataAgentConfiguration.java",
+        "line": 237,
+        "code": ".addEdge(EVIDENCE_RECALL_NODE, QUERY_ENHANCE_NODE)"
+      },
+      {
+        "file": "data-agent-management/src/main/java/com/alibaba/cloud/ai/dataagent/constant/Constant.java",
+        "line": 49,
+        "code": "public static final String EVIDENCE = \"EVIDENCE\";"
+      },
+      {
+        "file": "data-agent-management/src/main/java/com/alibaba/cloud/ai/dataagent/constant/Constant.java",
+        "line": 103,
+        "code": "public static final String EVIDENCE_RECALL_NODE = \"EVIDENCE_RECALL_NODE\";"
+      },
+      {
+        "file": "data-agent-management/src/main/java/com/alibaba/cloud/ai/dataagent/service/langfuse/NodeIoRegistry.java",
+        "line": 71,
+        "code": "// 各种\"无 evidence\"分支同样写 EVIDENCE（值为 \"无\" 或 \"\"），故 output 恒为单 key"
+      },
+      {
+        "file": "data-agent-management/src/main/java/com/alibaba/cloud/ai/dataagent/service/langfuse/NodeIoRegistry.java",
+        "line": 72,
+        "code": "registry.put(EVIDENCE_RECALL_NODE,"
+      },
+      {
+        "file": "data-agent-management/src/main/java/com/alibaba/cloud/ai/dataagent/service/langfuse/NodeIoRegistry.java",
+        "line": 73,
+        "code": "new NodeIo(List.of(INPUT_KEY, AGENT_ID, MULTI_TURN_CONTEXT), List.of(EVIDENCE)));"
+      },
+      {
+        "file": "data-agent-management/src/main/java/com/alibaba/cloud/ai/dataagent/service/langfuse/NodeIoRegistry.java",
+        "line": 76,
+        "code": "new NodeIo(List.of(INPUT_KEY, EVIDENCE, MULTI_TURN_CONTEXT), List.of(QUERY_ENHANCE_NODE_OUTPUT)));"
+      },
+      {
+        "file": "data-agent-management/src/main/java/com/alibaba/cloud/ai/dataagent/service/langfuse/NodeIoRegistry.java",
+        "line": 85,
+        "code": "List.of(QUERY_ENHANCE_NODE_OUTPUT, EVIDENCE, TABLE_DOCUMENTS_FOR_SCHEMA_OUTPUT,"
+      },
+      {
+        "file": "data-agent-management/src/main/java/com/alibaba/cloud/ai/dataagent/service/langfuse/NodeIoRegistry.java",
+        "line": 91,
+        "code": "new NodeIo(List.of(QUERY_ENHANCE_NODE_OUTPUT, TABLE_RELATION_OUTPUT, EVIDENCE, MULTI_TURN_CONTEXT),"
+      },
+      {
+        "file": "data-agent-management/src/main/java/com/alibaba/cloud/ai/dataagent/service/langfuse/NodeIoRegistry.java",
+        "line": 98,
+        "code": "SQL_GENERATE_OUTPUT, EVIDENCE, TABLE_RELATION_OUTPUT, QUERY_ENHANCE_NODE_OUTPUT,"
+      },
+      {
+        "file": "data-agent-management/src/main/java/com/alibaba/cloud/ai/dataagent/service/langfuse/NodeIoRegistry.java",
+        "line": 106,
+        "code": "GENEGRATED_SEMANTIC_MODEL_PROMPT, TABLE_RELATION_OUTPUT, EVIDENCE, PLANNER_NODE_OUTPUT),"
+      },
+      {
+        "file": "data-agent-management/src/main/java/com/alibaba/cloud/ai/dataagent/service/langfuse/NodeIoRegistry.java",
+        "line": 152,
+        "code": "List.of(EVIDENCE, TABLE_RELATION_OUTPUT, DB_DIALECT_TYPE, SQL_GENERATE_OUTPUT,"
+      },
+      {
+        "file": "data-agent-management/src/main/java/com/alibaba/cloud/ai/dataagent/workflow/dispatcher/IntentRecognitionDispatcher.java",
+        "line": 55,
+        "code": "return EVIDENCE_RECALL_NODE;"
+      },
+      {
+        "file": "data-agent-management/src/main/java/com/alibaba/cloud/ai/dataagent/workflow/node/EvidenceRecallNode.java",
+        "line": 98,
+        "code": "return Map.of(EVIDENCE, generator.concatWith(evidenceFlux));"
+      },
+      {
+        "file": "data-agent-management/src/main/java/com/alibaba/cloud/ai/dataagent/workflow/node/EvidenceRecallNode.java",
+        "line": 108,
+        "code": "return Map.of(EVIDENCE, \"无\");"
+      },
+      {
+        "file": "data-agent-management/src/main/java/com/alibaba/cloud/ai/dataagent/workflow/node/EvidenceRecallNode.java",
+        "line": 121,
+        "code": "return Map.of(EVIDENCE, \"无\");"
+      },
+      {
+        "file": "data-agent-management/src/main/java/com/alibaba/cloud/ai/dataagent/workflow/node/EvidenceRecallNode.java",
+        "line": 132,
+        "code": "return Map.of(EVIDENCE, evidence);"
+      },
+      {
+        "file": "data-agent-management/src/main/java/com/alibaba/cloud/ai/dataagent/workflow/node/EvidenceRecallNode.java",
+        "line": 137,
+        "code": "return Map.of(EVIDENCE, \"\");"
+      },
+      {
+        "file": "data-agent-management/src/main/java/com/alibaba/cloud/ai/dataagent/workflow/node/FeasibilityAssessmentNode.java",
+        "line": 60,
+        "code": "String evidence = StateUtil.getStringValue(state, EVIDENCE);"
+      },
+      {
+        "file": "data-agent-management/src/main/java/com/alibaba/cloud/ai/dataagent/workflow/node/PlannerNode.java",
+        "line": 91,
+        "code": "String evidence = StateUtil.getStringValue(state, EVIDENCE);"
+      },
+      {
+        "file": "data-agent-management/src/main/java/com/alibaba/cloud/ai/dataagent/workflow/node/QueryEnhanceNode.java",
+        "line": 56,
+        "code": "String evidence = StateUtil.getStringValue(state, EVIDENCE);"
+      },
+      {
+        "file": "data-agent-management/src/main/java/com/alibaba/cloud/ai/dataagent/workflow/node/SemanticConsistencyNode.java",
+        "line": 67,
+        "code": "String evidence = StateUtil.getStringValue(state, EVIDENCE);"
+      },
+      {
+        "file": "data-agent-management/src/main/java/com/alibaba/cloud/ai/dataagent/workflow/node/SqlGenerateNode.java",
+        "line": 159,
+        "code": "String evidence = StateUtil.getStringValue(state, EVIDENCE);"
+      },
+      {
+        "file": "data-agent-management/src/main/java/com/alibaba/cloud/ai/dataagent/workflow/node/TableRelationNode.java",
+        "line": 99,
+        "code": "String evidence = StateUtil.getStringValue(state, EVIDENCE);"
+      }
+    ]
+  },
+  "TABLE_DOCUMENTS_FOR_SCHEMA_OUTPUT": {
+    "value": "TABLE_DOCUMENTS_FOR_SCHEMA",
+    "uses": [
+      {
+        "file": "data-agent-management/src/main/java/com/alibaba/cloud/ai/dataagent/config/DataAgentConfiguration.java",
+        "line": 169,
+        "code": "keyStrategyHashMap.put(TABLE_DOCUMENTS_FOR_SCHEMA_OUTPUT, KeyStrategy.REPLACE);"
+      },
+      {
+        "file": "data-agent-management/src/main/java/com/alibaba/cloud/ai/dataagent/constant/Constant.java",
+        "line": 51,
+        "code": "public static final String TABLE_DOCUMENTS_FOR_SCHEMA_OUTPUT = \"TABLE_DOCUMENTS_FOR_SCHEMA\";"
+      },
+      {
+        "file": "data-agent-management/src/main/java/com/alibaba/cloud/ai/dataagent/service/langfuse/NodeIoRegistry.java",
+        "line": 80,
+        "code": "List.of(TABLE_DOCUMENTS_FOR_SCHEMA_OUTPUT, COLUMN_DOCUMENTS__FOR_SCHEMA_OUTPUT)));"
+      },
+      {
+        "file": "data-agent-management/src/main/java/com/alibaba/cloud/ai/dataagent/service/langfuse/NodeIoRegistry.java",
+        "line": 85,
+        "code": "List.of(QUERY_ENHANCE_NODE_OUTPUT, EVIDENCE, TABLE_DOCUMENTS_FOR_SCHEMA_OUTPUT,"
+      },
+      {
+        "file": "data-agent-management/src/main/java/com/alibaba/cloud/ai/dataagent/workflow/dispatcher/SchemaRecallDispatcher.java",
+        "line": 35,
+        "code": "List<Document> tableDocuments = StateUtil.getDocumentList(state, TABLE_DOCUMENTS_FOR_SCHEMA_OUTPUT);"
+      },
+      {
+        "file": "data-agent-management/src/main/java/com/alibaba/cloud/ai/dataagent/workflow/node/SchemaRecallNode.java",
+        "line": 93,
+        "code": "return Map.of(TABLE_DOCUMENTS_FOR_SCHEMA_OUTPUT, Collections.emptyList(),"
+      },
+      {
+        "file": "data-agent-management/src/main/java/com/alibaba/cloud/ai/dataagent/workflow/node/SchemaRecallNode.java",
+        "line": 131,
+        "code": "return Map.of(TABLE_DOCUMENTS_FOR_SCHEMA_OUTPUT, tableDocuments,"
+      },
+      {
+        "file": "data-agent-management/src/main/java/com/alibaba/cloud/ai/dataagent/workflow/node/TableRelationNode.java",
+        "line": 100,
+        "code": "List<Document> tableDocuments = StateUtil.getDocumentList(state, TABLE_DOCUMENTS_FOR_SCHEMA_OUTPUT);"
+      }
+    ]
+  },
+  "COLUMN_DOCUMENTS__FOR_SCHEMA_OUTPUT": {
+    "value": "COLUMN_DOCUMENTS__FOR_SCHEMA_OUTPUT",
+    "uses": [
+      {
+        "file": "data-agent-management/src/main/java/com/alibaba/cloud/ai/dataagent/config/DataAgentConfiguration.java",
+        "line": 170,
+        "code": "keyStrategyHashMap.put(COLUMN_DOCUMENTS__FOR_SCHEMA_OUTPUT, KeyStrategy.REPLACE);"
+      },
+      {
+        "file": "data-agent-management/src/main/java/com/alibaba/cloud/ai/dataagent/constant/Constant.java",
+        "line": 55,
+        "code": "public static final String COLUMN_DOCUMENTS__FOR_SCHEMA_OUTPUT = \"COLUMN_DOCUMENTS__FOR_SCHEMA_OUTPUT\";"
+      },
+      {
+        "file": "data-agent-management/src/main/java/com/alibaba/cloud/ai/dataagent/service/langfuse/NodeIoRegistry.java",
+        "line": 80,
+        "code": "List.of(TABLE_DOCUMENTS_FOR_SCHEMA_OUTPUT, COLUMN_DOCUMENTS__FOR_SCHEMA_OUTPUT)));"
+      },
+      {
+        "file": "data-agent-management/src/main/java/com/alibaba/cloud/ai/dataagent/service/langfuse/NodeIoRegistry.java",
+        "line": 86,
+        "code": "COLUMN_DOCUMENTS__FOR_SCHEMA_OUTPUT, AGENT_ID, SQL_GENERATE_SCHEMA_MISSING_ADVICE),"
+      },
+      {
+        "file": "data-agent-management/src/main/java/com/alibaba/cloud/ai/dataagent/workflow/node/SchemaRecallNode.java",
+        "line": 94,
+        "code": "COLUMN_DOCUMENTS__FOR_SCHEMA_OUTPUT, Collections.emptyList());"
+      },
+      {
+        "file": "data-agent-management/src/main/java/com/alibaba/cloud/ai/dataagent/workflow/node/SchemaRecallNode.java",
+        "line": 132,
+        "code": "COLUMN_DOCUMENTS__FOR_SCHEMA_OUTPUT, columnDocuments);"
+      },
+      {
+        "file": "data-agent-management/src/main/java/com/alibaba/cloud/ai/dataagent/workflow/node/TableRelationNode.java",
+        "line": 101,
+        "code": "List<Document> columnDocuments = StateUtil.getDocumentList(state, COLUMN_DOCUMENTS__FOR_SCHEMA_OUTPUT);"
+      }
+    ]
+  },
+  "TABLE_RELATION_OUTPUT": {
+    "value": "TABLE_RELATION_OUTPUT",
+    "uses": [
+      {
+        "file": "data-agent-management/src/main/java/com/alibaba/cloud/ai/dataagent/config/DataAgentConfiguration.java",
+        "line": 172,
+        "code": "keyStrategyHashMap.put(TABLE_RELATION_OUTPUT, KeyStrategy.REPLACE);"
+      },
+      {
+        "file": "data-agent-management/src/main/java/com/alibaba/cloud/ai/dataagent/constant/Constant.java",
+        "line": 57,
+        "code": "public static final String TABLE_RELATION_OUTPUT = \"TABLE_RELATION_OUTPUT\";"
+      },
+      {
+        "file": "data-agent-management/src/main/java/com/alibaba/cloud/ai/dataagent/service/langfuse/NodeIoRegistry.java",
+        "line": 87,
+        "code": "List.of(TABLE_RELATION_OUTPUT, GENEGRATED_SEMANTIC_MODEL_PROMPT, DB_DIALECT_TYPE,"
+      },
+      {
+        "file": "data-agent-management/src/main/java/com/alibaba/cloud/ai/dataagent/service/langfuse/NodeIoRegistry.java",
+        "line": 91,
+        "code": "new NodeIo(List.of(QUERY_ENHANCE_NODE_OUTPUT, TABLE_RELATION_OUTPUT, EVIDENCE, MULTI_TURN_CONTEXT),"
+      },
+      {
+        "file": "data-agent-management/src/main/java/com/alibaba/cloud/ai/dataagent/service/langfuse/NodeIoRegistry.java",
+        "line": 98,
+        "code": "SQL_GENERATE_OUTPUT, EVIDENCE, TABLE_RELATION_OUTPUT, QUERY_ENHANCE_NODE_OUTPUT,"
+      },
+      {
+        "file": "data-agent-management/src/main/java/com/alibaba/cloud/ai/dataagent/service/langfuse/NodeIoRegistry.java",
+        "line": 106,
+        "code": "GENEGRATED_SEMANTIC_MODEL_PROMPT, TABLE_RELATION_OUTPUT, EVIDENCE, PLANNER_NODE_OUTPUT),"
+      },
+      {
+        "file": "data-agent-management/src/main/java/com/alibaba/cloud/ai/dataagent/service/langfuse/NodeIoRegistry.java",
+        "line": 126,
+        "code": "List.of(TABLE_RELATION_OUTPUT, SQL_EXECUTE_NODE_OUTPUT, PYTHON_IS_SUCCESS, PYTHON_TRIES_COUNT,"
+      },
+      {
+        "file": "data-agent-management/src/main/java/com/alibaba/cloud/ai/dataagent/service/langfuse/NodeIoRegistry.java",
+        "line": 152,
+        "code": "List.of(EVIDENCE, TABLE_RELATION_OUTPUT, DB_DIALECT_TYPE, SQL_GENERATE_OUTPUT,"
+      },
+      {
+        "file": "data-agent-management/src/main/java/com/alibaba/cloud/ai/dataagent/workflow/dispatcher/TableRelationDispatcher.java",
+        "line": 46,
+        "code": "Optional<String> tableRelationOutput = state.value(TABLE_RELATION_OUTPUT);"
+      },
+      {
+        "file": "data-agent-management/src/main/java/com/alibaba/cloud/ai/dataagent/workflow/node/FeasibilityAssessmentNode.java",
+        "line": 57,
+        "code": "SchemaDTO recalledSchema = StateUtil.getObjectValue(state, TABLE_RELATION_OUTPUT, SchemaDTO.class);"
+      },
+      {
+        "file": "data-agent-management/src/main/java/com/alibaba/cloud/ai/dataagent/workflow/node/PlannerNode.java",
+        "line": 86,
+        "code": "SchemaDTO schemaDTO = StateUtil.getObjectValue(state, TABLE_RELATION_OUTPUT, SchemaDTO.class);"
+      },
+      {
+        "file": "data-agent-management/src/main/java/com/alibaba/cloud/ai/dataagent/workflow/node/PythonGenerateNode.java",
+        "line": 74,
+        "code": "SchemaDTO schemaDTO = StateUtil.getObjectValue(state, TABLE_RELATION_OUTPUT, SchemaDTO.class);"
+      },
+      {
+        "file": "data-agent-management/src/main/java/com/alibaba/cloud/ai/dataagent/workflow/node/SemanticConsistencyNode.java",
+        "line": 68,
+        "code": "SchemaDTO schemaDTO = StateUtil.getObjectValue(state, TABLE_RELATION_OUTPUT, SchemaDTO.class);"
+      },
+      {
+        "file": "data-agent-management/src/main/java/com/alibaba/cloud/ai/dataagent/workflow/node/SqlGenerateNode.java",
+        "line": 160,
+        "code": "SchemaDTO schemaDTO = StateUtil.getObjectValue(state, TABLE_RELATION_OUTPUT, SchemaDTO.class);"
+      },
+      {
+        "file": "data-agent-management/src/main/java/com/alibaba/cloud/ai/dataagent/workflow/node/TableRelationNode.java",
+        "line": 122,
+        "code": "resultMap.put(TABLE_RELATION_OUTPUT, result);"
+      },
+      {
+        "file": "data-agent-management/src/main/java/com/alibaba/cloud/ai/dataagent/workflow/node/TableRelationNode.java",
+        "line": 157,
+        "code": "return Map.of(TABLE_RELATION_OUTPUT, generator, DB_DIALECT_TYPE, agentDbConfig.getDialectType(),"
+      }
+    ]
+  },
+  "TABLE_RELATION_EXCEPTION_OUTPUT": {
+    "value": "TABLE_RELATION_EXCEPTION_OUTPUT",
+    "uses": [
+      {
+        "file": "data-agent-management/src/main/java/com/alibaba/cloud/ai/dataagent/config/DataAgentConfiguration.java",
+        "line": 173,
+        "code": "keyStrategyHashMap.put(TABLE_RELATION_EXCEPTION_OUTPUT, KeyStrategy.REPLACE);"
+      },
+      {
+        "file": "data-agent-management/src/main/java/com/alibaba/cloud/ai/dataagent/constant/Constant.java",
+        "line": 59,
+        "code": "public static final String TABLE_RELATION_EXCEPTION_OUTPUT = \"TABLE_RELATION_EXCEPTION_OUTPUT\";"
+      },
+      {
+        "file": "data-agent-management/src/main/java/com/alibaba/cloud/ai/dataagent/service/langfuse/NodeIoRegistry.java",
+        "line": 88,
+        "code": "TABLE_RELATION_RETRY_COUNT, TABLE_RELATION_EXCEPTION_OUTPUT)));"
+      },
+      {
+        "file": "data-agent-management/src/main/java/com/alibaba/cloud/ai/dataagent/workflow/dispatcher/TableRelationDispatcher.java",
+        "line": 34,
+        "code": "String errorFlag = StateUtil.getStringValue(state, TABLE_RELATION_EXCEPTION_OUTPUT, null);"
+      },
+      {
+        "file": "data-agent-management/src/main/java/com/alibaba/cloud/ai/dataagent/workflow/node/TableRelationNode.java",
+        "line": 117,
+        "code": "resultMap.put(TABLE_RELATION_EXCEPTION_OUTPUT, \"\");"
+      },
+      {
+        "file": "data-agent-management/src/main/java/com/alibaba/cloud/ai/dataagent/workflow/node/TableRelationNode.java",
+        "line": 158,
+        "code": "TABLE_RELATION_RETRY_COUNT, 0, TABLE_RELATION_EXCEPTION_OUTPUT, \"\");"
+      }
+    ]
+  },
+  "TABLE_RELATION_RETRY_COUNT": {
+    "value": "TABLE_RELATION_RETRY_COUNT",
+    "uses": [
+      {
+        "file": "data-agent-management/src/main/java/com/alibaba/cloud/ai/dataagent/config/DataAgentConfiguration.java",
+        "line": 174,
+        "code": "keyStrategyHashMap.put(TABLE_RELATION_RETRY_COUNT, KeyStrategy.REPLACE);"
+      },
+      {
+        "file": "data-agent-management/src/main/java/com/alibaba/cloud/ai/dataagent/constant/Constant.java",
+        "line": 61,
+        "code": "public static final String TABLE_RELATION_RETRY_COUNT = \"TABLE_RELATION_RETRY_COUNT\";"
+      },
+      {
+        "file": "data-agent-management/src/main/java/com/alibaba/cloud/ai/dataagent/service/langfuse/NodeIoRegistry.java",
+        "line": 88,
+        "code": "TABLE_RELATION_RETRY_COUNT, TABLE_RELATION_EXCEPTION_OUTPUT)));"
+      },
+      {
+        "file": "data-agent-management/src/main/java/com/alibaba/cloud/ai/dataagent/workflow/dispatcher/TableRelationDispatcher.java",
+        "line": 35,
+        "code": "Integer retryCount = StateUtil.getObjectValue(state, TABLE_RELATION_RETRY_COUNT, Integer.class, 0);"
+      },
+      {
+        "file": "data-agent-management/src/main/java/com/alibaba/cloud/ai/dataagent/workflow/node/TableRelationNode.java",
+        "line": 116,
+        "code": "resultMap.put(TABLE_RELATION_RETRY_COUNT, 0);"
+      },
+      {
+        "file": "data-agent-management/src/main/java/com/alibaba/cloud/ai/dataagent/workflow/node/TableRelationNode.java",
+        "line": 158,
+        "code": "TABLE_RELATION_RETRY_COUNT, 0, TABLE_RELATION_EXCEPTION_OUTPUT, \"\");"
+      }
+    ]
+  },
+  "DB_DIALECT_TYPE": {
+    "value": "DB_DIALECT_TYPE",
+    "uses": [
+      {
+        "file": "data-agent-management/src/main/java/com/alibaba/cloud/ai/dataagent/config/DataAgentConfiguration.java",
+        "line": 175,
+        "code": "keyStrategyHashMap.put(DB_DIALECT_TYPE, KeyStrategy.REPLACE);"
+      },
+      {
+        "file": "data-agent-management/src/main/java/com/alibaba/cloud/ai/dataagent/constant/Constant.java",
+        "line": 81,
+        "code": "public static final String DB_DIALECT_TYPE = \"DB_DIALECT_TYPE\";"
+      },
+      {
+        "file": "data-agent-management/src/main/java/com/alibaba/cloud/ai/dataagent/service/langfuse/NodeIoRegistry.java",
+        "line": 87,
+        "code": "List.of(TABLE_RELATION_OUTPUT, GENEGRATED_SEMANTIC_MODEL_PROMPT, DB_DIALECT_TYPE,"
+      },
+      {
+        "file": "data-agent-management/src/main/java/com/alibaba/cloud/ai/dataagent/service/langfuse/NodeIoRegistry.java",
+        "line": 99,
+        "code": "DB_DIALECT_TYPE, SQL_EXECUTE_NODE_OUTPUT),"
+      },
+      {
+        "file": "data-agent-management/src/main/java/com/alibaba/cloud/ai/dataagent/service/langfuse/NodeIoRegistry.java",
+        "line": 152,
+        "code": "List.of(EVIDENCE, TABLE_RELATION_OUTPUT, DB_DIALECT_TYPE, SQL_GENERATE_OUTPUT,"
+      },
+      {
+        "file": "data-agent-management/src/main/java/com/alibaba/cloud/ai/dataagent/workflow/node/SemanticConsistencyNode.java",
+        "line": 69,
+        "code": "String dialect = StateUtil.getStringValue(state, DB_DIALECT_TYPE);"
+      },
+      {
+        "file": "data-agent-management/src/main/java/com/alibaba/cloud/ai/dataagent/workflow/node/SqlGenerateNode.java",
+        "line": 162,
+        "code": "String dialect = StateUtil.getStringValue(state, DB_DIALECT_TYPE);"
+      },
+      {
+        "file": "data-agent-management/src/main/java/com/alibaba/cloud/ai/dataagent/workflow/node/TableRelationNode.java",
+        "line": 114,
+        "code": "// 将 DB_DIALECT_TYPE 添加到 resultMap，确保它在 generator 完成时被写入 state"
+      },
+      {
+        "file": "data-agent-management/src/main/java/com/alibaba/cloud/ai/dataagent/workflow/node/TableRelationNode.java",
+        "line": 115,
+        "code": "resultMap.put(DB_DIALECT_TYPE, agentDbConfig.getDialectType());"
+      },
+      {
+        "file": "data-agent-management/src/main/java/com/alibaba/cloud/ai/dataagent/workflow/node/TableRelationNode.java",
+        "line": 155,
+        "code": "// DB_DIALECT_TYPE must be returned directly so it's available in state for"
+      },
+      {
+        "file": "data-agent-management/src/main/java/com/alibaba/cloud/ai/dataagent/workflow/node/TableRelationNode.java",
+        "line": 157,
+        "code": "return Map.of(TABLE_RELATION_OUTPUT, generator, DB_DIALECT_TYPE, agentDbConfig.getDialectType(),"
+      }
+    ]
+  },
+  "FEASIBILITY_ASSESSMENT_NODE_OUTPUT": {
+    "value": "FEASIBILITY_ASSESSMENT_NODE_OUTPUT",
+    "uses": [
+      {
+        "file": "data-agent-management/src/main/java/com/alibaba/cloud/ai/dataagent/config/DataAgentConfiguration.java",
+        "line": 177,
+        "code": "keyStrategyHashMap.put(FEASIBILITY_ASSESSMENT_NODE_OUTPUT, KeyStrategy.REPLACE);"
+      },
+      {
+        "file": "data-agent-management/src/main/java/com/alibaba/cloud/ai/dataagent/constant/Constant.java",
+        "line": 47,
+        "code": "public static final String FEASIBILITY_ASSESSMENT_NODE_OUTPUT = \"FEASIBILITY_ASSESSMENT_NODE_OUTPUT\";"
+      },
+      {
+        "file": "data-agent-management/src/main/java/com/alibaba/cloud/ai/dataagent/service/langfuse/NodeIoRegistry.java",
+        "line": 92,
+        "code": "List.of(FEASIBILITY_ASSESSMENT_NODE_OUTPUT, FINAL_ANSWER)));"
+      },
+      {
+        "file": "data-agent-management/src/main/java/com/alibaba/cloud/ai/dataagent/workflow/dispatcher/FeasibilityAssessmentDispatcher.java",
+        "line": 33,
+        "code": "if (state.value(FEASIBILITY_ASSESSMENT_NODE_OUTPUT).isEmpty()) {"
+      },
+      {
+        "file": "data-agent-management/src/main/java/com/alibaba/cloud/ai/dataagent/workflow/dispatcher/FeasibilityAssessmentDispatcher.java",
+        "line": 37,
+        "code": "FeasibilityAssessmentOutputDTO result = StateUtil.getObjectValue(state, FEASIBILITY_ASSESSMENT_NODE_OUTPUT,"
+      },
+      {
+        "file": "data-agent-management/src/main/java/com/alibaba/cloud/ai/dataagent/workflow/node/FeasibilityAssessmentNode.java",
+        "line": 77,
+        "code": "output.put(FEASIBILITY_ASSESSMENT_NODE_OUTPUT, assessmentResult);"
+      },
+      {
+        "file": "data-agent-management/src/main/java/com/alibaba/cloud/ai/dataagent/workflow/node/FeasibilityAssessmentNode.java",
+        "line": 85,
+        "code": "return Map.of(FEASIBILITY_ASSESSMENT_NODE_OUTPUT, generator);"
+      }
+    ]
+  },
+  "SQL_GENERATE_SCHEMA_MISSING_ADVICE": {
+    "value": "SQL_GENERATE_SCHEMA_MISSING_ADVICE",
+    "uses": [
+      {
+        "file": "data-agent-management/src/main/java/com/alibaba/cloud/ai/dataagent/config/DataAgentConfiguration.java",
+        "line": 179,
+        "code": "keyStrategyHashMap.put(SQL_GENERATE_SCHEMA_MISSING_ADVICE, KeyStrategy.REPLACE);"
+      },
+      {
+        "file": "data-agent-management/src/main/java/com/alibaba/cloud/ai/dataagent/constant/Constant.java",
+        "line": 67,
+        "code": "public static final String SQL_GENERATE_SCHEMA_MISSING_ADVICE = \"SQL_GENERATE_SCHEMA_MISSING_ADVICE\";"
+      },
+      {
+        "file": "data-agent-management/src/main/java/com/alibaba/cloud/ai/dataagent/service/langfuse/NodeIoRegistry.java",
+        "line": 86,
+        "code": "COLUMN_DOCUMENTS__FOR_SCHEMA_OUTPUT, AGENT_ID, SQL_GENERATE_SCHEMA_MISSING_ADVICE),"
+      },
+      {
+        "file": "data-agent-management/src/main/java/com/alibaba/cloud/ai/dataagent/workflow/node/TableRelationNode.java",
+        "line": 191,
+        "code": "String schemaAdvice = StateUtil.getStringValue(state, SQL_GENERATE_SCHEMA_MISSING_ADVICE, null);"
+      }
+    ]
+  },
+  "SQL_GENERATE_OUTPUT": {
+    "value": "SQL_GENERATE_OUTPUT",
+    "uses": [
+      {
+        "file": "data-agent-management/src/main/java/com/alibaba/cloud/ai/dataagent/config/DataAgentConfiguration.java",
+        "line": 180,
+        "code": "keyStrategyHashMap.put(SQL_GENERATE_OUTPUT, KeyStrategy.REPLACE);"
+      },
+      {
+        "file": "data-agent-management/src/main/java/com/alibaba/cloud/ai/dataagent/constant/Constant.java",
+        "line": 65,
+        "code": "public static final String SQL_GENERATE_OUTPUT = \"SQL_GENERATE_OUTPUT\";"
+      },
+      {
+        "file": "data-agent-management/src/main/java/com/alibaba/cloud/ai/dataagent/service/graph/GraphServiceImpl.java",
+        "line": 87,
+        "code": "return state.value(SQL_GENERATE_OUTPUT, \"\");"
+      },
+      {
+        "file": "data-agent-management/src/main/java/com/alibaba/cloud/ai/dataagent/service/langfuse/NodeIoRegistry.java",
+        "line": 94,
+        "code": "// SQL_GENERATE_OUTPUT 既是输入（上次失败的 SQL）也是输出"
+      },
+      {
+        "file": "data-agent-management/src/main/java/com/alibaba/cloud/ai/dataagent/service/langfuse/NodeIoRegistry.java",
+        "line": 98,
+        "code": "SQL_GENERATE_OUTPUT, EVIDENCE, TABLE_RELATION_OUTPUT, QUERY_ENHANCE_NODE_OUTPUT,"
+      },
+      {
+        "file": "data-agent-management/src/main/java/com/alibaba/cloud/ai/dataagent/service/langfuse/NodeIoRegistry.java",
+        "line": 100,
+        "code": "List.of(SQL_GENERATE_OUTPUT, SQL_GENERATE_COUNT, SQL_REGENERATE_REASON)));"
+      },
+      {
+        "file": "data-agent-management/src/main/java/com/alibaba/cloud/ai/dataagent/service/langfuse/NodeIoRegistry.java",
+        "line": 119,
+        "code": "List.of(PLAN_CURRENT_STEP, SQL_GENERATE_OUTPUT, AGENT_ID, SQL_EXECUTE_NODE_OUTPUT,"
+      },
+      {
+        "file": "data-agent-management/src/main/java/com/alibaba/cloud/ai/dataagent/service/langfuse/NodeIoRegistry.java",
+        "line": 152,
+        "code": "List.of(EVIDENCE, TABLE_RELATION_OUTPUT, DB_DIALECT_TYPE, SQL_GENERATE_OUTPUT,"
+      },
+      {
+        "file": "data-agent-management/src/main/java/com/alibaba/cloud/ai/dataagent/workflow/dispatcher/SqlGenerateDispatcher.java",
+        "line": 42,
+        "code": "Optional<Object> optional = state.value(SQL_GENERATE_OUTPUT);"
+      },
+      {
+        "file": "data-agent-management/src/main/java/com/alibaba/cloud/ai/dataagent/workflow/node/SemanticConsistencyNode.java",
+        "line": 71,
+        "code": "String sql = StateUtil.getStringValue(state, SQL_GENERATE_OUTPUT);"
+      },
+      {
+        "file": "data-agent-management/src/main/java/com/alibaba/cloud/ai/dataagent/workflow/node/SqlExecuteNode.java",
+        "line": 96,
+        "code": "String sqlQuery = StateUtil.getStringValue(state, SQL_GENERATE_OUTPUT);"
+      },
+      {
+        "file": "data-agent-management/src/main/java/com/alibaba/cloud/ai/dataagent/workflow/node/SqlGenerateNode.java",
+        "line": 81,
+        "code": "retryOutput -> Map.of(SQL_GENERATE_OUTPUT, StateGraph.END, SQL_GENERATE_COUNT, 0), preFlux);"
+      },
+      {
+        "file": "data-agent-management/src/main/java/com/alibaba/cloud/ai/dataagent/workflow/node/SqlGenerateNode.java",
+        "line": 83,
+        "code": "return Map.of(SQL_GENERATE_OUTPUT, generator);"
+      },
+      {
+        "file": "data-agent-management/src/main/java/com/alibaba/cloud/ai/dataagent/workflow/node/SqlGenerateNode.java",
+        "line": 95,
+        "code": "String failedSql = StateUtil.getStringValue(state, SQL_GENERATE_OUTPUT, \"\");"
+      },
+      {
+        "file": "data-agent-management/src/main/java/com/alibaba/cloud/ai/dataagent/workflow/node/SqlGenerateNode.java",
+        "line": 111,
+        "code": "Map<String, Object> result = new HashMap<>(Map.of(SQL_GENERATE_OUTPUT, StateGraph.END, SQL_GENERATE_COUNT,"
+      },
+      {
+        "file": "data-agent-management/src/main/java/com/alibaba/cloud/ai/dataagent/workflow/node/SqlGenerateNode.java",
+        "line": 133,
+        "code": "result.put(SQL_GENERATE_OUTPUT, StateGraph.END);"
+      },
+      {
+        "file": "data-agent-management/src/main/java/com/alibaba/cloud/ai/dataagent/workflow/node/SqlGenerateNode.java",
+        "line": 136,
+        "code": "result.put(SQL_GENERATE_OUTPUT, sql);"
+      },
+      {
+        "file": "data-agent-management/src/main/java/com/alibaba/cloud/ai/dataagent/workflow/node/SqlGenerateNode.java",
+        "line": 141,
+        "code": "return Map.of(SQL_GENERATE_OUTPUT, generator);"
+      }
+    ]
+  },
+  "SQL_GENERATE_COUNT": {
+    "value": "SQL_GENERATE_COUNT",
+    "uses": [
+      {
+        "file": "data-agent-management/src/main/java/com/alibaba/cloud/ai/dataagent/config/DataAgentConfiguration.java",
+        "line": 181,
+        "code": "keyStrategyHashMap.put(SQL_GENERATE_COUNT, KeyStrategy.REPLACE);"
+      },
+      {
+        "file": "data-agent-management/src/main/java/com/alibaba/cloud/ai/dataagent/constant/Constant.java",
+        "line": 69,
+        "code": "public static final String SQL_GENERATE_COUNT = \"SQL_GENERATE_COUNT\";"
+      },
+      {
+        "file": "data-agent-management/src/main/java/com/alibaba/cloud/ai/dataagent/service/langfuse/NodeIoRegistry.java",
+        "line": 97,
+        "code": "List.of(SQL_GENERATE_COUNT, PLANNER_NODE_OUTPUT, PLAN_CURRENT_STEP, SQL_REGENERATE_REASON,"
+      },
+      {
+        "file": "data-agent-management/src/main/java/com/alibaba/cloud/ai/dataagent/service/langfuse/NodeIoRegistry.java",
+        "line": 100,
+        "code": "List.of(SQL_GENERATE_OUTPUT, SQL_GENERATE_COUNT, SQL_REGENERATE_REASON)));"
+      },
+      {
+        "file": "data-agent-management/src/main/java/com/alibaba/cloud/ai/dataagent/service/langfuse/NodeIoRegistry.java",
+        "line": 122,
+        "code": "PLAN_CURRENT_STEP, SQL_GENERATE_COUNT)));"
+      },
+      {
+        "file": "data-agent-management/src/main/java/com/alibaba/cloud/ai/dataagent/workflow/dispatcher/SqlGenerateDispatcher.java",
+        "line": 44,
+        "code": "int currentCount = state.value(SQL_GENERATE_COUNT, properties.getMaxSqlRetryCount());"
+      },
+      {
+        "file": "data-agent-management/src/main/java/com/alibaba/cloud/ai/dataagent/workflow/node/SqlExecuteNode.java",
+        "line": 184,
+        "code": "result.put(SQL_GENERATE_COUNT, 0);"
+      },
+      {
+        "file": "data-agent-management/src/main/java/com/alibaba/cloud/ai/dataagent/workflow/node/SqlGenerateNode.java",
+        "line": 71,
+        "code": "int count = state.value(SQL_GENERATE_COUNT, 0);"
+      },
+      {
+        "file": "data-agent-management/src/main/java/com/alibaba/cloud/ai/dataagent/workflow/node/SqlGenerateNode.java",
+        "line": 81,
+        "code": "retryOutput -> Map.of(SQL_GENERATE_OUTPUT, StateGraph.END, SQL_GENERATE_COUNT, 0), preFlux);"
+      },
+      {
+        "file": "data-agent-management/src/main/java/com/alibaba/cloud/ai/dataagent/workflow/node/SqlGenerateNode.java",
+        "line": 111,
+        "code": "Map<String, Object> result = new HashMap<>(Map.of(SQL_GENERATE_OUTPUT, StateGraph.END, SQL_GENERATE_COUNT,"
+      }
+    ]
+  },
+  "SQL_REGENERATE_REASON": {
+    "value": "SQL_REGENERATE_REASON",
+    "uses": [
+      {
+        "file": "data-agent-management/src/main/java/com/alibaba/cloud/ai/dataagent/config/DataAgentConfiguration.java",
+        "line": 182,
+        "code": "keyStrategyHashMap.put(SQL_REGENERATE_REASON, KeyStrategy.REPLACE);"
+      },
+      {
+        "file": "data-agent-management/src/main/java/com/alibaba/cloud/ai/dataagent/constant/Constant.java",
+        "line": 72,
+        "code": "public static final String SQL_REGENERATE_REASON = \"SQL_REGENERATE_REASON\";"
+      },
+      {
+        "file": "data-agent-management/src/main/java/com/alibaba/cloud/ai/dataagent/service/langfuse/NodeIoRegistry.java",
+        "line": 97,
+        "code": "List.of(SQL_GENERATE_COUNT, PLANNER_NODE_OUTPUT, PLAN_CURRENT_STEP, SQL_REGENERATE_REASON,"
+      },
+      {
+        "file": "data-agent-management/src/main/java/com/alibaba/cloud/ai/dataagent/service/langfuse/NodeIoRegistry.java",
+        "line": 100,
+        "code": "List.of(SQL_GENERATE_OUTPUT, SQL_GENERATE_COUNT, SQL_REGENERATE_REASON)));"
+      },
+      {
+        "file": "data-agent-management/src/main/java/com/alibaba/cloud/ai/dataagent/service/langfuse/NodeIoRegistry.java",
+        "line": 121,
+        "code": "List.of(SQL_EXECUTE_NODE_OUTPUT, SQL_REGENERATE_REASON, SQL_RESULT_LIST_MEMORY,"
+      },
+      {
+        "file": "data-agent-management/src/main/java/com/alibaba/cloud/ai/dataagent/service/langfuse/NodeIoRegistry.java",
+        "line": 154,
+        "code": "List.of(SEMANTIC_CONSISTENCY_NODE_OUTPUT, SQL_REGENERATE_REASON)));"
+      },
+      {
+        "file": "data-agent-management/src/main/java/com/alibaba/cloud/ai/dataagent/workflow/dispatcher/SQLExecutorDispatcher.java",
+        "line": 34,
+        "code": "SqlRetryDto retryDto = StateUtil.getObjectValue(state, SQL_REGENERATE_REASON, SqlRetryDto.class);"
+      },
+      {
+        "file": "data-agent-management/src/main/java/com/alibaba/cloud/ai/dataagent/workflow/node/SemanticConsistencyNode.java",
+        "line": 118,
+        "code": "return Map.of(SEMANTIC_CONSISTENCY_NODE_OUTPUT, false, SQL_REGENERATE_REASON,"
+      },
+      {
+        "file": "data-agent-management/src/main/java/com/alibaba/cloud/ai/dataagent/workflow/node/SqlExecuteNode.java",
+        "line": 157,
+        "code": "result.put(SQL_REGENERATE_REASON, SqlRetryDto.sqlExecute(errorMessage));"
+      },
+      {
+        "file": "data-agent-management/src/main/java/com/alibaba/cloud/ai/dataagent/workflow/node/SqlExecuteNode.java",
+        "line": 181,
+        "code": "result.put(SQL_REGENERATE_REASON, SqlRetryDto.empty());"
+      },
+      {
+        "file": "data-agent-management/src/main/java/com/alibaba/cloud/ai/dataagent/workflow/node/SqlGenerateNode.java",
+        "line": 93,
+        "code": "SqlRetryDto retryDto = StateUtil.getObjectValue(state, SQL_REGENERATE_REASON, SqlRetryDto.class,"
+      },
+      {
+        "file": "data-agent-management/src/main/java/com/alibaba/cloud/ai/dataagent/workflow/node/SqlGenerateNode.java",
+        "line": 112,
+        "code": "count + 1, SQL_REGENERATE_REASON, SqlRetryDto.empty()));"
+      }
+    ]
+  },
+  "SEMANTIC_CONSISTENCY_NODE_OUTPUT": {
+    "value": "SEMANTIC_CONSISTENCY_NODE_OUTPUT",
+    "uses": [
+      {
+        "file": "data-agent-management/src/main/java/com/alibaba/cloud/ai/dataagent/config/DataAgentConfiguration.java",
+        "line": 184,
+        "code": "keyStrategyHashMap.put(SEMANTIC_CONSISTENCY_NODE_OUTPUT, KeyStrategy.REPLACE);"
+      },
+      {
+        "file": "data-agent-management/src/main/java/com/alibaba/cloud/ai/dataagent/constant/Constant.java",
+        "line": 74,
+        "code": "public static final String SEMANTIC_CONSISTENCY_NODE_OUTPUT = \"SEMANTIC_CONSISTENCY_NODE_OUTPUT\";"
+      },
+      {
+        "file": "data-agent-management/src/main/java/com/alibaba/cloud/ai/dataagent/service/langfuse/NodeIoRegistry.java",
+        "line": 154,
+        "code": "List.of(SEMANTIC_CONSISTENCY_NODE_OUTPUT, SQL_REGENERATE_REASON)));"
+      },
+      {
+        "file": "data-agent-management/src/main/java/com/alibaba/cloud/ai/dataagent/workflow/dispatcher/SemanticConsistenceDispatcher.java",
+        "line": 32,
+        "code": "Boolean validate = (Boolean) state.value(SEMANTIC_CONSISTENCY_NODE_OUTPUT).orElse(false);"
+      },
+      {
+        "file": "data-agent-management/src/main/java/com/alibaba/cloud/ai/dataagent/workflow/node/SemanticConsistencyNode.java",
+        "line": 99,
+        "code": "return Map.of(SEMANTIC_CONSISTENCY_NODE_OUTPUT, generator);"
+      },
+      {
+        "file": "data-agent-management/src/main/java/com/alibaba/cloud/ai/dataagent/workflow/node/SemanticConsistencyNode.java",
+        "line": 107,
+        "code": "return Map.of(SEMANTIC_CONSISTENCY_NODE_OUTPUT, generator);"
+      },
+      {
+        "file": "data-agent-management/src/main/java/com/alibaba/cloud/ai/dataagent/workflow/node/SemanticConsistencyNode.java",
+        "line": 115,
+        "code": "return Map.of(SEMANTIC_CONSISTENCY_NODE_OUTPUT, true);"
+      },
+      {
+        "file": "data-agent-management/src/main/java/com/alibaba/cloud/ai/dataagent/workflow/node/SemanticConsistencyNode.java",
+        "line": 118,
+        "code": "return Map.of(SEMANTIC_CONSISTENCY_NODE_OUTPUT, false, SQL_REGENERATE_REASON,"
+      }
+    ]
+  },
+  "PLANNER_NODE_OUTPUT": {
+    "value": "PLANNER_NODE_OUTPUT",
+    "uses": [
+      {
+        "file": "data-agent-management/src/main/java/com/alibaba/cloud/ai/dataagent/config/DataAgentConfiguration.java",
+        "line": 186,
+        "code": "keyStrategyHashMap.put(PLANNER_NODE_OUTPUT, KeyStrategy.REPLACE);"
+      },
+      {
+        "file": "data-agent-management/src/main/java/com/alibaba/cloud/ai/dataagent/constant/Constant.java",
+        "line": 76,
+        "code": "public static final String PLANNER_NODE_OUTPUT = \"PLANNER_NODE_OUTPUT\";"
+      },
+      {
+        "file": "data-agent-management/src/main/java/com/alibaba/cloud/ai/dataagent/service/langfuse/NodeIoRegistry.java",
+        "line": 97,
+        "code": "List.of(SQL_GENERATE_COUNT, PLANNER_NODE_OUTPUT, PLAN_CURRENT_STEP, SQL_REGENERATE_REASON,"
+      },
+      {
+        "file": "data-agent-management/src/main/java/com/alibaba/cloud/ai/dataagent/service/langfuse/NodeIoRegistry.java",
+        "line": 102,
+        "code": "// 修复模式下会读回上一版 PLANNER_NODE_OUTPUT 作为 prompt 输入"
+      },
+      {
+        "file": "data-agent-management/src/main/java/com/alibaba/cloud/ai/dataagent/service/langfuse/NodeIoRegistry.java",
+        "line": 106,
+        "code": "GENEGRATED_SEMANTIC_MODEL_PROMPT, TABLE_RELATION_OUTPUT, EVIDENCE, PLANNER_NODE_OUTPUT),"
+      },
+      {
+        "file": "data-agent-management/src/main/java/com/alibaba/cloud/ai/dataagent/service/langfuse/NodeIoRegistry.java",
+        "line": 107,
+        "code": "List.of(PLANNER_NODE_OUTPUT)));"
+      },
+      {
+        "file": "data-agent-management/src/main/java/com/alibaba/cloud/ai/dataagent/service/langfuse/NodeIoRegistry.java",
+        "line": 112,
+        "code": "List.of(PLANNER_NODE_OUTPUT, HUMAN_REVIEW_ENABLED, PLAN_CURRENT_STEP, IS_ONLY_NL2SQL,"
+      },
+      {
+        "file": "data-agent-management/src/main/java/com/alibaba/cloud/ai/dataagent/service/langfuse/NodeIoRegistry.java",
+        "line": 120,
+        "code": "PLANNER_NODE_OUTPUT, IS_ONLY_NL2SQL, QUERY_ENHANCE_NODE_OUTPUT),"
+      },
+      {
+        "file": "data-agent-management/src/main/java/com/alibaba/cloud/ai/dataagent/service/langfuse/NodeIoRegistry.java",
+        "line": 127,
+        "code": "QUERY_ENHANCE_NODE_OUTPUT, PLANNER_NODE_OUTPUT, PLAN_CURRENT_STEP,"
+      },
+      {
+        "file": "data-agent-management/src/main/java/com/alibaba/cloud/ai/dataagent/service/langfuse/NodeIoRegistry.java",
+        "line": 146,
+        "code": "List.of(PLANNER_NODE_OUTPUT, QUERY_ENHANCE_NODE_OUTPUT, PLAN_CURRENT_STEP,"
+      },
+      {
+        "file": "data-agent-management/src/main/java/com/alibaba/cloud/ai/dataagent/service/langfuse/NodeIoRegistry.java",
+        "line": 148,
+        "code": "List.of(RESULT, SQL_EXECUTE_NODE_OUTPUT, PLAN_CURRENT_STEP, PLANNER_NODE_OUTPUT)));"
+      },
+      {
+        "file": "data-agent-management/src/main/java/com/alibaba/cloud/ai/dataagent/service/langfuse/NodeIoRegistry.java",
+        "line": 153,
+        "code": "QUERY_ENHANCE_NODE_OUTPUT, PLANNER_NODE_OUTPUT, PLAN_CURRENT_STEP),"
+      },
+      {
+        "file": "data-agent-management/src/main/java/com/alibaba/cloud/ai/dataagent/service/langfuse/NodeIoRegistry.java",
+        "line": 160,
+        "code": "PLAN_VALIDATION_ERROR, PLANNER_NODE_OUTPUT)));"
+      },
+      {
+        "file": "data-agent-management/src/main/java/com/alibaba/cloud/ai/dataagent/util/PlanProcessUtil.java",
+        "line": 102,
+        "code": "String plannerNodeOutput = (String) state.value(PLANNER_NODE_OUTPUT)"
+      },
+      {
+        "file": "data-agent-management/src/main/java/com/alibaba/cloud/ai/dataagent/workflow/node/HumanFeedbackNode.java",
+        "line": 79,
+        "code": "updated.put(PLANNER_NODE_OUTPUT, \"\");"
+      },
+      {
+        "file": "data-agent-management/src/main/java/com/alibaba/cloud/ai/dataagent/workflow/node/PlannerNode.java",
+        "line": 63,
+        "code": "state, v -> Map.of(PLANNER_NODE_OUTPUT, v.substring(TextType.JSON.getStartSign().length(),"
+      },
+      {
+        "file": "data-agent-management/src/main/java/com/alibaba/cloud/ai/dataagent/workflow/node/PlannerNode.java",
+        "line": 67,
+        "code": "return Map.of(PLANNER_NODE_OUTPUT, generator);"
+      },
+      {
+        "file": "data-agent-management/src/main/java/com/alibaba/cloud/ai/dataagent/workflow/node/PlannerNode.java",
+        "line": 115,
+        "code": "String previousPlan = StateUtil.getStringValue(state, PLANNER_NODE_OUTPUT, \"\");"
+      },
+      {
+        "file": "data-agent-management/src/main/java/com/alibaba/cloud/ai/dataagent/workflow/node/ReportGeneratorNode.java",
+        "line": 76,
+        "code": "String plannerNodeOutput = StateUtil.getStringValue(state, PLANNER_NODE_OUTPUT);"
+      },
+      {
+        "file": "data-agent-management/src/main/java/com/alibaba/cloud/ai/dataagent/workflow/node/ReportGeneratorNode.java",
+        "line": 114,
+        "code": "result.put(PLANNER_NODE_OUTPUT, null);"
+      }
+    ]
+  },
+  "PLAN_CURRENT_STEP": {
+    "value": "PLAN_CURRENT_STEP",
+    "uses": [
+      {
+        "file": "data-agent-management/src/main/java/com/alibaba/cloud/ai/dataagent/config/DataAgentConfiguration.java",
+        "line": 188,
+        "code": "keyStrategyHashMap.put(PLAN_CURRENT_STEP, KeyStrategy.REPLACE);"
+      },
+      {
+        "file": "data-agent-management/src/main/java/com/alibaba/cloud/ai/dataagent/constant/Constant.java",
+        "line": 84,
+        "code": "public static final String PLAN_CURRENT_STEP = \"PLAN_CURRENT_STEP\";"
+      },
+      {
+        "file": "data-agent-management/src/main/java/com/alibaba/cloud/ai/dataagent/service/langfuse/NodeIoRegistry.java",
+        "line": 97,
+        "code": "List.of(SQL_GENERATE_COUNT, PLANNER_NODE_OUTPUT, PLAN_CURRENT_STEP, SQL_REGENERATE_REASON,"
+      },
+      {
+        "file": "data-agent-management/src/main/java/com/alibaba/cloud/ai/dataagent/service/langfuse/NodeIoRegistry.java",
+        "line": 112,
+        "code": "List.of(PLANNER_NODE_OUTPUT, HUMAN_REVIEW_ENABLED, PLAN_CURRENT_STEP, IS_ONLY_NL2SQL,"
+      },
+      {
+        "file": "data-agent-management/src/main/java/com/alibaba/cloud/ai/dataagent/service/langfuse/NodeIoRegistry.java",
+        "line": 115,
+        "code": "PLAN_CURRENT_STEP)));"
+      },
+      {
+        "file": "data-agent-management/src/main/java/com/alibaba/cloud/ai/dataagent/service/langfuse/NodeIoRegistry.java",
+        "line": 119,
+        "code": "List.of(PLAN_CURRENT_STEP, SQL_GENERATE_OUTPUT, AGENT_ID, SQL_EXECUTE_NODE_OUTPUT,"
+      },
+      {
+        "file": "data-agent-management/src/main/java/com/alibaba/cloud/ai/dataagent/service/langfuse/NodeIoRegistry.java",
+        "line": 122,
+        "code": "PLAN_CURRENT_STEP, SQL_GENERATE_COUNT)));"
+      },
+      {
+        "file": "data-agent-management/src/main/java/com/alibaba/cloud/ai/dataagent/service/langfuse/NodeIoRegistry.java",
+        "line": 127,
+        "code": "QUERY_ENHANCE_NODE_OUTPUT, PLANNER_NODE_OUTPUT, PLAN_CURRENT_STEP,"
+      },
+      {
+        "file": "data-agent-management/src/main/java/com/alibaba/cloud/ai/dataagent/service/langfuse/NodeIoRegistry.java",
+        "line": 139,
+        "code": "List.of(QUERY_ENHANCE_NODE_OUTPUT, PYTHON_EXECUTE_NODE_OUTPUT, PLAN_CURRENT_STEP,"
+      },
+      {
+        "file": "data-agent-management/src/main/java/com/alibaba/cloud/ai/dataagent/service/langfuse/NodeIoRegistry.java",
+        "line": 141,
+        "code": "List.of(SQL_EXECUTE_NODE_OUTPUT, PLAN_CURRENT_STEP)));"
+      },
+      {
+        "file": "data-agent-management/src/main/java/com/alibaba/cloud/ai/dataagent/service/langfuse/NodeIoRegistry.java",
+        "line": 146,
+        "code": "List.of(PLANNER_NODE_OUTPUT, QUERY_ENHANCE_NODE_OUTPUT, PLAN_CURRENT_STEP,"
+      },
+      {
+        "file": "data-agent-management/src/main/java/com/alibaba/cloud/ai/dataagent/service/langfuse/NodeIoRegistry.java",
+        "line": 148,
+        "code": "List.of(RESULT, SQL_EXECUTE_NODE_OUTPUT, PLAN_CURRENT_STEP, PLANNER_NODE_OUTPUT)));"
+      },
+      {
+        "file": "data-agent-management/src/main/java/com/alibaba/cloud/ai/dataagent/service/langfuse/NodeIoRegistry.java",
+        "line": 153,
+        "code": "QUERY_ENHANCE_NODE_OUTPUT, PLANNER_NODE_OUTPUT, PLAN_CURRENT_STEP),"
+      },
+      {
+        "file": "data-agent-management/src/main/java/com/alibaba/cloud/ai/dataagent/service/langfuse/NodeIoRegistry.java",
+        "line": 159,
+        "code": "List.of(HUMAN_NEXT_NODE, HUMAN_REVIEW_ENABLED, PLAN_REPAIR_COUNT, PLAN_CURRENT_STEP,"
+      },
+      {
+        "file": "data-agent-management/src/main/java/com/alibaba/cloud/ai/dataagent/util/PlanProcessUtil.java",
+        "line": 117,
+        "code": "return state.value(PLAN_CURRENT_STEP, 1);"
+      },
+      {
+        "file": "data-agent-management/src/main/java/com/alibaba/cloud/ai/dataagent/workflow/node/HumanFeedbackNode.java",
+        "line": 71,
+        "code": "updated.put(PLAN_CURRENT_STEP, 1);"
+      },
+      {
+        "file": "data-agent-management/src/main/java/com/alibaba/cloud/ai/dataagent/workflow/node/PlanExecutorNode.java",
+        "line": 93,
+        "code": "return Map.of(PLAN_CURRENT_STEP, 1, PLAN_NEXT_NODE, isOnlyNl2Sql ? StateGraph.END : REPORT_GENERATOR_NODE,"
+      },
+      {
+        "file": "data-agent-management/src/main/java/com/alibaba/cloud/ai/dataagent/workflow/node/PythonAnalyzeNode.java",
+        "line": 78,
+        "code": "return Map.of(SQL_EXECUTE_NODE_OUTPUT, updatedSqlResult, PLAN_CURRENT_STEP, currentStep + 1);"
+      },
+      {
+        "file": "data-agent-management/src/main/java/com/alibaba/cloud/ai/dataagent/workflow/node/PythonAnalyzeNode.java",
+        "line": 94,
+        "code": "return Map.of(SQL_EXECUTE_NODE_OUTPUT, updatedSqlResult, PLAN_CURRENT_STEP, currentStep + 1);"
+      },
+      {
+        "file": "data-agent-management/src/main/java/com/alibaba/cloud/ai/dataagent/workflow/node/ReportGeneratorNode.java",
+        "line": 78,
+        "code": "Integer currentStep = StateUtil.getObjectValue(state, PLAN_CURRENT_STEP, Integer.class, 1);"
+      },
+      {
+        "file": "data-agent-management/src/main/java/com/alibaba/cloud/ai/dataagent/workflow/node/ReportGeneratorNode.java",
+        "line": 113,
+        "code": "result.put(PLAN_CURRENT_STEP, null);"
+      },
+      {
+        "file": "data-agent-management/src/main/java/com/alibaba/cloud/ai/dataagent/workflow/node/SqlExecuteNode.java",
+        "line": 183,
+        "code": "result.put(PLAN_CURRENT_STEP, currentStep + 1);"
+      }
+    ]
+  },
+  "PLAN_NEXT_NODE": {
+    "value": "PLAN_NEXT_NODE",
+    "uses": [
+      {
+        "file": "data-agent-management/src/main/java/com/alibaba/cloud/ai/dataagent/config/DataAgentConfiguration.java",
+        "line": 189,
+        "code": "keyStrategyHashMap.put(PLAN_NEXT_NODE, KeyStrategy.REPLACE);"
+      },
+      {
+        "file": "data-agent-management/src/main/java/com/alibaba/cloud/ai/dataagent/constant/Constant.java",
+        "line": 87,
+        "code": "public static final String PLAN_NEXT_NODE = \"PLAN_NEXT_NODE\";"
+      },
+      {
+        "file": "data-agent-management/src/main/java/com/alibaba/cloud/ai/dataagent/service/langfuse/NodeIoRegistry.java",
+        "line": 114,
+        "code": "List.of(PLAN_VALIDATION_STATUS, PLAN_VALIDATION_ERROR, PLAN_REPAIR_COUNT, PLAN_NEXT_NODE,"
+      },
+      {
+        "file": "data-agent-management/src/main/java/com/alibaba/cloud/ai/dataagent/workflow/dispatcher/PlanExecutorDispatcher.java",
+        "line": 42,
+        "code": "String nextNode = state.value(PLAN_NEXT_NODE, END);"
+      },
+      {
+        "file": "data-agent-management/src/main/java/com/alibaba/cloud/ai/dataagent/workflow/node/PlanExecutorNode.java",
+        "line": 82,
+        "code": "return Map.of(PLAN_VALIDATION_STATUS, true, PLAN_NEXT_NODE, HUMAN_FEEDBACK_NODE);"
+      },
+      {
+        "file": "data-agent-management/src/main/java/com/alibaba/cloud/ai/dataagent/workflow/node/PlanExecutorNode.java",
+        "line": 93,
+        "code": "return Map.of(PLAN_CURRENT_STEP, 1, PLAN_NEXT_NODE, isOnlyNl2Sql ? StateGraph.END : REPORT_GENERATOR_NODE,"
+      },
+      {
+        "file": "data-agent-management/src/main/java/com/alibaba/cloud/ai/dataagent/workflow/node/PlanExecutorNode.java",
+        "line": 110,
+        "code": "return Map.of(PLAN_NEXT_NODE, toolToUse, PLAN_VALIDATION_STATUS, true);"
+      },
+      {
+        "file": "data-agent-management/src/main/java/com/alibaba/cloud/ai/dataagent/workflow/node/PlanExecutorNode.java",
+        "line": 114,
+        "code": "return Map.of(PLAN_NEXT_NODE, toolToUse, PLAN_VALIDATION_STATUS, true);"
+      }
+    ]
+  },
+  "PLAN_VALIDATION_STATUS": {
+    "value": "PLAN_VALIDATION_STATUS",
+    "uses": [
+      {
+        "file": "data-agent-management/src/main/java/com/alibaba/cloud/ai/dataagent/config/DataAgentConfiguration.java",
+        "line": 190,
+        "code": "keyStrategyHashMap.put(PLAN_VALIDATION_STATUS, KeyStrategy.REPLACE);"
+      },
+      {
+        "file": "data-agent-management/src/main/java/com/alibaba/cloud/ai/dataagent/constant/Constant.java",
+        "line": 90,
+        "code": "public static final String PLAN_VALIDATION_STATUS = \"PLAN_VALIDATION_STATUS\";"
+      },
+      {
+        "file": "data-agent-management/src/main/java/com/alibaba/cloud/ai/dataagent/service/langfuse/NodeIoRegistry.java",
+        "line": 114,
+        "code": "List.of(PLAN_VALIDATION_STATUS, PLAN_VALIDATION_ERROR, PLAN_REPAIR_COUNT, PLAN_NEXT_NODE,"
+      },
+      {
+        "file": "data-agent-management/src/main/java/com/alibaba/cloud/ai/dataagent/workflow/dispatcher/PlanExecutorDispatcher.java",
+        "line": 38,
+        "code": "boolean validationPassed = StateUtil.getObjectValue(state, PLAN_VALIDATION_STATUS, Boolean.class, false);"
+      },
+      {
+        "file": "data-agent-management/src/main/java/com/alibaba/cloud/ai/dataagent/workflow/node/PlanExecutorNode.java",
+        "line": 82,
+        "code": "return Map.of(PLAN_VALIDATION_STATUS, true, PLAN_NEXT_NODE, HUMAN_FEEDBACK_NODE);"
+      },
+      {
+        "file": "data-agent-management/src/main/java/com/alibaba/cloud/ai/dataagent/workflow/node/PlanExecutorNode.java",
+        "line": 94,
+        "code": "PLAN_VALIDATION_STATUS, true);"
+      },
+      {
+        "file": "data-agent-management/src/main/java/com/alibaba/cloud/ai/dataagent/workflow/node/PlanExecutorNode.java",
+        "line": 110,
+        "code": "return Map.of(PLAN_NEXT_NODE, toolToUse, PLAN_VALIDATION_STATUS, true);"
+      },
+      {
+        "file": "data-agent-management/src/main/java/com/alibaba/cloud/ai/dataagent/workflow/node/PlanExecutorNode.java",
+        "line": 114,
+        "code": "return Map.of(PLAN_NEXT_NODE, toolToUse, PLAN_VALIDATION_STATUS, true);"
+      },
+      {
+        "file": "data-agent-management/src/main/java/com/alibaba/cloud/ai/dataagent/workflow/node/PlanExecutorNode.java",
+        "line": 119,
+        "code": "return Map.of(PLAN_VALIDATION_STATUS, false, PLAN_VALIDATION_ERROR, \"Unsupported node type: \" + toolToUse);"
+      },
+      {
+        "file": "data-agent-management/src/main/java/com/alibaba/cloud/ai/dataagent/workflow/node/PlanExecutorNode.java",
+        "line": 177,
+        "code": "return Map.of(PLAN_VALIDATION_STATUS, true);"
+      },
+      {
+        "file": "data-agent-management/src/main/java/com/alibaba/cloud/ai/dataagent/workflow/node/PlanExecutorNode.java",
+        "line": 182,
+        "code": "return Map.of(PLAN_VALIDATION_STATUS, false, PLAN_VALIDATION_ERROR, errorMessage, PLAN_REPAIR_COUNT,"
+      }
+    ]
+  },
+  "PLAN_VALIDATION_ERROR": {
+    "value": "PLAN_VALIDATION_ERROR",
+    "uses": [
+      {
+        "file": "data-agent-management/src/main/java/com/alibaba/cloud/ai/dataagent/config/DataAgentConfiguration.java",
+        "line": 191,
+        "code": "keyStrategyHashMap.put(PLAN_VALIDATION_ERROR, KeyStrategy.REPLACE);"
+      },
+      {
+        "file": "data-agent-management/src/main/java/com/alibaba/cloud/ai/dataagent/constant/Constant.java",
+        "line": 92,
+        "code": "public static final String PLAN_VALIDATION_ERROR = \"PLAN_VALIDATION_ERROR\";"
+      },
+      {
+        "file": "data-agent-management/src/main/java/com/alibaba/cloud/ai/dataagent/service/langfuse/NodeIoRegistry.java",
+        "line": 105,
+        "code": "List.of(IS_ONLY_NL2SQL, QUERY_ENHANCE_NODE_OUTPUT, PLAN_VALIDATION_ERROR,"
+      },
+      {
+        "file": "data-agent-management/src/main/java/com/alibaba/cloud/ai/dataagent/service/langfuse/NodeIoRegistry.java",
+        "line": 114,
+        "code": "List.of(PLAN_VALIDATION_STATUS, PLAN_VALIDATION_ERROR, PLAN_REPAIR_COUNT, PLAN_NEXT_NODE,"
+      },
+      {
+        "file": "data-agent-management/src/main/java/com/alibaba/cloud/ai/dataagent/service/langfuse/NodeIoRegistry.java",
+        "line": 160,
+        "code": "PLAN_VALIDATION_ERROR, PLANNER_NODE_OUTPUT)));"
+      },
+      {
+        "file": "data-agent-management/src/main/java/com/alibaba/cloud/ai/dataagent/workflow/node/HumanFeedbackNode.java",
+        "line": 76,
+        "code": "updated.put(PLAN_VALIDATION_ERROR,"
+      },
+      {
+        "file": "data-agent-management/src/main/java/com/alibaba/cloud/ai/dataagent/workflow/node/PlanExecutorNode.java",
+        "line": 119,
+        "code": "return Map.of(PLAN_VALIDATION_STATUS, false, PLAN_VALIDATION_ERROR, \"Unsupported node type: \" + toolToUse);"
+      },
+      {
+        "file": "data-agent-management/src/main/java/com/alibaba/cloud/ai/dataagent/workflow/node/PlanExecutorNode.java",
+        "line": 182,
+        "code": "return Map.of(PLAN_VALIDATION_STATUS, false, PLAN_VALIDATION_ERROR, errorMessage, PLAN_REPAIR_COUNT,"
+      },
+      {
+        "file": "data-agent-management/src/main/java/com/alibaba/cloud/ai/dataagent/workflow/node/PlannerNode.java",
+        "line": 76,
+        "code": "String validationError = StateUtil.getStringValue(state, PLAN_VALIDATION_ERROR, null);"
+      }
+    ]
+  },
+  "PLAN_REPAIR_COUNT": {
+    "value": "PLAN_REPAIR_COUNT",
+    "uses": [
+      {
+        "file": "data-agent-management/src/main/java/com/alibaba/cloud/ai/dataagent/config/DataAgentConfiguration.java",
+        "line": 192,
+        "code": "keyStrategyHashMap.put(PLAN_REPAIR_COUNT, KeyStrategy.REPLACE);"
+      },
+      {
+        "file": "data-agent-management/src/main/java/com/alibaba/cloud/ai/dataagent/constant/Constant.java",
+        "line": 94,
+        "code": "public static final String PLAN_REPAIR_COUNT = \"PLAN_REPAIR_COUNT\";"
+      },
+      {
+        "file": "data-agent-management/src/main/java/com/alibaba/cloud/ai/dataagent/service/langfuse/NodeIoRegistry.java",
+        "line": 113,
+        "code": "PLAN_REPAIR_COUNT),"
+      },
+      {
+        "file": "data-agent-management/src/main/java/com/alibaba/cloud/ai/dataagent/service/langfuse/NodeIoRegistry.java",
+        "line": 114,
+        "code": "List.of(PLAN_VALIDATION_STATUS, PLAN_VALIDATION_ERROR, PLAN_REPAIR_COUNT, PLAN_NEXT_NODE,"
+      },
+      {
+        "file": "data-agent-management/src/main/java/com/alibaba/cloud/ai/dataagent/service/langfuse/NodeIoRegistry.java",
+        "line": 158,
+        "code": "new NodeIo(List.of(PLAN_REPAIR_COUNT, HUMAN_FEEDBACK_DATA),"
+      },
+      {
+        "file": "data-agent-management/src/main/java/com/alibaba/cloud/ai/dataagent/service/langfuse/NodeIoRegistry.java",
+        "line": 159,
+        "code": "List.of(HUMAN_NEXT_NODE, HUMAN_REVIEW_ENABLED, PLAN_REPAIR_COUNT, PLAN_CURRENT_STEP,"
+      },
+      {
+        "file": "data-agent-management/src/main/java/com/alibaba/cloud/ai/dataagent/workflow/dispatcher/PlanExecutorDispatcher.java",
+        "line": 53,
+        "code": "int repairCount = StateUtil.getObjectValue(state, PLAN_REPAIR_COUNT, Integer.class, 0);"
+      },
+      {
+        "file": "data-agent-management/src/main/java/com/alibaba/cloud/ai/dataagent/workflow/node/HumanFeedbackNode.java",
+        "line": 44,
+        "code": "int repairCount = StateUtil.getObjectValue(state, PLAN_REPAIR_COUNT, Integer.class, 0);"
+      },
+      {
+        "file": "data-agent-management/src/main/java/com/alibaba/cloud/ai/dataagent/workflow/node/HumanFeedbackNode.java",
+        "line": 70,
+        "code": "updated.put(PLAN_REPAIR_COUNT, repairCount + 1);"
+      },
+      {
+        "file": "data-agent-management/src/main/java/com/alibaba/cloud/ai/dataagent/workflow/node/PlanExecutorNode.java",
+        "line": 181,
+        "code": "int repairCount = StateUtil.getObjectValue(state, PLAN_REPAIR_COUNT, Integer.class, 0);"
+      },
+      {
+        "file": "data-agent-management/src/main/java/com/alibaba/cloud/ai/dataagent/workflow/node/PlanExecutorNode.java",
+        "line": 182,
+        "code": "return Map.of(PLAN_VALIDATION_STATUS, false, PLAN_VALIDATION_ERROR, errorMessage, PLAN_REPAIR_COUNT,"
+      }
+    ]
+  },
+  "SQL_EXECUTE_NODE_OUTPUT": {
+    "value": "SQL_EXECUTE_NODE_OUTPUT",
+    "uses": [
+      {
+        "file": "data-agent-management/src/main/java/com/alibaba/cloud/ai/dataagent/config/DataAgentConfiguration.java",
+        "line": 194,
+        "code": "keyStrategyHashMap.put(SQL_EXECUTE_NODE_OUTPUT, KeyStrategy.REPLACE);"
+      },
+      {
+        "file": "data-agent-management/src/main/java/com/alibaba/cloud/ai/dataagent/constant/Constant.java",
+        "line": 78,
+        "code": "public static final String SQL_EXECUTE_NODE_OUTPUT = \"SQL_EXECUTE_NODE_OUTPUT\";"
+      },
+      {
+        "file": "data-agent-management/src/main/java/com/alibaba/cloud/ai/dataagent/service/langfuse/NodeIoRegistry.java",
+        "line": 99,
+        "code": "DB_DIALECT_TYPE, SQL_EXECUTE_NODE_OUTPUT),"
+      },
+      {
+        "file": "data-agent-management/src/main/java/com/alibaba/cloud/ai/dataagent/service/langfuse/NodeIoRegistry.java",
+        "line": 119,
+        "code": "List.of(PLAN_CURRENT_STEP, SQL_GENERATE_OUTPUT, AGENT_ID, SQL_EXECUTE_NODE_OUTPUT,"
+      },
+      {
+        "file": "data-agent-management/src/main/java/com/alibaba/cloud/ai/dataagent/service/langfuse/NodeIoRegistry.java",
+        "line": 121,
+        "code": "List.of(SQL_EXECUTE_NODE_OUTPUT, SQL_REGENERATE_REASON, SQL_RESULT_LIST_MEMORY,"
+      },
+      {
+        "file": "data-agent-management/src/main/java/com/alibaba/cloud/ai/dataagent/service/langfuse/NodeIoRegistry.java",
+        "line": 126,
+        "code": "List.of(TABLE_RELATION_OUTPUT, SQL_EXECUTE_NODE_OUTPUT, PYTHON_IS_SUCCESS, PYTHON_TRIES_COUNT,"
+      },
+      {
+        "file": "data-agent-management/src/main/java/com/alibaba/cloud/ai/dataagent/service/langfuse/NodeIoRegistry.java",
+        "line": 133,
+        "code": "new NodeIo(List.of(PYTHON_GENERATE_NODE_OUTPUT, SQL_EXECUTE_NODE_OUTPUT, PYTHON_TRIES_COUNT),"
+      },
+      {
+        "file": "data-agent-management/src/main/java/com/alibaba/cloud/ai/dataagent/service/langfuse/NodeIoRegistry.java",
+        "line": 140,
+        "code": "SQL_EXECUTE_NODE_OUTPUT, PYTHON_FALLBACK_MODE),"
+      },
+      {
+        "file": "data-agent-management/src/main/java/com/alibaba/cloud/ai/dataagent/service/langfuse/NodeIoRegistry.java",
+        "line": 141,
+        "code": "List.of(SQL_EXECUTE_NODE_OUTPUT, PLAN_CURRENT_STEP)));"
+      },
+      {
+        "file": "data-agent-management/src/main/java/com/alibaba/cloud/ai/dataagent/service/langfuse/NodeIoRegistry.java",
+        "line": 147,
+        "code": "SQL_EXECUTE_NODE_OUTPUT, AGENT_ID),"
+      },
+      {
+        "file": "data-agent-management/src/main/java/com/alibaba/cloud/ai/dataagent/service/langfuse/NodeIoRegistry.java",
+        "line": 148,
+        "code": "List.of(RESULT, SQL_EXECUTE_NODE_OUTPUT, PLAN_CURRENT_STEP, PLANNER_NODE_OUTPUT)));"
+      },
+      {
+        "file": "data-agent-management/src/main/java/com/alibaba/cloud/ai/dataagent/workflow/node/PythonAnalyzeNode.java",
+        "line": 60,
+        "code": "Map<String, String> sqlExecuteResult = StateUtil.getObjectValue(state, SQL_EXECUTE_NODE_OUTPUT, Map.class,"
+      },
+      {
+        "file": "data-agent-management/src/main/java/com/alibaba/cloud/ai/dataagent/workflow/node/PythonAnalyzeNode.java",
+        "line": 78,
+        "code": "return Map.of(SQL_EXECUTE_NODE_OUTPUT, updatedSqlResult, PLAN_CURRENT_STEP, currentStep + 1);"
+      },
+      {
+        "file": "data-agent-management/src/main/java/com/alibaba/cloud/ai/dataagent/workflow/node/PythonAnalyzeNode.java",
+        "line": 94,
+        "code": "return Map.of(SQL_EXECUTE_NODE_OUTPUT, updatedSqlResult, PLAN_CURRENT_STEP, currentStep + 1);"
+      },
+      {
+        "file": "data-agent-management/src/main/java/com/alibaba/cloud/ai/dataagent/workflow/node/PythonExecuteNode.java",
+        "line": 80,
+        "code": "Map<String, String> executionResults = StateUtil.getObjectValue(state, SQL_EXECUTE_NODE_OUTPUT, Map.class,"
+      },
+      {
+        "file": "data-agent-management/src/main/java/com/alibaba/cloud/ai/dataagent/workflow/node/PythonGenerateNode.java",
+        "line": 75,
+        "code": "Map<String, String> executionResults = StateUtil.getObjectValue(state, SQL_EXECUTE_NODE_OUTPUT, Map.class,"
+      },
+      {
+        "file": "data-agent-management/src/main/java/com/alibaba/cloud/ai/dataagent/workflow/node/ReportGeneratorNode.java",
+        "line": 80,
+        "code": "HashMap<String, String> executionResults = StateUtil.getObjectValue(state, SQL_EXECUTE_NODE_OUTPUT,"
+      },
+      {
+        "file": "data-agent-management/src/main/java/com/alibaba/cloud/ai/dataagent/workflow/node/ReportGeneratorNode.java",
+        "line": 112,
+        "code": "result.put(SQL_EXECUTE_NODE_OUTPUT, null);"
+      },
+      {
+        "file": "data-agent-management/src/main/java/com/alibaba/cloud/ai/dataagent/workflow/node/SqlExecuteNode.java",
+        "line": 167,
+        "code": "return Map.of(SQL_EXECUTE_NODE_OUTPUT, generator);"
+      },
+      {
+        "file": "data-agent-management/src/main/java/com/alibaba/cloud/ai/dataagent/workflow/node/SqlExecuteNode.java",
+        "line": 187,
+        "code": "Map<String, String> existingResults = StateUtil.getObjectValue(state, SQL_EXECUTE_NODE_OUTPUT, Map.class,"
+      },
+      {
+        "file": "data-agent-management/src/main/java/com/alibaba/cloud/ai/dataagent/workflow/node/SqlExecuteNode.java",
+        "line": 191,
+        "code": "result.put(SQL_EXECUTE_NODE_OUTPUT, updatedResults);"
+      },
+      {
+        "file": "data-agent-management/src/main/java/com/alibaba/cloud/ai/dataagent/workflow/node/SqlGenerateNode.java",
+        "line": 190,
+        "code": "Map<String, String> executionResults = StateUtil.getObjectValue(state, SQL_EXECUTE_NODE_OUTPUT, Map.class,"
+      }
+    ]
+  },
+  "SQL_RESULT_LIST_MEMORY": {
+    "value": "SQL_RESULT_LIST_MEMORY",
+    "uses": [
+      {
+        "file": "data-agent-management/src/main/java/com/alibaba/cloud/ai/dataagent/config/DataAgentConfiguration.java",
+        "line": 196,
+        "code": "keyStrategyHashMap.put(SQL_RESULT_LIST_MEMORY, KeyStrategy.REPLACE);"
+      },
+      {
+        "file": "data-agent-management/src/main/java/com/alibaba/cloud/ai/dataagent/constant/Constant.java",
+        "line": 130,
+        "code": "public static final String SQL_RESULT_LIST_MEMORY = \"SQL_RESULT_LIST_MEMORY\";"
+      },
+      {
+        "file": "data-agent-management/src/main/java/com/alibaba/cloud/ai/dataagent/service/langfuse/NodeIoRegistry.java",
+        "line": 121,
+        "code": "List.of(SQL_EXECUTE_NODE_OUTPUT, SQL_REGENERATE_REASON, SQL_RESULT_LIST_MEMORY,"
+      },
+      {
+        "file": "data-agent-management/src/main/java/com/alibaba/cloud/ai/dataagent/workflow/node/SqlExecuteNode.java",
+        "line": 182,
+        "code": "result.put(SQL_RESULT_LIST_MEMORY, resultSetBO.getData());"
+      }
+    ]
+  },
+  "PYTHON_IS_SUCCESS": {
+    "value": "PYTHON_IS_SUCCESS",
+    "uses": [
+      {
+        "file": "data-agent-management/src/main/java/com/alibaba/cloud/ai/dataagent/config/DataAgentConfiguration.java",
+        "line": 197,
+        "code": "keyStrategyHashMap.put(PYTHON_IS_SUCCESS, KeyStrategy.REPLACE);"
+      },
+      {
+        "file": "data-agent-management/src/main/java/com/alibaba/cloud/ai/dataagent/constant/Constant.java",
+        "line": 132,
+        "code": "public static final String PYTHON_IS_SUCCESS = \"PYTHON_IS_SUCCESS\";"
+      },
+      {
+        "file": "data-agent-management/src/main/java/com/alibaba/cloud/ai/dataagent/service/langfuse/NodeIoRegistry.java",
+        "line": 126,
+        "code": "List.of(TABLE_RELATION_OUTPUT, SQL_EXECUTE_NODE_OUTPUT, PYTHON_IS_SUCCESS, PYTHON_TRIES_COUNT,"
+      },
+      {
+        "file": "data-agent-management/src/main/java/com/alibaba/cloud/ai/dataagent/service/langfuse/NodeIoRegistry.java",
+        "line": 134,
+        "code": "List.of(PYTHON_EXECUTE_NODE_OUTPUT, PYTHON_IS_SUCCESS, PYTHON_FALLBACK_MODE)));"
+      },
+      {
+        "file": "data-agent-management/src/main/java/com/alibaba/cloud/ai/dataagent/workflow/dispatcher/PythonExecutorDispatcher.java",
+        "line": 49,
+        "code": "boolean isSuccess = StateUtil.getObjectValue(state, PYTHON_IS_SUCCESS, Boolean.class, false);"
+      },
+      {
+        "file": "data-agent-management/src/main/java/com/alibaba/cloud/ai/dataagent/workflow/node/PythonExecuteNode.java",
+        "line": 112,
+        "code": "v -> Map.of(PYTHON_EXECUTE_NODE_OUTPUT, fallbackOutput, PYTHON_IS_SUCCESS, false,"
+      },
+      {
+        "file": "data-agent-management/src/main/java/com/alibaba/cloud/ai/dataagent/workflow/node/PythonExecuteNode.java",
+        "line": 147,
+        "code": "v -> Map.of(PYTHON_EXECUTE_NODE_OUTPUT, finalStdout, PYTHON_IS_SUCCESS, true), displayFlux);"
+      },
+      {
+        "file": "data-agent-management/src/main/java/com/alibaba/cloud/ai/dataagent/workflow/node/PythonExecuteNode.java",
+        "line": 156,
+        "code": "Map<String, Object> errorResult = Map.of(PYTHON_EXECUTE_NODE_OUTPUT, errorMessage, PYTHON_IS_SUCCESS,"
+      },
+      {
+        "file": "data-agent-management/src/main/java/com/alibaba/cloud/ai/dataagent/workflow/node/PythonGenerateNode.java",
+        "line": 79,
+        "code": "boolean codeRunSuccess = StateUtil.getObjectValue(state, PYTHON_IS_SUCCESS, Boolean.class, true);"
+      }
+    ]
+  },
+  "PYTHON_TRIES_COUNT": {
+    "value": "PYTHON_TRIES_COUNT",
+    "uses": [
+      {
+        "file": "data-agent-management/src/main/java/com/alibaba/cloud/ai/dataagent/config/DataAgentConfiguration.java",
+        "line": 198,
+        "code": "keyStrategyHashMap.put(PYTHON_TRIES_COUNT, KeyStrategy.REPLACE);"
+      },
+      {
+        "file": "data-agent-management/src/main/java/com/alibaba/cloud/ai/dataagent/constant/Constant.java",
+        "line": 134,
+        "code": "public static final String PYTHON_TRIES_COUNT = \"PYTHON_TRIES_COUNT\";"
+      },
+      {
+        "file": "data-agent-management/src/main/java/com/alibaba/cloud/ai/dataagent/service/langfuse/NodeIoRegistry.java",
+        "line": 126,
+        "code": "List.of(TABLE_RELATION_OUTPUT, SQL_EXECUTE_NODE_OUTPUT, PYTHON_IS_SUCCESS, PYTHON_TRIES_COUNT,"
+      },
+      {
+        "file": "data-agent-management/src/main/java/com/alibaba/cloud/ai/dataagent/service/langfuse/NodeIoRegistry.java",
+        "line": 129,
+        "code": "List.of(PYTHON_GENERATE_NODE_OUTPUT, PYTHON_TRIES_COUNT)));"
+      },
+      {
+        "file": "data-agent-management/src/main/java/com/alibaba/cloud/ai/dataagent/service/langfuse/NodeIoRegistry.java",
+        "line": 133,
+        "code": "new NodeIo(List.of(PYTHON_GENERATE_NODE_OUTPUT, SQL_EXECUTE_NODE_OUTPUT, PYTHON_TRIES_COUNT),"
+      },
+      {
+        "file": "data-agent-management/src/main/java/com/alibaba/cloud/ai/dataagent/workflow/dispatcher/PythonExecutorDispatcher.java",
+        "line": 53,
+        "code": "int tries = StateUtil.getObjectValue(state, PYTHON_TRIES_COUNT, Integer.class, 0);"
+      },
+      {
+        "file": "data-agent-management/src/main/java/com/alibaba/cloud/ai/dataagent/workflow/node/PythonExecuteNode.java",
+        "line": 85,
+        "code": "int triesCount = StateUtil.getObjectValue(state, PYTHON_TRIES_COUNT, Integer.class, 0);"
+      },
+      {
+        "file": "data-agent-management/src/main/java/com/alibaba/cloud/ai/dataagent/workflow/node/PythonGenerateNode.java",
+        "line": 80,
+        "code": "int triesCount = StateUtil.getObjectValue(state, PYTHON_TRIES_COUNT, Integer.class, 0);"
+      },
+      {
+        "file": "data-agent-management/src/main/java/com/alibaba/cloud/ai/dataagent/workflow/node/PythonGenerateNode.java",
+        "line": 131,
+        "code": "return Map.of(PYTHON_GENERATE_NODE_OUTPUT, aiResponse, PYTHON_TRIES_COUNT, triesCount + 1);"
+      }
+    ]
+  },
+  "PYTHON_FALLBACK_MODE": {
+    "value": "PYTHON_FALLBACK_MODE",
+    "uses": [
+      {
+        "file": "data-agent-management/src/main/java/com/alibaba/cloud/ai/dataagent/config/DataAgentConfiguration.java",
+        "line": 199,
+        "code": "keyStrategyHashMap.put(PYTHON_FALLBACK_MODE, KeyStrategy.REPLACE);"
+      },
+      {
+        "file": "data-agent-management/src/main/java/com/alibaba/cloud/ai/dataagent/constant/Constant.java",
+        "line": 137,
+        "code": "public static final String PYTHON_FALLBACK_MODE = \"PYTHON_FALLBACK_MODE\";"
+      },
+      {
+        "file": "data-agent-management/src/main/java/com/alibaba/cloud/ai/dataagent/service/langfuse/NodeIoRegistry.java",
+        "line": 131,
+        "code": "// PYTHON_FALLBACK_MODE 只在\"超过重试上限\"的降级路径上写"
+      },
+      {
+        "file": "data-agent-management/src/main/java/com/alibaba/cloud/ai/dataagent/service/langfuse/NodeIoRegistry.java",
+        "line": 134,
+        "code": "List.of(PYTHON_EXECUTE_NODE_OUTPUT, PYTHON_IS_SUCCESS, PYTHON_FALLBACK_MODE)));"
+      },
+      {
+        "file": "data-agent-management/src/main/java/com/alibaba/cloud/ai/dataagent/service/langfuse/NodeIoRegistry.java",
+        "line": 140,
+        "code": "SQL_EXECUTE_NODE_OUTPUT, PYTHON_FALLBACK_MODE),"
+      },
+      {
+        "file": "data-agent-management/src/main/java/com/alibaba/cloud/ai/dataagent/workflow/dispatcher/PythonExecutorDispatcher.java",
+        "line": 42,
+        "code": "boolean isFallbackMode = StateUtil.getObjectValue(state, PYTHON_FALLBACK_MODE, Boolean.class, false);"
+      },
+      {
+        "file": "data-agent-management/src/main/java/com/alibaba/cloud/ai/dataagent/workflow/node/PythonAnalyzeNode.java",
+        "line": 64,
+        "code": "boolean isFallbackMode = StateUtil.getObjectValue(state, PYTHON_FALLBACK_MODE, Boolean.class, false);"
+      },
+      {
+        "file": "data-agent-management/src/main/java/com/alibaba/cloud/ai/dataagent/workflow/node/PythonExecuteNode.java",
+        "line": 113,
+        "code": "PYTHON_FALLBACK_MODE, true),"
+      }
+    ]
+  },
+  "PYTHON_EXECUTE_NODE_OUTPUT": {
+    "value": "PYTHON_EXECUTE_NODE_OUTPUT",
+    "uses": [
+      {
+        "file": "data-agent-management/src/main/java/com/alibaba/cloud/ai/dataagent/config/DataAgentConfiguration.java",
+        "line": 200,
+        "code": "keyStrategyHashMap.put(PYTHON_EXECUTE_NODE_OUTPUT, KeyStrategy.REPLACE);"
+      },
+      {
+        "file": "data-agent-management/src/main/java/com/alibaba/cloud/ai/dataagent/constant/Constant.java",
+        "line": 141,
+        "code": "public static final String PYTHON_EXECUTE_NODE_OUTPUT = \"PYTHON_EXECUTE_NODE_OUTPUT\";"
+      },
+      {
+        "file": "data-agent-management/src/main/java/com/alibaba/cloud/ai/dataagent/service/langfuse/NodeIoRegistry.java",
+        "line": 128,
+        "code": "PYTHON_GENERATE_NODE_OUTPUT, PYTHON_EXECUTE_NODE_OUTPUT),"
+      },
+      {
+        "file": "data-agent-management/src/main/java/com/alibaba/cloud/ai/dataagent/service/langfuse/NodeIoRegistry.java",
+        "line": 134,
+        "code": "List.of(PYTHON_EXECUTE_NODE_OUTPUT, PYTHON_IS_SUCCESS, PYTHON_FALLBACK_MODE)));"
+      },
+      {
+        "file": "data-agent-management/src/main/java/com/alibaba/cloud/ai/dataagent/service/langfuse/NodeIoRegistry.java",
+        "line": 139,
+        "code": "List.of(QUERY_ENHANCE_NODE_OUTPUT, PYTHON_EXECUTE_NODE_OUTPUT, PLAN_CURRENT_STEP,"
+      },
+      {
+        "file": "data-agent-management/src/main/java/com/alibaba/cloud/ai/dataagent/workflow/dispatcher/PythonExecutorDispatcher.java",
+        "line": 51,
+        "code": "String message = StateUtil.getStringValue(state, PYTHON_EXECUTE_NODE_OUTPUT);"
+      },
+      {
+        "file": "data-agent-management/src/main/java/com/alibaba/cloud/ai/dataagent/workflow/node/PythonAnalyzeNode.java",
+        "line": 57,
+        "code": "String pythonOutput = StateUtil.getStringValue(state, PYTHON_EXECUTE_NODE_OUTPUT);"
+      },
+      {
+        "file": "data-agent-management/src/main/java/com/alibaba/cloud/ai/dataagent/workflow/node/PythonExecuteNode.java",
+        "line": 112,
+        "code": "v -> Map.of(PYTHON_EXECUTE_NODE_OUTPUT, fallbackOutput, PYTHON_IS_SUCCESS, false,"
+      },
+      {
+        "file": "data-agent-management/src/main/java/com/alibaba/cloud/ai/dataagent/workflow/node/PythonExecuteNode.java",
+        "line": 116,
+        "code": "return Map.of(PYTHON_EXECUTE_NODE_OUTPUT, fallbackGenerator);"
+      },
+      {
+        "file": "data-agent-management/src/main/java/com/alibaba/cloud/ai/dataagent/workflow/node/PythonExecuteNode.java",
+        "line": 147,
+        "code": "v -> Map.of(PYTHON_EXECUTE_NODE_OUTPUT, finalStdout, PYTHON_IS_SUCCESS, true), displayFlux);"
+      },
+      {
+        "file": "data-agent-management/src/main/java/com/alibaba/cloud/ai/dataagent/workflow/node/PythonExecuteNode.java",
+        "line": 149,
+        "code": "return Map.of(PYTHON_EXECUTE_NODE_OUTPUT, generator);"
+      },
+      {
+        "file": "data-agent-management/src/main/java/com/alibaba/cloud/ai/dataagent/workflow/node/PythonExecuteNode.java",
+        "line": 156,
+        "code": "Map<String, Object> errorResult = Map.of(PYTHON_EXECUTE_NODE_OUTPUT, errorMessage, PYTHON_IS_SUCCESS,"
+      },
+      {
+        "file": "data-agent-management/src/main/java/com/alibaba/cloud/ai/dataagent/workflow/node/PythonExecuteNode.java",
+        "line": 170,
+        "code": "return Map.of(PYTHON_EXECUTE_NODE_OUTPUT, generator);"
+      },
+      {
+        "file": "data-agent-management/src/main/java/com/alibaba/cloud/ai/dataagent/workflow/node/PythonGenerateNode.java",
+        "line": 92,
+        "code": "String lastError = StateUtil.getStringValue(state, PYTHON_EXECUTE_NODE_OUTPUT);"
+      }
+    ]
+  },
+  "PYTHON_GENERATE_NODE_OUTPUT": {
+    "value": "PYTHON_GENERATE_NODE_OUTPUT",
+    "uses": [
+      {
+        "file": "data-agent-management/src/main/java/com/alibaba/cloud/ai/dataagent/config/DataAgentConfiguration.java",
+        "line": 201,
+        "code": "keyStrategyHashMap.put(PYTHON_GENERATE_NODE_OUTPUT, KeyStrategy.REPLACE);"
+      },
+      {
+        "file": "data-agent-management/src/main/java/com/alibaba/cloud/ai/dataagent/constant/Constant.java",
+        "line": 143,
+        "code": "public static final String PYTHON_GENERATE_NODE_OUTPUT = \"PYTHON_GENERATE_NODE_OUTPUT\";"
+      },
+      {
+        "file": "data-agent-management/src/main/java/com/alibaba/cloud/ai/dataagent/service/langfuse/NodeIoRegistry.java",
+        "line": 128,
+        "code": "PYTHON_GENERATE_NODE_OUTPUT, PYTHON_EXECUTE_NODE_OUTPUT),"
+      },
+      {
+        "file": "data-agent-management/src/main/java/com/alibaba/cloud/ai/dataagent/service/langfuse/NodeIoRegistry.java",
+        "line": 129,
+        "code": "List.of(PYTHON_GENERATE_NODE_OUTPUT, PYTHON_TRIES_COUNT)));"
+      },
+      {
+        "file": "data-agent-management/src/main/java/com/alibaba/cloud/ai/dataagent/service/langfuse/NodeIoRegistry.java",
+        "line": 133,
+        "code": "new NodeIo(List.of(PYTHON_GENERATE_NODE_OUTPUT, SQL_EXECUTE_NODE_OUTPUT, PYTHON_TRIES_COUNT),"
+      },
+      {
+        "file": "data-agent-management/src/main/java/com/alibaba/cloud/ai/dataagent/workflow/node/PythonExecuteNode.java",
+        "line": 79,
+        "code": "String pythonCode = StateUtil.getStringValue(state, PYTHON_GENERATE_NODE_OUTPUT);"
+      },
+      {
+        "file": "data-agent-management/src/main/java/com/alibaba/cloud/ai/dataagent/workflow/node/PythonGenerateNode.java",
+        "line": 91,
+        "code": "String lastCode = StateUtil.getStringValue(state, PYTHON_GENERATE_NODE_OUTPUT);"
+      },
+      {
+        "file": "data-agent-management/src/main/java/com/alibaba/cloud/ai/dataagent/workflow/node/PythonGenerateNode.java",
+        "line": 131,
+        "code": "return Map.of(PYTHON_GENERATE_NODE_OUTPUT, aiResponse, PYTHON_TRIES_COUNT, triesCount + 1);"
+      },
+      {
+        "file": "data-agent-management/src/main/java/com/alibaba/cloud/ai/dataagent/workflow/node/PythonGenerateNode.java",
+        "line": 137,
+        "code": "return Map.of(PYTHON_GENERATE_NODE_OUTPUT, generator);"
+      }
+    ]
+  },
+  "PYTHON_ANALYSIS_NODE_OUTPUT": {
+    "value": "PYTHON_ANALYSIS_NODE_OUTPUT",
+    "uses": [
+      {
+        "file": "data-agent-management/src/main/java/com/alibaba/cloud/ai/dataagent/config/DataAgentConfiguration.java",
+        "line": 202,
+        "code": "keyStrategyHashMap.put(PYTHON_ANALYSIS_NODE_OUTPUT, KeyStrategy.REPLACE);"
+      },
+      {
+        "file": "data-agent-management/src/main/java/com/alibaba/cloud/ai/dataagent/constant/Constant.java",
+        "line": 145,
+        "code": "public static final String PYTHON_ANALYSIS_NODE_OUTPUT = \"PYTHON_ANALYSIS_NODE_OUTPUT\";"
+      },
+      {
+        "file": "data-agent-management/src/main/java/com/alibaba/cloud/ai/dataagent/service/langfuse/NodeIoRegistry.java",
+        "line": 43,
+        "code": "* 这两个 key 绝不能出现在任何节点的 output 白名单里。注意 {@code PYTHON_ANALYSIS_NODE_OUTPUT} 虽然在"
+      },
+      {
+        "file": "data-agent-management/src/main/java/com/alibaba/cloud/ai/dataagent/service/langfuse/NodeIoRegistry.java",
+        "line": 47,
+        "code": "public static final Set<String> FLUX_ENVELOPE_KEYS = Set.of(SCHEMA_RECALL_NODE_OUTPUT, PYTHON_ANALYSIS_NODE_OUTPUT);"
+      },
+      {
+        "file": "data-agent-management/src/main/java/com/alibaba/cloud/ai/dataagent/service/langfuse/NodeIoRegistry.java",
+        "line": 136,
+        "code": "// 外层信封是 PYTHON_ANALYSIS_NODE_OUTPUT；正常路径与降级路径写的是同一组内层 key"
+      },
+      {
+        "file": "data-agent-management/src/main/java/com/alibaba/cloud/ai/dataagent/workflow/node/PythonAnalyzeNode.java",
+        "line": 81,
+        "code": "return Map.of(PYTHON_ANALYSIS_NODE_OUTPUT, generator);"
+      },
+      {
+        "file": "data-agent-management/src/main/java/com/alibaba/cloud/ai/dataagent/workflow/node/PythonAnalyzeNode.java",
+        "line": 97,
+        "code": "return Map.of(PYTHON_ANALYSIS_NODE_OUTPUT, generator);"
+      }
+    ]
+  },
+  "IS_ONLY_NL2SQL": {
+    "value": "IS_ONLY_NL2SQL",
+    "uses": [
+      {
+        "file": "data-agent-management/src/main/java/com/alibaba/cloud/ai/dataagent/config/DataAgentConfiguration.java",
+        "line": 204,
+        "code": "keyStrategyHashMap.put(IS_ONLY_NL2SQL, KeyStrategy.REPLACE);"
+      },
+      {
+        "file": "data-agent-management/src/main/java/com/alibaba/cloud/ai/dataagent/constant/Constant.java",
+        "line": 148,
+        "code": "public static final String IS_ONLY_NL2SQL = \"IS_ONLY_NL2SQL\";"
+      },
+      {
+        "file": "data-agent-management/src/main/java/com/alibaba/cloud/ai/dataagent/service/graph/GraphServiceImpl.java",
+        "line": 85,
+        "code": ".invoke(Map.of(IS_ONLY_NL2SQL, true, INPUT_KEY, naturalQuery, AGENT_ID, agentId), config)"
+      },
+      {
+        "file": "data-agent-management/src/main/java/com/alibaba/cloud/ai/dataagent/service/graph/GraphServiceImpl.java",
+        "line": 193,
+        "code": "Map.of(IS_ONLY_NL2SQL, nl2sqlOnly, INPUT_KEY, query, AGENT_ID, agentId, HUMAN_REVIEW_ENABLED,"
+      },
+      {
+        "file": "data-agent-management/src/main/java/com/alibaba/cloud/ai/dataagent/service/langfuse/NodeIoRegistry.java",
+        "line": 105,
+        "code": "List.of(IS_ONLY_NL2SQL, QUERY_ENHANCE_NODE_OUTPUT, PLAN_VALIDATION_ERROR,"
+      },
+      {
+        "file": "data-agent-management/src/main/java/com/alibaba/cloud/ai/dataagent/service/langfuse/NodeIoRegistry.java",
+        "line": 112,
+        "code": "List.of(PLANNER_NODE_OUTPUT, HUMAN_REVIEW_ENABLED, PLAN_CURRENT_STEP, IS_ONLY_NL2SQL,"
+      },
+      {
+        "file": "data-agent-management/src/main/java/com/alibaba/cloud/ai/dataagent/service/langfuse/NodeIoRegistry.java",
+        "line": 120,
+        "code": "PLANNER_NODE_OUTPUT, IS_ONLY_NL2SQL, QUERY_ENHANCE_NODE_OUTPUT),"
+      },
+      {
+        "file": "data-agent-management/src/main/java/com/alibaba/cloud/ai/dataagent/workflow/node/PlanExecutorNode.java",
+        "line": 88,
+        "code": "boolean isOnlyNl2Sql = state.value(IS_ONLY_NL2SQL, false);"
+      },
+      {
+        "file": "data-agent-management/src/main/java/com/alibaba/cloud/ai/dataagent/workflow/node/PlannerNode.java",
+        "line": 55,
+        "code": "Boolean onlyNl2sql = state.value(IS_ONLY_NL2SQL, false);"
+      },
+      {
+        "file": "data-agent-management/src/main/java/com/alibaba/cloud/ai/dataagent/workflow/node/SqlExecuteNode.java",
+        "line": 231,
+        "code": "if (state.value(IS_ONLY_NL2SQL, false)) {"
+      }
+    ]
+  },
+  "HUMAN_REVIEW_ENABLED": {
+    "value": "HUMAN_REVIEW_ENABLED",
+    "uses": [
+      {
+        "file": "data-agent-management/src/main/java/com/alibaba/cloud/ai/dataagent/config/DataAgentConfiguration.java",
+        "line": 206,
+        "code": "keyStrategyHashMap.put(HUMAN_REVIEW_ENABLED, KeyStrategy.REPLACE);"
+      },
+      {
+        "file": "data-agent-management/src/main/java/com/alibaba/cloud/ai/dataagent/constant/Constant.java",
+        "line": 151,
+        "code": "public static final String HUMAN_REVIEW_ENABLED = \"HUMAN_REVIEW_ENABLED\";"
+      },
+      {
+        "file": "data-agent-management/src/main/java/com/alibaba/cloud/ai/dataagent/service/graph/GraphServiceImpl.java",
+        "line": 193,
+        "code": "Map.of(IS_ONLY_NL2SQL, nl2sqlOnly, INPUT_KEY, query, AGENT_ID, agentId, HUMAN_REVIEW_ENABLED,"
+      },
+      {
+        "file": "data-agent-management/src/main/java/com/alibaba/cloud/ai/dataagent/service/langfuse/NodeIoRegistry.java",
+        "line": 112,
+        "code": "List.of(PLANNER_NODE_OUTPUT, HUMAN_REVIEW_ENABLED, PLAN_CURRENT_STEP, IS_ONLY_NL2SQL,"
+      },
+      {
+        "file": "data-agent-management/src/main/java/com/alibaba/cloud/ai/dataagent/service/langfuse/NodeIoRegistry.java",
+        "line": 159,
+        "code": "List.of(HUMAN_NEXT_NODE, HUMAN_REVIEW_ENABLED, PLAN_REPAIR_COUNT, PLAN_CURRENT_STEP,"
+      },
+      {
+        "file": "data-agent-management/src/main/java/com/alibaba/cloud/ai/dataagent/workflow/node/HumanFeedbackNode.java",
+        "line": 65,
+        "code": "updated.put(HUMAN_REVIEW_ENABLED, false);"
+      },
+      {
+        "file": "data-agent-management/src/main/java/com/alibaba/cloud/ai/dataagent/workflow/node/HumanFeedbackNode.java",
+        "line": 72,
+        "code": "updated.put(HUMAN_REVIEW_ENABLED, true);"
+      },
+      {
+        "file": "data-agent-management/src/main/java/com/alibaba/cloud/ai/dataagent/workflow/node/PlanExecutorNode.java",
+        "line": 79,
+        "code": "Boolean humanReviewEnabled = state.value(HUMAN_REVIEW_ENABLED, false);"
+      }
+    ]
+  },
+  "HUMAN_FEEDBACK_DATA": {
+    "value": "HUMAN_FEEDBACK_DATA",
+    "uses": [
+      {
+        "file": "data-agent-management/src/main/java/com/alibaba/cloud/ai/dataagent/config/DataAgentConfiguration.java",
+        "line": 207,
+        "code": "keyStrategyHashMap.put(HUMAN_FEEDBACK_DATA, KeyStrategy.REPLACE);"
+      },
+      {
+        "file": "data-agent-management/src/main/java/com/alibaba/cloud/ai/dataagent/constant/Constant.java",
+        "line": 154,
+        "code": "public static final String HUMAN_FEEDBACK_DATA = \"HUMAN_FEEDBACK_DATA\";"
+      },
+      {
+        "file": "data-agent-management/src/main/java/com/alibaba/cloud/ai/dataagent/service/graph/GraphServiceImpl.java",
+        "line": 226,
+        "code": "stateUpdate.put(HUMAN_FEEDBACK_DATA, feedbackData);"
+      },
+      {
+        "file": "data-agent-management/src/main/java/com/alibaba/cloud/ai/dataagent/service/langfuse/NodeIoRegistry.java",
+        "line": 158,
+        "code": "new NodeIo(List.of(PLAN_REPAIR_COUNT, HUMAN_FEEDBACK_DATA),"
+      },
+      {
+        "file": "data-agent-management/src/main/java/com/alibaba/cloud/ai/dataagent/workflow/node/HumanFeedbackNode.java",
+        "line": 51,
+        "code": "Map<String, Object> feedbackData = StateUtil.getObjectValue(state, HUMAN_FEEDBACK_DATA, Map.class, Map.of());"
+      }
+    ]
+  },
+  "TRACE_THREAD_ID": {
+    "value": "TRACE_THREAD_ID",
+    "uses": [
+      {
+        "file": "data-agent-management/src/main/java/com/alibaba/cloud/ai/dataagent/config/DataAgentConfiguration.java",
+        "line": 209,
+        "code": "keyStrategyHashMap.put(TRACE_THREAD_ID, KeyStrategy.REPLACE);"
+      },
+      {
+        "file": "data-agent-management/src/main/java/com/alibaba/cloud/ai/dataagent/constant/Constant.java",
+        "line": 162,
+        "code": "public static final String TRACE_THREAD_ID = \"TRACE_THREAD_ID\";"
+      },
+      {
+        "file": "data-agent-management/src/main/java/com/alibaba/cloud/ai/dataagent/service/graph/GraphServiceImpl.java",
+        "line": 194,
+        "code": "humanReviewEnabled, MULTI_TURN_CONTEXT, multiTurnContext, TRACE_THREAD_ID, threadId),"
+      },
+      {
+        "file": "data-agent-management/src/main/java/com/alibaba/cloud/ai/dataagent/util/FluxUtil.java",
+        "line": 138,
+        "code": "Object threadId = state.value(TRACE_THREAD_ID).orElse(null);"
+      }
+    ]
+  },
+  "RESULT": {
+    "value": "result",
+    "uses": [
+      {
+        "file": "data-agent-management/src/main/java/com/alibaba/cloud/ai/dataagent/config/DataAgentConfiguration.java",
+        "line": 196,
+        "code": "keyStrategyHashMap.put(SQL_RESULT_LIST_MEMORY, KeyStrategy.REPLACE);"
+      },
+      {
+        "file": "data-agent-management/src/main/java/com/alibaba/cloud/ai/dataagent/config/DataAgentConfiguration.java",
+        "line": 211,
+        "code": "keyStrategyHashMap.put(RESULT, KeyStrategy.REPLACE);"
+      },
+      {
+        "file": "data-agent-management/src/main/java/com/alibaba/cloud/ai/dataagent/connector/ResultSetBuilder.java",
+        "line": 45,
+        "code": "while (rs.next() && count < SqlExecutor.RESULT_SET_LIMIT) {"
+      },
+      {
+        "file": "data-agent-management/src/main/java/com/alibaba/cloud/ai/dataagent/connector/SqlExecutor.java",
+        "line": 35,
+        "code": "public static final Integer RESULT_SET_LIMIT = 1000;"
+      },
+      {
+        "file": "data-agent-management/src/main/java/com/alibaba/cloud/ai/dataagent/connector/SqlExecutor.java",
+        "line": 49,
+        "code": "statement.setMaxRows(RESULT_SET_LIMIT);"
+      },
+      {
+        "file": "data-agent-management/src/main/java/com/alibaba/cloud/ai/dataagent/constant/Constant.java",
+        "line": 37,
+        "code": "public static final String RESULT = \"result\";"
+      },
+      {
+        "file": "data-agent-management/src/main/java/com/alibaba/cloud/ai/dataagent/constant/Constant.java",
+        "line": 130,
+        "code": "public static final String SQL_RESULT_LIST_MEMORY = \"SQL_RESULT_LIST_MEMORY\";"
+      },
+      {
+        "file": "data-agent-management/src/main/java/com/alibaba/cloud/ai/dataagent/enums/TextType.java",
+        "line": 34,
+        "code": "RESULT_SET(\"$$$result_set\", \"$$$\"),"
+      },
+      {
+        "file": "data-agent-management/src/main/java/com/alibaba/cloud/ai/dataagent/service/code/sandbox/execution/PythonSandboxBootstrapBuilder.java",
+        "line": 30,
+        "code": "static final String RESULT_MARKER = \"__DATAAGENT_RESULT_V1__:\";"
+      },
+      {
+        "file": "data-agent-management/src/main/java/com/alibaba/cloud/ai/dataagent/service/code/sandbox/execution/PythonSandboxBootstrapBuilder.java",
+        "line": 89,
+        "code": "maxErrorCharacters, RESULT_MARKER);"
+      },
+      {
+        "file": "data-agent-management/src/main/java/com/alibaba/cloud/ai/dataagent/service/code/sandbox/execution/PythonSandboxBootstrapBuilder.java",
+        "line": 147,
+        "code": "timeoutSeconds, maxOutputCharacters, maxErrorCharacters, RESULT_MARKER);"
+      },
+      {
+        "file": "data-agent-management/src/main/java/com/alibaba/cloud/ai/dataagent/service/code/sandbox/execution/SandboxExecutionResultParser.java",
+        "line": 31,
+        "code": "private static final Pattern ENCODED_RESULT = Pattern"
+      },
+      {
+        "file": "data-agent-management/src/main/java/com/alibaba/cloud/ai/dataagent/service/code/sandbox/execution/SandboxExecutionResultParser.java",
+        "line": 32,
+        "code": ".compile(Pattern.quote(PythonSandboxBootstrapBuilder.RESULT_MARKER) + \"([A-Za-z0-9+/=]+)\");"
+      },
+      {
+        "file": "data-agent-management/src/main/java/com/alibaba/cloud/ai/dataagent/service/code/sandbox/execution/SandboxExecutionResultParser.java",
+        "line": 44,
+        "code": "Matcher matcher = ENCODED_RESULT.matcher(rawResult);"
+      },
+      {
+        "file": "data-agent-management/src/main/java/com/alibaba/cloud/ai/dataagent/service/langfuse/NodeIoRegistry.java",
+        "line": 121,
+        "code": "List.of(SQL_EXECUTE_NODE_OUTPUT, SQL_REGENERATE_REASON, SQL_RESULT_LIST_MEMORY,"
+      },
+      {
+        "file": "data-agent-management/src/main/java/com/alibaba/cloud/ai/dataagent/service/langfuse/NodeIoRegistry.java",
+        "line": 148,
+        "code": "List.of(RESULT, SQL_EXECUTE_NODE_OUTPUT, PLAN_CURRENT_STEP, PLANNER_NODE_OUTPUT)));"
+      },
+      {
+        "file": "data-agent-management/src/main/java/com/alibaba/cloud/ai/dataagent/workflow/node/ReportGeneratorNode.java",
+        "line": 111,
+        "code": "result.put(RESULT, reportContent);"
+      },
+      {
+        "file": "data-agent-management/src/main/java/com/alibaba/cloud/ai/dataagent/workflow/node/ReportGeneratorNode.java",
+        "line": 121,
+        "code": "return Map.of(RESULT, generator);"
+      },
+      {
+        "file": "data-agent-management/src/main/java/com/alibaba/cloud/ai/dataagent/workflow/node/SqlExecuteNode.java",
+        "line": 182,
+        "code": "result.put(SQL_RESULT_LIST_MEMORY, resultSetBO.getData());"
+      },
+      {
+        "file": "data-agent-management/src/main/java/com/alibaba/cloud/ai/dataagent/workflow/node/SqlExecuteNode.java",
+        "line": 225,
+        "code": "strResultJson -> Flux.just(ChatResponseUtil.createPureResponse(TextType.RESULT_SET.getStartSign()),"
+      },
+      {
+        "file": "data-agent-management/src/main/java/com/alibaba/cloud/ai/dataagent/workflow/node/SqlExecuteNode.java",
+        "line": 227,
+        "code": "ChatResponseUtil.createPureResponse(TextType.RESULT_SET.getEndSign())));"
+      },
+      {
+        "file": "data-agent-management/src/main/java/com/alibaba/cloud/ai/dataagent/workflow/node/SqlGenerateNode.java",
+        "line": 62,
+        "code": "private static final int PREVIOUS_RESULTS_MAX_CHARS = 8_000;"
+      },
+      {
+        "file": "data-agent-management/src/main/java/com/alibaba/cloud/ai/dataagent/workflow/node/SqlGenerateNode.java",
+        "line": 201,
+        "code": "int remaining = PREVIOUS_RESULTS_MAX_CHARS - context.length();"
+      }
+    ]
+  },
+  "FINAL_ANSWER": {
+    "value": "final_answer",
+    "uses": [
+      {
+        "file": "data-agent-management/src/main/java/com/alibaba/cloud/ai/dataagent/config/DataAgentConfiguration.java",
+        "line": 212,
+        "code": "keyStrategyHashMap.put(FINAL_ANSWER, KeyStrategy.REPLACE);"
+      },
+      {
+        "file": "data-agent-management/src/main/java/com/alibaba/cloud/ai/dataagent/constant/Constant.java",
+        "line": 39,
+        "code": "public static final String FINAL_ANSWER = \"final_answer\";"
+      },
+      {
+        "file": "data-agent-management/src/main/java/com/alibaba/cloud/ai/dataagent/enums/GraphEventType.java",
+        "line": 22,
+        "code": "FINAL_ANSWER,"
+      },
+      {
+        "file": "data-agent-management/src/main/java/com/alibaba/cloud/ai/dataagent/service/graph/GraphServiceImpl.java",
+        "line": 371,
+        "code": ".value(FINAL_ANSWER)"
+      },
+      {
+        "file": "data-agent-management/src/main/java/com/alibaba/cloud/ai/dataagent/service/langfuse/NodeIoRegistry.java",
+        "line": 67,
+        "code": "// 输入：用户原始提问 + 多轮上下文；输出：闲聊分支额外写 FINAL_ANSWER"
+      },
+      {
+        "file": "data-agent-management/src/main/java/com/alibaba/cloud/ai/dataagent/service/langfuse/NodeIoRegistry.java",
+        "line": 69,
+        "code": "List.of(INTENT_RECOGNITION_NODE_OUTPUT, FINAL_ANSWER)));"
+      },
+      {
+        "file": "data-agent-management/src/main/java/com/alibaba/cloud/ai/dataagent/service/langfuse/NodeIoRegistry.java",
+        "line": 92,
+        "code": "List.of(FEASIBILITY_ASSESSMENT_NODE_OUTPUT, FINAL_ANSWER)));"
+      },
+      {
+        "file": "data-agent-management/src/main/java/com/alibaba/cloud/ai/dataagent/vo/GraphNodeResponse.java",
+        "line": 78,
+        "code": ".eventType(GraphEventType.FINAL_ANSWER)"
+      },
+      {
+        "file": "data-agent-management/src/main/java/com/alibaba/cloud/ai/dataagent/workflow/node/FeasibilityAssessmentNode.java",
+        "line": 81,
+        "code": "output.put(FINAL_ANSWER, assessmentResult.getContent().trim());"
+      },
+      {
+        "file": "data-agent-management/src/main/java/com/alibaba/cloud/ai/dataagent/workflow/node/IntentRecognitionNode.java",
+        "line": 82,
+        "code": "output.put(FINAL_ANSWER, intent.getResponse().trim());"
+      }
+    ]
+  },
+  "human_next_node": {
+    "value": "human_next_node",
+    "uses": [
+      {
+        "file": "data-agent-management/src/main/java/com/alibaba/cloud/ai/dataagent/service/langfuse/NodeIoRegistry.java",
+        "line": 37,
+        "code": "public static final String HUMAN_NEXT_NODE = \"human_next_node\";"
+      },
+      {
+        "file": "data-agent-management/src/main/java/com/alibaba/cloud/ai/dataagent/workflow/dispatcher/HumanFeedbackDispatcher.java",
+        "line": 33,
+        "code": "String nextNode = (String) state.value(\"human_next_node\", END);"
+      },
+      {
+        "file": "data-agent-management/src/main/java/com/alibaba/cloud/ai/dataagent/workflow/node/HumanFeedbackNode.java",
+        "line": 47,
+        "code": "updated.put(\"human_next_node\", \"END\");"
+      },
+      {
+        "file": "data-agent-management/src/main/java/com/alibaba/cloud/ai/dataagent/workflow/node/HumanFeedbackNode.java",
+        "line": 53,
+        "code": "updated.put(\"human_next_node\", \"WAIT_FOR_FEEDBACK\");"
+      },
+      {
+        "file": "data-agent-management/src/main/java/com/alibaba/cloud/ai/dataagent/workflow/node/HumanFeedbackNode.java",
+        "line": 64,
+        "code": "updated.put(\"human_next_node\", PLAN_EXECUTOR_NODE);"
+      },
+      {
+        "file": "data-agent-management/src/main/java/com/alibaba/cloud/ai/dataagent/workflow/node/HumanFeedbackNode.java",
+        "line": 69,
+        "code": "updated.put(\"human_next_node\", PLANNER_NODE);"
+      }
+    ]
+  },
+  "DATASOURCE_ID": {
+    "value": "datasourceId",
+    "uses": [
+      {
+        "file": "data-agent-management/src/main/java/com/alibaba/cloud/ai/dataagent/constant/Constant.java",
+        "line": 33,
+        "code": "public static final String DATASOURCE_ID = \"datasourceId\";"
+      },
+      {
+        "file": "data-agent-management/src/main/java/com/alibaba/cloud/ai/dataagent/service/schema/SchemaServiceImpl.java",
+        "line": 93,
+        "code": ".map(doc -> doc.getMetadata().get(Constant.DATASOURCE_ID))"
+      },
+      {
+        "file": "data-agent-management/src/main/java/com/alibaba/cloud/ai/dataagent/service/schema/SchemaServiceImpl.java",
+        "line": 263,
+        "code": "agentVectorStoreService.replaceDocumentsByMetadata(Map.of(Constant.DATASOURCE_ID, datasourceId.toString()),"
+      },
+      {
+        "file": "data-agent-management/src/main/java/com/alibaba/cloud/ai/dataagent/service/schema/SchemaServiceImpl.java",
+        "line": 282,
+        "code": "metadata.put(Constant.DATASOURCE_ID, datasourceId.toString());"
+      },
+      {
+        "file": "data-agent-management/src/main/java/com/alibaba/cloud/ai/dataagent/service/schema/SchemaServiceImpl.java",
+        "line": 301,
+        "code": "conditions.add(b.eq(Constant.DATASOURCE_ID, datasourceId.toString()).build());"
+      },
+      {
+        "file": "data-agent-management/src/main/java/com/alibaba/cloud/ai/dataagent/service/vectorstore/AgentVectorStoreServiceImpl.java",
+        "line": 136,
+        "code": "Assert.isTrue(document.getMetadata().containsKey(Constant.DATASOURCE_ID),"
+      },
+      {
+        "file": "data-agent-management/src/main/java/com/alibaba/cloud/ai/dataagent/service/vectorstore/AgentVectorStoreServiceImpl.java",
+        "line": 138,
+        "code": "Assert.isTrue(ownerId.equals(document.getMetadata().get(Constant.DATASOURCE_ID).toString()),"
+      },
+      {
+        "file": "data-agent-management/src/main/java/com/alibaba/cloud/ai/dataagent/service/vectorstore/AgentVectorStoreServiceImpl.java",
+        "line": 303,
+        "code": ".parse(buildFilterExpressionString(Map.of(Constant.DATASOURCE_ID, datasourceId)));"
+      },
+      {
+        "file": "data-agent-management/src/main/java/com/alibaba/cloud/ai/dataagent/service/vectorstore/AgentVectorStoreServiceImpl.java",
+        "line": 333,
+        "code": "Object ownerId = metadata.getOrDefault(Constant.AGENT_ID, metadata.get(Constant.DATASOURCE_ID));"
+      },
+      {
+        "file": "data-agent-management/src/main/java/com/alibaba/cloud/ai/dataagent/service/vectorstore/DynamicFilterService.java",
+        "line": 206,
+        "code": "conditions.add(b.eq(Constant.DATASOURCE_ID, datasourceId.toString()).build());"
+      },
+      {
+        "file": "data-agent-management/src/main/java/com/alibaba/cloud/ai/dataagent/service/vectorstore/DynamicFilterService.java",
+        "line": 233,
+        "code": "conditions.add(b.eq(Constant.DATASOURCE_ID, datasourceId.toString()).build());"
+      },
+      {
+        "file": "data-agent-management/src/main/java/com/alibaba/cloud/ai/dataagent/util/DocumentConverterUtil.java",
+        "line": 71,
+        "code": "metadata.put(Constant.DATASOURCE_ID, datasourceId.toString());"
+      },
+      {
+        "file": "data-agent-management/src/main/java/com/alibaba/cloud/ai/dataagent/util/DocumentConverterUtil.java",
+        "line": 96,
+        "code": "metadata.put(Constant.DATASOURCE_ID, datasourceId.toString());"
+      }
+    ]
+  },
+  "SCHEMA_RECALL_NODE_OUTPUT": {
+    "value": "SCHEMA_RECALL_NODE_OUTPUT",
+    "uses": [
+      {
+        "file": "data-agent-management/src/main/java/com/alibaba/cloud/ai/dataagent/constant/Constant.java",
+        "line": 53,
+        "code": "public static final String SCHEMA_RECALL_NODE_OUTPUT = \"SCHEMA_RECALL_NODE_OUTPUT\";"
+      },
+      {
+        "file": "data-agent-management/src/main/java/com/alibaba/cloud/ai/dataagent/service/langfuse/NodeIoRegistry.java",
+        "line": 47,
+        "code": "public static final Set<String> FLUX_ENVELOPE_KEYS = Set.of(SCHEMA_RECALL_NODE_OUTPUT, PYTHON_ANALYSIS_NODE_OUTPUT);"
+      },
+      {
+        "file": "data-agent-management/src/main/java/com/alibaba/cloud/ai/dataagent/service/langfuse/NodeIoRegistry.java",
+        "line": 78,
+        "code": "// 外层信封是 SCHEMA_RECALL_NODE_OUTPUT，内层才是下面这两个"
+      },
+      {
+        "file": "data-agent-management/src/main/java/com/alibaba/cloud/ai/dataagent/workflow/node/SchemaRecallNode.java",
+        "line": 97,
+        "code": "return Map.of(SCHEMA_RECALL_NODE_OUTPUT, generator);"
+      },
+      {
+        "file": "data-agent-management/src/main/java/com/alibaba/cloud/ai/dataagent/workflow/node/SchemaRecallNode.java",
+        "line": 136,
+        "code": "return Map.of(SCHEMA_RECALL_NODE_OUTPUT, generator);"
+      }
+    ]
+  }
+}

@@ -1,0 +1,19 @@
+digraph G {
+ graph [rankdir=TB,bgcolor="white",pad="0.3",ranksep="0.55",nodesep="0.45",fontname="Noto Sans CJK SC",labelloc=t,label="SEC-02 目标安全边界（未实现）",fontsize=18];
+ node [shape=box,style="rounded,filled",fillcolor="#eaf4f4",color="#245b65",fontname="Noto Sans CJK SC",fontsize=12,margin="0.18,0.12"];
+ edge [fontname="Noto Sans CJK SC",fontsize=10,color="#526b7a"];
+a [label="已授权管理员\n创建 / 轮换"];
+b [label="系统签发 Agent Key\n一次性展示"];
+c [label="单向验证值\n验证 / 禁用 / 撤销"];
+d [label="第三方凭证\n模型 / DB / 代理"];
+e [label="受管秘密或认证加密\n密钥与密文分离"];
+f [label="连接服务\n仅调用时获取"];
+g [label="日志 / 响应 / Prompt\n禁止真实秘密"];
+a -> b [label="签发"];
+b -> c [label="单向保存"];
+a -> d [label="受控配置"];
+d -> e [label="秘密写入"];
+e -> f [label="最小权限取用"];
+c -> g [label="仅掩码"];
+f -> g [label="脱敏审计"];
+}

@@ -1,0 +1,16 @@
+[
+  {
+    "type": "CHAT",
+    "model": "deepseek-ai/DeepSeek-V3.2",
+    "host": "api.siliconflow.cn",
+    "success": true,
+    "error": null
+  },
+  {
+    "type": "EMBEDDING",
+    "model": "BAAI/bge-m3",
+    "host": "api.siliconflow.cn",
+    "success": true,
+    "error": null
+  }
+]

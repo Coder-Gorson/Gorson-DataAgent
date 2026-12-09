@@ -1,0 +1,19 @@
+digraph G { graph [rankdir=LR, bgcolor="white", pad="0.25", nodesep="0.35", ranksep="0.55", fontname="Noto Sans CJK SC", fontsize=18, labelloc=t, label="ST-02  持久化任务状态机"];
+node [fontname="Noto Sans CJK SC", fontsize=11, shape=box, style="rounded,filled", color="#7290a2", fillcolor="#eef5f7", margin="0.15,0.10"]; edge [fontname="Noto Sans CJK SC", fontsize=9, color="#587889", arrowsize=0.7];
+"PENDING" [label="PENDING"];
+"RUNNING" [label="RUNNING"];
+"WAITING_REVIEW" [label="WAITING_REVIEW"];
+"SUCCEEDED" [label="SUCCEEDED"];
+"FAILED" [label="FAILED"];
+"CANCELLED" [label="CANCELLED"];
+"PENDING" -> "RUNNING" [label="领取 / token+1"];
+"RUNNING" -> "WAITING_REVIEW" [label="持久化等待"];
+"WAITING_REVIEW" -> "RUNNING" [label="复核 + 重授权"];
+"RUNNING" -> "SUCCEEDED" [label="提交完整产物"];
+"RUNNING" -> "FAILED" [label="错误"];
+"FAILED" -> "PENDING" [label="有限重试"];
+"RUNNING" -> "RUNNING" [label="租约过期重领"];
+"RUNNING" -> "CANCELLED" [label="协作取消"];
+"PENDING" -> "CANCELLED" [label="取消"];
+"WAITING_REVIEW" -> "CANCELLED" [label="取消"];
+}

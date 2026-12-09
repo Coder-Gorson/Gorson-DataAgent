@@ -1,0 +1,744 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Gorson-DataAgent 数据版本与任务持久化设计</title><style>*{box-sizing:border-box}body{margin:0;font-family:"Noto Sans CJK SC","Microsoft YaHei",system-ui,sans-serif;color:#203347;background:#f1f5f7;font-size:15px;line-height:1.75}aside{position:fixed;left:0;top:0;bottom:0;width:260px;padding:24px 18px;background:#173349;color:white;overflow:auto}aside a{display:block;color:#dbe9ef;text-decoration:none;padding:5px 0;font-size:13px;line-height:1.5}aside a:hover{color:white}main{margin-left:260px;padding:42px 48px;max-width:1500px;background:white;min-height:100vh}h1{font-size:30px;line-height:1.3;color:#173349;border-bottom:3px solid #2b7b81;padding-bottom:18px}h2{margin-top:36px;font-size:22px;color:#173349;border-bottom:1px solid #cbd8de;padding-bottom:8px}h3{font-size:17px;color:#245b65;margin-top:24px}a{color:#206773}table{width:100%;border-collapse:collapse;margin:16px 0 24px;table-layout:auto;font-size:13px}th{background:#244d64;color:white;text-align:left}td,th{border:1px solid #d6e0e6;padding:9px 11px;vertical-align:top;overflow-wrap:anywhere}tr:nth-child(even){background:#f6f9fa}pre{background:#f0f4f6;border:1px solid #dce4e8;border-radius:6px;padding:14px;white-space:pre-wrap;overflow-wrap:anywhere}code{font-family:Consolas,monospace;font-size:.92em}blockquote{margin:12px 0;padding:10px 18px;background:#eaf4f4;border-left:4px solid #2b7b81}figure{margin:18px 0;border:1px solid #d6e0e6;padding:12px;overflow:auto}figure svg{max-width:100%;height:auto}figcaption{font-size:12px;color:#60717d} .meta{font-size:12px;color:#647682;letter-spacing:.06em} @media(max-width:800px){aside{position:static;width:auto;max-height:240px}main{margin:0;padding:20px}} @page{size:A4;margin:16mm}@media print{body{background:white;font-size:10pt}aside{display:none}main{margin:0;padding:0;max-width:none}h2,h3{break-after:avoid}tr{break-inside:avoid}thead{display:table-header-group}figure{break-inside:avoid}pre{white-space:pre-wrap}a{color:inherit}}</style></head><body><aside><strong>GORSON · PHASE 10.2</strong><p>设计评审 / 2026-12-08</p><a href="README.html">交付索引</a><a href="#s001">1. 四层版本与发布指针</a><a href="#s004">2. 任务持久化</a><a href="#s006">3. 业务状态与报告</a><a href="#s007">4. 回归场景与验收</a><a href="#s008">参考基线</a></aside><main><div class="meta">V2.0 · REVIEW-READY · 2026-12-08</div><h1>Gorson-DataAgent 数据版本与任务持久化设计 V2.0</h1>
+<blockquote>
+<p>第09阶段 V2.0；保留原 D/S/A/R/C、事务与状态机，增加原 Graph 技术恢复的业务协调。</p>
+</blockquote>
+<h2 id="s001">1. 四层版本与发布指针</h2>
+<p>沿用HLD的D/S/A/R/C。物理选择：不可变交易/分类版本 + 草稿和快照成员完整引用清单；不复制原文件。项目head单独一行，latest_snapshot_id和current_analysis_id独立。generation仅由新的分析目标推进，不由普通任务重试推进。A候选允许分批暂存，但任何读接口必须先验证A已COMPLETE及授权。</p>
+<p><figure><svg height="216pt" viewbox="0.00 0.00 1118.00 216.00" width="1118pt" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+<g class="graph" id="graph0" transform="scale(1 1) rotate(0) translate(18 198)">
+<title>G</title>
+<polygon fill="white" points="-18,18 -18,-198 1100,-198 1100,18 -18,18" stroke="transparent"></polygon>
+<text font-family="Noto Sans CJK SC" font-size="18.00" text-anchor="middle" x="541" y="-161.6">ST-01  分析发布状态与旧版保留</text>
+<!-- d -->
+<g class="node" id="node1">
+<title>d</title>
+<path d="M65,-56C65,-56 12,-56 12,-56 6,-56 0,-50 0,-44 0,-44 0,-32 0,-32 0,-26 6,-20 12,-20 12,-20 65,-20 65,-20 71,-20 77,-26 77,-32 77,-32 77,-44 77,-44 77,-50 71,-56 65,-56" fill="#eef5f7" stroke="#7290a2"></path>
+<text font-family="Noto Sans CJK SC" font-size="11.00" text-anchor="middle" x="38.5" y="-35.2">D 草稿修订</text>
+</g>
+<!-- s -->
+<g class="node" id="node2">
+<title>s</title>
+<path d="M207,-56C207,-56 166,-56 166,-56 160,-56 154,-50 154,-44 154,-44 154,-32 154,-32 154,-26 160,-20 166,-20 166,-20 207,-20 207,-20 213,-20 219,-26 219,-32 219,-32 219,-44 219,-44 219,-50 213,-56 207,-56" fill="#eef5f7" stroke="#7290a2"></path>
+<text font-family="Noto Sans CJK SC" font-size="11.00" text-anchor="middle" x="186.5" y="-35.2">S 已发布</text>
+</g>
+<!-- d&#45;&gt;s -->
+<g class="edge" id="edge1">
+<title>d-&gt;s</title>
+<path d="M77.1,-38C98.5,-38 125.27,-38 146.85,-38" fill="none" stroke="#587889"></path>
+<polygon fill="#587889" points="146.95,-40.45 153.95,-38 146.95,-35.55 146.95,-40.45" stroke="#587889"></polygon>
+<text font-family="Noto Sans CJK SC" font-size="9.00" text-anchor="middle" x="115.5" y="-40.8">核验门禁</text>
+</g>
+<!-- p -->
+<g class="node" id="node3">
+<title>p</title>
+<path d="M385,-56C385,-56 326,-56 326,-56 320,-56 314,-50 314,-44 314,-44 314,-32 314,-32 314,-26 320,-20 326,-20 326,-20 385,-20 385,-20 391,-20 397,-26 397,-32 397,-32 397,-44 397,-44 397,-50 391,-56 385,-56" fill="#eef5f7" stroke="#7290a2"></path>
+<text font-family="Noto Sans CJK SC" font-size="11.00" text-anchor="middle" x="355.5" y="-35.2">A BUILDING</text>
+</g>
+<!-- s&#45;&gt;p -->
+<g class="edge" id="edge2">
+<title>s-&gt;p</title>
+<path d="M219.3,-38C243.98,-38 278.58,-38 306.6,-38" fill="none" stroke="#587889"></path>
+<polygon fill="#587889" points="306.94,-40.45 313.94,-38 306.94,-35.55 306.94,-40.45" stroke="#587889"></polygon>
+<text font-family="Noto Sans CJK SC" font-size="9.00" text-anchor="middle" x="266.5" y="-40.8">同事务建任务</text>
+</g>
+<!-- c -->
+<g class="node" id="node4">
+<title>c</title>
+<path d="M582,-92C582,-92 517,-92 517,-92 511,-92 505,-86 505,-80 505,-80 505,-68 505,-68 505,-62 511,-56 517,-56 517,-56 582,-56 582,-56 588,-56 594,-62 594,-68 594,-68 594,-80 594,-80 594,-86 588,-92 582,-92" fill="#eef5f7" stroke="#7290a2"></path>
+<text font-family="Noto Sans CJK SC" font-size="11.00" text-anchor="middle" x="549.5" y="-71.2">A COMPLETE</text>
+</g>
+<!-- p&#45;&gt;c -->
+<g class="edge" id="edge3">
+<title>p-&gt;c</title>
+<path d="M397.22,-45.63C426.59,-51.14 466.43,-58.61 497.86,-64.5" fill="none" stroke="#587889"></path>
+<polygon fill="#587889" points="497.5,-66.93 504.83,-65.81 498.41,-62.11 497.5,-66.93" stroke="#587889"></polygon>
+<text font-family="Noto Sans CJK SC" font-size="9.00" text-anchor="middle" x="451" y="-63.8">完整性 + fencing</text>
+</g>
+<!-- f -->
+<g class="node" id="node5">
+<title>f</title>
+<path d="M739,-36C739,-36 626,-36 626,-36 620,-36 614,-30 614,-24 614,-24 614,-12 614,-12 614,-6 620,0 626,0 626,0 739,0 739,0 745,0 751,-6 751,-12 751,-12 751,-24 751,-24 751,-30 745,-36 739,-36" fill="#eef5f7" stroke="#7290a2"></path>
+<text font-family="Noto Sans CJK SC" font-size="11.00" text-anchor="middle" x="682.5" y="-15.2">A FAILED / CANCELLED</text>
+</g>
+<!-- p&#45;&gt;f -->
+<g class="edge" id="edge4">
+<title>p-&gt;f</title>
+<path d="M397.17,-34.49C403.79,-33.96 410.59,-33.45 417,-33 481,-28.54 553.78,-24.49 606.78,-21.72" fill="none" stroke="#587889"></path>
+<polygon fill="#587889" points="606.93,-24.17 613.79,-21.36 606.67,-19.27 606.93,-24.17" stroke="#587889"></polygon>
+<text font-family="Noto Sans CJK SC" font-size="9.00" text-anchor="middle" x="451" y="-35.8">错误 / 取消</text>
+</g>
+<!-- new -->
+<g class="node" id="node7">
+<title>new</title>
+<path d="M851,-152C851,-152 783,-152 783,-152 777,-152 771,-146 771,-140 771,-140 771,-128 771,-128 771,-122 777,-116 783,-116 783,-116 851,-116 851,-116 857,-116 863,-122 863,-128 863,-128 863,-140 863,-140 863,-146 857,-152 851,-152" fill="#eef5f7" stroke="#7290a2"></path>
+<text font-family="Noto Sans CJK SC" font-size="11.00" text-anchor="middle" x="817" y="-131.2">currentA 新版</text>
+</g>
+<!-- c&#45;&gt;new -->
+<g class="edge" id="edge6">
+<title>c-&gt;new</title>
+<path d="M594.21,-84.4C600.83,-85.96 607.6,-87.53 614,-89 664.81,-100.66 722.92,-113.56 763.73,-122.55" fill="none" stroke="#587889"></path>
+<polygon fill="#587889" points="763.27,-124.96 770.63,-124.07 764.32,-120.17 763.27,-124.96" stroke="#587889"></polygon>
+<text font-family="Noto Sans CJK SC" font-size="9.00" text-anchor="middle" x="682.5" y="-121.8">generation 匹配</text>
+</g>
+<!-- late -->
+<g class="node" id="node8">
+<title>late</title>
+<path d="M844.5,-91C844.5,-91 789.5,-91 789.5,-91 783.5,-91 777.5,-85 777.5,-79 777.5,-79 777.5,-65 777.5,-65 777.5,-59 783.5,-53 789.5,-53 789.5,-53 844.5,-53 844.5,-53 850.5,-53 856.5,-59 856.5,-65 856.5,-65 856.5,-79 856.5,-79 856.5,-85 850.5,-91 844.5,-91" fill="#eef5f7" stroke="#7290a2"></path>
+<text font-family="Noto Sans CJK SC" font-size="11.00" text-anchor="middle" x="817" y="-75.2">完整但过期</text>
+<text font-family="Noto Sans CJK SC" font-size="11.00" text-anchor="middle" x="817" y="-63.2">历史可读</text>
+</g>
+<!-- c&#45;&gt;late -->
+<g class="edge" id="edge7">
+<title>c-&gt;late</title>
+<path d="M594.04,-73.67C642.56,-73.31 720.66,-72.72 770.11,-72.35" fill="none" stroke="#587889"></path>
+<polygon fill="#587889" points="770.21,-74.8 777.19,-72.29 770.17,-69.9 770.21,-74.8" stroke="#587889"></polygon>
+<text font-family="Noto Sans CJK SC" font-size="9.00" text-anchor="middle" x="682.5" y="-75.8">目标已变化</text>
+</g>
+<!-- old -->
+<g class="node" id="node6">
+<title>old</title>
+<path d="M1070,-57C1070,-57 979,-57 979,-57 973,-57 967,-51 967,-45 967,-45 967,-33 967,-33 967,-27 973,-21 979,-21 979,-21 1070,-21 1070,-21 1076,-21 1082,-27 1082,-33 1082,-33 1082,-45 1082,-45 1082,-51 1076,-57 1070,-57" fill="#eef5f7" stroke="#7290a2"></path>
+<text font-family="Noto Sans CJK SC" font-size="11.00" text-anchor="middle" x="1024.5" y="-36.2">currentA 旧版或空</text>
+</g>
+<!-- f&#45;&gt;old -->
+<g class="edge" id="edge5">
+<title>f-&gt;old</title>
+<path d="M751.08,-22.17C811.75,-25.92 900.16,-31.38 959.65,-35.06" fill="none" stroke="#587889"></path>
+<polygon fill="#587889" points="959.62,-37.51 966.76,-35.5 959.93,-32.62 959.62,-37.51" stroke="#587889"></polygon>
+<text font-family="Noto Sans CJK SC" font-size="9.00" text-anchor="middle" x="817" y="-30.8">不切换</text>
+</g>
+<!-- late&#45;&gt;old -->
+<g class="edge" id="edge8">
+<title>late-&gt;old</title>
+<path d="M856.65,-65.79C885.63,-61.14 925.94,-54.67 959.68,-49.25" fill="none" stroke="#587889"></path>
+<polygon fill="#587889" points="960.25,-51.64 966.77,-48.11 959.47,-46.8 960.25,-51.64" stroke="#587889"></polygon>
+<text font-family="Noto Sans CJK SC" font-size="9.00" text-anchor="middle" x="915" y="-63.8">不覆盖当前指针</text>
+</g>
+</g>
+</svg>
+<figcaption>ST-01 分析发布状态与旧版保留</figcaption></figure></p>
+<p><a href="diagrams/ST-01.dot">绘图源文件</a> · <a href="diagrams/ST-01.svg">SVG</a></p>
+<table>
+<thead>
+<tr>
+<th>变更</th>
+<th>持久化行为</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>分类人工修订</td>
+<td>新版本、D成员替换、revision+1、审计；旧分类不变</td>
+</tr>
+<tr>
+<td>D核验</td>
+<td>按revision和manifest哈希生成DQ run；旧核验结果不得复用到不同输入</td>
+</tr>
+<tr>
+<td>发布S</td>
+<td>锁D及head，验证当前DQ与草稿一致，复制全部成员、账户覆盖、文件选择和互转，验证引用，S PUBLISHED，旧S SUPERSEDED仅状态变化，创建A和任务</td>
+</tr>
+<tr>
+<td>规则变化</td>
+<td>同S新A，固定已发布配置与计算器版本，generation+1</td>
+</tr>
+<tr>
+<td>A失败</td>
+<td>旧current A不变，任务FAILED，候选部分结果不可读</td>
+</tr>
+<tr>
+<td>A迟到</td>
+<td>只有当前合法lease才能完成A；若目标generation已更新，可保留COMPLETE历史A但不得更新指针</td>
+</tr>
+<tr>
+<td>首次分析</td>
+<td>current A为空时显示未就绪，不返回D或部分A的正式指标</td>
+</tr>
+</tbody>
+</table>
+<h3 id="s002">1.1 快照发布与一致性门禁</h3>
+<p>项目创建时同事务建立空head；同D/revision重复发布按唯一键返回已存在的S与目标任务，禁止重复推进generation。固定草稿revision，选择所有原始批次、账户版本及覆盖、交易版本、分类版本和关系；快照成员引用只能来自清单内已核验记录。核验 run的输入哈希须与待发布数据输入清单相同（复核意见单独固化）；S.dq_review_manifest记录具体复核记录ID与哈希，后续追加意见不改变旧S。WARNING有复核意见，BLOCKING未解决或技术ERROR拒绝。状态OPEN/IN_REVIEW/RESOLVED是核验事项生命周期，不与风险PENDING/CONFIRMED/DISMISSED混用。未确认分类以UNKNOWN统计，不因为候选为经营性而计入M011。V0.1默认GROSS，V0.2才在双方都在同一选定期间/账户范围内剔除已确认互转。</p>
+<h3 id="s003">1.2 原子提交伪代码</h3>
+<p>以下为事务伪代码而非已执行SQL。统一锁顺序：项目head → D（如需）→ task（如需）→ A，任务领取事务只锁任务且不再获取head；所有写入侧遵循同序。授权重新读取由应用层实现，撤权与发布竞争须同步检查授权版本。</p>
+<pre><code class="language-text">BEGIN
+  lock project_head by (tenant, project)
+  lock draft by scope and expectedRevision
+  assert authorized &amp;&amp; project ACTIVE
+  assert DQ completed and input hash matches D revision
+  assert no blocking issue / error, warnings acknowledged
+  insert S header and immutable manifest members
+  assert all references inside S, compute manifest hash
+  mark S PUBLISHED; supersede previous S
+  increment targetGeneration
+  insert A(BUILDING, S, targetGeneration, config/expected manifest)
+  insert task(PENDING, A, targetGeneration, idempotency key)
+  update latestSnapshot only
+  append audit
+COMMIT
+</code></pre>
+<p>10万成员复制仍可能造成较大事务；先用批量INSERT SELECT测试。若事务过长，后续改为预构建不可见候选清单 + 锁定revision/哈希后短事务发布，任何失败不暴露候选。</p>
+<pre><code class="language-text">BEGIN
+  lock project_head; lock task; lock A
+  assert authorization still valid, task RUNNING
+  assert owner/token match and lease_until &gt; db_now and !cancel_requested
+  assert A input/config matches task; expected outputs complete
+  assert all metric results OK/PARTIAL/NA, risk runs no ERROR
+  assert evidence membership/version consistency
+  mark A COMPLETE, task SUCCEEDED
+  if head.target_generation == A.generation and
+     head.latest_snapshot_id == A.snapshot_id:
+       update current_analysis_id = A.id
+  append event/audit
+COMMIT
+</code></pre>
+<p>不允许在完整A写入后修改指标或证据；重试同A时仅在未完成状态按稳定键清理或替换暂存产物，必须验证fencing。</p>
+<h2 id="s004">2. 任务持久化</h2>
+<p><figure><svg height="291pt" viewbox="0.00 0.00 632.00 291.00" width="632pt" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+<g class="graph" id="graph0" transform="scale(1 1) rotate(0) translate(18 273)">
+<title>G</title>
+<polygon fill="white" points="-18,18 -18,-273 614,-273 614,18 -18,18" stroke="transparent"></polygon>
+<text font-family="Noto Sans CJK SC" font-size="18.00" text-anchor="middle" x="298" y="-236.6">ST-02  持久化任务状态机</text>
+<!-- PENDING -->
+<g class="node" id="node1">
+<title>PENDING</title>
+<path d="M59,-148C59,-148 12,-148 12,-148 6,-148 0,-142 0,-136 0,-136 0,-124 0,-124 0,-118 6,-112 12,-112 12,-112 59,-112 59,-112 65,-112 71,-118 71,-124 71,-124 71,-136 71,-136 71,-142 65,-148 59,-148" fill="#eef5f7" stroke="#7290a2"></path>
+<text font-family="Noto Sans CJK SC" font-size="11.00" text-anchor="middle" x="35.5" y="-127.2">PENDING</text>
+</g>
+<!-- RUNNING -->
+<g class="node" id="node2">
+<title>RUNNING</title>
+<path d="M233,-148C233,-148 184,-148 184,-148 178,-148 172,-142 172,-136 172,-136 172,-124 172,-124 172,-118 178,-112 184,-112 184,-112 233,-112 233,-112 239,-112 245,-118 245,-124 245,-124 245,-136 245,-136 245,-142 239,-148 233,-148" fill="#eef5f7" stroke="#7290a2"></path>
+<text font-family="Noto Sans CJK SC" font-size="11.00" text-anchor="middle" x="208.5" y="-127.2">RUNNING</text>
+</g>
+<!-- PENDING&#45;&gt;RUNNING -->
+<g class="edge" id="edge1">
+<title>PENDING-&gt;RUNNING</title>
+<path d="M71.1,-130C98.09,-130 135.72,-130 164.62,-130" fill="none" stroke="#587889"></path>
+<polygon fill="#587889" points="164.77,-132.45 171.77,-130 164.77,-127.55 164.77,-132.45" stroke="#587889"></polygon>
+<text font-family="Noto Sans CJK SC" font-size="9.00" text-anchor="middle" x="121.5" y="-132.8">领取 / token+1</text>
+</g>
+<!-- CANCELLED -->
+<g class="node" id="node6">
+<title>CANCELLED</title>
+<path d="M584,-226C584,-226 524,-226 524,-226 518,-226 512,-220 512,-214 512,-214 512,-202 512,-202 512,-196 518,-190 524,-190 524,-190 584,-190 584,-190 590,-190 596,-196 596,-202 596,-202 596,-214 596,-214 596,-220 590,-226 584,-226" fill="#eef5f7" stroke="#7290a2"></path>
+<text font-family="Noto Sans CJK SC" font-size="11.00" text-anchor="middle" x="554" y="-205.2">CANCELLED</text>
+</g>
+<!-- PENDING&#45;&gt;CANCELLED -->
+<g class="edge" id="edge9">
+<title>PENDING-&gt;CANCELLED</title>
+<path d="M70.94,-148.01C97.78,-161.3 136.36,-178.78 172,-189 301.32,-226.07 338.51,-217.46 473,-221 481.44,-221.22 483.6,-221.88 492,-221 496.14,-220.56 500.41,-219.97 504.68,-219.26" fill="none" stroke="#587889"></path>
+<polygon fill="#587889" points="505.38,-221.63 511.84,-218 504.52,-216.8 505.38,-221.63" stroke="#587889"></polygon>
+<text font-family="Noto Sans CJK SC" font-size="9.00" text-anchor="middle" x="292.5" y="-219.8">取消</text>
+</g>
+<!-- RUNNING&#45;&gt;RUNNING -->
+<g class="edge" id="edge7">
+<title>RUNNING-&gt;RUNNING</title>
+<path d="M194.29,-148.12C189.98,-160.65 194.72,-173 208.5,-173 219.7,-173 224.92,-164.85 224.18,-155.07" fill="none" stroke="#587889"></path>
+<polygon fill="#587889" points="226.56,-154.46 222.71,-148.12 221.76,-155.47 226.56,-154.46" stroke="#587889"></polygon>
+<text font-family="Noto Sans CJK SC" font-size="9.00" text-anchor="middle" x="208.5" y="-175.8">租约过期重领</text>
+</g>
+<!-- WAITING_REVIEW -->
+<g class="node" id="node3">
+<title>WAITING_REVIEW</title>
+<path d="M441,-158C441,-158 352,-158 352,-158 346,-158 340,-152 340,-146 340,-146 340,-134 340,-134 340,-128 346,-122 352,-122 352,-122 441,-122 441,-122 447,-122 453,-128 453,-134 453,-134 453,-146 453,-146 453,-152 447,-158 441,-158" fill="#eef5f7" stroke="#7290a2"></path>
+<text font-family="Noto Sans CJK SC" font-size="11.00" text-anchor="middle" x="396.5" y="-137.2">WAITING_REVIEW</text>
+</g>
+<!-- RUNNING&#45;&gt;WAITING_REVIEW -->
+<g class="edge" id="edge2">
+<title>RUNNING-&gt;WAITING_REVIEW</title>
+<path d="M245.17,-138.14C251.73,-139.33 258.55,-140.37 265,-141 286.98,-143.16 311.14,-143.53 332.64,-143.16" fill="none" stroke="#587889"></path>
+<polygon fill="#587889" points="332.87,-145.6 339.82,-143 332.77,-140.7 332.87,-145.6" stroke="#587889"></polygon>
+<text font-family="Noto Sans CJK SC" font-size="9.00" text-anchor="middle" x="292.5" y="-145.8">持久化等待</text>
+</g>
+<!-- SUCCEEDED -->
+<g class="node" id="node4">
+<title>SUCCEEDED</title>
+<path d="M427.5,-97C427.5,-97 365.5,-97 365.5,-97 359.5,-97 353.5,-91 353.5,-85 353.5,-85 353.5,-73 353.5,-73 353.5,-67 359.5,-61 365.5,-61 365.5,-61 427.5,-61 427.5,-61 433.5,-61 439.5,-67 439.5,-73 439.5,-73 439.5,-85 439.5,-85 439.5,-91 433.5,-97 427.5,-97" fill="#eef5f7" stroke="#7290a2"></path>
+<text font-family="Noto Sans CJK SC" font-size="11.00" text-anchor="middle" x="396.5" y="-76.2">SUCCEEDED</text>
+</g>
+<!-- RUNNING&#45;&gt;SUCCEEDED -->
+<g class="edge" id="edge4">
+<title>RUNNING-&gt;SUCCEEDED</title>
+<path d="M245.26,-118.8C251.81,-116.82 258.6,-114.81 265,-113 291.76,-105.42 321.78,-97.56 346.27,-91.3" fill="none" stroke="#587889"></path>
+<polygon fill="#587889" points="347.18,-93.6 353.36,-89.5 345.97,-88.85 347.18,-93.6" stroke="#587889"></polygon>
+<text font-family="Noto Sans CJK SC" font-size="9.00" text-anchor="middle" x="292.5" y="-115.8">提交完整产物</text>
+</g>
+<!-- FAILED -->
+<g class="node" id="node5">
+<title>FAILED</title>
+<path d="M413.5,-36C413.5,-36 379.5,-36 379.5,-36 373.5,-36 367.5,-30 367.5,-24 367.5,-24 367.5,-12 367.5,-12 367.5,-6 373.5,0 379.5,0 379.5,0 413.5,0 413.5,0 419.5,0 425.5,-6 425.5,-12 425.5,-12 425.5,-24 425.5,-24 425.5,-30 419.5,-36 413.5,-36" fill="#eef5f7" stroke="#7290a2"></path>
+<text font-family="Noto Sans CJK SC" font-size="11.00" text-anchor="middle" x="396.5" y="-15.2">FAILED</text>
+</g>
+<!-- RUNNING&#45;&gt;FAILED -->
+<g class="edge" id="edge5">
+<title>RUNNING-&gt;FAILED</title>
+<path d="M228.63,-111.81C238.93,-102.54 252.14,-91.47 265,-83 295.79,-62.72 333.79,-44.48 360.83,-32.52" fill="none" stroke="#587889"></path>
+<polygon fill="#587889" points="362.02,-34.67 367.45,-29.61 360.06,-30.18 362.02,-34.67" stroke="#587889"></polygon>
+<text font-family="Noto Sans CJK SC" font-size="9.00" text-anchor="middle" x="292.5" y="-85.8">错误</text>
+</g>
+<!-- RUNNING&#45;&gt;CANCELLED -->
+<g class="edge" id="edge8">
+<title>RUNNING-&gt;CANCELLED</title>
+<path d="M239.86,-148.03C247.82,-152.15 256.55,-156.15 265,-159 346.58,-186.49 446.59,-199.07 504.73,-204.42" fill="none" stroke="#587889"></path>
+<polygon fill="#587889" points="504.76,-206.89 511.95,-205.07 505.2,-202.01 504.76,-206.89" stroke="#587889"></polygon>
+<text font-family="Noto Sans CJK SC" font-size="9.00" text-anchor="middle" x="396.5" y="-200.8">协作取消</text>
+</g>
+<!-- WAITING_REVIEW&#45;&gt;RUNNING -->
+<g class="edge" id="edge3">
+<title>WAITING_REVIEW-&gt;RUNNING</title>
+<path d="M339.92,-131.79C333.22,-131.06 326.46,-130.43 320,-130 297.74,-128.53 272.9,-128.4 252.42,-128.69" fill="none" stroke="#587889"></path>
+<polygon fill="#587889" points="252.33,-126.24 245.37,-128.81 252.41,-131.14 252.33,-126.24" stroke="#587889"></polygon>
+<text font-family="Noto Sans CJK SC" font-size="9.00" text-anchor="middle" x="292.5" y="-132.8">复核 + 重授权</text>
+</g>
+<!-- WAITING_REVIEW&#45;&gt;CANCELLED -->
+<g class="edge" id="edge10">
+<title>WAITING_REVIEW-&gt;CANCELLED</title>
+<path d="M442.89,-158.17C458.53,-164.58 476.1,-171.95 492,-179 497.55,-181.46 503.34,-184.11 509.06,-186.78" fill="none" stroke="#587889"></path>
+<polygon fill="#587889" points="508.34,-189.14 515.72,-189.9 510.42,-184.71 508.34,-189.14" stroke="#587889"></polygon>
+<text font-family="Noto Sans CJK SC" font-size="9.00" text-anchor="middle" x="482.5" y="-181.8">取消</text>
+</g>
+<!-- FAILED&#45;&gt;PENDING -->
+<g class="edge" id="edge6">
+<title>FAILED-&gt;PENDING</title>
+<path d="M367.25,-23.49C340.65,-28.89 299.8,-37.79 265,-48 198.64,-67.46 123.48,-95.66 78.06,-113.4" fill="none" stroke="#587889"></path>
+<polygon fill="#587889" points="76.93,-111.21 71.3,-116.05 78.72,-115.78 76.93,-111.21" stroke="#587889"></polygon>
+<text font-family="Noto Sans CJK SC" font-size="9.00" text-anchor="middle" x="208.5" y="-80.8">有限重试</text>
+</g>
+</g>
+</svg>
+<figcaption>ST-02 持久化任务状态机</figcaption></figure></p>
+<p><a href="diagrams/ST-02.dot">绘图源文件</a> · <a href="diagrams/ST-02.svg">SVG</a></p>
+<table>
+<thead>
+<tr>
+<th>机制</th>
+<th>实现约束</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>幂等</td>
+<td>(tenant,project,type,idempotency_key) 唯一；请求哈希不同返回冲突；同键同参数返回原task</td>
+</tr>
+<tr>
+<td>领取</td>
+<td>候选扫描后短事务CAS；PENDING到期或RUNNING租约过期可领取；attempt+1、token+1</td>
+</tr>
+<tr>
+<td>续租</td>
+<td>仅当前owner/token且租约未过期可续；DB时间为准</td>
+</tr>
+<tr>
+<td>步骤提交</td>
+<td>在事务内锁task、核验token/取消/授权；按step_key去重；同输入不同产物需显式冲突处理</td>
+</tr>
+<tr>
+<td>重试</td>
+<td>固定输入与规则版本，退避、maxAttempts；已完成任务不重新执行</td>
+</tr>
+<tr>
+<td>取消</td>
+<td>持久化标志，阻止后续提交；已完成副作用不假定可回滚</td>
+</tr>
+<tr>
+<td>人工等待</td>
+<td>WAITING_REVIEW无运行租约；复核后重新授权并重领</td>
+</tr>
+<tr>
+<td>SSE</td>
+<td>task_event按seq单调递增；订阅重授权，客户端去重；不凭eventId授权</td>
+</tr>
+</tbody>
+</table>
+<p>示例领取SQL（参数占位供应用层绑定，需MySQL实测）：</p>
+<pre><code class="language-sql">UPDATE fin_task
+SET status='RUNNING', lease_owner=:owner,
+    lease_until=TIMESTAMPADD(SECOND,:lease_seconds,UTC_TIMESTAMP(6)),
+    fencing_token=fencing_token+1, attempt=attempt+1
+WHERE tenant_id=:tenant AND project_id=:project AND id=:task
+  AND cancel_requested=0 AND attempt&lt;max_attempts
+  AND ((status='PENDING' AND next_run_at&lt;=UTC_TIMESTAMP(6))
+       OR (status='RUNNING' AND lease_until&lt;=UTC_TIMESTAMP(6)));
+</code></pre>
+<p>应用检查更新行数为1再读取当前token，整个领取操作在同事务完成。超过重试上限的过期任务由回收器标记FAILED，并保留当前A。所有阶段的外部文件/模型请求在事务外执行，稳定对象键与对账处理外部成功但DB失败；不承诺外部调用exactly-once。</p>
+<h3 id="s005">2.1 原 Graph 恢复与业务租约</h3>
+<p><figure><svg height="597pt" viewbox="0.00 0.00 417.00 597.00" width="417pt" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+<g class="graph" id="graph0" transform="scale(1 1) rotate(0) translate(18 579)">
+<title>G</title>
+<polygon fill="white" points="-18,18 -18,-579 399,-579 399,18 -18,18" stroke="transparent"></polygon>
+<text font-family="Noto Sans CJK SC" font-size="18.00" text-anchor="middle" x="190.5" y="-542.6">ST-04  金融任务与原 Graph 恢复门禁（拟定）</text>
+<!-- a -->
+<g class="node" id="node1">
+<title>a</title>
+<path d="M224.75,-533C224.75,-533 94.75,-533 94.75,-533 88.75,-533 82.75,-527 82.75,-521 82.75,-521 82.75,-509 82.75,-509 82.75,-503 88.75,-497 94.75,-497 94.75,-497 224.75,-497 224.75,-497 230.75,-497 236.75,-503 236.75,-509 236.75,-509 236.75,-521 236.75,-521 236.75,-527 230.75,-533 224.75,-533" fill="#eef5f7" stroke="#7290a2"></path>
+<text font-family="Noto Sans CJK SC" font-size="11.00" text-anchor="middle" x="159.75" y="-512.2">新任务：可信 C / A / scope</text>
+</g>
+<!-- b -->
+<g class="node" id="node2">
+<title>b</title>
+<path d="M201.25,-456C201.25,-456 118.25,-456 118.25,-456 112.25,-456 106.25,-450 106.25,-444 106.25,-444 106.25,-430 106.25,-430 106.25,-424 112.25,-418 118.25,-418 118.25,-418 201.25,-418 201.25,-418 207.25,-418 213.25,-424 213.25,-430 213.25,-430 213.25,-444 213.25,-444 213.25,-450 207.25,-456 201.25,-456" fill="#eef5f7" stroke="#7290a2"></path>
+<text font-family="Noto Sans CJK SC" font-size="11.00" text-anchor="middle" x="159.75" y="-440.2">领取租约 + token</text>
+<text font-family="Noto Sans CJK SC" font-size="11.00" text-anchor="middle" x="159.75" y="-428.2">绑定唯一 thread</text>
+</g>
+<!-- a&#45;&gt;b -->
+<g class="edge" id="edge1">
+<title>a-&gt;b</title>
+<path d="M159.75,-496.75C159.75,-486.93 159.75,-474.44 159.75,-463.51" fill="none" stroke="#587889"></path>
+<polygon fill="#587889" points="162.2,-463.24 159.75,-456.24 157.3,-463.24 162.2,-463.24" stroke="#587889"></polygon>
+</g>
+<!-- c -->
+<g class="node" id="node3">
+<title>c</title>
+<path d="M200.75,-377C200.75,-377 118.75,-377 118.75,-377 112.75,-377 106.75,-371 106.75,-365 106.75,-365 106.75,-353 106.75,-353 106.75,-347 112.75,-341 118.75,-341 118.75,-341 200.75,-341 200.75,-341 206.75,-341 212.75,-347 212.75,-353 212.75,-353 212.75,-365 212.75,-365 212.75,-371 206.75,-377 200.75,-377" fill="#eef5f7" stroke="#7290a2"></path>
+<text font-family="Noto Sans CJK SC" font-size="11.00" text-anchor="middle" x="159.75" y="-356.2">Graph RUNNING</text>
+</g>
+<!-- b&#45;&gt;c -->
+<g class="edge" id="edge2">
+<title>b-&gt;c</title>
+<path d="M159.75,-417.99C159.75,-407.93 159.75,-395.26 159.75,-384.33" fill="none" stroke="#587889"></path>
+<polygon fill="#587889" points="162.2,-384.1 159.75,-377.1 157.3,-384.1 162.2,-384.1" stroke="#587889"></polygon>
+</g>
+<!-- d -->
+<g class="node" id="node4">
+<title>d</title>
+<path d="M137.25,-300C137.25,-300 24.25,-300 24.25,-300 18.25,-300 12.25,-294 12.25,-288 12.25,-288 12.25,-274 12.25,-274 12.25,-268 18.25,-262 24.25,-262 24.25,-262 137.25,-262 137.25,-262 143.25,-262 149.25,-268 149.25,-274 149.25,-274 149.25,-288 149.25,-288 149.25,-294 143.25,-300 137.25,-300" fill="#eef5f7" stroke="#7290a2"></path>
+<text font-family="Noto Sans CJK SC" font-size="11.00" text-anchor="middle" x="80.75" y="-284.2">WAITING_REVIEW</text>
+<text font-family="Noto Sans CJK SC" font-size="11.00" text-anchor="middle" x="80.75" y="-272.2">固定 pause ref + epoch</text>
+</g>
+<!-- c&#45;&gt;d -->
+<g class="edge" id="edge3">
+<title>c-&gt;d</title>
+<path d="M141.82,-340.75C130.93,-330.27 116.87,-316.75 104.99,-305.32" fill="none" stroke="#587889"></path>
+<polygon fill="#587889" points="106.45,-303.32 99.71,-300.24 103.05,-306.86 106.45,-303.32" stroke="#587889"></polygon>
+</g>
+<!-- g -->
+<g class="node" id="node7">
+<title>g</title>
+<path d="M297.25,-300C297.25,-300 184.25,-300 184.25,-300 178.25,-300 172.25,-294 172.25,-288 172.25,-288 172.25,-274 172.25,-274 172.25,-268 178.25,-262 184.25,-262 184.25,-262 297.25,-262 297.25,-262 303.25,-262 309.25,-268 309.25,-274 309.25,-274 309.25,-288 309.25,-288 309.25,-294 303.25,-300 297.25,-300" fill="#eef5f7" stroke="#7290a2"></path>
+<text font-family="Noto Sans CJK SC" font-size="11.00" text-anchor="middle" x="240.75" y="-284.2">最终提交门禁</text>
+<text font-family="Noto Sans CJK SC" font-size="11.00" text-anchor="middle" x="240.75" y="-272.2">授权 / token / 完整结果</text>
+</g>
+<!-- c&#45;&gt;g -->
+<g class="edge" id="edge7">
+<title>c-&gt;g</title>
+<path d="M178.13,-340.75C189.3,-330.27 203.71,-316.75 215.89,-305.32" fill="none" stroke="#587889"></path>
+<polygon fill="#587889" points="217.88,-306.81 221.31,-300.24 214.53,-303.24 217.88,-306.81" stroke="#587889"></polygon>
+</g>
+<!-- e -->
+<g class="node" id="node5">
+<title>e</title>
+<path d="M144.25,-212C144.25,-212 17.25,-212 17.25,-212 11.25,-212 5.25,-206 5.25,-200 5.25,-200 5.25,-186 5.25,-186 5.25,-180 11.25,-174 17.25,-174 17.25,-174 144.25,-174 144.25,-174 150.25,-174 156.25,-180 156.25,-186 156.25,-186 156.25,-200 156.25,-200 156.25,-206 150.25,-212 144.25,-212" fill="#eef5f7" stroke="#7290a2"></path>
+<text font-family="Noto Sans CJK SC" font-size="11.00" text-anchor="middle" x="80.75" y="-196.2">复核请求</text>
+<text font-family="Noto Sans CJK SC" font-size="11.00" text-anchor="middle" x="80.75" y="-184.2">权限 / epoch / 唯一暂停点</text>
+</g>
+<!-- d&#45;&gt;e -->
+<g class="edge" id="edge4">
+<title>d-&gt;e</title>
+<path d="M80.75,-261.76C80.75,-249.45 80.75,-233.02 80.75,-219.43" fill="none" stroke="#587889"></path>
+<polygon fill="#587889" points="83.2,-219.21 80.75,-212.21 78.3,-219.21 83.2,-219.21" stroke="#587889"></polygon>
+</g>
+<!-- f -->
+<g class="node" id="node6">
+<title>f</title>
+<path d="M122.25,-124C122.25,-124 39.25,-124 39.25,-124 33.25,-124 27.25,-118 27.25,-112 27.25,-112 27.25,-98 27.25,-98 27.25,-92 33.25,-86 39.25,-86 39.25,-86 122.25,-86 122.25,-86 128.25,-86 134.25,-92 134.25,-98 134.25,-98 134.25,-112 134.25,-112 134.25,-118 128.25,-124 122.25,-124" fill="#eef5f7" stroke="#7290a2"></path>
+<text font-family="Noto Sans CJK SC" font-size="11.00" text-anchor="middle" x="80.75" y="-108.2">重新领取 + token</text>
+<text font-family="Noto Sans CJK SC" font-size="11.00" text-anchor="middle" x="80.75" y="-96.2">验证版本与计划</text>
+</g>
+<!-- e&#45;&gt;f -->
+<g class="edge" id="edge5">
+<title>e-&gt;f</title>
+<path d="M80.75,-173.76C80.75,-161.45 80.75,-145.02 80.75,-131.43" fill="none" stroke="#587889"></path>
+<polygon fill="#587889" points="83.2,-131.21 80.75,-124.21 78.3,-131.21 83.2,-131.21" stroke="#587889"></polygon>
+</g>
+<!-- x -->
+<g class="node" id="node9">
+<title>x</title>
+<path d="M259.75,-36C259.75,-36 101.75,-36 101.75,-36 95.75,-36 89.75,-30 89.75,-24 89.75,-24 89.75,-12 89.75,-12 89.75,-6 95.75,0 101.75,0 101.75,0 259.75,0 259.75,0 265.75,0 271.75,-6 271.75,-12 271.75,-12 271.75,-24 271.75,-24 271.75,-30 265.75,-36 259.75,-36" fill="#fbe8e6" stroke="#7290a2"></path>
+<text font-family="Noto Sans CJK SC" font-size="11.00" text-anchor="middle" x="180.75" y="-15.2">明确拒绝 / FAILED / CANCELLED</text>
+</g>
+<!-- e&#45;&gt;x -->
+<g class="edge" id="edge9">
+<title>e-&gt;x</title>
+<path d="M102.65,-173.72C116.66,-161.03 134.29,-143.02 145.75,-124 161.08,-98.57 170.65,-65.58 175.84,-43.42" fill="none" stroke="#587889"></path>
+<polygon fill="#587889" points="178.28,-43.72 177.43,-36.35 173.5,-42.64 178.28,-43.72" stroke="#587889"></polygon>
+<text font-family="Noto Sans CJK SC" font-size="9.00" text-anchor="middle" x="186.75" y="-102.8">过期或歧义</text>
+</g>
+<!-- f&#45;&gt;c -->
+<g class="edge" id="edge6">
+<title>f-&gt;c</title>
+<path d="M134.27,-122.6C136.45,-123.1 138.62,-123.57 140.75,-124 182.59,-132.39 303.19,-112.29 331.75,-144 378.27,-195.64 362.82,-244.67 320.75,-300 297.06,-331.15 255.13,-345.6 220,-352.29" fill="none" stroke="#587889"></path>
+<polygon fill="#587889" points="219.53,-349.88 213.07,-353.53 220.39,-354.71 219.53,-349.88" stroke="#587889"></polygon>
+<text font-family="Noto Sans CJK SC" font-size="9.00" text-anchor="middle" x="366.25" y="-234.8">恢复</text>
+</g>
+<!-- f&#45;&gt;x -->
+<g class="edge" id="edge10">
+<title>f-&gt;x</title>
+<path d="M92.31,-85.76C98.98,-76.16 107.96,-64.63 117.75,-56 124.37,-50.17 132.04,-44.77 139.7,-40.01" fill="none" stroke="#587889"></path>
+<polygon fill="#587889" points="141.37,-41.87 146.11,-36.16 138.85,-37.66 141.37,-41.87" stroke="#587889"></polygon>
+<text font-family="Noto Sans CJK SC" font-size="9.00" text-anchor="middle" x="140.75" y="-58.8">状态不兼容</text>
+</g>
+<!-- h -->
+<g class="node" id="node8">
+<title>h</title>
+<path d="M253.75,-211C253.75,-211 191.75,-211 191.75,-211 185.75,-211 179.75,-205 179.75,-199 179.75,-199 179.75,-187 179.75,-187 179.75,-181 185.75,-175 191.75,-175 191.75,-175 253.75,-175 253.75,-175 259.75,-175 265.75,-181 265.75,-187 265.75,-187 265.75,-199 265.75,-199 265.75,-205 259.75,-211 253.75,-211" fill="#eef5f7" stroke="#7290a2"></path>
+<text font-family="Noto Sans CJK SC" font-size="11.00" text-anchor="middle" x="222.75" y="-190.2">SUCCEEDED</text>
+</g>
+<!-- g&#45;&gt;h -->
+<g class="edge" id="edge8">
+<title>g-&gt;h</title>
+<path d="M236.93,-261.76C234.26,-249 230.67,-231.82 227.76,-217.95" fill="none" stroke="#587889"></path>
+<polygon fill="#587889" points="230.15,-217.39 226.32,-211.04 225.35,-218.4 230.15,-217.39" stroke="#587889"></polygon>
+</g>
+<!-- g&#45;&gt;x -->
+<g class="edge" id="edge11">
+<title>g-&gt;x</title>
+<path d="M253.45,-261.95C261.9,-248.79 272.24,-230.15 276.75,-212 280.82,-195.61 281.37,-190.24 276.75,-174 261.89,-121.77 223.83,-69.93 200.34,-41.42" fill="none" stroke="#587889"></path>
+<polygon fill="#587889" points="202.21,-39.84 195.85,-36.03 198.45,-42.98 202.21,-39.84" stroke="#587889"></polygon>
+<text font-family="Noto Sans CJK SC" font-size="9.00" text-anchor="middle" x="298.25" y="-146.8">旧 token/撤权</text>
+</g>
+</g>
+</svg>
+<figcaption>ST-04 恢复门禁</figcaption></figure></p>
+<p><a href="diagrams/ST-04.dot">绘图源</a> · <a href="diagrams/ST-04.svg">SVG</a></p>
+<p><code>fin_task</code> 保存 conversation_id、graph_namespace、graph_thread_ref、checkpoint_ref、feedback_epoch。原 MysqlSaver 保存技术状态；任务恢复不靠 checkpoint 判定业务完成。每个C同一时间只允许一个非终态Agent任务：通过锁定C行检查PENDING/RUNNING/WAITING_REVIEW再登记；所有入口统一走该门禁，不能绕开原Graph API。锁顺序：项目head（需要时）→ D（需要时）→ C（需要时）→ task → A，任务领取仅锁task，之后不反向获取C/head。任务恢复/反馈在短事务消费唯一 epoch 与 pause ref、验证当前权限及版本并领取新 token；外部 Graph 恢复在事务外执行，失败/歧义不回退到“最新checkpoint”。续租和最终产物提交校验 token；无有效 token 的节点结果不进入正式报告或业务成功事件。</p>
+<p>Checkpoint 与业务库不是同一事务资源。恢复点写入后若业务等待状态更新失败，必须对账；不确定恢复状态时保守终止旧task，记录原因，从固定A以新任务重跑。旧thread不与新task混用。重复反馈、取消、撤权、重启、过期、并发必须有回归；多实例方案验证前仅开放单实例金融Graph执行。原SSE保持交互事件，fin_task_event只保存可重放业务进度和已验证终态，不镜像原token流。</p>
+<h2 id="s006">3. 业务状态与报告</h2>
+<p><figure><svg height="167pt" viewbox="0.00 0.00 793.00 167.00" width="793pt" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+<g class="graph" id="graph0" transform="scale(1 1) rotate(0) translate(18 149)">
+<title>G</title>
+<polygon fill="white" points="-18,18 -18,-149 775,-149 775,18 -18,18" stroke="transparent"></polygon>
+<text font-family="Noto Sans CJK SC" font-size="18.00" text-anchor="middle" x="378.5" y="-112.6">ST-03  报告修订与审批状态</text>
+<!-- DRAFT -->
+<g class="node" id="node1">
+<title>DRAFT</title>
+<path d="M44,-74C44,-74 12,-74 12,-74 6,-74 0,-68 0,-62 0,-62 0,-50 0,-50 0,-44 6,-38 12,-38 12,-38 44,-38 44,-38 50,-38 56,-44 56,-50 56,-50 56,-62 56,-62 56,-68 50,-74 44,-74" fill="#eef5f7" stroke="#7290a2"></path>
+<text font-family="Noto Sans CJK SC" font-size="11.00" text-anchor="middle" x="28" y="-53.2">DRAFT</text>
+</g>
+<!-- IN_REVIEW -->
+<g class="node" id="node2">
+<title>IN_REVIEW</title>
+<path d="M202,-74C202,-74 147,-74 147,-74 141,-74 135,-68 135,-62 135,-62 135,-50 135,-50 135,-44 141,-38 147,-38 147,-38 202,-38 202,-38 208,-38 214,-44 214,-50 214,-50 214,-62 214,-62 214,-68 208,-74 202,-74" fill="#eef5f7" stroke="#7290a2"></path>
+<text font-family="Noto Sans CJK SC" font-size="11.00" text-anchor="middle" x="174.5" y="-53.2">IN_REVIEW</text>
+</g>
+<!-- DRAFT&#45;&gt;IN_REVIEW -->
+<g class="edge" id="edge1">
+<title>DRAFT-&gt;IN_REVIEW</title>
+<path d="M56.18,-56C76.33,-56 104.27,-56 127.83,-56" fill="none" stroke="#587889"></path>
+<polygon fill="#587889" points="127.99,-58.45 134.99,-56 127.99,-53.55 127.99,-58.45" stroke="#587889"></polygon>
+<text font-family="Noto Sans CJK SC" font-size="9.00" text-anchor="middle" x="95.5" y="-58.8">提交 V0.2</text>
+</g>
+<!-- REJECTED -->
+<g class="node" id="node3">
+<title>REJECTED</title>
+<path d="M463,-103C463,-103 410,-103 410,-103 404,-103 398,-97 398,-91 398,-91 398,-79 398,-79 398,-73 404,-67 410,-67 410,-67 463,-67 463,-67 469,-67 475,-73 475,-79 475,-79 475,-91 475,-91 475,-97 469,-103 463,-103" fill="#eef5f7" stroke="#7290a2"></path>
+<text font-family="Noto Sans CJK SC" font-size="11.00" text-anchor="middle" x="436.5" y="-82.2">REJECTED</text>
+</g>
+<!-- IN_REVIEW&#45;&gt;REJECTED -->
+<g class="edge" id="edge2">
+<title>IN_REVIEW-&gt;REJECTED</title>
+<path d="M214.14,-60.31C261.33,-65.57 341,-74.46 390.79,-80.01" fill="none" stroke="#587889"></path>
+<polygon fill="#587889" points="390.68,-82.47 397.91,-80.81 391.23,-77.6 390.68,-82.47" stroke="#587889"></polygon>
+<text font-family="Noto Sans CJK SC" font-size="9.00" text-anchor="middle" x="257" y="-69.8">退回</text>
+</g>
+<!-- APPROVED -->
+<g class="node" id="node4">
+<title>APPROVED</title>
+<path d="M366,-45C366,-45 312,-45 312,-45 306,-45 300,-39 300,-33 300,-33 300,-21 300,-21 300,-15 306,-9 312,-9 312,-9 366,-9 366,-9 372,-9 378,-15 378,-21 378,-21 378,-33 378,-33 378,-39 372,-45 366,-45" fill="#eef5f7" stroke="#7290a2"></path>
+<text font-family="Noto Sans CJK SC" font-size="11.00" text-anchor="middle" x="339" y="-24.2">APPROVED</text>
+</g>
+<!-- IN_REVIEW&#45;&gt;APPROVED -->
+<g class="edge" id="edge4">
+<title>IN_REVIEW-&gt;APPROVED</title>
+<path d="M214.13,-47.04C220.74,-45.61 227.56,-44.21 234,-43 253.18,-39.4 274.46,-36.02 292.75,-33.3" fill="none" stroke="#587889"></path>
+<polygon fill="#587889" points="293.29,-35.69 299.86,-32.25 292.58,-30.85 293.29,-35.69" stroke="#587889"></polygon>
+<text font-family="Noto Sans CJK SC" font-size="9.00" text-anchor="middle" x="257" y="-45.8">非本人审批</text>
+</g>
+<!-- NEW_DRAFT -->
+<g class="node" id="node7">
+<title>NEW_DRAFT</title>
+<path d="M742,-100C742,-100 679,-100 679,-100 673,-100 667,-94 667,-88 667,-88 667,-76 667,-76 667,-70 673,-64 679,-64 679,-64 742,-64 742,-64 748,-64 754,-70 754,-76 754,-76 754,-88 754,-88 754,-94 748,-100 742,-100" fill="#eef5f7" stroke="#7290a2"></path>
+<text font-family="Noto Sans CJK SC" font-size="11.00" text-anchor="middle" x="710.5" y="-79.2">NEW_DRAFT</text>
+</g>
+<!-- REJECTED&#45;&gt;NEW_DRAFT -->
+<g class="edge" id="edge3">
+<title>REJECTED-&gt;NEW_DRAFT</title>
+<path d="M475.03,-84.59C523.06,-84.06 606.38,-83.14 659.67,-82.55" fill="none" stroke="#587889"></path>
+<polygon fill="#587889" points="660.01,-85 666.99,-82.47 659.96,-80.1 660.01,-85" stroke="#587889"></polygon>
+<text font-family="Noto Sans CJK SC" font-size="9.00" text-anchor="middle" x="536.5" y="-86.8">创建新修订</text>
+</g>
+<!-- PUBLISHED -->
+<g class="node" id="node5">
+<title>PUBLISHED</title>
+<path d="M566,-36C566,-36 507,-36 507,-36 501,-36 495,-30 495,-24 495,-24 495,-12 495,-12 495,-6 501,0 507,0 507,0 566,0 566,0 572,0 578,-6 578,-12 578,-12 578,-24 578,-24 578,-30 572,-36 566,-36" fill="#eef5f7" stroke="#7290a2"></path>
+<text font-family="Noto Sans CJK SC" font-size="11.00" text-anchor="middle" x="536.5" y="-15.2">PUBLISHED</text>
+</g>
+<!-- APPROVED&#45;&gt;PUBLISHED -->
+<g class="edge" id="edge5">
+<title>APPROVED-&gt;PUBLISHED</title>
+<path d="M378.16,-25.24C409.49,-23.8 454.03,-21.75 487.72,-20.2" fill="none" stroke="#587889"></path>
+<polygon fill="#587889" points="487.86,-22.65 494.74,-19.88 487.64,-17.75 487.86,-22.65" stroke="#587889"></polygon>
+<text font-family="Noto Sans CJK SC" font-size="9.00" text-anchor="middle" x="436.5" y="-27.8">版本检查</text>
+</g>
+<!-- SUPERSEDED -->
+<g class="node" id="node6">
+<title>SUPERSEDED</title>
+<path d="M745,-36C745,-36 676,-36 676,-36 670,-36 664,-30 664,-24 664,-24 664,-12 664,-12 664,-6 670,0 676,0 676,0 745,0 745,0 751,0 757,-6 757,-12 757,-12 757,-24 757,-24 757,-30 751,-36 745,-36" fill="#eef5f7" stroke="#7290a2"></path>
+<text font-family="Noto Sans CJK SC" font-size="11.00" text-anchor="middle" x="710.5" y="-15.2">SUPERSEDED</text>
+</g>
+<!-- PUBLISHED&#45;&gt;SUPERSEDED -->
+<g class="edge" id="edge6">
+<title>PUBLISHED-&gt;SUPERSEDED</title>
+<path d="M578.26,-18C601.68,-18 631.35,-18 656.56,-18" fill="none" stroke="#587889"></path>
+<polygon fill="#587889" points="656.88,-20.45 663.88,-18 656.88,-15.55 656.88,-20.45" stroke="#587889"></polygon>
+<text font-family="Noto Sans CJK SC" font-size="9.00" text-anchor="middle" x="621" y="-20.8">新版发布</text>
+</g>
+<!-- PUBLISHED&#45;&gt;NEW_DRAFT -->
+<g class="edge" id="edge7">
+<title>PUBLISHED-&gt;NEW_DRAFT</title>
+<path d="M578.26,-33.17C602.79,-42.29 634.19,-53.98 660.12,-63.63" fill="none" stroke="#587889"></path>
+<polygon fill="#587889" points="659.52,-66.02 666.93,-66.16 661.23,-61.42 659.52,-66.02" stroke="#587889"></polygon>
+<text font-family="Noto Sans CJK SC" font-size="9.00" text-anchor="middle" x="621" y="-59.8">创建新修订</text>
+</g>
+</g>
+</svg>
+<figcaption>ST-03 报告修订与审批状态</figcaption></figure></p>
+<p><a href="diagrams/ST-03.dot">绘图源文件</a> · <a href="diagrams/ST-03.svg">SVG</a></p>
+<table>
+<thead>
+<tr>
+<th>对象</th>
+<th>状态约定</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>项目</td>
+<td>DRAFT / ACTIVE / ARCHIVED；归档后仅授权只读</td>
+</tr>
+<tr>
+<td>文件</td>
+<td>UPLOADED / PARSING / PARSED / FAILED / SUPERSEDED</td>
+</tr>
+<tr>
+<td>批次</td>
+<td>PENDING / RUNNING / REVIEW_REQUIRED / READY / FAILED / CANCELLED</td>
+</tr>
+<tr>
+<td>草稿</td>
+<td>DRAFT / READY / PUBLISHED；后续编辑另建D</td>
+</tr>
+<tr>
+<td>S</td>
+<td>DRAFT / PUBLISHED / SUPERSEDED</td>
+</tr>
+<tr>
+<td>A（新增物理枚举）</td>
+<td>BUILDING / COMPLETE / FAILED / CANCELLED；是否current由head决定</td>
+</tr>
+<tr>
+<td>DQ事项</td>
+<td>OPEN / IN_REVIEW / RESOLVED；规则结果独立</td>
+</tr>
+<tr>
+<td>分类复核</td>
+<td>PENDING / CONFIRMED / REJECTED</td>
+</tr>
+<tr>
+<td>风险复核</td>
+<td>PENDING / CONFIRMED / DISMISSED；追加意见</td>
+</tr>
+<tr>
+<td>报告</td>
+<td>DRAFT / IN_REVIEW / REJECTED / APPROVED / PUBLISHED / SUPERSEDED</td>
+</tr>
+</tbody>
+</table>
+<p>V0.1报告仅DRAFT/导出；V0.2启用审批。07-06 RETURNED映射为REJECTED。报告编辑新增修订；审批状态更新不改正文。本人提交本人审批拒绝；若出现新版A，必须明确保留旧版理由或退回新修订。会话换版创建新分支；历史消息不重解释。</p>
+<h2 id="s007">4. 回归场景与验收</h2>
+<table>
+<thead>
+<tr>
+<th>编号</th>
+<th>测试步骤</th>
+<th>期望</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>V01</td>
+<td>S1/A1完成后发布S2，A2失败</td>
+<td>latest=S2,current=A1</td>
+</tr>
+<tr>
+<td>V02</td>
+<td>S2后又发布S3；A2迟到</td>
+<td>A2不覆盖当前指针；A3成功才切换</td>
+</tr>
+<tr>
+<td>V03</td>
+<td>worker1租约过期，worker2领任务，worker1提交</td>
+<td>旧token被拒绝</td>
+</tr>
+<tr>
+<td>V04</td>
+<td>同幂等键同参数/不同参数</td>
+<td>前者复用，后者冲突</td>
+</tr>
+<tr>
+<td>V05</td>
+<td>分类修订时核验仍在运行</td>
+<td>旧revision核验不得发布新D</td>
+</tr>
+<tr>
+<td>V06</td>
+<td>同S新指标版本重算</td>
+<td>新generation和A，旧报告不变</td>
+</tr>
+<tr>
+<td>V07</td>
+<td>撤权后旧会话/原件/投影查询</td>
+<td>全部拒绝，缓存不可绕过</td>
+</tr>
+<tr>
+<td>V08</td>
+<td>新A完成时报告正在审核</td>
+<td>提示版本滞后，显式决定</td>
+</tr>
+<tr>
+<td>V09</td>
+<td>首次分析失败</td>
+<td>current为空，未就绪</td>
+</tr>
+<tr>
+<td>V10</td>
+<td>业务NA与技术ERROR</td>
+<td>NA允许完整A；ERROR阻断</td>
+</tr>
+<tr>
+<td>V11</td>
+<td>同C并发启动、重复反馈、旧epoch</td>
+<td>仅一个有效任务或恢复；其余拒绝</td>
+</tr>
+<tr>
+<td>V12</td>
+<td>checkpoint已写但业务状态未提交</td>
+<td>对账或终止后新任务重跑，不伪成功</td>
+</tr>
+<tr>
+<td>V13</td>
+<td>已取消或撤权后原SSE迟到</td>
+<td>拒绝业务提交/输出，保留最小审计</td>
+</tr>
+</tbody>
+</table>
+<p>07-04/08 AC07 模拟金额（元）：M001 12,860,000、M002 8,350,000、M003 4,510,000 均不变；M011 9,860,000 → 9,360,000；M013 2,560,000 → 2,060,000；M028 1,800,000 → 2,300,000（V0.2才正式交付）。该样本与第06原型展示数据不同，不能混用。</p>
+<h2 id="s008">参考基线</h2>
+<ul>
+<li>PRD V1.0：F01–F12、AC01–AC12。</li>
+<li>Functional-Specification-V1.0-fixed：108项功能与版本交付边界。</li>
+<li>Interaction-Design-V1.0：工作区、版本联动与审批。</li>
+<li>Phase07：Transaction-Standard、Transaction-Classification、Data-Quality-Rules、Financial-Metrics、Risk-Rules、Due-Diligence-Report V1.0。</li>
+<li>System-Architecture-V2.0：ADR-01–08，第6、7、10、11、12节及 A01–A03 待决策项。</li>
+</ul>
+<p>本文的类名、表名、索引、状态映射及物理实现为新设计，须评审后方可冻结；未进行真实系统或数据库验收。</p>
+</main></body></html>

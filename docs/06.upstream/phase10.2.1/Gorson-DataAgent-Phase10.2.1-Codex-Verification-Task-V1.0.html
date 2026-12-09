@@ -1,0 +1,60 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>第10.2.1阶段 Codex 修订核验任务 V1.0</title><style>*{box-sizing:border-box}body{margin:0;font-family:"Noto Sans CJK SC","Microsoft YaHei",system-ui,sans-serif;color:#203347;background:#f1f5f7;font-size:15px;line-height:1.75}aside{position:fixed;left:0;top:0;bottom:0;width:260px;padding:24px 18px;background:#173349;color:white;overflow:auto}aside a{display:block;color:#dbe9ef;text-decoration:none;padding:5px 0;font-size:13px;line-height:1.5}aside a:hover{color:white}main{margin-left:260px;padding:42px 48px;max-width:1500px;background:white;min-height:100vh}h1{font-size:30px;line-height:1.3;color:#173349;border-bottom:3px solid #2b7b81;padding-bottom:18px}h2{margin-top:36px;font-size:22px;color:#173349;border-bottom:1px solid #cbd8de;padding-bottom:8px}h3{font-size:17px;color:#245b65;margin-top:24px}a{color:#206773}table{width:100%;border-collapse:collapse;margin:16px 0 24px;table-layout:auto;font-size:13px}th{background:#244d64;color:white;text-align:left}td,th{border:1px solid #d6e0e6;padding:9px 11px;vertical-align:top;overflow-wrap:anywhere}tr:nth-child(even){background:#f6f9fa}pre{background:#f0f4f6;border:1px solid #dce4e8;border-radius:6px;padding:14px;white-space:pre-wrap;overflow-wrap:anywhere}code{font-family:Consolas,monospace;font-size:.92em}blockquote{margin:12px 0;padding:10px 18px;background:#eaf4f4;border-left:4px solid #2b7b81}figure{margin:18px 0;border:1px solid #d6e0e6;padding:12px;overflow:auto}figure svg{max-width:100%;height:auto}figcaption{font-size:12px;color:#60717d} .meta{font-size:12px;color:#647682;letter-spacing:.06em} @media(max-width:800px){aside{position:static;width:auto;max-height:240px}main{margin:0;padding:20px}} @page{size:A4;margin:16mm}@media print{body{background:white;font-size:10pt}aside{display:none}main{margin:0;padding:0;max-width:none}h2,h3{break-after:avoid}tr{break-inside:avoid}thead{display:table-header-group}figure{break-inside:avoid}pre{white-space:pre-wrap}a{color:inherit}}</style></head><body><aside><strong>GORSON · PHASE 10.2.1</strong><p>设计评审 / 2026-12-09</p><a href="README.html">交付索引</a><a href="#s002">1. 任务与边界</a><a href="#s003">2. 核验清单</a><a href="#s004">3. 输出</a><a href="#s005">4. 禁止操作</a></aside><main><div class="meta">V1.0 · REVIEW-READY · 2026-12-09</div><h1 id="s001">第10.2.1阶段 Codex 修订核验任务 V1.0</h1>
+<h2 id="s002">1. 任务与边界</h2>
+<p>在正式 <code>Gorson-DataAgent</code> 的 dev 工作区只读核验 <code>docs/06.upstream/phase10.2.1/</code>。原 <code>phase10.2/</code>、<code>evidence/Phase10.2/2026-12-09/</code>、原始本地证据和 POC tag 均不可修改。旧任务 <code>Gorson-DataAgent-Phase10.2-Codex-Task-V2.1.md</code> 已完成，不重复执行T01–T08。预期 dev 基线 <code>68494f10e59d6169167e564568b122fc24156079</code>；POC tag <code>poc-v1.0^{commit}</code> 解引用 <code>8093bd6a518f3f96aa6ff77141f3345c7e2a344c</code>。记录实际状态，偏离预期则停止报告，不自动切换/修复或清理暂存区。</p>
+<h2 id="s003">2. 核验清单</h2>
+<table>
+<thead>
+<tr>
+<th>编号</th>
+<th>核验任务</th>
+<th>通过标准</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>R01</td>
+<td>前置与保护</td>
+<td>记录HEAD、index hash、跟踪/未跟踪保护文件指纹；确认仅允许新增指定核验报告</td>
+</tr>
+<tr>
+<td>R02</td>
+<td>上游静态统计</td>
+<td>从固定SHA解析schema.sql：13表145列10 FK；agent_datasource_tables 5列1 FK，10个DELETE CASCADE（其中1个还含UPDATE CASCADE）；确认预设问题表。不能按错误的CREATE TABLE大小写计数漏表</td>
+</tr>
+<tr>
+<td>R03</td>
+<td>全量候选一致性</td>
+<td>51表/521列/138本地引用/0物理FK；V0.1 45、V0.2 6；schema-model.json及3原SQL与V2.0逐字节一致；字段、键、CHECK与数据库字典一致</td>
+</tr>
+<tr>
+<td>R04</td>
+<td>45表候选核查</td>
+<td>只读SQL的引用范围为45表；剔除V0.2关联；另有两个entity空值检查；不执行DDL或SQL</td>
+</tr>
+<tr>
+<td>R05</td>
+<td>设计裁决</td>
+<td>逐项核对P01–P19；单D/S单T、可空Graph绑定、配置映射、AC07/S5独立、安全默认拒绝和密钥生命周期；不擅改原约束</td>
+</tr>
+<tr>
+<td>R06</td>
+<td>交付一致性</td>
+<td>每份MD/HTML标题、导航、相对链接、SVG/DOT、JSON、版本信息一致；原ER链接实际可访问；有工具则解析YAML/图纸，缺工具记录NOT_VERIFIED</td>
+</tr>
+<tr>
+<td>R07</td>
+<td>门禁与风险</td>
+<td>19项债务有阶段/验收条件；不要求第11启动前编码关闭所有P0；未验证项如实保留；扫描拟公开新文档，不输出秘密值</td>
+</tr>
+<tr>
+<td>R08</td>
+<td>保护与总结</td>
+<td>前后HEAD、index及保护文件一致；只产生指定核验目录；不进入第11阶段</td>
+</tr>
+</tbody>
+</table>
+<h2 id="s004">3. 输出</h2>
+<p>仅新增 <code>evidence/Phase10.2.1/</code> 下 <code>revision-verification.md</code>、<code>verification-result.json</code>、<code>protected-workspace-check.md</code>。逐项给出 PASS / CONDITIONAL_PASS / FAIL / NOT_VERIFIED、实际命令与依据；不将语法检查当作数据库运行验收。发现差异时给建议，不修改设计原件。报告可能包含本地信息，未经脱敏不公开。</p>
+<h2 id="s005">4. 禁止操作</h2>
+<p>禁止 git add/commit/push/merge、修改源码/依赖/SQL/设计文件、运行候选DDL、接入真实数据、自动进入第11阶段。完成后停止，等待用户评审。</p>
+</main></body></html>

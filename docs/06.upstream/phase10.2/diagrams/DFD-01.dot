@@ -1,0 +1,20 @@
+digraph G { graph [rankdir=LR, bgcolor="white", pad="0.25", nodesep="0.35", ranksep="0.55", fontname="Noto Sans CJK SC", fontsize=18, labelloc=t, label="DFD-01  指标与原件证据链"];
+node [fontname="Noto Sans CJK SC", fontsize=11, shape=box, style="rounded,filled", color="#7290a2", fillcolor="#eef5f7", margin="0.15,0.10"]; edge [fontname="Noto Sans CJK SC", fontsize=9, color="#587889", arrowsize=0.7];
+"r" [label="报告章节 / 会话答案"];
+"m" [label="MetricResult / RiskResult"];
+"e" [label="EvidenceSet\n固定 A / scope / spec"];
+"s" [label="SnapshotMember\nrecord + classification"];
+"t" [label="TransactionVersion"];
+"raw" [label="RawRecord"];
+"b" [label="ImportBatch"];
+"f" [label="File\nhash + object key"];
+"o" [label="原件位置"];
+"r" -> "m" [label="引用"];
+"m" -> "e" [label="证据 ID"];
+"e" -> "s" [label="成员或确定性重放"];
+"s" -> "t" [label="固定版本"];
+"t" -> "raw" [label="来源"];
+"raw" -> "b" [label="批次"];
+"b" -> "f" [label="原件"];
+"f" -> "o" [label="授权查看"];
+}

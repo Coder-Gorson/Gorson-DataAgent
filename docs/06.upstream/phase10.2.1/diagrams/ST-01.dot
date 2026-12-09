@@ -1,0 +1,19 @@
+digraph G { graph [rankdir=LR, bgcolor="white", pad="0.25", nodesep="0.35", ranksep="0.55", fontname="Noto Sans CJK SC", fontsize=18, labelloc=t, label="ST-01  分析发布状态与旧版保留"];
+node [fontname="Noto Sans CJK SC", fontsize=11, shape=box, style="rounded,filled", color="#7290a2", fillcolor="#eef5f7", margin="0.15,0.10"]; edge [fontname="Noto Sans CJK SC", fontsize=9, color="#587889", arrowsize=0.7];
+"d" [label="D 草稿修订"];
+"s" [label="S 已发布"];
+"p" [label="A BUILDING"];
+"c" [label="A COMPLETE"];
+"f" [label="A FAILED / CANCELLED"];
+"old" [label="currentA 旧版或空"];
+"new" [label="currentA 新版"];
+"late" [label="完整但过期\n历史可读"];
+"d" -> "s" [label="核验门禁"];
+"s" -> "p" [label="同事务建任务"];
+"p" -> "c" [label="完整性 + fencing"];
+"p" -> "f" [label="错误 / 取消"];
+"f" -> "old" [label="不切换"];
+"c" -> "new" [label="generation 匹配"];
+"c" -> "late" [label="目标已变化"];
+"late" -> "old" [label="不覆盖当前指针"];
+}

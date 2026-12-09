@@ -1,0 +1,597 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Gorson-DataAgent 数据流与证据架构设计</title><style>*{box-sizing:border-box}body{margin:0;font-family:"Noto Sans CJK SC","Microsoft YaHei",system-ui,sans-serif;color:#203347;background:#f1f5f7;font-size:15px;line-height:1.75}aside{position:fixed;left:0;top:0;bottom:0;width:260px;padding:24px 18px;background:#173349;color:white;overflow:auto}aside a{display:block;color:#dbe9ef;text-decoration:none;padding:5px 0;font-size:13px;line-height:1.5}aside a:hover{color:white}main{margin-left:260px;padding:42px 48px;max-width:1500px;background:white;min-height:100vh}h1{font-size:30px;line-height:1.3;color:#173349;border-bottom:3px solid #2b7b81;padding-bottom:18px}h2{margin-top:36px;font-size:22px;color:#173349;border-bottom:1px solid #cbd8de;padding-bottom:8px}h3{font-size:17px;color:#245b65;margin-top:24px}a{color:#206773}table{width:100%;border-collapse:collapse;margin:16px 0 24px;table-layout:auto;font-size:13px}th{background:#244d64;color:white;text-align:left}td,th{border:1px solid #d6e0e6;padding:9px 11px;vertical-align:top;overflow-wrap:anywhere}tr:nth-child(even){background:#f6f9fa}pre{background:#f0f4f6;border:1px solid #dce4e8;border-radius:6px;padding:14px;white-space:pre-wrap;overflow-wrap:anywhere}code{font-family:Consolas,monospace;font-size:.92em}blockquote{margin:12px 0;padding:10px 18px;background:#eaf4f4;border-left:4px solid #2b7b81}figure{margin:18px 0;border:1px solid #d6e0e6;padding:12px;overflow:auto}figure svg{max-width:100%;height:auto}figcaption{font-size:12px;color:#60717d} .meta{font-size:12px;color:#647682;letter-spacing:.06em} @media(max-width:800px){aside{position:static;width:auto;max-height:240px}main{margin:0;padding:20px}} @page{size:A4;margin:16mm}@media print{body{background:white;font-size:10pt}aside{display:none}main{margin:0;padding:0;max-width:none}h2,h3{break-after:avoid}tr{break-inside:avoid}thead{display:table-header-group}figure{break-inside:avoid}pre{white-space:pre-wrap}a{color:inherit}}</style></head><body><aside><strong>GORSON · PHASE 10.2.1</strong><p>设计评审 / 2026-12-09</p><a href="README.html">交付索引</a><a href="#s002">1. 系统数据流图</a><a href="#s003">2. 证据数据流</a><a href="#s004">3. 动态查询与模型数据边界</a><a href="#s005">4. 原 DataAgent 与金融数据流分工</a><a href="#s007">5. 追踪矩阵</a><a href="#s008">参考基线</a></aside><main><div class="meta">V2.1 · REVIEW-READY · 2026-12-09</div><h1 id="s001">Gorson-DataAgent 数据流与证据架构设计 V2.1</h1>
+<blockquote>
+<p>第09阶段 V2.1；保留金融数据流和证据链，增加上游交互/Checkpoint与金融业务数据分工。</p>
+</blockquote>
+<h2 id="s002">1. 系统数据流图</h2>
+<figure><svg width="399pt" height="960pt"
+ viewBox="0.00 0.00 398.50 960.00" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+<g id="d1-graph0" class="graph" transform="scale(1 1) rotate(0) translate(18 942)">
+<title>G</title>
+<polygon fill="white" stroke="transparent" points="-18,18 -18,-942 380.5,-942 380.5,18 -18,18"/>
+<text text-anchor="middle" x="181.25" y="-905.6" font-family="Noto Sans CJK SC" font-size="18.00">DFD&#45;00 &#160;流水数据流与存储边界</text>
+<!-- u -->
+<g id="d1-node1" class="node">
+<title>u</title>
+<path fill="#eef5f7" stroke="#7290a2" d="M229.5,-896C229.5,-896 98.5,-896 98.5,-896 92.5,-896 86.5,-890 86.5,-884 86.5,-884 86.5,-872 86.5,-872 86.5,-866 92.5,-860 98.5,-860 98.5,-860 229.5,-860 229.5,-860 235.5,-860 241.5,-866 241.5,-872 241.5,-872 241.5,-884 241.5,-884 241.5,-890 235.5,-896 229.5,-896"/>
+<text text-anchor="middle" x="164" y="-875.2" font-family="Noto Sans CJK SC" font-size="11.00">外部实体：分析员 / 审核员</text>
+</g>
+<!-- p1 -->
+<g id="d1-node2" class="node">
+<title>p1</title>
+<path fill="#eef5f7" stroke="#7290a2" d="M113,-810C113,-810 43,-810 43,-810 37,-810 31,-804 31,-798 31,-798 31,-786 31,-786 31,-780 37,-774 43,-774 43,-774 113,-774 113,-774 119,-774 125,-780 125,-786 125,-786 125,-798 125,-798 125,-804 119,-810 113,-810"/>
+<text text-anchor="middle" x="78" y="-789.2" font-family="Noto Sans CJK SC" font-size="11.00">P1 上传与校验</text>
+</g>
+<!-- u&#45;&gt;p1 -->
+<g id="d1-edge1" class="edge">
+<title>u&#45;&gt;p1</title>
+<path fill="none" stroke="#587889" d="M133.18,-859.93C124.46,-854.27 115.36,-847.47 108,-840 101.32,-833.21 95.34,-824.69 90.51,-816.78"/>
+<polygon fill="#587889" stroke="#587889" points="92.38,-815.13 86.73,-810.33 88.15,-817.61 92.38,-815.13"/>
+<text text-anchor="middle" x="126.5" y="-832.8" font-family="Noto Sans CJK SC" font-size="9.00">流水文件</text>
+</g>
+<!-- p3 -->
+<g id="d1-node6" class="node">
+<title>p3</title>
+<path fill="#eef5f7" stroke="#7290a2" d="M154,-466C154,-466 84,-466 84,-466 78,-466 72,-460 72,-454 72,-454 72,-442 72,-442 72,-436 78,-430 84,-430 84,-430 154,-430 154,-430 160,-430 166,-436 166,-442 166,-442 166,-454 166,-454 166,-460 160,-466 154,-466"/>
+<text text-anchor="middle" x="119" y="-445.2" font-family="Noto Sans CJK SC" font-size="11.00">P3 核验与分类</text>
+</g>
+<!-- u&#45;&gt;p3 -->
+<g id="d1-edge6" class="edge">
+<title>u&#45;&gt;p3</title>
+<path fill="none" stroke="#587889" d="M164,-859.95C164,-842.98 164,-816.19 164,-793 164,-793 164,-793 164,-533 164,-510.31 151.08,-487.82 139.09,-471.83"/>
+<polygon fill="#587889" stroke="#587889" points="140.97,-470.26 134.74,-466.25 137.11,-473.27 140.97,-470.26"/>
+<text text-anchor="middle" x="173.5" y="-660.8" font-family="Noto Sans CJK SC" font-size="9.00">复核</text>
+</g>
+<!-- o -->
+<g id="d1-node3" class="node">
+<title>o</title>
+<path fill="#eef5f7" stroke="#7290a2" d="M114,-724C114,-724 32,-724 32,-724 26,-724 20,-718 20,-712 20,-712 20,-700 20,-700 20,-694 26,-688 32,-688 32,-688 114,-688 114,-688 120,-688 126,-694 126,-700 126,-700 126,-712 126,-712 126,-718 120,-724 114,-724"/>
+<text text-anchor="middle" x="73" y="-703.2" font-family="Noto Sans CJK SC" font-size="11.00">D1 私有对象存储</text>
+</g>
+<!-- p1&#45;&gt;o -->
+<g id="d1-edge2" class="edge">
+<title>p1&#45;&gt;o</title>
+<path fill="none" stroke="#587889" d="M76.96,-773.6C76.24,-761.35 75.25,-744.8 74.44,-731.26"/>
+<polygon fill="#587889" stroke="#587889" points="76.88,-730.94 74.02,-724.1 71.99,-731.23 76.88,-730.94"/>
+<text text-anchor="middle" x="94.5" y="-746.8" font-family="Noto Sans CJK SC" font-size="9.00">原始字节</text>
+</g>
+<!-- p2 -->
+<g id="d1-node4" class="node">
+<title>p2</title>
+<path fill="#eef5f7" stroke="#7290a2" d="M111.5,-638C111.5,-638 30.5,-638 30.5,-638 24.5,-638 18.5,-632 18.5,-626 18.5,-626 18.5,-614 18.5,-614 18.5,-608 24.5,-602 30.5,-602 30.5,-602 111.5,-602 111.5,-602 117.5,-602 123.5,-608 123.5,-614 123.5,-614 123.5,-626 123.5,-626 123.5,-632 117.5,-638 111.5,-638"/>
+<text text-anchor="middle" x="71" y="-617.2" font-family="Noto Sans CJK SC" font-size="11.00">P2 解析与标准化</text>
+</g>
+<!-- o&#45;&gt;p2 -->
+<g id="d1-edge3" class="edge">
+<title>o&#45;&gt;p2</title>
+<path fill="none" stroke="#587889" d="M72.59,-687.6C72.29,-675.35 71.9,-658.8 71.58,-645.26"/>
+<polygon fill="#587889" stroke="#587889" points="74.02,-645.03 71.41,-638.1 69.12,-645.15 74.02,-645.03"/>
+<text text-anchor="middle" x="91.5" y="-660.8" font-family="Noto Sans CJK SC" font-size="9.00">受控读取</text>
+</g>
+<!-- r -->
+<g id="d1-node5" class="node">
+<title>r</title>
+<path fill="#eef5f7" stroke="#7290a2" d="M114,-552C114,-552 12,-552 12,-552 6,-552 0,-546 0,-540 0,-540 0,-528 0,-528 0,-522 6,-516 12,-516 12,-516 114,-516 114,-516 120,-516 126,-522 126,-528 126,-528 126,-540 126,-540 126,-546 120,-552 114,-552"/>
+<text text-anchor="middle" x="63" y="-531.2" font-family="Noto Sans CJK SC" font-size="11.00">D2 原始行 / 交易版本</text>
+</g>
+<!-- p2&#45;&gt;r -->
+<g id="d1-edge4" class="edge">
+<title>p2&#45;&gt;r</title>
+<path fill="none" stroke="#587889" d="M69.34,-601.6C68.18,-589.35 66.6,-572.8 65.31,-559.26"/>
+<polygon fill="#587889" stroke="#587889" points="67.73,-558.83 64.63,-552.1 62.85,-559.3 67.73,-558.83"/>
+<text text-anchor="middle" x="97" y="-574.8" font-family="Noto Sans CJK SC" font-size="9.00">原始/标准版本</text>
+</g>
+<!-- r&#45;&gt;p3 -->
+<g id="d1-edge5" class="edge">
+<title>r&#45;&gt;p3</title>
+<path fill="none" stroke="#587889" d="M74.6,-515.6C82.99,-503.01 94.42,-485.88 103.57,-472.14"/>
+<polygon fill="#587889" stroke="#587889" points="105.76,-473.28 107.6,-466.1 101.68,-470.56 105.76,-473.28"/>
+<text text-anchor="middle" x="102.5" y="-488.8" font-family="Noto Sans CJK SC" font-size="9.00">数据</text>
+</g>
+<!-- s -->
+<g id="d1-node7" class="node">
+<title>s</title>
+<path fill="#eef5f7" stroke="#7290a2" d="M164.5,-380C164.5,-380 73.5,-380 73.5,-380 67.5,-380 61.5,-374 61.5,-368 61.5,-368 61.5,-356 61.5,-356 61.5,-350 67.5,-344 73.5,-344 73.5,-344 164.5,-344 164.5,-344 170.5,-344 176.5,-350 176.5,-356 176.5,-356 176.5,-368 176.5,-368 176.5,-374 170.5,-380 164.5,-380"/>
+<text text-anchor="middle" x="119" y="-359.2" font-family="Noto Sans CJK SC" font-size="11.00">D3 草稿 / 快照清单</text>
+</g>
+<!-- p3&#45;&gt;s -->
+<g id="d1-edge7" class="edge">
+<title>p3&#45;&gt;s</title>
+<path fill="none" stroke="#587889" d="M119,-429.6C119,-417.35 119,-400.8 119,-387.26"/>
+<polygon fill="#587889" stroke="#587889" points="121.45,-387.1 119,-380.1 116.55,-387.1 121.45,-387.1"/>
+<text text-anchor="middle" x="139" y="-402.8" font-family="Noto Sans CJK SC" font-size="9.00">确认/清单</text>
+</g>
+<!-- p4 -->
+<g id="d1-node8" class="node">
+<title>p4</title>
+<path fill="#eef5f7" stroke="#7290a2" d="M165,-294C165,-294 75,-294 75,-294 69,-294 63,-288 63,-282 63,-282 63,-270 63,-270 63,-264 69,-258 75,-258 75,-258 165,-258 165,-258 171,-258 177,-264 177,-270 177,-270 177,-282 177,-282 177,-288 171,-294 165,-294"/>
+<text text-anchor="middle" x="120" y="-273.2" font-family="Noto Sans CJK SC" font-size="11.00">P4 指标 / 风险计算</text>
+</g>
+<!-- s&#45;&gt;p4 -->
+<g id="d1-edge8" class="edge">
+<title>s&#45;&gt;p4</title>
+<path fill="none" stroke="#587889" d="M119.21,-343.6C119.35,-331.35 119.55,-314.8 119.71,-301.26"/>
+<polygon fill="#587889" stroke="#587889" points="122.16,-301.12 119.8,-294.1 117.26,-301.07 122.16,-301.12"/>
+<text text-anchor="middle" x="133" y="-316.8" font-family="Noto Sans CJK SC" font-size="9.00">固定 S</text>
+</g>
+<!-- a -->
+<g id="d1-node9" class="node">
+<title>a</title>
+<path fill="#eef5f7" stroke="#7290a2" d="M163.5,-208C163.5,-208 86.5,-208 86.5,-208 80.5,-208 74.5,-202 74.5,-196 74.5,-196 74.5,-184 74.5,-184 74.5,-178 80.5,-172 86.5,-172 86.5,-172 163.5,-172 163.5,-172 169.5,-172 175.5,-178 175.5,-184 175.5,-184 175.5,-196 175.5,-196 175.5,-202 169.5,-208 163.5,-208"/>
+<text text-anchor="middle" x="125" y="-187.2" font-family="Noto Sans CJK SC" font-size="11.00">D4 完整 A / 证据</text>
+</g>
+<!-- p4&#45;&gt;a -->
+<g id="d1-edge9" class="edge">
+<title>p4&#45;&gt;a</title>
+<path fill="none" stroke="#587889" d="M121.04,-257.6C121.76,-245.35 122.75,-228.8 123.56,-215.26"/>
+<polygon fill="#587889" stroke="#587889" points="126.01,-215.23 123.98,-208.1 121.12,-214.94 126.01,-215.23"/>
+<text text-anchor="middle" x="132.5" y="-230.8" font-family="Noto Sans CJK SC" font-size="9.00">结果</text>
+</g>
+<!-- p5 -->
+<g id="d1-node10" class="node">
+<title>p5</title>
+<path fill="#eef5f7" stroke="#7290a2" d="M208.5,-122C208.5,-122 133.5,-122 133.5,-122 127.5,-122 121.5,-116 121.5,-110 121.5,-110 121.5,-98 121.5,-98 121.5,-92 127.5,-86 133.5,-86 133.5,-86 208.5,-86 208.5,-86 214.5,-86 220.5,-92 220.5,-98 220.5,-98 220.5,-110 220.5,-110 220.5,-116 214.5,-122 208.5,-122"/>
+<text text-anchor="middle" x="171" y="-101.2" font-family="Noto Sans CJK SC" font-size="11.00">P5 Agent / 报告</text>
+</g>
+<!-- a&#45;&gt;p5 -->
+<g id="d1-edge10" class="edge">
+<title>a&#45;&gt;p5</title>
+<path fill="none" stroke="#587889" d="M133.91,-171.97C138.64,-163.02 144.57,-151.88 150,-142 152.39,-137.65 154.97,-133.04 157.48,-128.59"/>
+<polygon fill="#587889" stroke="#587889" points="159.75,-129.56 161.07,-122.26 155.49,-127.14 159.75,-129.56"/>
+<text text-anchor="middle" x="173" y="-144.8" font-family="Noto Sans CJK SC" font-size="9.00">结构化证据</text>
+</g>
+<!-- p5&#45;&gt;u -->
+<g id="d1-edge14" class="edge">
+<title>p5&#45;&gt;u</title>
+<path fill="none" stroke="#587889" d="M186.39,-122.3C199.08,-138.4 215,-163.65 215,-189 215,-793 215,-793 215,-793 215,-816.25 200.55,-838.55 187.03,-854.32"/>
+<polygon fill="#587889" stroke="#587889" points="184.95,-852.97 182.12,-859.82 188.61,-856.23 184.95,-852.97"/>
+<text text-anchor="middle" x="233.5" y="-488.8" font-family="Noto Sans CJK SC" font-size="9.00">授权结果</text>
+</g>
+<!-- m -->
+<g id="d1-node11" class="node">
+<title>m</title>
+<path fill="#eef5f7" stroke="#7290a2" d="M156,-36C156,-36 34,-36 34,-36 28,-36 22,-30 22,-24 22,-24 22,-12 22,-12 22,-6 28,0 34,0 34,0 156,0 156,0 162,0 168,-6 168,-12 168,-12 168,-24 168,-24 168,-30 162,-36 156,-36"/>
+<text text-anchor="middle" x="95" y="-15.2" font-family="Noto Sans CJK SC" font-size="11.00">外部实体：受控模型网关</text>
+</g>
+<!-- p5&#45;&gt;m -->
+<g id="d1-edge11" class="edge">
+<title>p5&#45;&gt;m</title>
+<path fill="none" stroke="#587889" d="M121.21,-89.02C110.45,-83.61 100.4,-76.17 94,-66 89.89,-59.47 88.96,-51.36 89.41,-43.72"/>
+<polygon fill="#587889" stroke="#587889" points="91.89,-43.55 90.25,-36.32 87.02,-42.99 91.89,-43.55"/>
+<text text-anchor="middle" x="117" y="-58.8" font-family="Noto Sans CJK SC" font-size="9.00">最小化请求</text>
+</g>
+<!-- v -->
+<g id="d1-node12" class="node">
+<title>v</title>
+<path fill="#eef5f7" stroke="#7290a2" d="M350.5,-36C350.5,-36 205.5,-36 205.5,-36 199.5,-36 193.5,-30 193.5,-24 193.5,-24 193.5,-12 193.5,-12 193.5,-6 199.5,0 205.5,0 205.5,0 350.5,0 350.5,0 356.5,0 362.5,-6 362.5,-12 362.5,-12 362.5,-24 362.5,-24 362.5,-30 356.5,-36 350.5,-36"/>
+<text text-anchor="middle" x="278" y="-15.2" font-family="Noto Sans CJK SC" font-size="11.00">D5 金融报告 / 会话绑定 / 审计</text>
+</g>
+<!-- p5&#45;&gt;v -->
+<g id="d1-edge13" class="edge">
+<title>p5&#45;&gt;v</title>
+<path fill="none" stroke="#587889" d="M192.91,-85.8C209.5,-72.78 232.4,-54.8 250.27,-40.77"/>
+<polygon fill="#587889" stroke="#587889" points="252.12,-42.43 256.12,-36.18 249.1,-38.57 252.12,-42.43"/>
+<text text-anchor="middle" x="250" y="-58.8" font-family="Noto Sans CJK SC" font-size="9.00">固定 A 引用</text>
+</g>
+<!-- m&#45;&gt;p5 -->
+<g id="d1-edge12" class="edge">
+<title>m&#45;&gt;p5</title>
+<path fill="none" stroke="#587889" d="M120.32,-36.32C127.78,-42.09 135.64,-48.87 142,-56 148.28,-63.04 154.02,-71.62 158.71,-79.51"/>
+<polygon fill="#587889" stroke="#587889" points="156.78,-81.07 162.38,-85.92 161.03,-78.63 156.78,-81.07"/>
+<text text-anchor="middle" x="168.5" y="-58.8" font-family="Noto Sans CJK SC" font-size="9.00">候选解读</text>
+</g>
+</g>
+</svg>
+<figcaption>DFD-00 流水数据流与存储边界</figcaption></figure>
+<p><a href="diagrams/DFD-00.dot">绘图源文件</a> · <a href="diagrams/DFD-00.svg">SVG</a></p>
+<p>DFD描述数据产生、转换与存储，不表达程序调用顺序。节点D1–D5为逻辑存储域，MySQL业务真值与私有对象存储分离；Redis、索引和查询投影均为可重建派生数据。</p>
+<table>
+<thead>
+<tr>
+<th>过程</th>
+<th>输入</th>
+<th>输出与存储</th>
+<th>安全/失败策略</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>P1 上传</td>
+<td>授权项目、文件</td>
+<td>对象原件、SHA256、文件元数据</td>
+<td>检查真实类型、大小、展开限额；对象与DB对账</td>
+</tr>
+<tr>
+<td>P2 解析</td>
+<td>文件流、模板版本</td>
+<td>原始行、位置、标准记录候选</td>
+<td>原字段保留；无法解析记录留异常</td>
+</tr>
+<tr>
+<td>P3 核验分类</td>
+<td>记录、规则及人工意见</td>
+<td>D成员、DQ执行、分类/关系版本、S</td>
+<td>错误与阻断拒绝发布；AI只候选</td>
+</tr>
+<tr>
+<td>P4 分析</td>
+<td>固定S、规则、范围</td>
+<td>A、指标、风险、证据</td>
+<td>计算确定性、旧A继续服务</td>
+</tr>
+<tr>
+<td>P5 智能报告</td>
+<td>A、授权工具及模板</td>
+<td>会话、报告、审计</td>
+<td>真实流水默认禁止外发；模型不写业务库</td>
+</tr>
+</tbody>
+</table>
+<h2 id="s003">2. 证据数据流</h2>
+<figure><svg width="1606pt" height="102pt"
+ viewBox="0.00 0.00 1606.00 102.00" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+<g id="d2-graph0" class="graph" transform="scale(1 1) rotate(0) translate(18 84)">
+<title>G</title>
+<polygon fill="white" stroke="transparent" points="-18,18 -18,-84 1588,-84 1588,18 -18,18"/>
+<text text-anchor="middle" x="785" y="-47.6" font-family="Noto Sans CJK SC" font-size="18.00">DFD&#45;01 &#160;指标与原件证据链</text>
+<!-- r -->
+<g id="d2-node1" class="node">
+<title>r</title>
+<path fill="#eef5f7" stroke="#7290a2" d="M110,-37C110,-37 12,-37 12,-37 6,-37 0,-31 0,-25 0,-25 0,-13 0,-13 0,-7 6,-1 12,-1 12,-1 110,-1 110,-1 116,-1 122,-7 122,-13 122,-13 122,-25 122,-25 122,-31 116,-37 110,-37"/>
+<text text-anchor="middle" x="61" y="-16.2" font-family="Noto Sans CJK SC" font-size="11.00">报告章节 / 会话答案</text>
+</g>
+<!-- m -->
+<g id="d2-node2" class="node">
+<title>m</title>
+<path fill="#eef5f7" stroke="#7290a2" d="M318,-37C318,-37 193,-37 193,-37 187,-37 181,-31 181,-25 181,-25 181,-13 181,-13 181,-7 187,-1 193,-1 193,-1 318,-1 318,-1 324,-1 330,-7 330,-13 330,-13 330,-25 330,-25 330,-31 324,-37 318,-37"/>
+<text text-anchor="middle" x="255.5" y="-16.2" font-family="Noto Sans CJK SC" font-size="11.00">MetricResult / RiskResult</text>
+</g>
+<!-- r&#45;&gt;m -->
+<g id="d2-edge1" class="edge">
+<title>r&#45;&gt;m</title>
+<path fill="none" stroke="#587889" d="M122.12,-19C138.43,-19 156.36,-19 173.62,-19"/>
+<polygon fill="#587889" stroke="#587889" points="173.97,-21.45 180.97,-19 173.97,-16.55 173.97,-21.45"/>
+<text text-anchor="middle" x="151.5" y="-21.8" font-family="Noto Sans CJK SC" font-size="9.00">引用</text>
+</g>
+<!-- e -->
+<g id="d2-node3" class="node">
+<title>e</title>
+<path fill="#eef5f7" stroke="#7290a2" d="M513,-38C513,-38 412,-38 412,-38 406,-38 400,-32 400,-26 400,-26 400,-12 400,-12 400,-6 406,0 412,0 412,0 513,0 513,0 519,0 525,-6 525,-12 525,-12 525,-26 525,-26 525,-32 519,-38 513,-38"/>
+<text text-anchor="middle" x="462.5" y="-22.2" font-family="Noto Sans CJK SC" font-size="11.00">EvidenceSet</text>
+<text text-anchor="middle" x="462.5" y="-10.2" font-family="Noto Sans CJK SC" font-size="11.00">固定 A / scope / spec</text>
+</g>
+<!-- m&#45;&gt;e -->
+<g id="d2-edge2" class="edge">
+<title>m&#45;&gt;e</title>
+<path fill="none" stroke="#587889" d="M330.22,-19C350.65,-19 372.75,-19 392.88,-19"/>
+<polygon fill="#587889" stroke="#587889" points="392.91,-21.45 399.91,-19 392.91,-16.55 392.91,-21.45"/>
+<text text-anchor="middle" x="365" y="-21.8" font-family="Noto Sans CJK SC" font-size="9.00">证据 ID</text>
+</g>
+<!-- s -->
+<g id="d2-node4" class="node">
+<title>s</title>
+<path fill="#eef5f7" stroke="#7290a2" d="M760,-38C760,-38 650,-38 650,-38 644,-38 638,-32 638,-26 638,-26 638,-12 638,-12 638,-6 644,0 650,0 650,0 760,0 760,0 766,0 772,-6 772,-12 772,-12 772,-26 772,-26 772,-32 766,-38 760,-38"/>
+<text text-anchor="middle" x="705" y="-22.2" font-family="Noto Sans CJK SC" font-size="11.00">SnapshotMember</text>
+<text text-anchor="middle" x="705" y="-10.2" font-family="Noto Sans CJK SC" font-size="11.00">record + classification</text>
+</g>
+<!-- e&#45;&gt;s -->
+<g id="d2-edge3" class="edge">
+<title>e&#45;&gt;s</title>
+<path fill="none" stroke="#587889" d="M525.12,-19C557.35,-19 597,-19 630.79,-19"/>
+<polygon fill="#587889" stroke="#587889" points="630.9,-21.45 637.9,-19 630.9,-16.55 630.9,-21.45"/>
+<text text-anchor="middle" x="581.5" y="-21.8" font-family="Noto Sans CJK SC" font-size="9.00">成员或确定性重放</text>
+</g>
+<!-- t -->
+<g id="d2-node5" class="node">
+<title>t</title>
+<path fill="#eef5f7" stroke="#7290a2" d="M958,-37C958,-37 861,-37 861,-37 855,-37 849,-31 849,-25 849,-25 849,-13 849,-13 849,-7 855,-1 861,-1 861,-1 958,-1 958,-1 964,-1 970,-7 970,-13 970,-13 970,-25 970,-25 970,-31 964,-37 958,-37"/>
+<text text-anchor="middle" x="909.5" y="-16.2" font-family="Noto Sans CJK SC" font-size="11.00">TransactionVersion</text>
+</g>
+<!-- s&#45;&gt;t -->
+<g id="d2-edge4" class="edge">
+<title>s&#45;&gt;t</title>
+<path fill="none" stroke="#587889" d="M772.03,-19C794.31,-19 819.2,-19 841.56,-19"/>
+<polygon fill="#587889" stroke="#587889" points="841.72,-21.45 848.72,-19 841.72,-16.55 841.72,-21.45"/>
+<text text-anchor="middle" x="810.5" y="-21.8" font-family="Noto Sans CJK SC" font-size="9.00">固定版本</text>
+</g>
+<!-- raw -->
+<g id="d2-node6" class="node">
+<title>raw</title>
+<path fill="#eef5f7" stroke="#7290a2" d="M1097,-37C1097,-37 1041,-37 1041,-37 1035,-37 1029,-31 1029,-25 1029,-25 1029,-13 1029,-13 1029,-7 1035,-1 1041,-1 1041,-1 1097,-1 1097,-1 1103,-1 1109,-7 1109,-13 1109,-13 1109,-25 1109,-25 1109,-31 1103,-37 1097,-37"/>
+<text text-anchor="middle" x="1069" y="-16.2" font-family="Noto Sans CJK SC" font-size="11.00">RawRecord</text>
+</g>
+<!-- t&#45;&gt;raw -->
+<g id="d2-edge5" class="edge">
+<title>t&#45;&gt;raw</title>
+<path fill="none" stroke="#587889" d="M970.04,-19C987.12,-19 1005.47,-19 1021.63,-19"/>
+<polygon fill="#587889" stroke="#587889" points="1021.88,-21.45 1028.88,-19 1021.88,-16.55 1021.88,-21.45"/>
+<text text-anchor="middle" x="999.5" y="-21.8" font-family="Noto Sans CJK SC" font-size="9.00">来源</text>
+</g>
+<!-- b -->
+<g id="d2-node7" class="node">
+<title>b</title>
+<path fill="#eef5f7" stroke="#7290a2" d="M1244,-37C1244,-37 1180,-37 1180,-37 1174,-37 1168,-31 1168,-25 1168,-25 1168,-13 1168,-13 1168,-7 1174,-1 1180,-1 1180,-1 1244,-1 1244,-1 1250,-1 1256,-7 1256,-13 1256,-13 1256,-25 1256,-25 1256,-31 1250,-37 1244,-37"/>
+<text text-anchor="middle" x="1212" y="-16.2" font-family="Noto Sans CJK SC" font-size="11.00">ImportBatch</text>
+</g>
+<!-- raw&#45;&gt;b -->
+<g id="d2-edge6" class="edge">
+<title>raw&#45;&gt;b</title>
+<path fill="none" stroke="#587889" d="M1109.28,-19C1125.25,-19 1143.9,-19 1160.84,-19"/>
+<polygon fill="#587889" stroke="#587889" points="1160.98,-21.45 1167.98,-19 1160.98,-16.55 1160.98,-21.45"/>
+<text text-anchor="middle" x="1138.5" y="-21.8" font-family="Noto Sans CJK SC" font-size="9.00">批次</text>
+</g>
+<!-- f -->
+<g id="d2-node8" class="node">
+<title>f</title>
+<path fill="#eef5f7" stroke="#7290a2" d="M1413,-38C1413,-38 1327,-38 1327,-38 1321,-38 1315,-32 1315,-26 1315,-26 1315,-12 1315,-12 1315,-6 1321,0 1327,0 1327,0 1413,0 1413,0 1419,0 1425,-6 1425,-12 1425,-12 1425,-26 1425,-26 1425,-32 1419,-38 1413,-38"/>
+<text text-anchor="middle" x="1370" y="-22.2" font-family="Noto Sans CJK SC" font-size="11.00">File</text>
+<text text-anchor="middle" x="1370" y="-10.2" font-family="Noto Sans CJK SC" font-size="11.00">hash + object key</text>
+</g>
+<!-- b&#45;&gt;f -->
+<g id="d2-edge7" class="edge">
+<title>b&#45;&gt;f</title>
+<path fill="none" stroke="#587889" d="M1256.04,-19C1271.98,-19 1290.38,-19 1307.63,-19"/>
+<polygon fill="#587889" stroke="#587889" points="1307.95,-21.45 1314.95,-19 1307.95,-16.55 1307.95,-21.45"/>
+<text text-anchor="middle" x="1285.5" y="-21.8" font-family="Noto Sans CJK SC" font-size="9.00">原件</text>
+</g>
+<!-- o -->
+<g id="d2-node9" class="node">
+<title>o</title>
+<path fill="#eef5f7" stroke="#7290a2" d="M1558,-37C1558,-37 1514,-37 1514,-37 1508,-37 1502,-31 1502,-25 1502,-25 1502,-13 1502,-13 1502,-7 1508,-1 1514,-1 1514,-1 1558,-1 1558,-1 1564,-1 1570,-7 1570,-13 1570,-13 1570,-25 1570,-25 1570,-31 1564,-37 1558,-37"/>
+<text text-anchor="middle" x="1536" y="-16.2" font-family="Noto Sans CJK SC" font-size="11.00">原件位置</text>
+</g>
+<!-- f&#45;&gt;o -->
+<g id="d2-edge8" class="edge">
+<title>f&#45;&gt;o</title>
+<path fill="none" stroke="#587889" d="M1425.15,-19C1447.86,-19 1473.79,-19 1494.75,-19"/>
+<polygon fill="#587889" stroke="#587889" points="1494.95,-21.45 1501.95,-19 1494.95,-16.55 1494.95,-21.45"/>
+<text text-anchor="middle" x="1463.5" y="-21.8" font-family="Noto Sans CJK SC" font-size="9.00">授权查看</text>
+</g>
+</g>
+</svg>
+<figcaption>DFD-01 指标与原件证据链</figcaption></figure>
+<p><a href="diagrams/DFD-01.dot">绘图源文件</a> · <a href="diagrams/DFD-01.svg">SVG</a></p>
+<p>证据成员必须属于指定A的S清单，记录版本一致，排除证据也须可定位。简单聚合保存固定查询规范及计算器版本；复杂匹配与人工排除物化成员。分页重放基于固定S和scope，不查询最新分类。证据中引用的raw/batch/file须核验所属机构和项目；下载原件需要单独授权。</p>
+<h2 id="s004">3. 动态查询与模型数据边界</h2>
+<p>V0.2只读投影：从完整A对应S选择授权字段及范围，生成隔离数据集；投影元数据记录policy hash、授权版本、生命周期、凭证引用，不存秘密凭证。Schema RAG只索引授权投影的结构；查询经AST白名单、独立只读凭证、资源限制和脱敏。不能依赖模型WHERE或主库SELECT账号做隔离。撤权时禁止新查询并丢弃在途输出，回收投影；不能证明隔离则关闭动态SQL，仅保留预定义工具。</p>
+<p>模型网关默认禁止真实流水外发；允许的模拟数据和经批准数据须最小化，敏感账号、原始文件、密钥不进入默认日志或模型上下文。模型响应只作为候选/文字解读，核心金额由工具结果引用。</p>
+<h2 id="s005">4. 原 DataAgent 与金融数据流分工</h2>
+<figure><svg width="736pt" height="540pt"
+ viewBox="0.00 0.00 735.50 539.50" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+<g id="d3-graph0" class="graph" transform="scale(1 1) rotate(0) translate(18 521.5)">
+<title>G</title>
+<polygon fill="white" stroke="transparent" points="-18,18 -18,-521.5 717.5,-521.5 717.5,18 -18,18"/>
+<text text-anchor="middle" x="349.75" y="-485.1" font-family="Noto Sans CJK SC" font-size="18.00">DFD&#45;02 &#160;对话、结果与恢复状态的唯一所有者</text>
+<!-- ui -->
+<g id="d3-node1" class="node">
+<title>ui</title>
+<path fill="#eef5f7" stroke="#7290a2" d="M620.5,-475.5C620.5,-475.5 545.5,-475.5 545.5,-475.5 539.5,-475.5 533.5,-469.5 533.5,-463.5 533.5,-463.5 533.5,-451.5 533.5,-451.5 533.5,-445.5 539.5,-439.5 545.5,-439.5 545.5,-439.5 620.5,-439.5 620.5,-439.5 626.5,-439.5 632.5,-445.5 632.5,-451.5 632.5,-451.5 632.5,-463.5 632.5,-463.5 632.5,-469.5 626.5,-475.5 620.5,-475.5"/>
+<text text-anchor="middle" x="583" y="-454.7" font-family="Noto Sans CJK SC" font-size="11.00">分析员 / 原前端</text>
+</g>
+<!-- gate -->
+<g id="d3-node2" class="node">
+<title>gate</title>
+<path fill="#eef5f7" stroke="#7290a2" d="M556,-398.5C556,-398.5 440,-398.5 440,-398.5 434,-398.5 428,-392.5 428,-386.5 428,-386.5 428,-372.5 428,-372.5 428,-366.5 434,-360.5 440,-360.5 440,-360.5 556,-360.5 556,-360.5 562,-360.5 568,-366.5 568,-372.5 568,-372.5 568,-386.5 568,-386.5 568,-392.5 562,-398.5 556,-398.5"/>
+<text text-anchor="middle" x="498" y="-382.7" font-family="Noto Sans CJK SC" font-size="11.00">统一入口</text>
+<text text-anchor="middle" x="498" y="-370.7" font-family="Noto Sans CJK SC" font-size="11.00">Auth + 固定 A + C + Task</text>
+</g>
+<!-- ui&#45;&gt;gate -->
+<g id="d3-edge1" class="edge">
+<title>ui&#45;&gt;gate</title>
+<path fill="none" stroke="#587889" d="M563.71,-439.25C551.88,-428.68 536.59,-415.01 523.74,-403.51"/>
+<polygon fill="#587889" stroke="#587889" points="525.25,-401.58 518.4,-398.74 521.98,-405.23 525.25,-401.58"/>
+</g>
+<!-- task -->
+<g id="d3-node8" class="node">
+<title>task</title>
+<path fill="#eef5f7" stroke="#7290a2" d="M405,-319.5C405,-319.5 315,-319.5 315,-319.5 309,-319.5 303,-313.5 303,-307.5 303,-307.5 303,-293.5 303,-293.5 303,-287.5 309,-281.5 315,-281.5 315,-281.5 405,-281.5 405,-281.5 411,-281.5 417,-287.5 417,-293.5 417,-293.5 417,-307.5 417,-307.5 417,-313.5 411,-319.5 405,-319.5"/>
+<text text-anchor="middle" x="360" y="-303.7" font-family="Noto Sans CJK SC" font-size="11.00">任务租约 / fencing</text>
+<text text-anchor="middle" x="360" y="-291.7" font-family="Noto Sans CJK SC" font-size="11.00">持久化业务进度</text>
+</g>
+<!-- gate&#45;&gt;task -->
+<g id="d3-edge2" class="edge">
+<title>gate&#45;&gt;task</title>
+<path fill="none" stroke="#587889" d="M465.65,-360.45C445.72,-349.33 420.05,-335.01 399,-323.26"/>
+<polygon fill="#587889" stroke="#587889" points="399.94,-320.98 392.63,-319.71 397.55,-325.26 399.94,-320.98"/>
+</g>
+<!-- g -->
+<g id="d3-node3" class="node">
+<title>g</title>
+<path fill="#eef5f7" stroke="#7290a2" d="M432.5,-240.5C432.5,-240.5 287.5,-240.5 287.5,-240.5 281.5,-240.5 275.5,-234.5 275.5,-228.5 275.5,-228.5 275.5,-216.5 275.5,-216.5 275.5,-210.5 281.5,-204.5 287.5,-204.5 287.5,-204.5 432.5,-204.5 432.5,-204.5 438.5,-204.5 444.5,-210.5 444.5,-216.5 444.5,-216.5 444.5,-228.5 444.5,-228.5 444.5,-234.5 438.5,-240.5 432.5,-240.5"/>
+<text text-anchor="middle" x="360" y="-219.7" font-family="Noto Sans CJK SC" font-size="11.00">原 Graph / Planner / Executor</text>
+</g>
+<!-- c -->
+<g id="d3-node4" class="node">
+<title>c</title>
+<path fill="#eef5f7" stroke="#7290a2" d="M430,-143.1C430,-144.91 398.62,-146.38 360,-146.38 321.38,-146.38 290,-144.91 290,-143.1 290,-143.1 290,-113.65 290,-113.65 290,-111.84 321.38,-110.38 360,-110.38 398.62,-110.38 430,-111.84 430,-113.65 430,-113.65 430,-143.1 430,-143.1"/>
+<path fill="none" stroke="#7290a2" d="M430,-143.1C430,-141.3 398.62,-139.83 360,-139.83 321.38,-139.83 290,-141.3 290,-143.1"/>
+<text text-anchor="middle" x="360" y="-125.58" font-family="Noto Sans CJK SC" font-size="11.00">D1 上游会话与消息正文</text>
+</g>
+<!-- g&#45;&gt;c -->
+<g id="d3-edge4" class="edge">
+<title>g&#45;&gt;c</title>
+<path fill="none" stroke="#587889" d="M360,-204.17C360,-190.02 360,-169.84 360,-154"/>
+<polygon fill="#587889" stroke="#587889" points="362.45,-153.63 360,-146.63 357.55,-153.63 362.45,-153.63"/>
+<text text-anchor="middle" x="378.5" y="-177.3" font-family="Noto Sans CJK SC" font-size="9.00">交互记录</text>
+</g>
+<!-- cp -->
+<g id="d3-node5" class="node">
+<title>cp</title>
+<path fill="#eef5f7" stroke="#7290a2" d="M575,-149.85C575,-152.49 547.66,-154.63 514,-154.63 480.34,-154.63 453,-152.49 453,-149.85 453,-149.85 453,-106.9 453,-106.9 453,-104.26 480.34,-102.12 514,-102.12 547.66,-102.12 575,-104.26 575,-106.9 575,-106.9 575,-149.85 575,-149.85"/>
+<path fill="none" stroke="#7290a2" d="M575,-149.85C575,-147.22 547.66,-145.08 514,-145.08 480.34,-145.08 453,-147.22 453,-149.85"/>
+<text text-anchor="middle" x="514" y="-131.57" font-family="Noto Sans CJK SC" font-size="11.00">D2 上游 Checkpoint</text>
+<text text-anchor="middle" x="514" y="-119.58" font-family="Noto Sans CJK SC" font-size="11.00">非业务真值</text>
+</g>
+<!-- g&#45;&gt;cp -->
+<g id="d3-edge5" class="edge">
+<title>g&#45;&gt;cp</title>
+<path fill="none" stroke="#587889" d="M388.61,-204.39C410.51,-191.28 441.2,-172.93 466.73,-157.65"/>
+<polygon fill="#587889" stroke="#587889" points="468.02,-159.74 472.77,-154.04 465.5,-155.53 468.02,-159.74"/>
+<text text-anchor="middle" x="455.5" y="-177.3" font-family="Noto Sans CJK SC" font-size="9.00">技术状态</text>
+</g>
+<!-- biz -->
+<g id="d3-node6" class="node">
+<title>biz</title>
+<path fill="#eef5f7" stroke="#7290a2" d="M162,-47.6C162,-50.24 125.69,-52.38 81,-52.38 36.31,-52.38 0,-50.24 0,-47.6 0,-47.6 0,-4.65 0,-4.65 0,-2.01 36.31,0.13 81,0.13 125.69,0.13 162,-2.01 162,-4.65 162,-4.65 162,-47.6 162,-47.6"/>
+<path fill="none" stroke="#7290a2" d="M162,-47.6C162,-44.97 125.69,-42.83 81,-42.83 36.31,-42.83 0,-44.97 0,-47.6"/>
+<text text-anchor="middle" x="81" y="-29.32" font-family="Noto Sans CJK SC" font-size="11.00">D3 金融库</text>
+<text text-anchor="middle" x="81" y="-17.32" font-family="Noto Sans CJK SC" font-size="11.00">A / 指标 / 证据 / C绑定 / 审计</text>
+</g>
+<!-- g&#45;&gt;biz -->
+<g id="d3-edge6" class="edge">
+<title>g&#45;&gt;biz</title>
+<path fill="none" stroke="#587889" d="M275.32,-210.96C206.35,-200.51 116.66,-182.06 93,-154.5 70.72,-128.55 70.9,-87.75 74.58,-59.34"/>
+<polygon fill="#587889" stroke="#587889" points="77.01,-59.68 75.58,-52.4 72.16,-58.98 77.01,-59.68"/>
+<text text-anchor="middle" x="129.5" y="-126.17" font-family="Noto Sans CJK SC" font-size="9.00">授权业务端口查询</text>
+</g>
+<!-- r -->
+<g id="d3-node7" class="node">
+<title>r</title>
+<path fill="#eef5f7" stroke="#7290a2" d="M687.5,-146.38C687.5,-146.38 610.5,-146.38 610.5,-146.38 604.5,-146.38 598.5,-140.38 598.5,-134.38 598.5,-134.38 598.5,-122.38 598.5,-122.38 598.5,-116.38 604.5,-110.38 610.5,-110.38 610.5,-110.38 687.5,-110.38 687.5,-110.38 693.5,-110.38 699.5,-116.38 699.5,-122.38 699.5,-122.38 699.5,-134.38 699.5,-134.38 699.5,-140.38 693.5,-146.38 687.5,-146.38"/>
+<text text-anchor="middle" x="649" y="-125.58" font-family="Noto Sans CJK SC" font-size="11.00">事实与证据验证</text>
+</g>
+<!-- g&#45;&gt;r -->
+<g id="d3-edge8" class="edge">
+<title>g&#45;&gt;r</title>
+<path fill="none" stroke="#587889" d="M424.13,-204.38C469.89,-191.73 532.69,-173.47 587,-154.5 591.82,-152.82 596.82,-150.97 601.79,-149.06"/>
+<polygon fill="#587889" stroke="#587889" points="602.9,-151.26 608.53,-146.44 601.12,-146.69 602.9,-151.26"/>
+</g>
+<!-- model -->
+<g id="d3-node9" class="node">
+<title>model</title>
+<path fill="#eef5f7" stroke="#7290a2" d="M255,-146.38C255,-146.38 189,-146.38 189,-146.38 183,-146.38 177,-140.38 177,-134.38 177,-134.38 177,-122.38 177,-122.38 177,-116.38 183,-110.38 189,-110.38 189,-110.38 255,-110.38 255,-110.38 261,-110.38 267,-116.38 267,-122.38 267,-122.38 267,-134.38 267,-134.38 267,-140.38 261,-146.38 255,-146.38"/>
+<text text-anchor="middle" x="222" y="-125.58" font-family="Noto Sans CJK SC" font-size="11.00">受控模型网关</text>
+</g>
+<!-- g&#45;&gt;model -->
+<g id="d3-edge7" class="edge">
+<title>g&#45;&gt;model</title>
+<path fill="none" stroke="#587889" d="M331.38,-204.36C321.37,-198.23 310.11,-191.18 300,-184.5 283.66,-173.7 265.79,-161.13 251.28,-150.72"/>
+<polygon fill="#587889" stroke="#587889" points="252.4,-148.51 245.29,-146.41 249.54,-152.49 252.4,-148.51"/>
+<text text-anchor="middle" x="327.5" y="-177.3" font-family="Noto Sans CJK SC" font-size="9.00">最小化上下文</text>
+</g>
+<!-- r&#45;&gt;ui -->
+<g id="d3-edge10" class="edge">
+<title>r&#45;&gt;ui</title>
+<path fill="none" stroke="#587889" d="M645.1,-146.59C641.27,-165.02 636,-195.17 636,-221.5 636,-380.5 636,-380.5 636,-380.5 636,-401.23 622.56,-420.35 609.22,-434.23"/>
+<polygon fill="#587889" stroke="#587889" points="607.19,-432.8 603.95,-439.47 610.64,-436.28 607.19,-432.8"/>
+<text text-anchor="middle" x="660" y="-298.3" font-family="Noto Sans CJK SC" font-size="9.00">原 SSE 结果</text>
+</g>
+<!-- r&#45;&gt;biz -->
+<g id="d3-edge9" class="edge">
+<title>r&#45;&gt;biz</title>
+<path fill="none" stroke="#587889" d="M611.13,-110.37C603.27,-107.32 594.96,-104.42 587,-102.25 443.71,-63.18 271.69,-43.09 169.63,-33.86"/>
+<polygon fill="#587889" stroke="#587889" points="169.6,-31.4 162.41,-33.22 169.16,-36.28 169.6,-31.4"/>
+<text text-anchor="middle" x="532" y="-75.05" font-family="Noto Sans CJK SC" font-size="9.00">经门禁保存报告引用</text>
+</g>
+<!-- task&#45;&gt;g -->
+<g id="d3-edge3" class="edge">
+<title>task&#45;&gt;g</title>
+<path fill="none" stroke="#587889" d="M360,-281.49C360,-271.43 360,-258.76 360,-247.83"/>
+<polygon fill="#587889" stroke="#587889" points="362.45,-247.6 360,-240.6 357.55,-247.6 362.45,-247.6"/>
+</g>
+<!-- task&#45;&gt;biz -->
+<g id="d3-edge11" class="edge">
+<title>task&#45;&gt;biz</title>
+<path fill="none" stroke="#587889" d="M302.99,-292.63C237.7,-281.63 132.39,-253.7 75,-184.5 46.12,-149.67 57.08,-94.12 68.44,-59.18"/>
+<polygon fill="#587889" stroke="#587889" points="70.79,-59.9 70.71,-52.48 66.15,-58.33 70.79,-59.9"/>
+<text text-anchor="middle" x="98" y="-177.3" font-family="Noto Sans CJK SC" font-size="9.00">任务与审计</text>
+</g>
+</g>
+</svg>
+<figcaption>DFD-02 会话与恢复所有权</figcaption></figure>
+<p><a href="diagrams/DFD-02.dot">绘图源</a> · <a href="diagrams/DFD-02.svg">SVG</a></p>
+<p>原会话正文归上游，金融绑定固定A与授权范围；模型仅收到允许的结构化结果与证据引用，不能访问业务库。金融指标服务读取固定A；临时按需结果以独立引用持久化，不能改写A。技术Checkpoint仅用于Graph恢复。正式报告内容和审批是金融业务资产，原Chat输出不是正式报告发布。权限撤销、会话删除、缓存清除、原始数据合法删除必须联动对账，禁止凭上游会话ID直接访问。</p>
+<h3 id="s006">4.1 授权与秘密访问流</h3>
+<table>
+<thead>
+<tr>
+<th>边界</th>
+<th>进入时校验</th>
+<th>数据最小化和失败行为</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>REST/SSE/文件/原管理API</td>
+<td>可信身份、显式入口白名单、项目/资源权限</td>
+<td>默认拒绝；不输出未授权内容</td>
+</tr>
+<tr>
+<td>金融业务端口 → 原 Graph</td>
+<td>固定 A/C/task、授权版本、工具白名单</td>
+<td>只传允许的结构化结果与受控引用</td>
+</tr>
+<tr>
+<td>连接服务 → 模型/数据库</td>
+<td>服务端秘密引用、调用者与目标白名单</td>
+<td>认证加密或受管秘密，仅连接时取用；拒绝明文回退</td>
+</tr>
+<tr>
+<td>模型 → 报告</td>
+<td>可验证 FactRef、范围、单位和证据</td>
+<td>不可靠解释不作为正式事实；日志脱敏</td>
+</tr>
+<tr>
+<td>撤权/轮换 → 在途任务</td>
+<td>当前授权、fencing、epoch、凭证版本</td>
+<td>中止或拒绝旧输出，回收投影，最小审计</td>
+</tr>
+</tbody>
+</table>
+<p>入口安全及秘密生命周期见<a href="Gorson-DataAgent-System-Architecture-V2.1.md">总体架构</a>第13节。</p>
+<h2 id="s007">5. 追踪矩阵</h2>
+<table>
+<thead>
+<tr>
+<th>验收</th>
+<th>主要数据表/图</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>AC01/02</td>
+<td>ER-02，file/raw/transaction版本与行数对账</td>
+</tr>
+<tr>
+<td>AC03/04</td>
+<td>ER-03，DQ run/result/review及分类版本</td>
+</tr>
+<tr>
+<td>AC05/06</td>
+<td>ER-04/05，快照成员、配对、scope与指标</td>
+</tr>
+<tr>
+<td>AC07</td>
+<td>DM-02、ST-01，head、S/A、报告/会话固定版本</td>
+</tr>
+<tr>
+<td>AC08</td>
+<td>ER-06，conversation/message/task/tool</td>
+</tr>
+<tr>
+<td>AC09</td>
+<td>ER-01、DFD-00，授权、脱敏、隔离数据面</td>
+</tr>
+<tr>
+<td>AC10</td>
+<td>DFD-01、ER-07，报告引用与证据</td>
+</tr>
+<tr>
+<td>AC11</td>
+<td>ST-02，lease、token、幂等、事件恢复</td>
+</tr>
+<tr>
+<td>AC12</td>
+<td>10万笔、10并发、P95≤2秒、标准1万笔解析≤60秒（不含AI）；待压测</td>
+</tr>
+</tbody>
+</table>
+<h2 id="s008">参考基线</h2>
+<ul>
+<li>PRD V1.0：F01–F12、AC01–AC12。</li>
+<li>Functional-Specification-V1.0：108项功能与版本交付边界。</li>
+<li>Interaction-Design-V1.0：工作区、版本联动与审批。</li>
+<li>Phase07：Transaction-Standard、Transaction-Classification、Data-Quality-Rules、Financial-Metrics、Risk-Rules、Due-Diligence-Report V1.0。</li>
+<li>System-Architecture-V2.1：ADR-01–08，第6、7、10、11、12节及 A01–A03 待决策项。</li>
+</ul>
+<p>本文的类名、表名、索引、状态映射及物理实现为新设计，须评审后方可冻结；未进行真实系统或数据库验收。</p>
+</main></body></html>

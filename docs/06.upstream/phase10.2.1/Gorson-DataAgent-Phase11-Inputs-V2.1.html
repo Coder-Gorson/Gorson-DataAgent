@@ -1,0 +1,277 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>第11阶段技术选型输入 V2.1</title><style>*{box-sizing:border-box}body{margin:0;font-family:"Noto Sans CJK SC","Microsoft YaHei",system-ui,sans-serif;color:#203347;background:#f1f5f7;font-size:15px;line-height:1.75}aside{position:fixed;left:0;top:0;bottom:0;width:260px;padding:24px 18px;background:#173349;color:white;overflow:auto}aside a{display:block;color:#dbe9ef;text-decoration:none;padding:5px 0;font-size:13px;line-height:1.5}aside a:hover{color:white}main{margin-left:260px;padding:42px 48px;max-width:1500px;background:white;min-height:100vh}h1{font-size:30px;line-height:1.3;color:#173349;border-bottom:3px solid #2b7b81;padding-bottom:18px}h2{margin-top:36px;font-size:22px;color:#173349;border-bottom:1px solid #cbd8de;padding-bottom:8px}h3{font-size:17px;color:#245b65;margin-top:24px}a{color:#206773}table{width:100%;border-collapse:collapse;margin:16px 0 24px;table-layout:auto;font-size:13px}th{background:#244d64;color:white;text-align:left}td,th{border:1px solid #d6e0e6;padding:9px 11px;vertical-align:top;overflow-wrap:anywhere}tr:nth-child(even){background:#f6f9fa}pre{background:#f0f4f6;border:1px solid #dce4e8;border-radius:6px;padding:14px;white-space:pre-wrap;overflow-wrap:anywhere}code{font-family:Consolas,monospace;font-size:.92em}blockquote{margin:12px 0;padding:10px 18px;background:#eaf4f4;border-left:4px solid #2b7b81}figure{margin:18px 0;border:1px solid #d6e0e6;padding:12px;overflow:auto}figure svg{max-width:100%;height:auto}figcaption{font-size:12px;color:#60717d} .meta{font-size:12px;color:#647682;letter-spacing:.06em} @media(max-width:800px){aside{position:static;width:auto;max-height:240px}main{margin:0;padding:20px}} @page{size:A4;margin:16mm}@media print{body{background:white;font-size:10pt}aside{display:none}main{margin:0;padding:0;max-width:none}h2,h3{break-after:avoid}tr{break-inside:avoid}thead{display:table-header-group}figure{break-inside:avoid}pre{white-space:pre-wrap}a{color:inherit}}</style></head><body><aside><strong>GORSON · PHASE 10.2.1</strong><p>设计评审 / 2026-12-09</p><a href="README.html">交付索引</a><a href="#s002">1. 版本与依赖基线</a><a href="#s003">2. 模块与目录输入</a><a href="#s004">3. 数据库与迁移输入</a><a href="#s005">4. 测试与验收输入</a><a href="#s006">5. 环境与部署输入</a><a href="#s007">6. 开放决策清单（交由第 11 阶段评审）</a><a href="#s008">7. 第11阶段启动与退出门禁（修订）</a><a href="#s009">8. 证据定位</a></aside><main><div class="meta">V2.1 · REVIEW-READY · 2026-12-09</div><h1 id="s001">第11阶段技术选型输入 V2.1</h1>
+<h2 id="s002">1. 版本与依赖基线</h2>
+<table>
+<thead>
+<tr>
+<th>组件</th>
+<th>版本/坐标</th>
+<th>证据位置</th>
+<th>备注</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>JDK</td>
+<td>17（<code>maven.compiler.source/target</code>）</td>
+<td><code>pom.xml:31-35</code></td>
+<td>本机运行 JDK 21（S5 环境），编译目标仍为 17</td>
+</tr>
+<tr>
+<td>Spring Boot</td>
+<td>3.4.8</td>
+<td><code>pom.xml:39</code></td>
+<td>BOM 导入</td>
+</tr>
+<tr>
+<td>Spring AI</td>
+<td>1.1.2</td>
+<td><code>pom.xml:38</code>、<code>spring-ai-bom</code></td>
+<td></td>
+</tr>
+<tr>
+<td>Spring AI Alibaba</td>
+<td>1.1.2.2</td>
+<td><code>pom.xml:24</code></td>
+<td>项目版本属性</td>
+</tr>
+<tr>
+<td>graph-core</td>
+<td>1.1.2.2</td>
+<td><code>data-agent-management/pom.xml:273-274</code></td>
+<td>T04未取得JAR原文；仓库来源/校验和待核（NOT_VERIFIED）</td>
+</tr>
+<tr>
+<td>DashScope SDK</td>
+<td>2.15.1</td>
+<td><code>pom.xml:28</code></td>
+<td></td>
+</tr>
+<tr>
+<td>MyBatis</td>
+<td>由 <code>mybatis.version</code> 属性管理</td>
+<td><code>pom.xml:109-115</code></td>
+<td>Mapper注解及实际依赖、实现方式待effective-POM核对</td>
+</tr>
+<tr>
+<td>Maven Wrapper</td>
+<td>3.9.12</td>
+<td><code>.mvn/wrapper/maven-wrapper.properties</code></td>
+<td>源码wrapper声明；S5实际使用Maven3.9.15，最终入口待选型</td>
+</tr>
+<tr>
+<td>前端</td>
+<td>Nuxt <code>^4.3.0</code>、Vue 3.5.x、pinia 3.0.4、echarts 6、pnpm 11.9.0</td>
+<td><code>data-agent-frontend-nuxt/package.json</code>、<code>pnpm-lock.yaml</code></td>
+<td>锁文件 360,268 B；S5 观测 Node v24.15.0</td>
+</tr>
+<tr>
+<td>数据库</td>
+<td>MySQL 8.0（docker <code>mysql8</code>）</td>
+<td>S5 环境记录</td>
+<td>候选包按 MySQL 8 方言</td>
+</tr>
+<tr>
+<td>许可证</td>
+<td>Apache License 2.0</td>
+<td><code>LICENSE</code></td>
+<td>依赖许可证清单未审计（TD-015）</td>
+</tr>
+</tbody>
+</table>
+<p><strong>第 11 阶段注意</strong>：<code>graph-core</code> 需在构建环境可达的仓库中固定版本并锁定校验和；前端需锁定 lockfile；<code>revision</code> 属性控制后端版本。</p>
+<h2 id="s003">2. 模块与目录输入</h2>
+<ul>
+<li>现状：单后端模块 <code>data-agent-management</code>（Spring Boot）+ <code>data-agent-frontend-nuxt</code>（Nuxt 4）+ <code>docker-file</code>；无金融独立模块、无新增 Maven 依赖、无新增数据库迁移目录。</li>
+<li>POC 采用包内扩展：<code>service/financial</code>、<code>workflow/node/FinancialMetricNode</code>、<code>dto/financial</code>、<code>util/FinancialResultAdapter</code>、<code>properties/FinancialPocProperties</code>。</li>
+<li>既有架构选择（仅必要时通过ADR复议）：
+<ul>
+<li>A. 维持单模块 + <code>financial</code> 子包（改动最小，与 POC 一致）；</li>
+<li>B. 拆分 <code>data-agent-financial</code> 模块（边界清晰，但需处理 Graph 节点注册与自动配置）；</li>
+<li>C. 独立服务（不建议：与 Graph 状态机、SSE、权限耦合深）。</li>
+</ul>
+</li>
+<li>V2.1架构默认 A，不重新选 Agent 框架；任何模块拆分须独立 ADR 评审。</li>
+</ul>
+<h2 id="s004">3. 数据库与迁移输入</h2>
+<table>
+<thead>
+<tr>
+<th>项</th>
+<th>数量/内容</th>
+<th>证据</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>上游既有表</td>
+<td>13 张（<code>schema.sql</code>，145 列，10 个物理 FK）</td>
+<td><code>data-agent-management/src/main/resources/sql/schema.sql</code></td>
+</tr>
+<tr>
+<td>依赖运行表候选（NOT_VERIFIED）</td>
+<td>3 张：<code>GRAPH_THREAD</code>、<code>GRAPH_CHECKPOINT</code>（graph-core 初始化）、<code>SPRING_AI_CHAT_MEMORY</code>（Spring AI JDBC 仓储；DDL未核）</td>
+<td><code>S3/mysql-saver-bytecode.txt:830-838</code>、<code>application.yml:28-33</code></td>
+</tr>
+<tr>
+<td>金融候选表</td>
+<td>51 张（521 列、138 条逻辑引用、0 物理外键）</td>
+<td><code>sql/01-schema-candidate.sql</code>、<code>schema-model.json</code></td>
+</tr>
+<tr>
+<td>V0.1 设计范围</td>
+<td>45 张（6 张 V0.2 表不开放）</td>
+<td><code>Database-Design-V2.1.md §3</code></td>
+</tr>
+<tr>
+<td>需调整的既有表</td>
+<td>4 张（相对V1.1，V2.1保留V2.0结构）：<code>fin_conversation</code>、<code>fin_message</code>、<code>fin_task</code>、<code>fin_query_projection</code></td>
+<td><code>01:680-806</code>、DB 文档 §4 对应表</td>
+</tr>
+<tr>
+<td>迁移工具</td>
+<td>无（当前 <code>spring.sql.init.mode=never</code>，<code>data.sql</code> 仅 4 表种子）</td>
+<td><code>application.yml:20-27</code></td>
+</tr>
+</tbody>
+</table>
+<p><strong>第 11 阶段必须决策</strong>：评估 Flyway/Liquibase 等迁移工具及版本；45/51 表部署二选一，优先评估45表；明确 <code>GRAPH_*</code> 与 <code>SPRING_AI_CHAT_MEMORY</code> 的建表归属（优先独立迁移账号/DBA脚本，确认自动初始化关闭或可控，运行账号最小权限）；<code>02-dictionary-catalog-demo.sql</code> 仅作样例，不能直接作为生产种子。</p>
+<h2 id="s005">4. 测试与验收输入</h2>
+<ul>
+<li>自动化：1814 项测试（0 失败/0 错误/0 跳过），证据 <code>evidence/S5/S5-test-results.md</code>；POC 新增测试资产覆盖指标计算、Graph 集成、检查点恢复、混合计划、报告复核。</li>
+<li>回归场景：V01–V13（13 个），见 <code>Gorson-DataAgent-Version-Task-Design-V2.1.md §4</code>；各场景对应的版本门禁（P0 / P1 / P2）以该文档与功能规格的版本列为准，需在第 11 阶段映射为验收用例。</li>
+<li>金额验收：AC07（<code>Version-Task-Design-V2.1 §4</code>）——M001 12,860,000；M002 8,350,000；M003 4,510,000；M011 9,860,000→9,360,000；M013 2,560,000→2,060,000；M028 1,800,000→2,300,000（V0.2）。</li>
+<li>非功能：10 万行数据量、10 并发（HLD与Data-Flow V2.1验收目标）；当前 POC 仅验证小样本（5 条 fixture）。</li>
+<li>安全验收：需覆盖入口鉴权（TD-017）、凭证加密与回显（TD-018）、SSRF/提示词注入、越权与租户隔离（TD-001）。</li>
+<li>人工回归：建议保留 <code>poc-v1.0</code> 作为对照基线，测试资源 <code>test/resources/financial/</code>（expected.json、transactions.csv）作为固定只读测试参考，正式开发时经评审选择性迁移。</li>
+</ul>
+<h2 id="s006">5. 环境与部署输入</h2>
+<ul>
+<li>本地/演示：MySQL 8、Redis、Elasticsearch 7.17（S5 环境为 docker）；后端 8065、前端 3000。</li>
+<li>模型：DeepSeek-V3.2（chat）、bge-m3（embedding）；POC 仅启用 1 个 embedding 与 1 个 chat 配置。</li>
+<li>已知环境缺陷：SimpleVectorStore 内存态，重启丢向量，需重新执行上游数据源初始化（TD-008）；Feasibility 输出非确定（ENV-02）；SSE 40s 静默无取消（TD-011）。</li>
+<li>生产化缺口：前端仅 dev 模式验证（TD-013）；无容器化金融配置；POC 测试账号需替换（ENV-05）。</li>
+</ul>
+<h2 id="s007">6. 开放决策清单（交由第 11 阶段评审）</h2>
+<table>
+<thead>
+<tr>
+<th>编号</th>
+<th>决策</th>
+<th>选项</th>
+<th>建议</th>
+<th>关联</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>D1</td>
+<td>金融代码组织</td>
+<td>单模块子包 / 独立模块 / 独立服务</td>
+<td>单模块子包</td>
+<td>TD-006</td>
+</tr>
+<tr>
+<td>D2</td>
+<td>数据库迁移工具</td>
+<td>Flyway / Liquibase / 手工脚本</td>
+<td>Flyway（MySQL 8 成熟）</td>
+<td>TD-016</td>
+</tr>
+<tr>
+<td>D3</td>
+<td>入口鉴权模型</td>
+<td>全部 API Key / 会话+API Key 混合 / OAuth2</td>
+<td>混合（TD-017）</td>
+<td>TD-017</td>
+</tr>
+<tr>
+<td>D4</td>
+<td>凭证加密</td>
+<td>AES-GCM / KMS / 外部密钥库</td>
+<td>系统Key单向验证；第三方秘密KMS/外部引用或认证加密，密钥独立管理</td>
+<td>TD-018</td>
+</tr>
+<tr>
+<td>D5</td>
+<td>Graph 表租户列</td>
+<td>增加 tenant/project 列 / 应用层隔离</td>
+<td>先核验原依赖映射，优先应用层隔离及独立绑定；无兼容实证不改依赖表</td>
+<td>TD-001</td>
+</tr>
+<tr>
+<td>D6</td>
+<td><code>SPRING_AI_CHAT_MEMORY</code> 归属</td>
+<td>应用初始化 / DBA 脚本 / 第三方</td>
+<td>DBA 脚本 + 启动校验</td>
+<td>TD-016</td>
+</tr>
+<tr>
+<td>D7</td>
+<td>V0.1 表范围</td>
+<td>45 张 / 51 张</td>
+<td>45 张（优先评估；两个实体引用必须为空、对账裁剪）</td>
+<td>TD-019</td>
+</tr>
+<tr>
+<td>D8</td>
+<td>运行账号权限</td>
+<td>全 DDL / 最小权限 + 迁移账号</td>
+<td>最小权限 + 迁移账号</td>
+<td>TD-016</td>
+</tr>
+<tr>
+<td>D9</td>
+<td>编译/运行 JDK</td>
+<td>17 / 21</td>
+<td>验证17编译目标/JDK21运行或统一21，选型后冻结</td>
+<td>—</td>
+</tr>
+<tr>
+<td>D10</td>
+<td>证据缺口闭合</td>
+<td>补普通 SQL 同题日志、人工多轮</td>
+<td>第11确定回归策略，13–16阶段执行对应验收</td>
+<td>TD-012</td>
+</tr>
+</tbody>
+</table>
+<h2 id="s008">7. 第11阶段启动与退出门禁（修订）</h2>
+<p>启动条件：用户批准V2.1设计基线、固定源码与POC标签可只读访问、T01–T08报告与P01–P19裁决可追溯、19项技术债登记。<strong>不要求在启动前关闭需要未来设计或编码的P0。</strong></p>
+<table>
+<thead>
+<tr>
+<th>退出交付</th>
+<th>通过标准</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>技术栈及版本锁定</td>
+<td>编译/运行JDK、Maven、BOM、graph、前端lockfile、MySQL、对象存储/解析/SQL parser等；声明与实际解析版本区分</td>
+</tr>
+<tr>
+<td>兼容性和依赖</td>
+<td>实际effective-POM/依赖树、JAR校验和、graph-core/ChatMemory DDL、前端生产构建方案；未验证项不得伪称PASS</td>
+</tr>
+<tr>
+<td>迁移技术</td>
+<td>13上游表与51金融候选、45/51部署选择、迁移/运行账号分离、种子发布与回滚、空库实测计划；不得直接操作生产库</td>
+</tr>
+<tr>
+<td>安全选型</td>
+<td>入口认证、API Key单向验证、第三方凭证受管加密/外部秘密、授权边界；形成第15/16详细设计输入</td>
+</tr>
+<tr>
+<td>许可证/SBOM</td>
+<td>上游Apache-2.0、直接/传递依赖许可与漏洞清单，生成SBOM或明确阻断/经授权的例外</td>
+</tr>
+<tr>
+<td>测试/验收矩阵</td>
+<td>保持108项57/38/13；V01–V19、AC01–AC12分阶段；S5五行POC与正式AC07独立</td>
+</tr>
+</tbody>
+</table>
+<p>本文件为第11阶段输入，不是第11阶段已完成的选型。所有选择在相应阶段评审，不自动升级依赖、拆分服务或改上游运行表。Graph/ChatMemory原始DDL、依赖许可证、历史定时任务状态仍待核。</p>
+<h2 id="s009">8. 证据定位</h2>
+<p>原 <code>phase11-inputs.md</code>、<code>upstream-schema-inventory.md</code> 和 T01–T08交付报告仅本地只读保留。本修订版纠正145列及阶段门禁；AC07不与S5混用。<code>poc-v1.0</code> 固定标签可作为回归参考，不能作为正式产品验收。</p>
+</main></body></html>

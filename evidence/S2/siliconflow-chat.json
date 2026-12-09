@@ -1,0 +1,6 @@
+{
+  "model": "deepseek-ai/DeepSeek-V4.1-Flash",
+  "provider": "api.siliconflow.cn",
+  "chatTest": false,
+  "active": true
+}

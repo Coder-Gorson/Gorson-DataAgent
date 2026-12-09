@@ -1,0 +1,10 @@
+{
+  "embeddingConnectionTest": true,
+  "chatConnectionTest": false,
+  "embeddingActive": true,
+  "chatActive": false,
+  "ready": false,
+  "chatError": "JsonEOFException at line 1 column 2",
+  "pathTrial": "Same error on /chat/completions; restored",
+  "sqlUi": "NOT_RUN"
+}

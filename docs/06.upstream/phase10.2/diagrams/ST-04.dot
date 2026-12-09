@@ -1,0 +1,5 @@
+digraph G {
+ graph [rankdir=TB, bgcolor="white", pad="0.25", nodesep="0.32", ranksep="0.55", fontname="Noto Sans CJK SC", fontsize=18, labelloc=t, label="ST-04  金融任务与原 Graph 恢复门禁（拟定）"];
+ node [fontname="Noto Sans CJK SC", fontsize=11, shape=box, style="rounded,filled", color="#7290a2", fillcolor="#eef5f7", margin="0.15,0.10"]; edge [fontname="Noto Sans CJK SC", fontsize=9, color="#587889", arrowsize=0.7];
+a [label="新任务：可信 C / A / scope"]; b [label="领取租约 + token\n绑定唯一 thread"]; c [label="Graph RUNNING"]; d [label="WAITING_REVIEW\n固定 pause ref + epoch"]; e [label="复核请求\n权限 / epoch / 唯一暂停点"]; f [label="重新领取 + token\n验证版本与计划"]; g [label="最终提交门禁\n授权 / token / 完整结果"]; h [label="SUCCEEDED"]; x [label="明确拒绝 / FAILED / CANCELLED",fillcolor="#fbe8e6"]; a -> b -> c; c -> d -> e -> f; f -> c [label="恢复",constraint=false]; c -> g -> h; e -> x [label="过期或歧义"]; f -> x [label="状态不兼容"]; g -> x [label="旧 token/撤权"];
+}

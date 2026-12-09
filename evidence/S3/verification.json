@@ -1,0 +1,17 @@
+{
+  "status": "PASS",
+  "scope": "S3 documentation and source preservation only; no application tests",
+  "docs": 10,
+  "diagrams": 8,
+  "anchors": 85,
+  "sourceFiles": 409,
+  "stagedUnchanged": true,
+  "referenceFilesUnchanged": true,
+  "nodes": 16,
+  "expandedEdges": 37,
+  "registeredKeys": 39,
+  "usedKeysIncludingEnvelopes": 41,
+  "candidateAdd": 14,
+  "candidateEdit": 11,
+  "errors": []
+}

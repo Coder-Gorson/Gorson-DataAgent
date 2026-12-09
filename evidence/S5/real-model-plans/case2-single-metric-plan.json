@@ -1,0 +1,29 @@
+﻿{
+    "thought_process":  "Schema 确认有 poc_transaction 表，含 direction、cash_flow_type、account_id、amount、transaction_date 字段。用户需求明确要求计算 M013（经营净现金流），且定义 M011 和 M012 为经营现金流入和流出。根据金融计划约束，经营现金流分析必须同时请求 M011、M012、M013。使用 FINANCIAL_METRIC_NODE 获取指标，然后生成报告。",
+    "execution_plan":  [
+                           {
+                               "step":  1,
+                               "tool_to_use":  "FINANCIAL_METRIC_NODE",
+                               "tool_parameters":  {
+                                                       "financial_metrics":  {
+                                                                                 "metric_codes":  [
+                                                                                                      "M011",
+                                                                                                      "M012",
+                                                                                                      "M013"
+                                                                                                  ],
+                                                                                 "period":  "2026-01",
+                                                                                 "scope":  "GROSS",
+                                                                                 "currency":  "CNY",
+                                                                                 "fixture_id":  "POC-202601-v1"
+                                                                             }
+                                                   }
+                           },
+                           {
+                               "step":  2,
+                               "tool_to_use":  "REPORT_GENERATOR_NODE",
+                               "tool_parameters":  {
+                                                       "summary_and_recommendations":  "根据步骤1获取的金融指标结果，报告账户 POC_ACCOUNT_01 在 2026-01-01 至 2026-01-31 期间的经营活动净现金流指标 M013，并说明 M013 = M011 - M012 的关系。若结果为空，说明无匹配数据。"
+                                                   }
+                           }
+                       ]
+}

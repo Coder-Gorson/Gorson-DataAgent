@@ -1,0 +1,20 @@
+// ADR-09: all edges are logical relationships, not physical foreign keys.
+digraph G { graph [rankdir=TB, bgcolor="white", pad="0.25", nodesep="0.35", ranksep="0.55", fontname="Noto Sans CJK SC", fontsize=18, labelloc=t, label="ER-07  报告修订、引用、审批与审计"];
+node [fontname="Noto Sans CJK SC", fontsize=11, shape=box, style="rounded,filled", color="#7290a2", fillcolor="#eef5f7", margin="0.15,0.10"]; edge [fontname="Noto Sans CJK SC", fontsize=9, color="#587889", arrowsize=0.7];
+"fin_analysis" [label="fin_analysis\nPK: tenant_id, project_id, id\nsnapshot_id, generation, config_manifest, expected_results, input_sha256"];
+"fin_audit_event" [label="fin_audit_event\nPK: tenant_id, id\nproject_id, actor_id, action_code, object_ref, trace_id"];
+"fin_config_version" [label="fin_config_version\nPK: tenant_id, id\nconfig_type, config_code, version_no, status, body"];
+"fin_metric_result" [label="fin_metric_result\nPK: tenant_id, project_id, id\nanalysis_id, scope_id, metric_code, definition_version_id, calculator_version"];
+"fin_report" [label="fin_report\nPK: tenant_id, project_id, id\ntitle, created_at"];
+"fin_report_action" [label="fin_report_action\nPK: tenant_id, project_id, id\nreport_id, report_version, actor_id, action_code, from_status"];
+"fin_report_artifact" [label="fin_report_artifact\nPK: tenant_id, project_id, id\nreport_id, report_version, exported_by, format_code, object_key"];
+"fin_report_metric_ref" [label="fin_report_metric_ref\nPK: tenant_id, project_id, report_id, report_version, section_code, metric_result_id\nanalysis_id"];
+"fin_report_version" [label="fin_report_version\nPK: tenant_id, project_id, report_id, version_no\nanalysis_id, template_version_id, author_id, submitted_by, status"];
+"fin_report" -> "fin_report_version" [label="1:N"];
+"fin_analysis" -> "fin_report_version" [label="1:N"];
+"fin_config_version" -> "fin_report_version" [label="1:N"];
+"fin_report_version" -> "fin_report_metric_ref" [label="1:N"];
+"fin_metric_result" -> "fin_report_metric_ref" [label="1:N"];
+"fin_report_version" -> "fin_report_action" [label="1:N"];
+"fin_report_version" -> "fin_report_artifact" [label="1:N"];
+}

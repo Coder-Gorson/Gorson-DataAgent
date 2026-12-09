@@ -1,0 +1,19 @@
+// ADR-09: all edges are logical relationships, not physical foreign keys.
+digraph G { graph [rankdir=TB, bgcolor="white", pad="0.25", nodesep="0.35", ranksep="0.55", fontname="Noto Sans CJK SC", fontsize=18, labelloc=t, label="ER-01  机构、项目与授权"];
+node [fontname="Noto Sans CJK SC", fontsize=11, shape=box, style="rounded,filled", color="#7290a2", fillcolor="#eef5f7", margin="0.15,0.10"]; edge [fontname="Noto Sans CJK SC", fontsize=9, color="#587889", arrowsize=0.7];
+"fin_project" [label="fin_project\nPK: tenant_id, id\nproject_code, enterprise_name, subject_ref, period_start, period_end"];
+"fin_project_member" [label="fin_project_member\nPK: tenant_id, project_id, user_id, role_id\nscope_policy, status, revision"];
+"fin_role" [label="fin_role\nPK: tenant_id, id\nrole_code, permissions, revision"];
+"fin_tenant" [label="fin_tenant\nPK: id\nname, status, created_at"];
+"fin_user" [label="fin_user\nPK: tenant_id, id\nsubject_key, display_name, status, created_at"];
+"fin_user_role" [label="fin_user_role\nPK: tenant_id, user_id, role_id\n"];
+"fin_tenant" -> "fin_user" [label="1:N"];
+"fin_tenant" -> "fin_role" [label="1:N"];
+"fin_tenant" -> "fin_user_role" [label="1:N"];
+"fin_user" -> "fin_user_role" [label="1:N"];
+"fin_role" -> "fin_user_role" [label="1:N"];
+"fin_tenant" -> "fin_project" [label="1:N"];
+"fin_project" -> "fin_project_member" [label="1:N"];
+"fin_user" -> "fin_project_member" [label="1:N"];
+"fin_role" -> "fin_project_member" [label="1:N"];
+}

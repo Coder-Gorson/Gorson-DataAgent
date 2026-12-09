@@ -1,0 +1,25 @@
+classDiagram
+ class PlannerNode {
+  apply(state)
+  handlePlanGenerate(state)
+  handleNl2SqlOnly(state)
+ }
+ class Plan {
+  String thoughtProcess
+  List executionPlan
+ }
+ class ExecutionStep {
+  int step
+  String toolToUse
+  ToolParameters toolParameters
+ }
+ class ToolParameters {
+  String instruction
+  String summaryAndRecommendations
+  String sqlQuery
+ }
+ PlannerNode --> Plan : schema and JSON
+ Plan *-- ExecutionStep
+ ExecutionStep *-- ToolParameters
+ PlanProcessUtil --> Plan : convert
+ PlanExecutorNode --> PlanProcessUtil : validate

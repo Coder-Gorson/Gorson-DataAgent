@@ -1,0 +1,18 @@
+digraph G {
+ graph [rankdir=TB,bgcolor="white",pad="0.3",ranksep="0.55",nodesep="0.45",fontname="Noto Sans CJK SC",labelloc=t,label="SEC-01 目标安全边界（未实现）",fontsize=18];
+ node [shape=box,style="rounded,filled",fillcolor="#eaf4f4",color="#245b65",fontname="Noto Sans CJK SC",fontsize=12,margin="0.18,0.12"];
+ edge [fontname="Noto Sans CJK SC",fontsize=10,color="#526b7a"];
+a [label="登录用户 / 外部 API 调用者"];
+b [label="入口认证\n显式白名单 / key 启用 / 默认拒绝"];
+c [label="应用授权\n租户 / 项目 / 资源 / 字段"];
+d [label="固定 A / C / Task / Thread\nGraph 与工具网关"];
+e [label="业务数据与证据\n受控读取 / 审计"];
+f [label="撤权或失败\n拒绝 / 停流 / 对账"];
+a -> b [label="请求"];
+b -> c [label="可信身份"];
+c -> d [label="授权上下文"];
+d -> e [label="受控调用"];
+b -> f [label="认证失败"];
+c -> f [label="越权"];
+d -> f [label="撤权 / 旧token"];
+}

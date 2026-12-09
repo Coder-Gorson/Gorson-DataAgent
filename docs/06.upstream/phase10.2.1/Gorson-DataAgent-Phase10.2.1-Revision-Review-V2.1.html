@@ -1,0 +1,136 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>第10.2.1阶段 设计裁决与变更清单 V2.1</title><style>*{box-sizing:border-box}body{margin:0;font-family:"Noto Sans CJK SC","Microsoft YaHei",system-ui,sans-serif;color:#203347;background:#f1f5f7;font-size:15px;line-height:1.75}aside{position:fixed;left:0;top:0;bottom:0;width:260px;padding:24px 18px;background:#173349;color:white;overflow:auto}aside a{display:block;color:#dbe9ef;text-decoration:none;padding:5px 0;font-size:13px;line-height:1.5}aside a:hover{color:white}main{margin-left:260px;padding:42px 48px;max-width:1500px;background:white;min-height:100vh}h1{font-size:30px;line-height:1.3;color:#173349;border-bottom:3px solid #2b7b81;padding-bottom:18px}h2{margin-top:36px;font-size:22px;color:#173349;border-bottom:1px solid #cbd8de;padding-bottom:8px}h3{font-size:17px;color:#245b65;margin-top:24px}a{color:#206773}table{width:100%;border-collapse:collapse;margin:16px 0 24px;table-layout:auto;font-size:13px}th{background:#244d64;color:white;text-align:left}td,th{border:1px solid #d6e0e6;padding:9px 11px;vertical-align:top;overflow-wrap:anywhere}tr:nth-child(even){background:#f6f9fa}pre{background:#f0f4f6;border:1px solid #dce4e8;border-radius:6px;padding:14px;white-space:pre-wrap;overflow-wrap:anywhere}code{font-family:Consolas,monospace;font-size:.92em}blockquote{margin:12px 0;padding:10px 18px;background:#eaf4f4;border-left:4px solid #2b7b81}figure{margin:18px 0;border:1px solid #d6e0e6;padding:12px;overflow:auto}figure svg{max-width:100%;height:auto}figcaption{font-size:12px;color:#60717d} .meta{font-size:12px;color:#647682;letter-spacing:.06em} @media(max-width:800px){aside{position:static;width:auto;max-height:240px}main{margin:0;padding:20px}} @page{size:A4;margin:16mm}@media print{body{background:white;font-size:10pt}aside{display:none}main{margin:0;padding:0;max-width:none}h2,h3{break-after:avoid}tr{break-inside:avoid}thead{display:table-header-group}figure{break-inside:avoid}pre{white-space:pre-wrap}a{color:inherit}}</style></head><body><aside><strong>GORSON · PHASE 10.2.1</strong><p>设计评审 / 2026-12-09</p><a href="README.html">交付索引</a><a href="#s002">1. 输入与结论</a><a href="#s003">2. P01–P19 裁决追踪</a><a href="#s004">3. 静态证据与限制</a><a href="#s005">4. 历史与发布边界</a></aside><main><div class="meta">V2.1 · REVIEW-READY · 2026-12-09</div><h1 id="s001">第10.2.1阶段 设计裁决与变更清单 V2.1</h1>
+<h2 id="s002">1. 输入与结论</h2>
+<p>第10.2 T01–T08（2026-12-09）交付为 CONDITIONAL_PASS。原11份报告保留在本地 <code>evidence/Phase10.2/2026-12-09/</code>，不复制到公开包；本轮依据该交付ZIP、V2.0候选包、固定Git源码评审结果修订。原报告中未经确认的技术判断不直接转成DDL。第10.2.1为设计修订稿，静态一致性通过不等同于用户批准或生产验收。</p>
+<h2 id="s003">2. P01–P19 裁决追踪</h2>
+<table>
+<thead>
+<tr>
+<th>编号</th>
+<th>裁决</th>
+<th>本版落实</th>
+<th>剩余验证</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>P-01</td>
+<td>原包未发现缺陷</td>
+<td>DB原ER-00..07链接保留并检查</td>
+<td>用户本地目录同版检查</td>
+</tr>
+<tr>
+<td>P-02</td>
+<td>采纳并纠正</td>
+<td>上游13表145列10 FK；S3与V2.0遗漏不同，更新集成基线与HLD</td>
+<td>实际运行库及依赖DDL</td>
+</tr>
+<tr>
+<td>P-03</td>
+<td>采纳</td>
+<td>DB摘要仅fin_*零FK；上游10 FK保留</td>
+<td>删除/级联负例</td>
+</tr>
+<tr>
+<td>P-04</td>
+<td>P2，保留列序</td>
+<td>32末列/4非末列/15无created_at，明确显式映射</td>
+<td>第13阶段映射测试</td>
+</tr>
+<tr>
+<td>P-05</td>
+<td>暂缓删UK</td>
+<td>保留fin_conversation复合键，当前无指向该UK的引用</td>
+<td>EXPLAIN及索引成本</td>
+</tr>
+<tr>
+<td>P-06</td>
+<td>拒绝变更PK/UK</td>
+<td>单D/S单T单版本，保留复合UK供逻辑引用</td>
+<td>V17及互转验证</td>
+</tr>
+<tr>
+<td>P-07</td>
+<td>拒绝哨兵/生成列</td>
+<td>允许未绑定NULL；已绑定唯一，业务幂等与C行锁独立</td>
+<td>V14–V16及并发测试</td>
+</tr>
+<tr>
+<td>P-08</td>
+<td>部分采纳</td>
+<td>配置版本类型映射、发布契约；不新增生产种子/CHECK</td>
+<td>11/12冻结枚举与种子</td>
+</tr>
+<tr>
+<td>P-09</td>
+<td>采纳</td>
+<td>45/51口径、2跨版本引用及45表候选核查</td>
+<td>第11阶段迁移决策</td>
+</tr>
+<tr>
+<td>P-10</td>
+<td>采纳</td>
+<td>新README说明原V2.1核验任务已完成，新增修订验收入口</td>
+<td>本地安装验证</td>
+</tr>
+<tr>
+<td>P-11</td>
+<td>采纳</td>
+<td>ADR更新dev、impl、Tag与T01–08状态</td>
+<td>旧续跑任务状态</td>
+</tr>
+<tr>
+<td>P-12</td>
+<td>采纳</td>
+<td>区分1814构建日志和缺失同题SQL日志</td>
+<td>正式回归</td>
+</tr>
+<tr>
+<td>P-13</td>
+<td>采纳</td>
+<td>JDK17目标/JDK21运行、Maven3.9.12 wrapper/3.9.15实测</td>
+<td>第11锁定版本</td>
+</tr>
+<tr>
+<td>P-14</td>
+<td>采纳</td>
+<td>仓库实际功能规格文件名V1.0；保留108项版本范围</td>
+<td>本地内容比对</td>
+</tr>
+<tr>
+<td>P-15</td>
+<td>采纳</td>
+<td>validation.docs.*.markdown_tables，与顶层数据库表区分</td>
+<td>本地静态核查</td>
+</tr>
+<tr>
+<td>P-16</td>
+<td>采纳</td>
+<td>16/37→17/39；不改冻结S3/S5原件</td>
+<td>固定Graph回归</td>
+</tr>
+<tr>
+<td>P-17</td>
+<td>采纳</td>
+<td>HLD默认拒绝、key关闭拒绝外部调用、授权一次性展示</td>
+<td>TD-017安全验收</td>
+</tr>
+<tr>
+<td>P-18</td>
+<td>采纳</td>
+<td>单向验证与可逆/外部密钥分工；实际凭证路径核对</td>
+<td>TD-018迁移/轮换/日志检查</td>
+</tr>
+<tr>
+<td>P-19</td>
+<td>部分采纳</td>
+<td>TD-019重定义为约束语义与配置版本验证，不判定原PK/UK错误</td>
+<td>MySQL空库/并发/映射测试</td>
+</tr>
+</tbody>
+</table>
+<h2 id="s004">3. 静态证据与限制</h2>
+<p>上游固定表清单见集成基线第3节。13表145列10 FK（10个DELETE CASCADE，其中1个兼有UPDATE CASCADE）是固定源码统计，非生产数据库盘点。51表模型及3个原SQL文件保持字节一致；增加45表候选对账脚本，不代表选定迁移方案。原ER图逐个检查存在，额外SEC图描述目标架构而非已实现组件。业务规范、108项功能57/38/13与AC07金额不变；POC六指标与AC07数据集独立。</p>
+<p>原T01–T08的未验证项仍包括本地续跑任务、graph-core JAR及ChatMemory DDL、依赖许可证/SBOM；远端分支与标签已在评审复核。没有重新运行构建、MySQL、真实模型、生产安全、负载或集成测试。不要把设计勘误完成视为19项技术债已关闭。</p>
+<h2 id="s005">4. 历史与发布边界</h2>
+<p>本包独立安装至 <code>docs/06.upstream/phase10.2.1/</code>，保留 <code>phase10.2/</code>、POC tag、原11份核验报告。冻结历史中的12表/144列误差通过本裁决解释，不改原报告。原始日志/证据和敏感环境内容不随包发布。最终提交前仍需对新增文档及本地暂存区进行公开仓库安全审查；本包不授权 Git 写操作。</p>
+</main></body></html>

@@ -1,0 +1,62 @@
+{
+  "tables": 51,
+  "changed_tables": [
+    "fin_task",
+    "fin_conversation",
+    "fin_message",
+    "fin_query_projection"
+  ],
+  "unchanged_tables": 47,
+  "logical_refs": 138,
+  "physical_fks": 0,
+  "docs": {
+    "Gorson-DataAgent-ADR-10-POC-Baseline.md": {
+      "tables": 4,
+      "anchors": 5,
+      "svg": 0
+    },
+    "Gorson-DataAgent-Data-Flow-Design-V2.0.md": {
+      "tables": 2,
+      "anchors": 6,
+      "svg": 3
+    },
+    "Gorson-DataAgent-Database-Design-V2.0.md": {
+      "tables": 107,
+      "anchors": 69,
+      "svg": 8
+    },
+    "Gorson-DataAgent-Domain-Model-V2.0.md": {
+      "tables": 4,
+      "anchors": 7,
+      "svg": 2
+    },
+    "Gorson-DataAgent-POC-Freeze-Codex-Task.md": {
+      "tables": 0,
+      "anchors": 7,
+      "svg": 0
+    },
+    "Gorson-DataAgent-System-Architecture-V2.0.md": {
+      "tables": 24,
+      "anchors": 52,
+      "svg": 2
+    },
+    "Gorson-DataAgent-Upstream-Integration-Baseline-V2.0.md": {
+      "tables": 4,
+      "anchors": 6,
+      "svg": 1
+    },
+    "Gorson-DataAgent-Version-Task-Design-V2.0.md": {
+      "tables": 4,
+      "anchors": 8,
+      "svg": 4
+    },
+    "README.md": {
+      "tables": 1,
+      "anchors": 2,
+      "svg": 0
+    }
+  },
+  "diagrams": 19,
+  "patch_sha256": "ae7968233f551b4b3a8f8705a9b2ba226befa1600fa75185471228a3042bf1ea",
+  "verification": "static only; no MySQL DDL execution or local Git mutation"
+}

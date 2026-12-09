@@ -1,0 +1,224 @@
+{
+  "keys": [
+    "INPUT_KEY",
+    "AGENT_ID",
+    "MULTI_TURN_CONTEXT",
+    "INTENT_RECOGNITION_NODE_OUTPUT",
+    "QUERY_ENHANCE_NODE_OUTPUT",
+    "GENEGRATED_SEMANTIC_MODEL_PROMPT",
+    "EVIDENCE",
+    "TABLE_DOCUMENTS_FOR_SCHEMA_OUTPUT",
+    "COLUMN_DOCUMENTS__FOR_SCHEMA_OUTPUT",
+    "TABLE_RELATION_OUTPUT",
+    "TABLE_RELATION_EXCEPTION_OUTPUT",
+    "TABLE_RELATION_RETRY_COUNT",
+    "DB_DIALECT_TYPE",
+    "FEASIBILITY_ASSESSMENT_NODE_OUTPUT",
+    "SQL_GENERATE_SCHEMA_MISSING_ADVICE",
+    "SQL_GENERATE_OUTPUT",
+    "SQL_GENERATE_COUNT",
+    "SQL_REGENERATE_REASON",
+    "SEMANTIC_CONSISTENCY_NODE_OUTPUT",
+    "PLANNER_NODE_OUTPUT",
+    "PLAN_CURRENT_STEP",
+    "PLAN_NEXT_NODE",
+    "PLAN_VALIDATION_STATUS",
+    "PLAN_VALIDATION_ERROR",
+    "PLAN_REPAIR_COUNT",
+    "SQL_EXECUTE_NODE_OUTPUT",
+    "SQL_RESULT_LIST_MEMORY",
+    "PYTHON_IS_SUCCESS",
+    "PYTHON_TRIES_COUNT",
+    "PYTHON_FALLBACK_MODE",
+    "PYTHON_EXECUTE_NODE_OUTPUT",
+    "PYTHON_GENERATE_NODE_OUTPUT",
+    "PYTHON_ANALYSIS_NODE_OUTPUT",
+    "IS_ONLY_NL2SQL",
+    "HUMAN_REVIEW_ENABLED",
+    "HUMAN_FEEDBACK_DATA",
+    "TRACE_THREAD_ID",
+    "RESULT",
+    "FINAL_ANSWER"
+  ],
+  "nodes": [
+    {
+      "key": "INTENT_RECOGNITION_NODE",
+      "class": "IntentRecognitionNode"
+    },
+    {
+      "key": "EVIDENCE_RECALL_NODE",
+      "class": "EvidenceRecallNode"
+    },
+    {
+      "key": "QUERY_ENHANCE_NODE",
+      "class": "QueryEnhanceNode"
+    },
+    {
+      "key": "SCHEMA_RECALL_NODE",
+      "class": "SchemaRecallNode"
+    },
+    {
+      "key": "TABLE_RELATION_NODE",
+      "class": "TableRelationNode"
+    },
+    {
+      "key": "FEASIBILITY_ASSESSMENT_NODE",
+      "class": "FeasibilityAssessmentNode"
+    },
+    {
+      "key": "SQL_GENERATE_NODE",
+      "class": "SqlGenerateNode"
+    },
+    {
+      "key": "PLANNER_NODE",
+      "class": "PlannerNode"
+    },
+    {
+      "key": "PLAN_EXECUTOR_NODE",
+      "class": "PlanExecutorNode"
+    },
+    {
+      "key": "SQL_EXECUTE_NODE",
+      "class": "SqlExecuteNode"
+    },
+    {
+      "key": "PYTHON_GENERATE_NODE",
+      "class": "PythonGenerateNode"
+    },
+    {
+      "key": "PYTHON_EXECUTE_NODE",
+      "class": "PythonExecuteNode"
+    },
+    {
+      "key": "PYTHON_ANALYZE_NODE",
+      "class": "PythonAnalyzeNode"
+    },
+    {
+      "key": "REPORT_GENERATOR_NODE",
+      "class": "ReportGeneratorNode"
+    },
+    {
+      "key": "SEMANTIC_CONSISTENCY_NODE",
+      "class": "SemanticConsistencyNode"
+    },
+    {
+      "key": "HUMAN_FEEDBACK_NODE",
+      "class": "HumanFeedbackNode"
+    }
+  ],
+  "normal": [
+    {
+      "from": "START",
+      "to": "INTENT_RECOGNITION_NODE"
+    },
+    {
+      "from": "EVIDENCE_RECALL_NODE",
+      "to": "QUERY_ENHANCE_NODE"
+    },
+    {
+      "from": "PLANNER_NODE",
+      "to": "PLAN_EXECUTOR_NODE"
+    },
+    {
+      "from": "PYTHON_GENERATE_NODE",
+      "to": "PYTHON_EXECUTE_NODE"
+    },
+    {
+      "from": "PYTHON_ANALYZE_NODE",
+      "to": "PLAN_EXECUTOR_NODE"
+    },
+    {
+      "from": "REPORT_GENERATOR_NODE",
+      "to": "END"
+    }
+  ],
+  "conditional": [
+    {
+      "from": "INTENT_RECOGNITION_NODE",
+      "targets": [
+        "EVIDENCE_RECALL_NODE",
+        "END"
+      ]
+    },
+    {
+      "from": "QUERY_ENHANCE_NODE",
+      "targets": [
+        "SCHEMA_RECALL_NODE",
+        "END"
+      ]
+    },
+    {
+      "from": "SCHEMA_RECALL_NODE",
+      "targets": [
+        "TABLE_RELATION_NODE",
+        "END"
+      ]
+    },
+    {
+      "from": "TABLE_RELATION_NODE",
+      "targets": [
+        "FEASIBILITY_ASSESSMENT_NODE",
+        "END",
+        "TABLE_RELATION_NODE"
+      ]
+    },
+    {
+      "from": "FEASIBILITY_ASSESSMENT_NODE",
+      "targets": [
+        "PLANNER_NODE",
+        "END"
+      ]
+    },
+    {
+      "from": "PYTHON_EXECUTE_NODE",
+      "targets": [
+        "PYTHON_ANALYZE_NODE",
+        "END",
+        "PYTHON_GENERATE_NODE"
+      ]
+    },
+    {
+      "from": "PLAN_EXECUTOR_NODE",
+      "targets": [
+        "PLANNER_NODE",
+        "SQL_GENERATE_NODE",
+        "PYTHON_GENERATE_NODE",
+        "REPORT_GENERATOR_NODE",
+        "HUMAN_FEEDBACK_NODE",
+        "END"
+      ]
+    },
+    {
+      "from": "HUMAN_FEEDBACK_NODE",
+      "targets": [
+        "PLANNER_NODE",
+        "PLAN_EXECUTOR_NODE",
+        "END",
+        "HUMAN_FEEDBACK_NODE"
+      ]
+    },
+    {
+      "from": "SQL_GENERATE_NODE",
+      "targets": [
+        "SQL_GENERATE_NODE",
+        "END",
+        "SEMANTIC_CONSISTENCY_NODE"
+      ]
+    },
+    {
+      "from": "SEMANTIC_CONSISTENCY_NODE",
+      "targets": [
+        "SQL_GENERATE_NODE",
+        "SQL_EXECUTE_NODE"
+      ]
+    },
+    {
+      "from": "SQL_EXECUTE_NODE",
+      "targets": [
+        "SQL_GENERATE_NODE",
+        "PLAN_EXECUTOR_NODE"
+      ]
+    }
+  ],
+  "expandedEdges": 37
+}

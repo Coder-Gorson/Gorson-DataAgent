@@ -1,0 +1,180 @@
+{
+  "task": "Gorson-DataAgent 第 10.2 阶段 正式架构基线核验（T01–T08）",
+  "task_doc": "docs/06.upstream/phase10.2/Gorson-DataAgent-Phase10.2-Codex-Task-V2.1.md",
+  "generated_at": "2026-12-09T18:27:00+08:00",
+  "executor": "DeepSeek Harness / 执行分支 dev",
+  "mode": "read-only (design and source verify)",
+  "baseline": {
+    "dev_head": "68494f10e59d6169167e564568b122fc24156079",
+    "dev_head_commit": "2026-12-06 09:21:36 +0800 feature(docs): 需求和设计文档提交",
+    "origin": "https://github.com/Coder-Gorson/Gorson-DataAgent.git",
+    "upstream_baseline_commit": "27e7baa85db868a7364a977031f8f705d5988f1c",
+    "poc_tag": "poc-v1.0",
+    "poc_tag_object": "0fd6ed512f77db4340782cd84032d2a13ff37dac",
+    "poc_tag_commit": "8093bd6a518f3f96aa6ff77141f3345c7e2a344c",
+    "poc_implementation_commit": "4b72626f9de6e806c0dcd732a5f8387b72dafa95",
+    "poc_validation_commit": "0c9ee08f65e2e93514e292927b941a2cb5de3545",
+    "poc_workspace": "D:/workspace/self_study/Gorson-DataAgent-poc",
+    "poc_workspace_branch": "poc-integration",
+    "poc_workspace_head": "8093bd6a518f3f96aa6ff77141f3345c7e2a344c",
+    "poc_workspace_dirty": false
+  },
+  "overall_status": "CONDITIONAL_PASS",
+  "status_rule": "PASS=全部硬性检查通过；CONDITIONAL_PASS=存在非阻断偏差/未验证项但与方向一致；BLOCKED=阻塞项无法继续。",
+  "checks": [
+    {
+      "id": "T01",
+      "name": "前置检查与工作区保护",
+      "status": "PASS",
+      "evidence": ["evidence/Phase10.2/2026-12-09/baseline-freeze.md", "evidence/Phase10.2/2026-12-09/protected-workspace-check.md"],
+      "details": "dev HEAD 与记录一致；tag/远端/分支/暂存区可读；受保护范围前后快照 233 文件、11,005,422 字节、聚合 SHA-256 4d9c9ba6a2e28518b200c67ea6f43aeb20310ca5230526e41887e0c515dd647e 完全一致；status 哈希 32f649b7eb475a31cd989a0529c46253fdb46a4552edb83f4bef581489764e3a、index 哈希 d6c750eb38dc235951cf962b416ea1a647730620f5d45b45b98395344f7b48f6 均未变。",
+      "not_verified": ["上次定时任务 schedule-4bbeecf0-b64d-4b8b-9297-d166a7746632 的状态（schedule_not_found）", "远端 origin 可达性（沙箱限制，git fetch 未执行成功）"]
+    },
+    {
+      "id": "T02",
+      "name": "冻结版本与证据核验",
+      "status": "PASS",
+      "evidence": ["evidence/Phase10.2/2026-12-09/patch-verification.json", "evidence/Phase10.2/2026-12-09/commit-status.md"],
+      "details": "poc-v1.0 为附注标签，解引用 8093bd6a 与要求一致；0c9ee08→4b72626 为 32 文件（15 修改/17 新增），与任务书清单逐项一致；4b72626→tag 为 50 个 evidence 文件、4,138 行新增，代码零变更；补丁 331,441 字节、SHA-256 ae7968233f551b4b3a8f8705a9b2ba226befa1600fa75185471228a3042bf1ea；50 个归档文件 sha256 与 tag blob 逐项一致；1814 项测试 0 失败/错误/跳过；本任务未产生任何 git 写操作。",
+      "not_verified": ["远端连通性", "POC 原始运行日志（仅本地证据，未入库）"]
+    },
+    {
+      "id": "T03",
+      "name": "候选数据库结构与设计输入一致性",
+      "status": "CONDITIONAL_PASS",
+      "evidence": ["evidence/Phase10.2/2026-12-09/design-consistency-review.md", "evidence/Phase10.2/2026-12-09/design-revision-proposals.md"],
+      "details": "8 份设计输入 + 任务书全部存在；51 表/521 列/138 引用/0 外键口径三源一致；4 张调整表与 47 张保留表与 SQL 一致；发现 1 个高（D-02）、5 个中（D-01/D-04/D-06/D-07/D-08）、11 个低（D-03/D-05/D-09..D-17）共 17 项设计偏差，均已给出源码行号与修订建议。",
+      "not_verified": []
+    },
+    {
+      "id": "T04",
+      "name": "上游数据库结构盘点",
+      "status": "PASS",
+      "evidence": ["evidence/Phase10.2/2026-12-09/upstream-schema-inventory.md"],
+      "details": "13 张表、144 列、10 个物理 FK（含 2 个 CASCADE）；与设计侧 51 候选表/138 逻辑引用的差异已逐项列明；GRAPH_THREAD/GRAPH_CHECKPOINT 来自 graph-core 1.1.2.2（本机无 JAR，DDL 经字节码证据）；SPRING_AI_CHAT_MEMORY 由 Spring AI JDBC 初始化（DDL 未在仓库）；上游 security 配置的入口鉴权旁路与明文凭证已记录。",
+      "not_verified": ["SPRING_AI_CHAT_MEMORY 完整 DDL", "graph-core JAR 内 DDL 原文（以字节码与 S3 证据替代）"]
+    },
+    {
+      "id": "T05",
+      "name": "复用矩阵与产品化边界",
+      "status": "CONDITIONAL_PASS",
+      "evidence": ["evidence/Phase10.2/2026-12-09/reuse-and-technical-debt-matrix.md"],
+      "details": "Graph 静态结构 16 节点/6 直接边/11 条件分派声明、展开 37 条边；POC 17 节点/39 条边，与 SA 文档口径一致；108 项功能 57/38/13 与功能规格一致；复用 16 节点、会话/消息/检查点三类运行时能力、13 张上游表；4 张调整表以逻辑引用对接 138 条关系。",
+      "not_verified": ["graph-core 内部边语义（外部依赖，未提供源码）"]
+    },
+    {
+      "id": "T06",
+      "name": "技术债与产品化边界矩阵",
+      "status": "CONDITIONAL_PASS",
+      "evidence": ["evidence/Phase10.2/2026-12-09/reuse-and-technical-debt-matrix.md"],
+      "details": "TD-001–TD-016 全部可追溯（含 P0 8 项、P1 7 项、P2 1 项）；补充 TD-017（入口鉴权旁路/API Key 回显）、TD-018（数据源密码与模型密钥明文）、TD-019（4 张调整表约束/列序问题）；每项含风险、证据、阶段、退出条件。",
+      "not_verified": []
+    },
+    {
+      "id": "T07",
+      "name": "第 11 阶段输入清单",
+      "status": "PASS",
+      "evidence": ["evidence/Phase10.2/2026-12-09/phase11-inputs.md"],
+      "details": "版本依赖（JDK 17、Spring Boot 3.4.8、Spring AI 1.1.2、Spring AI Alibaba 1.1.2.2、graph-core 1.1.2.2、Nuxt 4.3、MySQL 8）、模块与数据库迁移输入、测试/验收输入（1814 项、V01–V13、AC07）、环境缺口、10 项待决策、启动门禁齐备。",
+      "not_verified": ["依赖许可证清单（未生成 SBOM）", "graph-core 制品可用性（本机无 JAR）"]
+    },
+    {
+      "id": "T08",
+      "name": "汇总与提交状态",
+      "status": "PASS",
+      "evidence": ["evidence/Phase10.2/2026-12-09/verification-result.json", "evidence/Phase10.2/2026-12-09/phase10.2-summary.md", "evidence/Phase10.2/2026-12-09/commit-status.md"],
+      "details": "10 份交付物齐备；git add/commit/push 均未执行；未合并 poc 到 dev；未进入第 11 阶段。",
+      "not_verified": []
+    }
+  ],
+  "counts": {
+    "upstream_tables": 13,
+    "upstream_columns": 144,
+    "upstream_physical_fks": 10,
+    "runtime_tables": 3,
+    "candidate_tables": 51,
+    "candidate_columns": 521,
+    "candidate_logical_refs": 138,
+    "candidate_physical_fks": 0,
+    "adjusted_existing_tables": 4,
+    "retained_existing_tables": 47,
+    "v01_enabled_tables": 45,
+    "graph_nodes_static": 16,
+    "graph_edges_static_expanded": 37,
+    "graph_nodes_poc": 17,
+    "graph_edges_poc_expanded": 39,
+    "feature_count": 108,
+    "feature_p0_v01": 57,
+    "feature_p0_v02": 38,
+    "feature_p1_v03": 13,
+    "poc_commits": 3,
+    "poc_code_files": 32,
+    "poc_archived_files": 50,
+    "poc_patch_bytes": 331441,
+    "tests_total": 1814,
+    "tests_failed": 0,
+    "tests_errors": 0,
+    "tests_skipped": 0
+  },
+  "findings": {
+    "blocking": [],
+    "design_defects": [
+      {"id": "D-01", "severity": "medium", "summary": "DB 文档 §3 图引用 ER-V2.0.dot 不存在，实际为 ER-00..07.dot（8 张分图）", "proposal": "P-01"},
+      {"id": "D-02", "severity": "high", "summary": "上游管理表按 12 张表述，遗漏 agent_datasource_tables（实际 13 张），涉及 DB 文档、S3 复用矩阵、POC 冻结任务、README", "proposal": "P-02"},
+      {"id": "D-03", "severity": "low", "summary": "“0 物理外键”限定语仅在 51 张 fin_* 自研表成立，摘要处易误读为全库无 FK", "proposal": "P-03"},
+      {"id": "D-04", "severity": "medium", "summary": "4 张调整表 created_at 不在最后一列，与其余 47 表惯例相反，且无迁移说明", "proposal": "P-04"},
+      {"id": "D-05", "severity": "low", "summary": "fin_conversation 唯一键 (tenant,project_id,analysis_id,id) 含主键列 id，冗余", "proposal": "P-05"},
+      {"id": "D-06", "severity": "medium", "summary": "fin_draft_member/fin_snapshot_member 主键已唯一，唯一键再加 record_version 与主键矛盾", "proposal": "P-06"},
+      {"id": "D-07", "severity": "medium", "summary": "fin_task 唯一键 (graph_namespace,graph_thread_ref) 含可空列，MySQL 下多 NULL 不冲突，未绑定任务不受唯一约束", "proposal": "P-07"},
+      {"id": "D-08", "severity": "medium", "summary": "fin_config_version 只播 METRIC/DQ/RISK 且 config_type 无 CHECK，DICT/TEMPLATE/REPORT 无落点", "proposal": "P-08"},
+      {"id": "D-09", "severity": "low", "summary": "51 表包含 6 张 V0.2 表，未并列 V0.1 实际启用 45 张", "proposal": "P-09"},
+      {"id": "D-10", "severity": "low", "summary": "README 未收录 V2.1 任务书，评审入口不完整", "proposal": "P-10"},
+      {"id": "D-11", "severity": "low", "summary": "ADR-10 关于 POC 分支/本地 Git 访问的状态陈述已被本轮核验推翻", "proposal": "P-11"},
+      {"id": "D-12", "severity": "low", "summary": "S3 复用矩阵同样写“12 CREATE TABLE”上游表", "proposal": "P-02"},
+      {"id": "D-13", "severity": "low", "summary": "构建环境记录（JDK 21、Maven 3.9.15）与工程声明（Java 17、wrapper 3.9.12）不完全一致", "proposal": "P-13"},
+      {"id": "D-14", "severity": "low", "summary": "Version-Task 引用 Functional-Specification-V1.0-fixed，仓库无该文件名", "proposal": "P-14"},
+      {"id": "D-15", "severity": "low", "summary": "ADR-10 中“S5 原日志已核对”与“同题日志未随包提供”并列，易被读成矛盾", "proposal": "P-12"},
+      {"id": "D-16", "severity": "low", "summary": "validation.json 的 docs.*.tables=107 是 Markdown 表格数，与顶层 tables=51 同名字段并存", "proposal": "P-15"},
+      {"id": "D-17", "severity": "low", "summary": "S3 的 16/37 与 S5 的 17/39 并存，未写明 POC 新增 1 节点/2 边", "proposal": "P-16"}
+    ],
+    "security": [
+      {"id": "S-01", "severity": "high", "summary": "仅 GET /api/stream/search 要求认证，其余接口 anyExchange permitAll；Agent API Key 开关关闭时直接放行；重置 API Key 接口回显明文", "ref": "WebFluxSecurityConfiguration.java:65-68; AgentApiKeyReactiveAuthenticationManager.java:53-55; AgentController.java:163"},
+      {"id": "S-02", "severity": "high", "summary": "数据源密码以明文存于 datasource.password 并直接注入连接配置；model_config.api_key/proxy_password 明文存储", "ref": "schema.sql:106; DatasourceServiceImpl.java:196; schema.sql:253,269"},
+      {"id": "S-03", "severity": "medium", "summary": "存量 API Key 兼容路径以明文等值比较；application.yml 默认数据库口令 root/12345678", "ref": "ApiKeyCredentialService.java:42-44; application.yml:18"}
+    ],
+    "evidence_gaps": [
+      {"id": "G-01", "summary": "S2 普通 SQL 同题日志缺失（仅 S5 SSE 日志）", "ref": "ADR-10 :48"},
+      {"id": "G-02", "summary": "人工多轮/中途介入关闭未完整验证", "ref": "ADR-10 :48、S5-known-issues UP-03"},
+      {"id": "G-03", "summary": "POC 运行日志、fixture、补丁未入 tag（本地 169 个证据文件）", "ref": "T02 说明"},
+      {"id": "G-04", "summary": "graph-core JAR 不在本机 .m2，DDL 只能依赖字节码与 S3 证据", "ref": "S3-report-sse-analysis.md:56-57"}
+    ]
+  },
+  "conditions": [
+    "第 11 阶段启动前关闭 TD-001/002/003/004/005/006/015/016 或批准例外（ADR-10 :75）。",
+    "勘误 D-01/D-02；评审 D-04/D-06/D-07/D-08 的 P-04..P-08 修订建议。",
+    "在功能实现前完成入口鉴权（TD-017）与凭证加密（TD-018）方案评审。",
+    "补齐 G-01/G-02 证据或用第 11 阶段用例替代。",
+    "生成依赖许可证清单/SBOM（TD-015），确认 graph-core 制品来源。"
+  ],
+  "deliverables": [
+    "evidence/Phase10.2/2026-12-09/baseline-freeze.md",
+    "evidence/Phase10.2/2026-12-09/patch-verification.json",
+    "evidence/Phase10.2/2026-12-09/upstream-schema-inventory.md",
+    "evidence/Phase10.2/2026-12-09/design-consistency-review.md",
+    "evidence/Phase10.2/2026-12-09/reuse-and-technical-debt-matrix.md",
+    "evidence/Phase10.2/2026-12-09/design-revision-proposals.md",
+    "evidence/Phase10.2/2026-12-09/phase11-inputs.md",
+    "evidence/Phase10.2/2026-12-09/protected-workspace-check.md",
+    "evidence/Phase10.2/2026-12-09/commit-status.md",
+    "evidence/Phase10.2/2026-12-09/verification-result.json",
+    "evidence/Phase10.2/2026-12-09/phase10.2-summary.md"
+  ],
+  "git_mutations": "none",
+  "design_originals_modified": false,
+  "business_code_modified": false,
+  "database_modified": false,
+  "dependencies_modified": false,
+  "poc_merged_to_dev": false,
+  "phase11_started": false,
+  "next_action": "等待评审；评审通过且门禁满足后由人工启动第 11 阶段。"
+}

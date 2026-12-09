@@ -1,0 +1,2456 @@
+[
+  {
+    "path": "CI/src/checkstyle/checkstyle-header.txt",
+    "lines": 18,
+    "sha256": "92d06d8b85bb31788a4b725abcf581f931d9cbb89ad88df82977e459eb1dbdea",
+    "class": null
+  },
+  {
+    "path": "CI/src/checkstyle/checkstyle-suppressions.xml",
+    "lines": 31,
+    "sha256": "9d9e9ca1f0beba8dd14f451559c8f196d884c6a90d112a18100d9fb6d78e9631",
+    "class": null
+  },
+  {
+    "path": "CI/src/checkstyle/checkstyle.xml",
+    "lines": 206,
+    "sha256": "e43387369ef9b4c587f2417698b7427c93875d656b35ae3033ee81aa04ab9f85",
+    "class": null
+  },
+  {
+    "path": "data-agent-frontend-nuxt/.scripts/ai-gen-cache.json",
+    "lines": 42,
+    "sha256": "861e3dde6c995bb5d4adc7fe6b9e58d6a03c2d3551bc7c1a00867e6e825c2217",
+    "class": null
+  },
+  {
+    "path": "data-agent-frontend-nuxt/app/app.config.ts",
+    "lines": 18,
+    "sha256": "1cb9463113eac961fad79e97a53709f520f0cfa81d8abee8fdec8cbdbd820e1a",
+    "class": null
+  },
+  {
+    "path": "data-agent-frontend-nuxt/app/app.vue",
+    "lines": 39,
+    "sha256": "ccaf2eade20dd1b87009b0bfd9bd79773dc92f1650baa4c22cd2b06be6176bbb",
+    "class": null
+  },
+  {
+    "path": "data-agent-frontend-nuxt/app/components/BaseDrawer/index.vue",
+    "lines": 144,
+    "sha256": "caed9ee3193dd14bf7a0055229e79820120ca4d36a62fcd7f6e8c96a3dc382f2",
+    "class": null
+  },
+  {
+    "path": "data-agent-frontend-nuxt/app/components/chat/ChatInputArea.vue",
+    "lines": 558,
+    "sha256": "86786a9dd960b69dab5014e7c384f38d09a1b258ebff6227f623f5d3816e4c38",
+    "class": null
+  },
+  {
+    "path": "data-agent-frontend-nuxt/app/components/chat/ChatMarkdownReport.vue",
+    "lines": 500,
+    "sha256": "19d13c4c6d4e2b67606b95ab4db11efc9c7826ecacd08fc1172301f78ac8983a",
+    "class": null
+  },
+  {
+    "path": "data-agent-frontend-nuxt/app/components/chat/ChatMessageList.vue",
+    "lines": 631,
+    "sha256": "1f8f090393b6b6b7cc1494228321e7c932f3520373a14bfd6000e6c7999d8a87",
+    "class": null
+  },
+  {
+    "path": "data-agent-frontend-nuxt/app/components/chat/ChatResultSet.vue",
+    "lines": 175,
+    "sha256": "3929d689abf04be0342837ec9849c65418b3dd5bba4c7184b4e9de39b59f74a5",
+    "class": null
+  },
+  {
+    "path": "data-agent-frontend-nuxt/app/components/chat/ChatSidebar.vue",
+    "lines": 482,
+    "sha256": "0896b82c5aff39b9ae7908a29f91d03fa9c123384a1314d9056f6440c8bc2dfe",
+    "class": null
+  },
+  {
+    "path": "data-agent-frontend-nuxt/app/components/chat/ChatStreamingReport.vue",
+    "lines": 376,
+    "sha256": "3c75229375e6ab62543ebaa1e93cd3b05ebfff117b53e2a0c2703e59da553312",
+    "class": null
+  },
+  {
+    "path": "data-agent-frontend-nuxt/app/components/chat/ChatWelcome.vue",
+    "lines": 92,
+    "sha256": "9a5273bb02ca3ca4c8b5e676cd4ad232538b9f1c7835dc906de1f851e4961fd1",
+    "class": null
+  },
+  {
+    "path": "data-agent-frontend-nuxt/app/components/chat/ChatWorkflowTimeline.vue",
+    "lines": 692,
+    "sha256": "1f78cf60a43efd810e3003462b4951be25ddc99b917cef8c4e2ce8a38fc41569",
+    "class": null
+  },
+  {
+    "path": "data-agent-frontend-nuxt/app/components/common/ConfirmDialog/index.vue",
+    "lines": 77,
+    "sha256": "001b8c0036398d7bbf5d4bb6fa7eccec22aebc8209a82c5bdd6bd37c4904c7a4",
+    "class": null
+  },
+  {
+    "path": "data-agent-frontend-nuxt/app/components/common/KnowledgePageHeader/index.vue",
+    "lines": 41,
+    "sha256": "ca00e35f736996688b7eebd80341d5a052b7163d817b93a41643e2dd6f63d036",
+    "class": null
+  },
+  {
+    "path": "data-agent-frontend-nuxt/app/components/common/Tip/index.vue",
+    "lines": 50,
+    "sha256": "728cff314225c19af1f5ca216fb728412ca39ae2551cc58666c8d4196ede67ad",
+    "class": null
+  },
+  {
+    "path": "data-agent-frontend-nuxt/app/composables/useConfirm/index.ts",
+    "lines": 99,
+    "sha256": "d75cae8edfdbb9bae7c6cb9647385a4978b666b948559aa62fd6345933f4ec2a",
+    "class": null
+  },
+  {
+    "path": "data-agent-frontend-nuxt/app/composables/useCrudPage/index.ts",
+    "lines": 168,
+    "sha256": "669f079037903c68f74a7272485cdd100db1861f03907c14aa71ed5f0534e850",
+    "class": null
+  },
+  {
+    "path": "data-agent-frontend-nuxt/app/composables/useEchartsRenderer.ts",
+    "lines": 139,
+    "sha256": "db8cf069bbac26aa9be04edf1e06457bf3344a0f6858fb3224ce56e4898fed19",
+    "class": null
+  },
+  {
+    "path": "data-agent-frontend-nuxt/app/composables/useTypewriter.ts",
+    "lines": 112,
+    "sha256": "adaf3ba4d1d55a9d92f1acee59c2db34a26fc4f600f3b9a35317a35ad8800f1b",
+    "class": null
+  },
+  {
+    "path": "data-agent-frontend-nuxt/app/error.vue",
+    "lines": 146,
+    "sha256": "8a497693503c86328b3b483ea7cbf491cf0979f6687536b017ec966f8faa58ea",
+    "class": null
+  },
+  {
+    "path": "data-agent-frontend-nuxt/app/layouts/default.vue",
+    "lines": 633,
+    "sha256": "34c23ce35405378408a7f74c91937a7656dfd2ebb8f8732959248f1e542ce203",
+    "class": null
+  },
+  {
+    "path": "data-agent-frontend-nuxt/app/pages/agent/[id].vue",
+    "lines": 26,
+    "sha256": "581615e67edf4aa3a7bd0920cb2acccd1e060a4a731a9abf0d987b961dc943e8",
+    "class": null
+  },
+  {
+    "path": "data-agent-frontend-nuxt/app/pages/agent/index.vue",
+    "lines": 26,
+    "sha256": "581615e67edf4aa3a7bd0920cb2acccd1e060a4a731a9abf0d987b961dc943e8",
+    "class": null
+  },
+  {
+    "path": "data-agent-frontend-nuxt/app/pages/agent/new.vue",
+    "lines": 311,
+    "sha256": "c774c7eec836a659b29752a656e8f900df2036a2a8542bdc6e0e72dbdbc8281e",
+    "class": null
+  },
+  {
+    "path": "data-agent-frontend-nuxt/app/pages/chat.vue",
+    "lines": 99,
+    "sha256": "05552158623f6ee85c5050a5df8fef9ce784bafaeab84842141882efa45d7e4f",
+    "class": null
+  },
+  {
+    "path": "data-agent-frontend-nuxt/app/pages/dashboard.vue",
+    "lines": 29,
+    "sha256": "2c65a7d11b5e36c07ed94fe5cd0eb02004135688935f8df5acbeabbf61f6c5af",
+    "class": null
+  },
+  {
+    "path": "data-agent-frontend-nuxt/app/pages/knowledge/agents.vue",
+    "lines": 902,
+    "sha256": "53206d24fb3bde48187886b61e010741ef5756ab4cae6543ba547d497d898097",
+    "class": null
+  },
+  {
+    "path": "data-agent-frontend-nuxt/app/pages/knowledge/business.vue",
+    "lines": 611,
+    "sha256": "9adee1e06b4d4a601d26ee5781668b63179e231cabf6b0e4cd8a3249292d1b6b",
+    "class": null
+  },
+  {
+    "path": "data-agent-frontend-nuxt/app/pages/knowledge/semantic-models.vue",
+    "lines": 638,
+    "sha256": "7b079d20a4290df626ba6d7c1091f465949c0b32e0f1d482eb0a7b2c2dbe7753",
+    "class": null
+  },
+  {
+    "path": "data-agent-frontend-nuxt/app/pages/prompt-config/index.vue",
+    "lines": 750,
+    "sha256": "0df7732dac4045f24fe71194b18a6b2527ae84245f7fcedb5ffa1ee6dd2915f5",
+    "class": null
+  },
+  {
+    "path": "data-agent-frontend-nuxt/app/pages/system/agents.vue",
+    "lines": 585,
+    "sha256": "afb29ae5e3f9181a86b0be2b8c151122cc0c516686e85c0ff7da0a780a7cab43",
+    "class": null
+  },
+  {
+    "path": "data-agent-frontend-nuxt/app/pages/system/data-sources/DatasourceFormDialog.vue",
+    "lines": 130,
+    "sha256": "26b45c7c6c89f7db8b46cae485db587352e05d868a054ac6e09f8bccd55aa08a",
+    "class": null
+  },
+  {
+    "path": "data-agent-frontend-nuxt/app/pages/system/data-sources/ExpandedTableManager.vue",
+    "lines": 161,
+    "sha256": "ee55e0290a7ec919dd25cfab22aa9ee3e61bfcc0bc31283097cac7638d13999a",
+    "class": null
+  },
+  {
+    "path": "data-agent-frontend-nuxt/app/pages/system/data-sources/ForeignKeyDialog.vue",
+    "lines": 339,
+    "sha256": "c50d6f92fce8de003c4b1da24fe9ba832b9575c92dbed36d5f8b5b6aa5416742",
+    "class": null
+  },
+  {
+    "path": "data-agent-frontend-nuxt/app/pages/system/data-sources/index.vue",
+    "lines": 655,
+    "sha256": "8df308ec2202719db803ca4cbd5cef65ce65757f9813f03e481a1d9d680a20b1",
+    "class": null
+  },
+  {
+    "path": "data-agent-frontend-nuxt/app/pages/system/model-config.vue",
+    "lines": 759,
+    "sha256": "563682cedd06a5bc1d1950c6d1752dfae87d56a993389d5a78553698723cc190",
+    "class": null
+  },
+  {
+    "path": "data-agent-frontend-nuxt/app/plugins/tipPlugin.ts",
+    "lines": 32,
+    "sha256": "ae53d88128dfec20b17a5ca0b723c66a6935cbbfa61bb70dcca398d342b0cc62",
+    "class": null
+  },
+  {
+    "path": "data-agent-frontend-nuxt/app/services/agent/index.ts",
+    "lines": 303,
+    "sha256": "96d158e7fc43bfcd5e356ba4f1cedda87fe88752ba3d872c7c505205d0d44376",
+    "class": null
+  },
+  {
+    "path": "data-agent-frontend-nuxt/app/services/agentDatasource.ts",
+    "lines": 88,
+    "sha256": "a252ecfd06d78d9064e0f4d3386f4ab9d4f0fecdf2e70c7a094e8376d513386b",
+    "class": null
+  },
+  {
+    "path": "data-agent-frontend-nuxt/app/services/agentDatasource/index.ts",
+    "lines": 187,
+    "sha256": "13127195b59a5fde22994565206e8a1baa92c075547763a690d8a7609e9f6403",
+    "class": null
+  },
+  {
+    "path": "data-agent-frontend-nuxt/app/services/agentKnowledge/index.ts",
+    "lines": 280,
+    "sha256": "4fa4701a3a5750d39dfa913230d6c5e7993b96697b656e5c27ba7c68f1d6632e",
+    "class": null
+  },
+  {
+    "path": "data-agent-frontend-nuxt/app/services/businessKnowledge/index.ts",
+    "lines": 220,
+    "sha256": "41cccad90e1346245a0bf478e02f8570fdebcc7ede4929702fb14a12f998fafe",
+    "class": null
+  },
+  {
+    "path": "data-agent-frontend-nuxt/app/services/chat/index.ts",
+    "lines": 274,
+    "sha256": "e0fddb0ab2fe166ea8af65850c17f9ff433996357ee20082061aa3cc6b0b041f",
+    "class": null
+  },
+  {
+    "path": "data-agent-frontend-nuxt/app/services/common/index.ts",
+    "lines": 54,
+    "sha256": "8ae7c40e099a3e8af95319933d116376b6641052f785a432c0397f68df2f689a",
+    "class": null
+  },
+  {
+    "path": "data-agent-frontend-nuxt/app/services/datasource/index.ts",
+    "lines": 260,
+    "sha256": "0e70dc816bd27a3415c3b272cf0e2230f59398f0e4774d416a72f9a2230d61e0",
+    "class": null
+  },
+  {
+    "path": "data-agent-frontend-nuxt/app/services/fileUpload/index.ts",
+    "lines": 64,
+    "sha256": "dc051a8ab9daf5eeb851a8ad1fe4aa0370d155ba59ca33378893a93a2aa5e6b1",
+    "class": null
+  },
+  {
+    "path": "data-agent-frontend-nuxt/app/services/graph/index.ts",
+    "lines": 213,
+    "sha256": "3375732aad6c835a0e1407b89a67fbddf7480fa9ec30a47562d88a26bc0568c8",
+    "class": null
+  },
+  {
+    "path": "data-agent-frontend-nuxt/app/services/logicalRelation/index.ts",
+    "lines": 178,
+    "sha256": "9a103cbba18d3c3e5126c8f8c5b3789b3efa2f3fbb0726b4b4f7512f4f9fc35a",
+    "class": null
+  },
+  {
+    "path": "data-agent-frontend-nuxt/app/services/modelConfig/index.test.ts",
+    "lines": 42,
+    "sha256": "47fc51de6b3b0c9300842eaba0a1112bc803259cd11b406c37e51be3b8ceaff1",
+    "class": null
+  },
+  {
+    "path": "data-agent-frontend-nuxt/app/services/modelConfig/index.ts",
+    "lines": 167,
+    "sha256": "94bd13d2a1345170a7d5766b265320bc00cf88f2f44af994e17d240c2d8cc34d",
+    "class": null
+  },
+  {
+    "path": "data-agent-frontend-nuxt/app/services/presetQuestion/index.ts",
+    "lines": 117,
+    "sha256": "fea0edd70819d1a8ef01f5373fadc955cefdd1d0f00d163af1a909a104f4d81e",
+    "class": null
+  },
+  {
+    "path": "data-agent-frontend-nuxt/app/services/prompt/index.ts",
+    "lines": 165,
+    "sha256": "27045379d72ed2aaf5a3c3eca5766e69af9a6705a8a358ece2d60f00faf4066a",
+    "class": null
+  },
+  {
+    "path": "data-agent-frontend-nuxt/app/services/resultSet/index.ts",
+    "lines": 77,
+    "sha256": "e8d8bdb0c33821e885c3361ecaacaa3f3198e51a93a43a18091f54d8b45e2b9f",
+    "class": null
+  },
+  {
+    "path": "data-agent-frontend-nuxt/app/services/semanticModel/index.ts",
+    "lines": 294,
+    "sha256": "e7e993893fdc5f12cc9cfb7650d9157fe8f5a573e5b3b0ebaf8f4664413945b6",
+    "class": null
+  },
+  {
+    "path": "data-agent-frontend-nuxt/app/services/sessionStateManager/index.ts",
+    "lines": 141,
+    "sha256": "c7ac26284f27c9644c1a1a5d70e2eddbc29647f23f9e873daaa5ecf6202769e3",
+    "class": null
+  },
+  {
+    "path": "data-agent-frontend-nuxt/app/stores/chat.ts",
+    "lines": 650,
+    "sha256": "70cfc573187eef0327a924aa2ee66797ab22cd4a923765b88f596807fcc807d1",
+    "class": null
+  },
+  {
+    "path": "data-agent-frontend-nuxt/app/stores/tips/index.ts",
+    "lines": 84,
+    "sha256": "76a4e8a14da803b29687994504a0b32971ff23b1a5b95f25ed26445b2c4f4cd4",
+    "class": null
+  },
+  {
+    "path": "data-agent-frontend-nuxt/app/utils/datasourceSelection.test.ts",
+    "lines": 44,
+    "sha256": "ee4b3c3b4a29f9b7199f3ef410b380ff3a88c490341895659fba6ff4874f6b49",
+    "class": null
+  },
+  {
+    "path": "data-agent-frontend-nuxt/app/utils/datasourceSelection.ts",
+    "lines": 37,
+    "sha256": "cd463a475cf7a7c723f2c8fd8262c8fc237b822d9ff9caa3a20038e496c5b692",
+    "class": null
+  },
+  {
+    "path": "data-agent-frontend-nuxt/app/utils/markdown/index.ts",
+    "lines": 37,
+    "sha256": "b0f769a1f6e8b9d8a439c9f253bd03fcb80d0b11a195ce3a745d324be85fc410",
+    "class": null
+  },
+  {
+    "path": "data-agent-frontend-nuxt/app/utils/markdown/markdown-plugin-echarts.ts",
+    "lines": 55,
+    "sha256": "ec6d4905a2d35bb5ba215310ef188e80d848e3c983432d167fbece5ca4f060ec",
+    "class": null
+  },
+  {
+    "path": "data-agent-frontend-nuxt/app/utils/markdown/markdown-plugin-highlight.ts",
+    "lines": 117,
+    "sha256": "92d79762a8390c27e0767b615c976f14a397ba3d3715caa99814f0d9c52271b4",
+    "class": null
+  },
+  {
+    "path": "data-agent-frontend-nuxt/app/utils/report-html-template.test.ts",
+    "lines": 40,
+    "sha256": "552d721f67008c0cb93786907c2cd73b661725cb4b71b22998fb2799bb8248f6",
+    "class": null
+  },
+  {
+    "path": "data-agent-frontend-nuxt/app/utils/report-html-template.ts",
+    "lines": 155,
+    "sha256": "d6f4fbde40f2461775dc061e51d023dc441ce2efcba64423681e6590e0d4e2dc",
+    "class": null
+  },
+  {
+    "path": "data-agent-frontend-nuxt/app/utils/reportTimeline.test.ts",
+    "lines": 71,
+    "sha256": "f2489bfa979fe83b65325d43e65bfc5846f57e2a78d9c3cbce7b32f8cae7b094",
+    "class": null
+  },
+  {
+    "path": "data-agent-frontend-nuxt/app/utils/reportTimeline.ts",
+    "lines": 59,
+    "sha256": "7f390b710a07d98b39c4f714e42ea6a2338d86ae34a96417f77976ac7696b841",
+    "class": null
+  },
+  {
+    "path": "data-agent-frontend-nuxt/app/utils/tableSearch.test.ts",
+    "lines": 38,
+    "sha256": "4e2253b8736fd0fe395f123443b0f8245603c73669ff411eae6df93eddf150ea",
+    "class": null
+  },
+  {
+    "path": "data-agent-frontend-nuxt/app/utils/tableSearch.ts",
+    "lines": 28,
+    "sha256": "76a58c855515e191db046158281b5085253f931aa7bd81e1e3dae064443ee969",
+    "class": null
+  },
+  {
+    "path": "data-agent-frontend-nuxt/app/utils/workflowTimeline.test.ts",
+    "lines": 139,
+    "sha256": "fce1027a5a0fb72db335ab8531161de33bda284405c1b30ed7784257e11b3f51",
+    "class": null
+  },
+  {
+    "path": "data-agent-frontend-nuxt/app/utils/workflowTimeline.ts",
+    "lines": 112,
+    "sha256": "4fcbcfcec7f653a9d8ef5e3daf97da0518576f71e096448cba4992ea6185928a",
+    "class": null
+  },
+  {
+    "path": "data-agent-frontend-nuxt/nuxt.config.ts",
+    "lines": 75,
+    "sha256": "1c49a9334bbbd41428f5f56d228dfd84b111225ca17690c181a1b4d6ea6aded0",
+    "class": null
+  },
+  {
+    "path": "data-agent-frontend-nuxt/package.json",
+    "lines": 46,
+    "sha256": "29edf90260663bfccc3d6a55ddca26246e9dc6f9ac7a9bf2ed41cbad1d30ab0d",
+    "class": null
+  },
+  {
+    "path": "data-agent-frontend-nuxt/public/robots.txt",
+    "lines": 3,
+    "sha256": "1fa5f9c8004ad0f603dee61878dad6ae8dc7789cca58dbac914cc7f729c67e88",
+    "class": null
+  },
+  {
+    "path": "data-agent-frontend-nuxt/tsconfig.json",
+    "lines": 19,
+    "sha256": "058523c633f5831d0b898e8893fce5df284e8a2c568bc86cfd8dd8d8fb07e6b4",
+    "class": null
+  },
+  {
+    "path": "data-agent-management/pom.xml",
+    "lines": 560,
+    "sha256": "9d49ab6488f7d382b1f435a1d7d343d4e3161d9f1ea0858b35fd61165c67d902",
+    "class": null
+  },
+  {
+    "path": "data-agent-management/src/main/java/com/alibaba/cloud/ai/dataagent/DataAgentApplication.java",
+    "lines": 31,
+    "sha256": "e5eb44499bf41952ef96216ff5bbec30143b4b9a5ac51615412e47391d7b658b",
+    "class": "com.alibaba.cloud.ai.dataagent.DataAgentApplication"
+  },
+  {
+    "path": "data-agent-management/src/main/java/com/alibaba/cloud/ai/dataagent/annotation/InEnum.java",
+    "lines": 42,
+    "sha256": "85419c4d74049837cc24e729c4fc50cc29cc5cde7b9e3d2c63db7317fd15d9a0",
+    "class": "com.alibaba.cloud.ai.dataagent.annotation.InEnum"
+  },
+  {
+    "path": "data-agent-management/src/main/java/com/alibaba/cloud/ai/dataagent/annotation/InEnumValidator.java",
+    "lines": 72,
+    "sha256": "68ad7c4d0c590ee9504d4f3dd094730cac5c4cbfe106b5f2c75b7bacabd72660",
+    "class": "com.alibaba.cloud.ai.dataagent.annotation.InEnumValidator"
+  },
+  {
+    "path": "data-agent-management/src/main/java/com/alibaba/cloud/ai/dataagent/annotation/McpServerTool.java",
+    "lines": 28,
+    "sha256": "646650e1e877043c73523b12bdb69d2fb721f203ec512d71c227cae4d551d0e0",
+    "class": "com.alibaba.cloud.ai.dataagent.annotation.McpServerTool"
+  },
+  {
+    "path": "data-agent-management/src/main/java/com/alibaba/cloud/ai/dataagent/aop/NodeEntryLoggingAspect.java",
+    "lines": 57,
+    "sha256": "e2f13b9db5b9bf75edcb51e244527b7a53546d589d1835e9886a217f401ac0b9",
+    "class": "com.alibaba.cloud.ai.dataagent.aop.NodeEntryLoggingAspect"
+  },
+  {
+    "path": "data-agent-management/src/main/java/com/alibaba/cloud/ai/dataagent/bo/DbConfigBO.java",
+    "lines": 44,
+    "sha256": "25e1638b87e10b91a9a6e1a660743777789575ae867b8dfa6a32321f3c8124bc",
+    "class": "com.alibaba.cloud.ai.dataagent.bo.DbConfigBO"
+  },
+  {
+    "path": "data-agent-management/src/main/java/com/alibaba/cloud/ai/dataagent/bo/schema/ColumnInfoBO.java",
+    "lines": 44,
+    "sha256": "088459daeac93783f8da901925128f1e732f6fd64bc7fb59879ba37bbee96f45",
+    "class": "com.alibaba.cloud.ai.dataagent.bo.schema.ColumnInfoBO"
+  },
+  {
+    "path": "data-agent-management/src/main/java/com/alibaba/cloud/ai/dataagent/bo/schema/DatabaseInfoBO.java",
+    "lines": 34,
+    "sha256": "82730617d27066240b3279dacfcc80290bfc44e12921d95232f01a71f7934de5",
+    "class": "com.alibaba.cloud.ai.dataagent.bo.schema.DatabaseInfoBO"
+  },
+  {
+    "path": "data-agent-management/src/main/java/com/alibaba/cloud/ai/dataagent/bo/schema/DisplayStyleBO.java",
+    "lines": 67,
+    "sha256": "73c5696145ee68978a27bcdb4ea48d688ef5fd3d416680deb64ac31877e16289",
+    "class": "com.alibaba.cloud.ai.dataagent.bo.schema.DisplayStyleBO"
+  },
+  {
+    "path": "data-agent-management/src/main/java/com/alibaba/cloud/ai/dataagent/bo/schema/ForeignKeyInfoBO.java",
+    "lines": 38,
+    "sha256": "49f3332d6f6432386748181a8c4905036a20fb224885f8312d577338856f3579",
+    "class": "com.alibaba.cloud.ai.dataagent.bo.schema.ForeignKeyInfoBO"
+  },
+  {
+    "path": "data-agent-management/src/main/java/com/alibaba/cloud/ai/dataagent/bo/schema/ResultBO.java",
+    "lines": 34,
+    "sha256": "6f9527f42391dd6a0d9674090c75222c39256b8b1a69082a7540142bcd94be92",
+    "class": "com.alibaba.cloud.ai.dataagent.bo.schema.ResultBO"
+  },
+  {
+    "path": "data-agent-management/src/main/java/com/alibaba/cloud/ai/dataagent/bo/schema/ResultSetBO.java",
+    "lines": 50,
+    "sha256": "817c63288d039fc989b0d4bf62d82dffad0ad377e022ffd143c0b7ef865c4425",
+    "class": "com.alibaba.cloud.ai.dataagent.bo.schema.ResultSetBO"
+  },
+  {
+    "path": "data-agent-management/src/main/java/com/alibaba/cloud/ai/dataagent/bo/schema/SchemaInfoBO.java",
+    "lines": 34,
+    "sha256": "a1e4ae67b9b59f8252ec45891d558d327d20664a455112177c1c9cd416d9149c",
+    "class": "com.alibaba.cloud.ai.dataagent.bo.schema.SchemaInfoBO"
+  },
+  {
+    "path": "data-agent-management/src/main/java/com/alibaba/cloud/ai/dataagent/bo/schema/TableInfoBO.java",
+    "lines": 46,
+    "sha256": "c4bb848958e9bd01882cbe2e1c34e29706656f2a2b0da5c0de88f8966c71926f",
+    "class": "com.alibaba.cloud.ai.dataagent.bo.schema.TableInfoBO"
+  },
+  {
+    "path": "data-agent-management/src/main/java/com/alibaba/cloud/ai/dataagent/config/DataAgentConfiguration.java",
+    "lines": 590,
+    "sha256": "f0c9e158c95d1cafc275b9f72df61cfd566401bf3b266683f9b0992cb29edf6d",
+    "class": "com.alibaba.cloud.ai.dataagent.config.DataAgentConfiguration"
+  },
+  {
+    "path": "data-agent-management/src/main/java/com/alibaba/cloud/ai/dataagent/config/HybridRetrievalConfiguration.java",
+    "lines": 57,
+    "sha256": "6cd794b6c7a1c904974d5dcb9ce404949ce9b620d9aff72c2a51e78915f1c1e2",
+    "class": "com.alibaba.cloud.ai.dataagent.config.HybridRetrievalConfiguration"
+  },
+  {
+    "path": "data-agent-management/src/main/java/com/alibaba/cloud/ai/dataagent/config/McpServerConfig.java",
+    "lines": 39,
+    "sha256": "b9ec0a0b6f6d47dbe70da08916f32591665574bf7d03888ec87d1ebd9987e6ce",
+    "class": "com.alibaba.cloud.ai.dataagent.config.McpServerConfig"
+  },
+  {
+    "path": "data-agent-management/src/main/java/com/alibaba/cloud/ai/dataagent/config/OpenApiConfig.java",
+    "lines": 46,
+    "sha256": "3a1c80105fe6918b3f648cd9395a93ea22765f44ee85b6cb7eea638620c93d06",
+    "class": "com.alibaba.cloud.ai.dataagent.config.OpenApiConfig"
+  },
+  {
+    "path": "data-agent-management/src/main/java/com/alibaba/cloud/ai/dataagent/config/OpenTelemetryConfig.java",
+    "lines": 108,
+    "sha256": "8b73f07f900c7e0ea7fe5d3b0e658fd8311d155bf892c8a83a213f4df41ccb33",
+    "class": "com.alibaba.cloud.ai.dataagent.config.OpenTelemetryConfig"
+  },
+  {
+    "path": "data-agent-management/src/main/java/com/alibaba/cloud/ai/dataagent/config/WebConfig.java",
+    "lines": 47,
+    "sha256": "ebd293ca08097c84d1b289d3dc41fa1b9fc4de6f0697a5bf93a2d8eb1c3eaf1e",
+    "class": "com.alibaba.cloud.ai.dataagent.config.WebConfig"
+  },
+  {
+    "path": "data-agent-management/src/main/java/com/alibaba/cloud/ai/dataagent/config/WebFluxSecurityConfiguration.java",
+    "lines": 75,
+    "sha256": "5e7c15c92d978f021c58d29659059a6996fbbe4dbe893406c3350b87c184990b",
+    "class": "com.alibaba.cloud.ai.dataagent.config.WebFluxSecurityConfiguration"
+  },
+  {
+    "path": "data-agent-management/src/main/java/com/alibaba/cloud/ai/dataagent/connector/DbQueryParameter.java",
+    "lines": 215,
+    "sha256": "13d865910a20f7a2242b835bf7eba40a4351d8898166907af5e7e54b658df159",
+    "class": "com.alibaba.cloud.ai.dataagent.connector.DbQueryParameter"
+  },
+  {
+    "path": "data-agent-management/src/main/java/com/alibaba/cloud/ai/dataagent/connector/ResultSetBuilder.java",
+    "lines": 81,
+    "sha256": "525f30fc3bca6f40c7bbe95c1081863b06ccbda8e35b139ad599fcb08a7c9767",
+    "class": "com.alibaba.cloud.ai.dataagent.connector.ResultSetBuilder"
+  },
+  {
+    "path": "data-agent-management/src/main/java/com/alibaba/cloud/ai/dataagent/connector/SqlExecutor.java",
+    "lines": 158,
+    "sha256": "c620ef4dcbad9eb3f23f0a98f19e8c9973c9b9978b4041b2d2daebfc59433858",
+    "class": "com.alibaba.cloud.ai.dataagent.connector.SqlExecutor"
+  },
+  {
+    "path": "data-agent-management/src/main/java/com/alibaba/cloud/ai/dataagent/connector/accessor/AbstractAccessor.java",
+    "lines": 126,
+    "sha256": "ae92425e06b295b01c77b4288a7fadbb252c036181553c7015b539b93c4d4d62",
+    "class": "com.alibaba.cloud.ai.dataagent.connector.accessor.AbstractAccessor"
+  },
+  {
+    "path": "data-agent-management/src/main/java/com/alibaba/cloud/ai/dataagent/connector/accessor/Accessor.java",
+    "lines": 77,
+    "sha256": "4135f1ef039642ca6d41da6c7c5c32452f387e915e0ce377a4e9d62d1419862e",
+    "class": "com.alibaba.cloud.ai.dataagent.connector.accessor.Accessor"
+  },
+  {
+    "path": "data-agent-management/src/main/java/com/alibaba/cloud/ai/dataagent/connector/accessor/AccessorFactory.java",
+    "lines": 74,
+    "sha256": "5193743782495026b561b8f2392c4499bcab4868e2f3820f189061ab4dffe366",
+    "class": "com.alibaba.cloud.ai.dataagent.connector.accessor.AccessorFactory"
+  },
+  {
+    "path": "data-agent-management/src/main/java/com/alibaba/cloud/ai/dataagent/connector/ddl/AbstractJdbcDdl.java",
+    "lines": 52,
+    "sha256": "4f58095ced63722fe2ab95ee3baa1663f8a015953b268ded20ad229c00c14101",
+    "class": "com.alibaba.cloud.ai.dataagent.connector.ddl.AbstractJdbcDdl"
+  },
+  {
+    "path": "data-agent-management/src/main/java/com/alibaba/cloud/ai/dataagent/connector/ddl/Ddl.java",
+    "lines": 37,
+    "sha256": "d31bf13b29311490556708c44bd8288a7e6ef7505ed48789209699f0a460d999",
+    "class": "com.alibaba.cloud.ai.dataagent.connector.ddl.Ddl"
+  },
+  {
+    "path": "data-agent-management/src/main/java/com/alibaba/cloud/ai/dataagent/connector/ddl/DdlFactory.java",
+    "lines": 58,
+    "sha256": "414fb1505da34a8d277c6eaf02c1fe465e9d786f9396bfe2e5da4dc49a4d5c58",
+    "class": "com.alibaba.cloud.ai.dataagent.connector.ddl.DdlFactory"
+  },
+  {
+    "path": "data-agent-management/src/main/java/com/alibaba/cloud/ai/dataagent/connector/impls/dameng/DamengDBAccessor.java",
+    "lines": 44,
+    "sha256": "fe4ee5dfe322f6fb50e950667b29094fab1a4e69baa530c92803e33539a89602",
+    "class": "com.alibaba.cloud.ai.dataagent.connector.impls.dameng.DamengDBAccessor"
+  },
+  {
+    "path": "data-agent-management/src/main/java/com/alibaba/cloud/ai/dataagent/connector/impls/dameng/DamengJdbcConnectionPool.java",
+    "lines": 55,
+    "sha256": "6f3f1de6691e245c77fd768b70b17c570cd0c5d93ca5afb089bbcc19fe628732",
+    "class": "com.alibaba.cloud.ai.dataagent.connector.impls.dameng.DamengJdbcConnectionPool"
+  },
+  {
+    "path": "data-agent-management/src/main/java/com/alibaba/cloud/ai/dataagent/connector/impls/dameng/DamengJdbcDdl.java",
+    "lines": 226,
+    "sha256": "8b2c97aa47e653c0295703bdadc0c2c6f05e48020c866371d73b3f323e01cd2e",
+    "class": "com.alibaba.cloud.ai.dataagent.connector.impls.dameng.DamengJdbcDdl"
+  },
+  {
+    "path": "data-agent-management/src/main/java/com/alibaba/cloud/ai/dataagent/connector/impls/h2/H2DBAccessor.java",
+    "lines": 50,
+    "sha256": "b5cefaae2557d8ff6d09001d8ea1dcfd4fb511bdf362db95296a5a87c7b11c71",
+    "class": "com.alibaba.cloud.ai.dataagent.connector.impls.h2.H2DBAccessor"
+  },
+  {
+    "path": "data-agent-management/src/main/java/com/alibaba/cloud/ai/dataagent/connector/impls/h2/H2JdbcConnectionPool.java",
+    "lines": 61,
+    "sha256": "9d5481f83f2f215ac99886ad2dcff096dddd143d444433f6ff8a23d794d278a3",
+    "class": "com.alibaba.cloud.ai.dataagent.connector.impls.h2.H2JdbcConnectionPool"
+  },
+  {
+    "path": "data-agent-management/src/main/java/com/alibaba/cloud/ai/dataagent/connector/impls/h2/H2JdbcDdl.java",
+    "lines": 271,
+    "sha256": "20edd0451bc04e602ab78c81a3d8a395b6f3207ab9cb0e8db2fe249d32741cc3",
+    "class": "com.alibaba.cloud.ai.dataagent.connector.impls.h2.H2JdbcDdl"
+  },
+  {
+    "path": "data-agent-management/src/main/java/com/alibaba/cloud/ai/dataagent/connector/impls/hive/HiveDBAccessor.java",
+    "lines": 47,
+    "sha256": "a62f06d6221483bb4fbbca194a4f4d08f2be6640a3f874e6bfc7d37eb1722f19",
+    "class": "com.alibaba.cloud.ai.dataagent.connector.impls.hive.HiveDBAccessor"
+  },
+  {
+    "path": "data-agent-management/src/main/java/com/alibaba/cloud/ai/dataagent/connector/impls/hive/HiveJdbcConnectionPool.java",
+    "lines": 167,
+    "sha256": "6d5ed075d37f864a809cfabf38a8818391afba19d4a726f4daa00205e69650a1",
+    "class": "com.alibaba.cloud.ai.dataagent.connector.impls.hive.HiveJdbcConnectionPool"
+  },
+  {
+    "path": "data-agent-management/src/main/java/com/alibaba/cloud/ai/dataagent/connector/impls/hive/HiveJdbcDdl.java",
+    "lines": 232,
+    "sha256": "3e26694b517f6bc893d84433e1c4d64fa1d82dd2c076d135090707aa0e412168",
+    "class": "com.alibaba.cloud.ai.dataagent.connector.impls.hive.HiveJdbcDdl"
+  },
+  {
+    "path": "data-agent-management/src/main/java/com/alibaba/cloud/ai/dataagent/connector/impls/mysql/MySQLDBAccessor.java",
+    "lines": 50,
+    "sha256": "e8120a71f32435439526dbfeae23160dcef33e0705a14eecb5a6093824922f9d",
+    "class": "com.alibaba.cloud.ai.dataagent.connector.impls.mysql.MySQLDBAccessor"
+  },
+  {
+    "path": "data-agent-management/src/main/java/com/alibaba/cloud/ai/dataagent/connector/impls/mysql/MysqlJdbcConnectionPool.java",
+    "lines": 65,
+    "sha256": "9aa0d66de9d8f1e319e1491807cfce3c5a470e42916901ff351bb4dc222aca3a",
+    "class": "com.alibaba.cloud.ai.dataagent.connector.impls.mysql.MysqlJdbcConnectionPool"
+  },
+  {
+    "path": "data-agent-management/src/main/java/com/alibaba/cloud/ai/dataagent/connector/impls/mysql/MysqlJdbcDdl.java",
+    "lines": 250,
+    "sha256": "35fa1bdafe09879e56fd6d74fe437037f3e5c5e89eaf19c45acef4d25daa0fda",
+    "class": "com.alibaba.cloud.ai.dataagent.connector.impls.mysql.MysqlJdbcDdl"
+  },
+  {
+    "path": "data-agent-management/src/main/java/com/alibaba/cloud/ai/dataagent/connector/impls/oracle/OracleDBAccessor.java",
+    "lines": 49,
+    "sha256": "1d69b5d907c5af15aeaaefa8b08ab7367ee87f4eedf7cb2a633e85d9982575b7",
+    "class": "com.alibaba.cloud.ai.dataagent.connector.impls.oracle.OracleDBAccessor"
+  },
+  {
+    "path": "data-agent-management/src/main/java/com/alibaba/cloud/ai/dataagent/connector/impls/oracle/OracleJdbcConnectionPool.java",
+    "lines": 65,
+    "sha256": "7be8cd46bd2846572ec61031437505b9559ce9c77e87993cfd6693181123a6e1",
+    "class": "com.alibaba.cloud.ai.dataagent.connector.impls.oracle.OracleJdbcConnectionPool"
+  },
+  {
+    "path": "data-agent-management/src/main/java/com/alibaba/cloud/ai/dataagent/connector/impls/oracle/OracleJdbcDdl.java",
+    "lines": 324,
+    "sha256": "28b204a6e88f4f08e763fb7b81682777e525c74cef3a42db970df110e5f5ee98",
+    "class": "com.alibaba.cloud.ai.dataagent.connector.impls.oracle.OracleJdbcDdl"
+  },
+  {
+    "path": "data-agent-management/src/main/java/com/alibaba/cloud/ai/dataagent/connector/impls/postgre/PostgreDBAccessor.java",
+    "lines": 50,
+    "sha256": "e472d25be9019efbe9b1dfb093302b2e519f3634163d197f5e8e46b7942cb149",
+    "class": "com.alibaba.cloud.ai.dataagent.connector.impls.postgre.PostgreDBAccessor"
+  },
+  {
+    "path": "data-agent-management/src/main/java/com/alibaba/cloud/ai/dataagent/connector/impls/postgre/PostgreJdbcDdl.java",
+    "lines": 298,
+    "sha256": "139994dfac1bd1a6679a5a756bf41cb09da1b4802a9acb1bd1bfc18f44dfefd0",
+    "class": "com.alibaba.cloud.ai.dataagent.connector.impls.postgre.PostgreJdbcDdl"
+  },
+  {
+    "path": "data-agent-management/src/main/java/com/alibaba/cloud/ai/dataagent/connector/impls/postgre/PostgreSqlJdbcConnectionPool.java",
+    "lines": 58,
+    "sha256": "c627b0a257aad54a412dfeab0fb8d5dc0598305933401cbd6ec0e26ca10d8eed",
+    "class": "com.alibaba.cloud.ai.dataagent.connector.impls.postgre.PostgreSqlJdbcConnectionPool"
+  },
+  {
+    "path": "data-agent-management/src/main/java/com/alibaba/cloud/ai/dataagent/connector/impls/sqlserver/SqlServerDBAccessor.java",
+    "lines": 48,
+    "sha256": "6b16a2b470ca09e0f6a97ef3e0b3c3d88b6fa5d21ff24bc67610c7e1b8dc7207",
+    "class": "com.alibaba.cloud.ai.dataagent.connector.impls.sqlserver.SqlServerDBAccessor"
+  },
+  {
+    "path": "data-agent-management/src/main/java/com/alibaba/cloud/ai/dataagent/connector/impls/sqlserver/SqlServerJdbcConnectionPool.java",
+    "lines": 63,
+    "sha256": "c7ede398307cf8579b8ed43e0051cfd9ce067d4afdc0acb751422ffadbc39fb6",
+    "class": "com.alibaba.cloud.ai.dataagent.connector.impls.sqlserver.SqlServerJdbcConnectionPool"
+  },
+  {
+    "path": "data-agent-management/src/main/java/com/alibaba/cloud/ai/dataagent/connector/impls/sqlserver/SqlServerJdbcDdl.java",
+    "lines": 297,
+    "sha256": "62868f440fab195b11d0ee705214ad592aaac0e5ecc8ec1b1eea99058f2a4a3c",
+    "class": "com.alibaba.cloud.ai.dataagent.connector.impls.sqlserver.SqlServerJdbcDdl"
+  },
+  {
+    "path": "data-agent-management/src/main/java/com/alibaba/cloud/ai/dataagent/connector/pool/AbstractDBConnectionPool.java",
+    "lines": 218,
+    "sha256": "2e081f5e66dba78091270ef2273721577d0463c5ff05c6df04ee326b4c399ad2",
+    "class": "com.alibaba.cloud.ai.dataagent.connector.pool.AbstractDBConnectionPool"
+  },
+  {
+    "path": "data-agent-management/src/main/java/com/alibaba/cloud/ai/dataagent/connector/pool/ConnectionRetryPolicy.java",
+    "lines": 59,
+    "sha256": "68b59ae8634d613243c605a0894dc7fb21867daf59d6dab7ffa7a55e5b0f4c79",
+    "class": "com.alibaba.cloud.ai.dataagent.connector.pool.ConnectionRetryPolicy"
+  },
+  {
+    "path": "data-agent-management/src/main/java/com/alibaba/cloud/ai/dataagent/connector/pool/DBConnectionPool.java",
+    "lines": 49,
+    "sha256": "8048c35806f08b96404f413546ff8c695e78d8cd719832c4275e2b43aba281a1",
+    "class": "com.alibaba.cloud.ai.dataagent.connector.pool.DBConnectionPool"
+  },
+  {
+    "path": "data-agent-management/src/main/java/com/alibaba/cloud/ai/dataagent/connector/pool/DBConnectionPoolFactory.java",
+    "lines": 59,
+    "sha256": "41ef505b6bee7c022db7ca55e019e437b888eee2a9daf517763e734b01cf6506",
+    "class": "com.alibaba.cloud.ai.dataagent.connector.pool.DBConnectionPoolFactory"
+  },
+  {
+    "path": "data-agent-management/src/main/java/com/alibaba/cloud/ai/dataagent/constant/Constant.java",
+    "lines": 165,
+    "sha256": "9c4ab57ca80728ef23bcc18327d4bf2def66f772f049f8e72dbbdbf75836ef72",
+    "class": "com.alibaba.cloud.ai.dataagent.constant.Constant"
+  },
+  {
+    "path": "data-agent-management/src/main/java/com/alibaba/cloud/ai/dataagent/constant/DocumentMetadataConstant.java",
+    "lines": 56,
+    "sha256": "9a9853998d6d5027b53e5a7667931245047fdefb977ac9bc3ea7f6df8057388d",
+    "class": "com.alibaba.cloud.ai.dataagent.constant.DocumentMetadataConstant"
+  },
+  {
+    "path": "data-agent-management/src/main/java/com/alibaba/cloud/ai/dataagent/controller/AgentController.java",
+    "lines": 167,
+    "sha256": "53f697b1940346f0f7072b2d104169c2ce6a53133004f75c32f8e4078abc8ca7",
+    "class": "com.alibaba.cloud.ai.dataagent.controller.AgentController"
+  },
+  {
+    "path": "data-agent-management/src/main/java/com/alibaba/cloud/ai/dataagent/controller/AgentDatasourceController.java",
+    "lines": 179,
+    "sha256": "15702187d9917d72831afa7141553b71d9f51e7139348eac2e94b501b4140d59",
+    "class": "com.alibaba.cloud.ai.dataagent.controller.AgentDatasourceController"
+  },
+  {
+    "path": "data-agent-management/src/main/java/com/alibaba/cloud/ai/dataagent/controller/AgentKnowledgeController.java",
+    "lines": 172,
+    "sha256": "3f05787d652ad314bc9b3524a01f4fc2cfab173eb5098b5e350627cdb32d5621",
+    "class": "com.alibaba.cloud.ai.dataagent.controller.AgentKnowledgeController"
+  },
+  {
+    "path": "data-agent-management/src/main/java/com/alibaba/cloud/ai/dataagent/controller/AgentPresetQuestionController.java",
+    "lines": 102,
+    "sha256": "7b02d290da6f99496e9f8c215454a1323b0426fcdb0177709c09eabdf1d0f377",
+    "class": "com.alibaba.cloud.ai.dataagent.controller.AgentPresetQuestionController"
+  },
+  {
+    "path": "data-agent-management/src/main/java/com/alibaba/cloud/ai/dataagent/controller/BusinessKnowledgeController.java",
+    "lines": 118,
+    "sha256": "596fb6289c3a80d629ad4d3e24926f673794568eccc3f7be76735c9857fd5085",
+    "class": "com.alibaba.cloud.ai.dataagent.controller.BusinessKnowledgeController"
+  },
+  {
+    "path": "data-agent-management/src/main/java/com/alibaba/cloud/ai/dataagent/controller/ChatController.java",
+    "lines": 218,
+    "sha256": "81171a78c289e8d3f1965183f3e8fd13cdbf3170034856e6612193e09b6d7335",
+    "class": "com.alibaba.cloud.ai.dataagent.controller.ChatController"
+  },
+  {
+    "path": "data-agent-management/src/main/java/com/alibaba/cloud/ai/dataagent/controller/DatasourceController.java",
+    "lines": 302,
+    "sha256": "88fdd3be837b841835a4bc99a846326535fa82384be7dc31a720655718e447ab",
+    "class": "com.alibaba.cloud.ai.dataagent.controller.DatasourceController"
+  },
+  {
+    "path": "data-agent-management/src/main/java/com/alibaba/cloud/ai/dataagent/controller/EchoController.java",
+    "lines": 39,
+    "sha256": "6886e32f8b566c89207e38331d6292050fb8da4a1afebd33bc5c91b0c0e1d4f0",
+    "class": "com.alibaba.cloud.ai.dataagent.controller.EchoController"
+  },
+  {
+    "path": "data-agent-management/src/main/java/com/alibaba/cloud/ai/dataagent/controller/FileUploadController.java",
+    "lines": 127,
+    "sha256": "5a182caeac9ce40d03a07be980e6451c20b15471c992a9bacc0f706d3fb2450c",
+    "class": "com.alibaba.cloud.ai.dataagent.controller.FileUploadController"
+  },
+  {
+    "path": "data-agent-management/src/main/java/com/alibaba/cloud/ai/dataagent/controller/GlobalExceptionHandler.java",
+    "lines": 70,
+    "sha256": "2d66f098f13406f9f6b9513b8f034f45a80a5f9aec1011d0bded70e76658379e",
+    "class": "com.alibaba.cloud.ai.dataagent.controller.GlobalExceptionHandler"
+  },
+  {
+    "path": "data-agent-management/src/main/java/com/alibaba/cloud/ai/dataagent/controller/GraphController.java",
+    "lines": 119,
+    "sha256": "7e404eee66d8cd9b8e9fb131974a241461c401089f41e81b23add8b8e82288e1",
+    "class": "com.alibaba.cloud.ai.dataagent.controller.GraphController"
+  },
+  {
+    "path": "data-agent-management/src/main/java/com/alibaba/cloud/ai/dataagent/controller/ModelConfigController.java",
+    "lines": 136,
+    "sha256": "923fbf22de079cd754ecd69290c84c49b8c75a55566859aac734f42fae8e4512",
+    "class": "com.alibaba.cloud.ai.dataagent.controller.ModelConfigController"
+  },
+  {
+    "path": "data-agent-management/src/main/java/com/alibaba/cloud/ai/dataagent/controller/PromptConfigController.java",
+    "lines": 340,
+    "sha256": "c3c7401aced8ac964e08fa4787d19d00ebaab9b46a71a68e8e16d90ae0606553",
+    "class": "com.alibaba.cloud.ai.dataagent.controller.PromptConfigController"
+  },
+  {
+    "path": "data-agent-management/src/main/java/com/alibaba/cloud/ai/dataagent/controller/SemanticModelController.java",
+    "lines": 198,
+    "sha256": "700b68177250bc010c1fcd0f393a5cb2a716d6613419635af0e87552da6f8284",
+    "class": "com.alibaba.cloud.ai.dataagent.controller.SemanticModelController"
+  },
+  {
+    "path": "data-agent-management/src/main/java/com/alibaba/cloud/ai/dataagent/controller/SessionEventController.java",
+    "lines": 51,
+    "sha256": "f02c4f8d1143df6423c82229a406c9e0524acfe81cd95cd046e1385efd9ba6b4",
+    "class": "com.alibaba.cloud.ai.dataagent.controller.SessionEventController"
+  },
+  {
+    "path": "data-agent-management/src/main/java/com/alibaba/cloud/ai/dataagent/converter/AgentKnowledgeConverter.java",
+    "lines": 85,
+    "sha256": "01cdf8bda15fbca3c33c04cca30ee2457e4408c4f7740c98e903a94552400566",
+    "class": "com.alibaba.cloud.ai.dataagent.converter.AgentKnowledgeConverter"
+  },
+  {
+    "path": "data-agent-management/src/main/java/com/alibaba/cloud/ai/dataagent/converter/BusinessKnowledgeConverter.java",
+    "lines": 57,
+    "sha256": "fed5491ab877b95c4d4da4b0d7a7b2df2d6bb75dc1bcc0148756166d23430251",
+    "class": "com.alibaba.cloud.ai.dataagent.converter.BusinessKnowledgeConverter"
+  },
+  {
+    "path": "data-agent-management/src/main/java/com/alibaba/cloud/ai/dataagent/converter/ModelConfigConverter.java",
+    "lines": 102,
+    "sha256": "8ac7f50e40ecd47fcddc801e8b5a07d585b1bac76f4da0941aa1a92a7f95b2eb",
+    "class": "com.alibaba.cloud.ai.dataagent.converter.ModelConfigConverter"
+  },
+  {
+    "path": "data-agent-management/src/main/java/com/alibaba/cloud/ai/dataagent/dto/ChatMessageDTO.java",
+    "lines": 40,
+    "sha256": "0f4119a83c129722deea12be0a5f91c767521a702382369ace3ef24d454a45fa",
+    "class": "com.alibaba.cloud.ai.dataagent.dto.ChatMessageDTO"
+  },
+  {
+    "path": "data-agent-management/src/main/java/com/alibaba/cloud/ai/dataagent/dto/GraphRequest.java",
+    "lines": 48,
+    "sha256": "6058ed2df026f30522a9173865298d65b3729b2a80b28b3e5fd30acedfe16bfc",
+    "class": "com.alibaba.cloud.ai.dataagent.dto.GraphRequest"
+  },
+  {
+    "path": "data-agent-management/src/main/java/com/alibaba/cloud/ai/dataagent/dto/ModelConfigDTO.java",
+    "lines": 77,
+    "sha256": "f02b2b0fa413fae52fe00e4a88f3e81b021f7e0eb678d0354fa87eebab579248",
+    "class": "com.alibaba.cloud.ai.dataagent.dto.ModelConfigDTO"
+  },
+  {
+    "path": "data-agent-management/src/main/java/com/alibaba/cloud/ai/dataagent/dto/datasource/DatasourceTypeDTO.java",
+    "lines": 58,
+    "sha256": "f1f177da1d8ef155c64e0a413e65961c998f890bd9c80357c3c53edd72309baf",
+    "class": "com.alibaba.cloud.ai.dataagent.dto.datasource.DatasourceTypeDTO"
+  },
+  {
+    "path": "data-agent-management/src/main/java/com/alibaba/cloud/ai/dataagent/dto/datasource/SchemaInitRequest.java",
+    "lines": 67,
+    "sha256": "f6aa2f5e77c5add5aa00de196f0e4907b06ce596363f1daa7678a25f3ba5edc3",
+    "class": "com.alibaba.cloud.ai.dataagent.dto.datasource.SchemaInitRequest"
+  },
+  {
+    "path": "data-agent-management/src/main/java/com/alibaba/cloud/ai/dataagent/dto/datasource/SqlRetryDto.java",
+    "lines": 33,
+    "sha256": "e900a6916e9a276697e54a0e96f5b5cc5b765c65f980444c5fc9d893e591d7bd",
+    "class": "com.alibaba.cloud.ai.dataagent.dto.datasource.SqlRetryDto"
+  },
+  {
+    "path": "data-agent-management/src/main/java/com/alibaba/cloud/ai/dataagent/dto/datasource/ToggleDatasourceDTO.java",
+    "lines": 28,
+    "sha256": "11c2a51e73578bca85888d834e0e9c79e3fd23b813f88efd29855dbe5edcaed4",
+    "class": "com.alibaba.cloud.ai.dataagent.dto.datasource.ToggleDatasourceDTO"
+  },
+  {
+    "path": "data-agent-management/src/main/java/com/alibaba/cloud/ai/dataagent/dto/datasource/UpdateDatasourceTablesDTO.java",
+    "lines": 32,
+    "sha256": "c05594d1625a5e7b63ee583f42e2e6be7b5bb37a147e69e9c9495ac88bbcddf5",
+    "class": "com.alibaba.cloud.ai.dataagent.dto.datasource.UpdateDatasourceTablesDTO"
+  },
+  {
+    "path": "data-agent-management/src/main/java/com/alibaba/cloud/ai/dataagent/dto/knowledge/agentknowledge/AgentKnowledgeQueryDTO.java",
+    "lines": 70,
+    "sha256": "dc291acabf549f00c4c30c3ccfe7563eaab83d30221674671446b6e5749b0f97",
+    "class": "com.alibaba.cloud.ai.dataagent.dto.knowledge.agentknowledge.AgentKnowledgeQueryDTO"
+  },
+  {
+    "path": "data-agent-management/src/main/java/com/alibaba/cloud/ai/dataagent/dto/knowledge/agentknowledge/CreateKnowledgeDTO.java",
+    "lines": 71,
+    "sha256": "29b4a9094ba7b076c3febd932199fd88ac11eb1dc3c2f2829ec32e505474cb4d",
+    "class": "com.alibaba.cloud.ai.dataagent.dto.knowledge.agentknowledge.CreateKnowledgeDTO"
+  },
+  {
+    "path": "data-agent-management/src/main/java/com/alibaba/cloud/ai/dataagent/dto/knowledge/agentknowledge/UpdateKnowledgeDTO.java",
+    "lines": 35,
+    "sha256": "7f7298c334b46d6dee556e56b4d26a6133fe47ae9fd4131dc05ec39873ca75ad",
+    "class": "com.alibaba.cloud.ai.dataagent.dto.knowledge.agentknowledge.UpdateKnowledgeDTO"
+  },
+  {
+    "path": "data-agent-management/src/main/java/com/alibaba/cloud/ai/dataagent/dto/knowledge/businessknowledge/CreateBusinessKnowledgeDTO.java",
+    "lines": 49,
+    "sha256": "a14d460a550fd30009feab1a22d3580c59c18e53f9a2ba8059b3d95309045c1b",
+    "class": "com.alibaba.cloud.ai.dataagent.dto.knowledge.businessknowledge.CreateBusinessKnowledgeDTO"
+  },
+  {
+    "path": "data-agent-management/src/main/java/com/alibaba/cloud/ai/dataagent/dto/knowledge/businessknowledge/UpdateBusinessKnowledgeDTO.java",
+    "lines": 44,
+    "sha256": "a5633f92b338af70ec51fe1b46f1d5b83521d05c9880a6128dc246d617657478",
+    "class": "com.alibaba.cloud.ai.dataagent.dto.knowledge.businessknowledge.UpdateBusinessKnowledgeDTO"
+  },
+  {
+    "path": "data-agent-management/src/main/java/com/alibaba/cloud/ai/dataagent/dto/planner/ExecutionStep.java",
+    "lines": 77,
+    "sha256": "d777e06639099b4fb0b4c24ee54906900e0f8097a6b81498a294d12ff4cc78a8",
+    "class": "com.alibaba.cloud.ai.dataagent.dto.planner.ExecutionStep"
+  },
+  {
+    "path": "data-agent-management/src/main/java/com/alibaba/cloud/ai/dataagent/dto/planner/Plan.java",
+    "lines": 70,
+    "sha256": "4d54fa7ade78f1873418a7a4b5b5fd26af4c3065bbabbb4b899c09e8a40cedc3",
+    "class": "com.alibaba.cloud.ai.dataagent.dto.planner.Plan"
+  },
+  {
+    "path": "data-agent-management/src/main/java/com/alibaba/cloud/ai/dataagent/dto/prompt/EvidenceQueryRewriteDTO.java",
+    "lines": 37,
+    "sha256": "05510186c292e6ef209b4217541972d421e2aa62683ba4b2ff38337f50bfc21d",
+    "class": "com.alibaba.cloud.ai.dataagent.dto.prompt.EvidenceQueryRewriteDTO"
+  },
+  {
+    "path": "data-agent-management/src/main/java/com/alibaba/cloud/ai/dataagent/dto/prompt/FeasibilityAssessmentOutputDTO.java",
+    "lines": 50,
+    "sha256": "0ba5449ab8c37ccf40b43d0c9ba73de0db44345f8b46e5c56f6b90117b7fffc3",
+    "class": "com.alibaba.cloud.ai.dataagent.dto.prompt.FeasibilityAssessmentOutputDTO"
+  },
+  {
+    "path": "data-agent-management/src/main/java/com/alibaba/cloud/ai/dataagent/dto/prompt/IntentRecognitionOutputDTO.java",
+    "lines": 38,
+    "sha256": "0c41c7e8270a801c215626a7ebccda501db16a297a3d53d8a76bd8cf7e8d3b25",
+    "class": "com.alibaba.cloud.ai.dataagent.dto.prompt.IntentRecognitionOutputDTO"
+  },
+  {
+    "path": "data-agent-management/src/main/java/com/alibaba/cloud/ai/dataagent/dto/prompt/PromptConfigDTO.java",
+    "lines": 37,
+    "sha256": "a7bcc8e9f6431b9ebde7fbbf112142f48238f81e7a3abdff78e0b3c1818fe5be",
+    "class": "com.alibaba.cloud.ai.dataagent.dto.prompt.PromptConfigDTO"
+  },
+  {
+    "path": "data-agent-management/src/main/java/com/alibaba/cloud/ai/dataagent/dto/prompt/QueryEnhanceOutputDTO.java",
+    "lines": 41,
+    "sha256": "3aafc7446d012594ca9e14cfd3c71ec66baa4eb554959dd228a6d604361282b0",
+    "class": "com.alibaba.cloud.ai.dataagent.dto.prompt.QueryEnhanceOutputDTO"
+  },
+  {
+    "path": "data-agent-management/src/main/java/com/alibaba/cloud/ai/dataagent/dto/prompt/SemanticConsistencyDTO.java",
+    "lines": 40,
+    "sha256": "f15101b82b14fd734f7afd4a74840ddb4412c1a2e9245ee704679ca29faad012",
+    "class": "com.alibaba.cloud.ai.dataagent.dto.prompt.SemanticConsistencyDTO"
+  },
+  {
+    "path": "data-agent-management/src/main/java/com/alibaba/cloud/ai/dataagent/dto/prompt/SemanticConsistencyOutputDTO.java",
+    "lines": 36,
+    "sha256": "02ec4433bfcc935dc1bb5a6f7d74f2f0eb30f074da176795978eecc147ac27a8",
+    "class": "com.alibaba.cloud.ai.dataagent.dto.prompt.SemanticConsistencyOutputDTO"
+  },
+  {
+    "path": "data-agent-management/src/main/java/com/alibaba/cloud/ai/dataagent/dto/prompt/SqlGenerationDTO.java",
+    "lines": 45,
+    "sha256": "2e6110d90d283a38eceff065f7d1b3d6885270912d88d815d577b0ceb5c255fd",
+    "class": "com.alibaba.cloud.ai.dataagent.dto.prompt.SqlGenerationDTO"
+  },
+  {
+    "path": "data-agent-management/src/main/java/com/alibaba/cloud/ai/dataagent/dto/schema/ColumnDTO.java",
+    "lines": 57,
+    "sha256": "7b8196f2dcf75750df78d3d82dc4fa8f9e389da877e9247dfc563a4809f22f09",
+    "class": "com.alibaba.cloud.ai.dataagent.dto.schema.ColumnDTO"
+  },
+  {
+    "path": "data-agent-management/src/main/java/com/alibaba/cloud/ai/dataagent/dto/schema/CreateLogicalRelationDTO.java",
+    "lines": 63,
+    "sha256": "b7fb7f3bc3cd7878da01a5c8c4315c002b36c56d70df016ac3360d62b0bce8b8",
+    "class": "com.alibaba.cloud.ai.dataagent.dto.schema.CreateLogicalRelationDTO"
+  },
+  {
+    "path": "data-agent-management/src/main/java/com/alibaba/cloud/ai/dataagent/dto/schema/SchemaDTO.java",
+    "lines": 43,
+    "sha256": "2ca837c11eb8a0b5b53148c7923271112fb51091fdbb4262aacbaedb5fe0bfd2",
+    "class": "com.alibaba.cloud.ai.dataagent.dto.schema.SchemaDTO"
+  },
+  {
+    "path": "data-agent-management/src/main/java/com/alibaba/cloud/ai/dataagent/dto/schema/SemanticModelAddDTO.java",
+    "lines": 62,
+    "sha256": "0baab2c37f0259a10087a3ecfa2e59e23cafea92f5df2f6aa8ea6a9d7b267066",
+    "class": "com.alibaba.cloud.ai.dataagent.dto.schema.SemanticModelAddDTO"
+  },
+  {
+    "path": "data-agent-management/src/main/java/com/alibaba/cloud/ai/dataagent/dto/schema/SemanticModelBatchImportDTO.java",
+    "lines": 46,
+    "sha256": "53a3bd0156e04180711079d7fac59bc0bf416ef93e0f3ffd55eba573cc138ab9",
+    "class": "com.alibaba.cloud.ai.dataagent.dto.schema.SemanticModelBatchImportDTO"
+  },
+  {
+    "path": "data-agent-management/src/main/java/com/alibaba/cloud/ai/dataagent/dto/schema/SemanticModelImportItem.java",
+    "lines": 73,
+    "sha256": "399c517bcc85dfaafd8a93b00c3c24e469bfcebd41c3db48119a705daf0f3c85",
+    "class": "com.alibaba.cloud.ai.dataagent.dto.schema.SemanticModelImportItem"
+  },
+  {
+    "path": "data-agent-management/src/main/java/com/alibaba/cloud/ai/dataagent/dto/schema/TableDTO.java",
+    "lines": 51,
+    "sha256": "a3d3b3e4688e2765468de31c24e4cf46312c2881afaba4f632dbb2b0df54ac1c",
+    "class": "com.alibaba.cloud.ai.dataagent.dto.schema.TableDTO"
+  },
+  {
+    "path": "data-agent-management/src/main/java/com/alibaba/cloud/ai/dataagent/dto/schema/UpdateLogicalRelationDTO.java",
+    "lines": 57,
+    "sha256": "c9ee488eb99b40471138bf36ec9d292be3bf2ef5ae5303e053946b3284c48852",
+    "class": "com.alibaba.cloud.ai.dataagent.dto.schema.UpdateLogicalRelationDTO"
+  },
+  {
+    "path": "data-agent-management/src/main/java/com/alibaba/cloud/ai/dataagent/dto/search/AgentSearchRequest.java",
+    "lines": 40,
+    "sha256": "1d5eb6a3908b98e26bac58ce6093677428ed49edcb174601fb4a12f040f264ea",
+    "class": "com.alibaba.cloud.ai.dataagent.dto.search.AgentSearchRequest"
+  },
+  {
+    "path": "data-agent-management/src/main/java/com/alibaba/cloud/ai/dataagent/dto/search/HybridSearchRequest.java",
+    "lines": 70,
+    "sha256": "d67a79a2ae0e8d0a9ecb6f99a4b43498b15629cc508230201b72fc8d72d1d13d",
+    "class": "com.alibaba.cloud.ai.dataagent.dto.search.HybridSearchRequest"
+  },
+  {
+    "path": "data-agent-management/src/main/java/com/alibaba/cloud/ai/dataagent/entity/Agent.java",
+    "lines": 69,
+    "sha256": "5feeae5c168df133b6984f6f40f4695b9455bd97f8efe54653b901d09428dffd",
+    "class": "com.alibaba.cloud.ai.dataagent.entity.Agent"
+  },
+  {
+    "path": "data-agent-management/src/main/java/com/alibaba/cloud/ai/dataagent/entity/AgentDatasource.java",
+    "lines": 60,
+    "sha256": "b2f84deac8f8e8c144c8e22b7ab221300be92cba69f3968b23e34fe219fb1bcb",
+    "class": "com.alibaba.cloud.ai.dataagent.entity.AgentDatasource"
+  },
+  {
+    "path": "data-agent-management/src/main/java/com/alibaba/cloud/ai/dataagent/entity/AgentKnowledge.java",
+    "lines": 88,
+    "sha256": "5998dfaf34d96e8815d3195a1178e5219ab97821bc8563e3ffc203ecef42d700",
+    "class": "com.alibaba.cloud.ai.dataagent.entity.AgentKnowledge"
+  },
+  {
+    "path": "data-agent-management/src/main/java/com/alibaba/cloud/ai/dataagent/entity/AgentPresetQuestion.java",
+    "lines": 51,
+    "sha256": "06caa07950ed704c11cb045b526e3f9987ecafb0f2b0c4edad1a09b16cab713c",
+    "class": "com.alibaba.cloud.ai.dataagent.entity.AgentPresetQuestion"
+  },
+  {
+    "path": "data-agent-management/src/main/java/com/alibaba/cloud/ai/dataagent/entity/BusinessKnowledge.java",
+    "lines": 66,
+    "sha256": "cd44522e68edfa7946b36866ad72c93d1273cc1f474fd7c9233f634c3b289802",
+    "class": "com.alibaba.cloud.ai.dataagent.entity.BusinessKnowledge"
+  },
+  {
+    "path": "data-agent-management/src/main/java/com/alibaba/cloud/ai/dataagent/entity/ChatMessage.java",
+    "lines": 48,
+    "sha256": "dd550ddff04965367ff0f73eaea6f8eccfe936df43e2b6ebf7e4d629171573d0",
+    "class": "com.alibaba.cloud.ai.dataagent.entity.ChatMessage"
+  },
+  {
+    "path": "data-agent-management/src/main/java/com/alibaba/cloud/ai/dataagent/entity/ChatSession.java",
+    "lines": 60,
+    "sha256": "851ebffee47184daa2b011a2ea1d14d98072dfd48f1fa791c868455ddb992f28",
+    "class": "com.alibaba.cloud.ai.dataagent.entity.ChatSession"
+  },
+  {
+    "path": "data-agent-management/src/main/java/com/alibaba/cloud/ai/dataagent/entity/Datasource.java",
+    "lines": 79,
+    "sha256": "528126a780e0f620a8d39b1cd84e41dda6cc2581201e3caba2e2ecf6aa43949a",
+    "class": "com.alibaba.cloud.ai.dataagent.entity.Datasource"
+  },
+  {
+    "path": "data-agent-management/src/main/java/com/alibaba/cloud/ai/dataagent/entity/LogicalRelation.java",
+    "lines": 96,
+    "sha256": "f13327fc76e22705d05162fb3b4e992504dd5feaccd0796f4b2433bff4960fbe",
+    "class": "com.alibaba.cloud.ai.dataagent.entity.LogicalRelation"
+  },
+  {
+    "path": "data-agent-management/src/main/java/com/alibaba/cloud/ai/dataagent/entity/ModelConfig.java",
+    "lines": 74,
+    "sha256": "feaa4663d016a5c303e2beb9f620e27d2e1da61766ba96fa127573a253ed6e31",
+    "class": "com.alibaba.cloud.ai.dataagent.entity.ModelConfig"
+  },
+  {
+    "path": "data-agent-management/src/main/java/com/alibaba/cloud/ai/dataagent/entity/SemanticModel.java",
+    "lines": 110,
+    "sha256": "c45fd3c7356f60bbf8f7cc6a86e552d08b3431dcc7149ae41396efd3312a20e9",
+    "class": "com.alibaba.cloud.ai.dataagent.entity.SemanticModel"
+  },
+  {
+    "path": "data-agent-management/src/main/java/com/alibaba/cloud/ai/dataagent/entity/UserPromptConfig.java",
+    "lines": 102,
+    "sha256": "ccc00b62f6023b7c7e137bf27a70429b25a564b365fe0c7ee7748f9d1ccb8ec6",
+    "class": "com.alibaba.cloud.ai.dataagent.entity.UserPromptConfig"
+  },
+  {
+    "path": "data-agent-management/src/main/java/com/alibaba/cloud/ai/dataagent/enums/BizDataSourceTypeEnum.java",
+    "lines": 186,
+    "sha256": "9d6b849d42e41c6e0f72f1785e3d592fb3f928283eaff893ec5ef19960f14b70",
+    "class": "com.alibaba.cloud.ai.dataagent.enums.BizDataSourceTypeEnum"
+  },
+  {
+    "path": "data-agent-management/src/main/java/com/alibaba/cloud/ai/dataagent/enums/DatabaseDialectEnum.java",
+    "lines": 58,
+    "sha256": "9dd69790648fdd3600dd05d17d2fd67d85f5bd7a45cef919f1d0037b5148fc6d",
+    "class": "com.alibaba.cloud.ai.dataagent.enums.DatabaseDialectEnum"
+  },
+  {
+    "path": "data-agent-management/src/main/java/com/alibaba/cloud/ai/dataagent/enums/DbAccessTypeEnum.java",
+    "lines": 58,
+    "sha256": "ac6e42ccc7d6dc933e3e7684305b99f70cbca8af7820d63ac80fec2da8ee94e2",
+    "class": "com.alibaba.cloud.ai.dataagent.enums.DbAccessTypeEnum"
+  },
+  {
+    "path": "data-agent-management/src/main/java/com/alibaba/cloud/ai/dataagent/enums/EmbeddingStatus.java",
+    "lines": 42,
+    "sha256": "b4ac822e83ad92cc22a3f2ac177d4f2d895c3731333a89307ff201b44359b70e",
+    "class": "com.alibaba.cloud.ai.dataagent.enums.EmbeddingStatus"
+  },
+  {
+    "path": "data-agent-management/src/main/java/com/alibaba/cloud/ai/dataagent/enums/ErrorCodeEnum.java",
+    "lines": 173,
+    "sha256": "44967a091cf6d01a199b03ca6c8070f3ce77376332c2c7b824e45437a82d370b",
+    "class": "com.alibaba.cloud.ai.dataagent.enums.ErrorCodeEnum"
+  },
+  {
+    "path": "data-agent-management/src/main/java/com/alibaba/cloud/ai/dataagent/enums/GraphEventType.java",
+    "lines": 27,
+    "sha256": "e20119a2d0d45a88969f9ab2f5da2df82045e1167a998145f90c006d6ce14605",
+    "class": "com.alibaba.cloud.ai.dataagent.enums.GraphEventType"
+  },
+  {
+    "path": "data-agent-management/src/main/java/com/alibaba/cloud/ai/dataagent/enums/KnowledgeType.java",
+    "lines": 64,
+    "sha256": "7ce3b0b4b13fd2525e13c0eb2db80f58fa83531a344d204134fbf39024b3bec2",
+    "class": "com.alibaba.cloud.ai.dataagent.enums.KnowledgeType"
+  },
+  {
+    "path": "data-agent-management/src/main/java/com/alibaba/cloud/ai/dataagent/enums/ModelType.java",
+    "lines": 56,
+    "sha256": "5b44907b397674c9487ea429daea01fbf0db7222b69e5b68631475b2a55bca33",
+    "class": "com.alibaba.cloud.ai.dataagent.enums.ModelType"
+  },
+  {
+    "path": "data-agent-management/src/main/java/com/alibaba/cloud/ai/dataagent/enums/SplitterType.java",
+    "lines": 32,
+    "sha256": "59e74a131b4f312471dd35c1fbc5adbedb08a24428daf40d217ed2ae79dc084f",
+    "class": "com.alibaba.cloud.ai.dataagent.enums.SplitterType"
+  },
+  {
+    "path": "data-agent-management/src/main/java/com/alibaba/cloud/ai/dataagent/enums/TextType.java",
+    "lines": 68,
+    "sha256": "50dc41289393bdb408c7b28ad4978e297811b7d062cd57f638222be0798301cd",
+    "class": "com.alibaba.cloud.ai.dataagent.enums.TextType"
+  },
+  {
+    "path": "data-agent-management/src/main/java/com/alibaba/cloud/ai/dataagent/event/AgentKnowledgeDeletionEvent.java",
+    "lines": 34,
+    "sha256": "667a0075ec853f29f0890851d734be9cd00ebd7b0ac3c661dda0abf329d8bab6",
+    "class": "com.alibaba.cloud.ai.dataagent.event.AgentKnowledgeDeletionEvent"
+  },
+  {
+    "path": "data-agent-management/src/main/java/com/alibaba/cloud/ai/dataagent/event/AgentKnowledgeEmbeddingEvent.java",
+    "lines": 37,
+    "sha256": "c66ea1eb98722e5c04e9123a15ddfc5e74152e057a51a1467fbacb750abbe0a0",
+    "class": "com.alibaba.cloud.ai.dataagent.event.AgentKnowledgeEmbeddingEvent"
+  },
+  {
+    "path": "data-agent-management/src/main/java/com/alibaba/cloud/ai/dataagent/event/AgentKnowledgeEventListener.java",
+    "lines": 122,
+    "sha256": "489b8ca39c017b575866f9d6af18562501dd7dca3606d329fa144213b4e30f7f",
+    "class": "com.alibaba.cloud.ai.dataagent.event.AgentKnowledgeEventListener"
+  },
+  {
+    "path": "data-agent-management/src/main/java/com/alibaba/cloud/ai/dataagent/exception/InternalServerException.java",
+    "lines": 25,
+    "sha256": "994fb547b57707e5bff3413e62625e35e43d25de410a91e1db13784d56b61bfe",
+    "class": "com.alibaba.cloud.ai.dataagent.exception.InternalServerException"
+  },
+  {
+    "path": "data-agent-management/src/main/java/com/alibaba/cloud/ai/dataagent/exception/InvalidInputException.java",
+    "lines": 35,
+    "sha256": "df005cb6491bcefe0974a3466f5f60961cce58f9c69be637dc73b91aa9b20aa7",
+    "class": "com.alibaba.cloud.ai.dataagent.exception.InvalidInputException"
+  },
+  {
+    "path": "data-agent-management/src/main/java/com/alibaba/cloud/ai/dataagent/mapper/AgentDatasourceMapper.java",
+    "lines": 80,
+    "sha256": "0c5d9d01120591e2965a60e924b59850f633edb1588803633b8e5ea9d4cb466a",
+    "class": "com.alibaba.cloud.ai.dataagent.mapper.AgentDatasourceMapper"
+  },
+  {
+    "path": "data-agent-management/src/main/java/com/alibaba/cloud/ai/dataagent/mapper/AgentDatasourceTablesMapper.java",
+    "lines": 74,
+    "sha256": "d6757f480d1abc8b4a4ba07972f9026ccea7b1749523afd91ac8e9f70908c898",
+    "class": "com.alibaba.cloud.ai.dataagent.mapper.AgentDatasourceTablesMapper"
+  },
+  {
+    "path": "data-agent-management/src/main/java/com/alibaba/cloud/ai/dataagent/mapper/AgentKnowledgeMapper.java",
+    "lines": 162,
+    "sha256": "8e9e55fa717c2e58cf8d63230a4cbe7e51a7a74d89e876fdab7c0e568d8b2136",
+    "class": "com.alibaba.cloud.ai.dataagent.mapper.AgentKnowledgeMapper"
+  },
+  {
+    "path": "data-agent-management/src/main/java/com/alibaba/cloud/ai/dataagent/mapper/AgentMapper.java",
+    "lines": 117,
+    "sha256": "500a95bf719c4b5442554534fa69605f21c8d01f97ca5625b7e3873ca3de49d9",
+    "class": "com.alibaba.cloud.ai.dataagent.mapper.AgentMapper"
+  },
+  {
+    "path": "data-agent-management/src/main/java/com/alibaba/cloud/ai/dataagent/mapper/AgentPresetQuestionMapper.java",
+    "lines": 80,
+    "sha256": "8cdf0b4c450a26d2cc20c70f9c33e1fdedfb0a4c5fc9a9e2fcab0194fe692ce9",
+    "class": "com.alibaba.cloud.ai.dataagent.mapper.AgentPresetQuestionMapper"
+  },
+  {
+    "path": "data-agent-management/src/main/java/com/alibaba/cloud/ai/dataagent/mapper/BusinessKnowledgeMapper.java",
+    "lines": 117,
+    "sha256": "6f8e8e5f17d047d6a2e7e46340168119c5075fafdc6bd9621643ee477bc528dc",
+    "class": "com.alibaba.cloud.ai.dataagent.mapper.BusinessKnowledgeMapper"
+  },
+  {
+    "path": "data-agent-management/src/main/java/com/alibaba/cloud/ai/dataagent/mapper/ChatMessageMapper.java",
+    "lines": 79,
+    "sha256": "516695ecf07689f8be4db36d7ac2e58875ca9ccd0c282247cb1e493af3a1c84a",
+    "class": "com.alibaba.cloud.ai.dataagent.mapper.ChatMessageMapper"
+  },
+  {
+    "path": "data-agent-management/src/main/java/com/alibaba/cloud/ai/dataagent/mapper/ChatSessionMapper.java",
+    "lines": 125,
+    "sha256": "11ba9d5b1067b8e470b349603e9c4dfe73cafddeefe251bc5230435f7d58622e",
+    "class": "com.alibaba.cloud.ai.dataagent.mapper.ChatSessionMapper"
+  },
+  {
+    "path": "data-agent-management/src/main/java/com/alibaba/cloud/ai/dataagent/mapper/DatasourceMapper.java",
+    "lines": 118,
+    "sha256": "cfa6e10bc9e8bb326694b78d92ad33d02acd7509a8218dde4ad9993873b01cab",
+    "class": "com.alibaba.cloud.ai.dataagent.mapper.DatasourceMapper"
+  },
+  {
+    "path": "data-agent-management/src/main/java/com/alibaba/cloud/ai/dataagent/mapper/LogicalRelationMapper.java",
+    "lines": 103,
+    "sha256": "fd12d626a8adbd111883c913136382e8de7c30cd8e998cc500612dcbd1f3c051",
+    "class": "com.alibaba.cloud.ai.dataagent.mapper.LogicalRelationMapper"
+  },
+  {
+    "path": "data-agent-management/src/main/java/com/alibaba/cloud/ai/dataagent/mapper/ModelConfigMapper.java",
+    "lines": 130,
+    "sha256": "2ce90f2f73d9d487da82e97edf5994b7671514e0f3c9a43f59806e1d8e4c9a27",
+    "class": "com.alibaba.cloud.ai.dataagent.mapper.ModelConfigMapper"
+  },
+  {
+    "path": "data-agent-management/src/main/java/com/alibaba/cloud/ai/dataagent/mapper/SemanticModelMapper.java",
+    "lines": 160,
+    "sha256": "ffd95144debef9c9b99b8f7ffe83ec356dbefa85d74e5f35ccac6221feca8055",
+    "class": "com.alibaba.cloud.ai.dataagent.mapper.SemanticModelMapper"
+  },
+  {
+    "path": "data-agent-management/src/main/java/com/alibaba/cloud/ai/dataagent/mapper/UserPromptConfigMapper.java",
+    "lines": 141,
+    "sha256": "2140f49d055efb8d1dbad5e8b6992059e2188c818fd3199bb9ce72f11686a8f8",
+    "class": "com.alibaba.cloud.ai.dataagent.mapper.UserPromptConfigMapper"
+  },
+  {
+    "path": "data-agent-management/src/main/java/com/alibaba/cloud/ai/dataagent/prompt/PromptConstant.java",
+    "lines": 100,
+    "sha256": "34f3cc22b9ab8f2731db888522b0e91545a5ef0bbf8cdf00cff66701c95d4563",
+    "class": "com.alibaba.cloud.ai.dataagent.prompt.PromptConstant"
+  },
+  {
+    "path": "data-agent-management/src/main/java/com/alibaba/cloud/ai/dataagent/prompt/PromptHelper.java",
+    "lines": 338,
+    "sha256": "9037702be2c474bc41b92335157acd6ef3f98cffa31239b147dd91fd22c8e0e6",
+    "class": "com.alibaba.cloud.ai.dataagent.prompt.PromptHelper"
+  },
+  {
+    "path": "data-agent-management/src/main/java/com/alibaba/cloud/ai/dataagent/prompt/PromptLoader.java",
+    "lines": 77,
+    "sha256": "2787ebac8ae776e67e1fc0c99ffc3a8a1a85b9c3a41479a2a8e170b65d3d0855",
+    "class": "com.alibaba.cloud.ai.dataagent.prompt.PromptLoader"
+  },
+  {
+    "path": "data-agent-management/src/main/java/com/alibaba/cloud/ai/dataagent/properties/CodeExecutorProperties.java",
+    "lines": 94,
+    "sha256": "658503c2ced4713d2d1011799069c7d7b9ce3b662defeec3f1d0dc3d15ce6b48",
+    "class": "com.alibaba.cloud.ai.dataagent.properties.CodeExecutorProperties"
+  },
+  {
+    "path": "data-agent-management/src/main/java/com/alibaba/cloud/ai/dataagent/properties/DataAgentProperties.java",
+    "lines": 310,
+    "sha256": "4aed81610c3ef4bbaa2b8f6e1392af0cb6bbb0714917c570492940a32a1cd7d0",
+    "class": "com.alibaba.cloud.ai.dataagent.properties.DataAgentProperties"
+  },
+  {
+    "path": "data-agent-management/src/main/java/com/alibaba/cloud/ai/dataagent/properties/FileStorageProperties.java",
+    "lines": 69,
+    "sha256": "f38e52a2c6e6546b9e56499de868989cb2a5c9867f28feabe5b404f617ddc058",
+    "class": "com.alibaba.cloud.ai.dataagent.properties.FileStorageProperties"
+  },
+  {
+    "path": "data-agent-management/src/main/java/com/alibaba/cloud/ai/dataagent/properties/OssStorageProperties.java",
+    "lines": 57,
+    "sha256": "4be3b63e5c4b1013e916c2bbbd1ebee2ba1e7ed22f9f933d2b20d8aefae6da65",
+    "class": "com.alibaba.cloud.ai.dataagent.properties.OssStorageProperties"
+  },
+  {
+    "path": "data-agent-management/src/main/java/com/alibaba/cloud/ai/dataagent/security/AgentApiKeyAuthenticationToken.java",
+    "lines": 63,
+    "sha256": "86d690fc4e0eaae39e1713f303697e52a13202c1e905459a2a0a8c165621019e",
+    "class": "com.alibaba.cloud.ai.dataagent.security.AgentApiKeyAuthenticationToken"
+  },
+  {
+    "path": "data-agent-management/src/main/java/com/alibaba/cloud/ai/dataagent/security/AgentApiKeyReactiveAuthenticationManager.java",
+    "lines": 69,
+    "sha256": "583facf23fe84e908aea911e26c22720b4499cdee671feb180e1f278612a47a5",
+    "class": "com.alibaba.cloud.ai.dataagent.security.AgentApiKeyReactiveAuthenticationManager"
+  },
+  {
+    "path": "data-agent-management/src/main/java/com/alibaba/cloud/ai/dataagent/security/AgentApiKeyServerAuthenticationConverter.java",
+    "lines": 63,
+    "sha256": "7ee1685c5704c5437f1cf26b6ec3f357529fcd4ce2572e28aca5ddeeb7425084",
+    "class": "com.alibaba.cloud.ai.dataagent.security.AgentApiKeyServerAuthenticationConverter"
+  },
+  {
+    "path": "data-agent-management/src/main/java/com/alibaba/cloud/ai/dataagent/security/ApiKeyCredentialService.java",
+    "lines": 71,
+    "sha256": "47b4308cb5de8026d32fea1ca5c141cdd4ca64180bad96ebb5693b05ec329b55",
+    "class": "com.alibaba.cloud.ai.dataagent.security.ApiKeyCredentialService"
+  },
+  {
+    "path": "data-agent-management/src/main/java/com/alibaba/cloud/ai/dataagent/service/agent/AgentPresetQuestionService.java",
+    "lines": 63,
+    "sha256": "7e3ec2e053652f805b9c3bc76cc65b245b1f969a20ccb7e971308d7a1f8cc933",
+    "class": "com.alibaba.cloud.ai.dataagent.service.agent.AgentPresetQuestionService"
+  },
+  {
+    "path": "data-agent-management/src/main/java/com/alibaba/cloud/ai/dataagent/service/agent/AgentPresetQuestionServiceImpl.java",
+    "lines": 92,
+    "sha256": "0a275c8e6112c61f4a08b1e7dbc8c41222c9382404c8852c403369f874973db2",
+    "class": "com.alibaba.cloud.ai.dataagent.service.agent.AgentPresetQuestionServiceImpl"
+  },
+  {
+    "path": "data-agent-management/src/main/java/com/alibaba/cloud/ai/dataagent/service/agent/AgentService.java",
+    "lines": 47,
+    "sha256": "e5ae3c2590ac50f882c273b3d083b3b40a43b11831e2ce4ea5017e2c5f798c27",
+    "class": "com.alibaba.cloud.ai.dataagent.service.agent.AgentService"
+  },
+  {
+    "path": "data-agent-management/src/main/java/com/alibaba/cloud/ai/dataagent/service/agent/AgentServiceImpl.java",
+    "lines": 182,
+    "sha256": "f8ac1bea28a2488d2fafa2708b1095b928d0c415298dba9b7150e05a8e4a50a9",
+    "class": "com.alibaba.cloud.ai.dataagent.service.agent.AgentServiceImpl"
+  },
+  {
+    "path": "data-agent-management/src/main/java/com/alibaba/cloud/ai/dataagent/service/agent/AgentStartupInitialization.java",
+    "lines": 319,
+    "sha256": "dd1b3725113eb9642e368680e06bf0b52366b14b44aa681de9f81e78aa032466",
+    "class": "com.alibaba.cloud.ai.dataagent.service.agent.AgentStartupInitialization"
+  },
+  {
+    "path": "data-agent-management/src/main/java/com/alibaba/cloud/ai/dataagent/service/aimodelconfig/AiModelRegistry.java",
+    "lines": 114,
+    "sha256": "6c290d48e04073ec8d796536c941e15804b14be2f3c334d281aaee55fc0a49b1",
+    "class": "com.alibaba.cloud.ai.dataagent.service.aimodelconfig.AiModelRegistry"
+  },
+  {
+    "path": "data-agent-management/src/main/java/com/alibaba/cloud/ai/dataagent/service/aimodelconfig/DynamicModelFactory.java",
+    "lines": 166,
+    "sha256": "da0eef7b6b9f4bcbd23e54bb542857d69ff93fd3aa9051d5def71007f2c0459f",
+    "class": "com.alibaba.cloud.ai.dataagent.service.aimodelconfig.DynamicModelFactory"
+  },
+  {
+    "path": "data-agent-management/src/main/java/com/alibaba/cloud/ai/dataagent/service/aimodelconfig/EmbeddingModelCompatibilityValidator.java",
+    "lines": 74,
+    "sha256": "c97912bafcc14353491268259b1f09cf53482404fcf0e968a77034a3ba15ec3a",
+    "class": "com.alibaba.cloud.ai.dataagent.service.aimodelconfig.EmbeddingModelCompatibilityValidator"
+  },
+  {
+    "path": "data-agent-management/src/main/java/com/alibaba/cloud/ai/dataagent/service/aimodelconfig/ModelConfigDataService.java",
+    "lines": 41,
+    "sha256": "ec464c27b5e047f3bdad64a3a2aa3aa12e23fb5063b4dc2fb873f7e7fe08abdf",
+    "class": "com.alibaba.cloud.ai.dataagent.service.aimodelconfig.ModelConfigDataService"
+  },
+  {
+    "path": "data-agent-management/src/main/java/com/alibaba/cloud/ai/dataagent/service/aimodelconfig/ModelConfigDataServiceImpl.java",
+    "lines": 172,
+    "sha256": "531474c98c0af564b99b4763174b66d77d95b842182c95e7ee927de2189a30bc",
+    "class": "com.alibaba.cloud.ai.dataagent.service.aimodelconfig.ModelConfigDataServiceImpl"
+  },
+  {
+    "path": "data-agent-management/src/main/java/com/alibaba/cloud/ai/dataagent/service/aimodelconfig/ModelConfigOpsService.java",
+    "lines": 214,
+    "sha256": "0f66c74aa8a3cd759781dddfcd640ed4901a8379287741cc1567f31c34f06d82",
+    "class": "com.alibaba.cloud.ai.dataagent.service.aimodelconfig.ModelConfigOpsService"
+  },
+  {
+    "path": "data-agent-management/src/main/java/com/alibaba/cloud/ai/dataagent/service/business/BusinessKnowledgeService.java",
+    "lines": 48,
+    "sha256": "0f3f58df5a00faf6031b6156812fe4ca0373377005589cd0e12df65cbbe8865e",
+    "class": "com.alibaba.cloud.ai.dataagent.service.business.BusinessKnowledgeService"
+  },
+  {
+    "path": "data-agent-management/src/main/java/com/alibaba/cloud/ai/dataagent/service/business/BusinessKnowledgeServiceImpl.java",
+    "lines": 277,
+    "sha256": "f22e65ae2e7f92bbcb30fa24d7021c8443f30dccbcda15444cc56364c2a9d703",
+    "class": "com.alibaba.cloud.ai.dataagent.service.business.BusinessKnowledgeServiceImpl"
+  },
+  {
+    "path": "data-agent-management/src/main/java/com/alibaba/cloud/ai/dataagent/service/chat/ChatMessageService.java",
+    "lines": 35,
+    "sha256": "278b65bbbc00d66e52d6ddb93c49fa529efff3bfb86036bd3620ccaa693d9193",
+    "class": "com.alibaba.cloud.ai.dataagent.service.chat.ChatMessageService"
+  },
+  {
+    "path": "data-agent-management/src/main/java/com/alibaba/cloud/ai/dataagent/service/chat/ChatMessageServiceImpl.java",
+    "lines": 49,
+    "sha256": "b7331cf1fdcd243b90aa19efcee968877a86b312eb587ea44790593136df5829",
+    "class": "com.alibaba.cloud.ai.dataagent.service.chat.ChatMessageServiceImpl"
+  },
+  {
+    "path": "data-agent-management/src/main/java/com/alibaba/cloud/ai/dataagent/service/chat/ChatSessionService.java",
+    "lines": 68,
+    "sha256": "5de5c493b7982814493042c9aa0dc38ceea87a7324c527e347024e944ce19c96",
+    "class": "com.alibaba.cloud.ai.dataagent.service.chat.ChatSessionService"
+  },
+  {
+    "path": "data-agent-management/src/main/java/com/alibaba/cloud/ai/dataagent/service/chat/ChatSessionServiceImpl.java",
+    "lines": 118,
+    "sha256": "40c81f764019c4b143bfdfaa9162bfafff42d4b7ce2768244333a9e8a355862c",
+    "class": "com.alibaba.cloud.ai.dataagent.service.chat.ChatSessionServiceImpl"
+  },
+  {
+    "path": "data-agent-management/src/main/java/com/alibaba/cloud/ai/dataagent/service/chat/SessionEventPublisher.java",
+    "lines": 101,
+    "sha256": "6fe7b206749e658fb9ae0d528de281ef9a23f7ddae70c522bd5c0965691f126e",
+    "class": "com.alibaba.cloud.ai.dataagent.service.chat.SessionEventPublisher"
+  },
+  {
+    "path": "data-agent-management/src/main/java/com/alibaba/cloud/ai/dataagent/service/chat/SessionTitleService.java",
+    "lines": 149,
+    "sha256": "8fbd407eb22d4f77524b205bf1182cdaa70b90f7fffc9777fa3827daeed18480",
+    "class": "com.alibaba.cloud.ai.dataagent.service.chat.SessionTitleService"
+  },
+  {
+    "path": "data-agent-management/src/main/java/com/alibaba/cloud/ai/dataagent/service/code/PythonCodeExecutorService.java",
+    "lines": 58,
+    "sha256": "768592079a3325aaf2dcab2cb090c315a07d9543b9474c736a8a0410263f7596",
+    "class": "com.alibaba.cloud.ai.dataagent.service.code.PythonCodeExecutorService"
+  },
+  {
+    "path": "data-agent-management/src/main/java/com/alibaba/cloud/ai/dataagent/service/code/sandbox/SaaSandboxPythonCodeExecutorService.java",
+    "lines": 105,
+    "sha256": "25b8a35f6e7c3ef030345626833d5ce9cbaa18951f2d03f4f1d9d2bcbf7aac22",
+    "class": "com.alibaba.cloud.ai.dataagent.service.code.sandbox.SaaSandboxPythonCodeExecutorService"
+  },
+  {
+    "path": "data-agent-management/src/main/java/com/alibaba/cloud/ai/dataagent/service/code/sandbox/dependency/PythonDependencyMetadata.java",
+    "lines": 31,
+    "sha256": "d0e7beff0a01c4210a0898121a59a3137694fa58beab82ea6e950952f26d828e",
+    "class": "com.alibaba.cloud.ai.dataagent.service.code.sandbox.dependency.PythonDependencyMetadata"
+  },
+  {
+    "path": "data-agent-management/src/main/java/com/alibaba/cloud/ai/dataagent/service/code/sandbox/dependency/PythonDependencyMetadataParser.java",
+    "lines": 115,
+    "sha256": "b0bf0943622912f093aa9790bb269ced5caefc1f36149d8310b83ec8171fe50b",
+    "class": "com.alibaba.cloud.ai.dataagent.service.code.sandbox.dependency.PythonDependencyMetadataParser"
+  },
+  {
+    "path": "data-agent-management/src/main/java/com/alibaba/cloud/ai/dataagent/service/code/sandbox/dependency/PythonDependencyPolicy.java",
+    "lines": 57,
+    "sha256": "cd186d8cf0522165beed7bb5ca18212f5d90189c8ce645866ea76faccf3cd2fe",
+    "class": "com.alibaba.cloud.ai.dataagent.service.code.sandbox.dependency.PythonDependencyPolicy"
+  },
+  {
+    "path": "data-agent-management/src/main/java/com/alibaba/cloud/ai/dataagent/service/code/sandbox/execution/PythonSandboxBootstrapBuilder.java",
+    "lines": 155,
+    "sha256": "975497d28a93c17fb6421e59d21a55fd0ad001b3986ea31fba5b6fe2ca4836b7",
+    "class": "com.alibaba.cloud.ai.dataagent.service.code.sandbox.execution.PythonSandboxBootstrapBuilder"
+  },
+  {
+    "path": "data-agent-management/src/main/java/com/alibaba/cloud/ai/dataagent/service/code/sandbox/execution/SandboxExecutionResult.java",
+    "lines": 22,
+    "sha256": "90d7e4104fac57856e73fd66ea4bbf2f05c32af1a4fea182c2ae6c5d040343f9",
+    "class": "com.alibaba.cloud.ai.dataagent.service.code.sandbox.execution.SandboxExecutionResult"
+  },
+  {
+    "path": "data-agent-management/src/main/java/com/alibaba/cloud/ai/dataagent/service/code/sandbox/execution/SandboxExecutionResultParser.java",
+    "lines": 75,
+    "sha256": "d723e653ef995496f490885a7f0c91b586393b43214cde00cf2ca59a6128ba34",
+    "class": "com.alibaba.cloud.ai.dataagent.service.code.sandbox.execution.SandboxExecutionResultParser"
+  },
+  {
+    "path": "data-agent-management/src/main/java/com/alibaba/cloud/ai/dataagent/service/code/sandbox/runtime/SaaSandboxRuntime.java",
+    "lines": 112,
+    "sha256": "196d0f2fb288a7e0ca1b932f96cb4fa2e7e1b15510af41cecec79db449e1347b",
+    "class": "com.alibaba.cloud.ai.dataagent.service.code.sandbox.runtime.SaaSandboxRuntime"
+  },
+  {
+    "path": "data-agent-management/src/main/java/com/alibaba/cloud/ai/dataagent/service/code/sandbox/runtime/SaaSandboxTaskRunner.java",
+    "lines": 86,
+    "sha256": "ffb18aeeb21199208410cd624dcfad83d632a4bfa81aa442e1889b4864fc861a",
+    "class": "com.alibaba.cloud.ai.dataagent.service.code.sandbox.runtime.SaaSandboxTaskRunner"
+  },
+  {
+    "path": "data-agent-management/src/main/java/com/alibaba/cloud/ai/dataagent/service/datasource/AgentDatasourceService.java",
+    "lines": 44,
+    "sha256": "9582ce4f05e4505bf26d42479e2f7906a3084fccbf4bc936fa077a88763f6faa",
+    "class": "com.alibaba.cloud.ai.dataagent.service.datasource.AgentDatasourceService"
+  },
+  {
+    "path": "data-agent-management/src/main/java/com/alibaba/cloud/ai/dataagent/service/datasource/DatasourceService.java",
+    "lines": 105,
+    "sha256": "f81b86c7a4d60c61eedbb07695fd5a84c796dd847c48865415c794621d145006",
+    "class": "com.alibaba.cloud.ai.dataagent.service.datasource.DatasourceService"
+  },
+  {
+    "path": "data-agent-management/src/main/java/com/alibaba/cloud/ai/dataagent/service/datasource/handler/DatasourceTypeHandler.java",
+    "lines": 75,
+    "sha256": "bbf4f18673d80ed58a818040f2468f165197711d8d23c165545ce5fe088cb2a2",
+    "class": "com.alibaba.cloud.ai.dataagent.service.datasource.handler.DatasourceTypeHandler"
+  },
+  {
+    "path": "data-agent-management/src/main/java/com/alibaba/cloud/ai/dataagent/service/datasource/handler/impl/DamengDatasourceTypeHandler.java",
+    "lines": 40,
+    "sha256": "2166ba63cd1a6be00e0977ad9a963b39be3df1e8ba4f2f7d69dc85924432cb55",
+    "class": "com.alibaba.cloud.ai.dataagent.service.datasource.handler.impl.DamengDatasourceTypeHandler"
+  },
+  {
+    "path": "data-agent-management/src/main/java/com/alibaba/cloud/ai/dataagent/service/datasource/handler/impl/H2DatasourceTypeHandler.java",
+    "lines": 42,
+    "sha256": "58572393c509e4096f2d760022c83eb4ebe7c7007419d79a35702a87efe05ff0",
+    "class": "com.alibaba.cloud.ai.dataagent.service.datasource.handler.impl.H2DatasourceTypeHandler"
+  },
+  {
+    "path": "data-agent-management/src/main/java/com/alibaba/cloud/ai/dataagent/service/datasource/handler/impl/HiveDatasourceTypeHandler.java",
+    "lines": 50,
+    "sha256": "f447f57c588c2356013902c5b2048048857e95a58024be43001370fc01b8ada3",
+    "class": "com.alibaba.cloud.ai.dataagent.service.datasource.handler.impl.HiveDatasourceTypeHandler"
+  },
+  {
+    "path": "data-agent-management/src/main/java/com/alibaba/cloud/ai/dataagent/service/datasource/handler/impl/MysqlDatasourceTypeHandler.java",
+    "lines": 62,
+    "sha256": "0d834cc9a6214bbfe16eaafb03d72634de1fe2f489e9540edd50b33b0eafc56e",
+    "class": "com.alibaba.cloud.ai.dataagent.service.datasource.handler.impl.MysqlDatasourceTypeHandler"
+  },
+  {
+    "path": "data-agent-management/src/main/java/com/alibaba/cloud/ai/dataagent/service/datasource/handler/impl/OracleDatasourceTypeHandler.java",
+    "lines": 64,
+    "sha256": "0cea9b20a3c851f16072cc3457acd2a5e9872b3273720fe36e4aca4708cc9bc4",
+    "class": "com.alibaba.cloud.ai.dataagent.service.datasource.handler.impl.OracleDatasourceTypeHandler"
+  },
+  {
+    "path": "data-agent-management/src/main/java/com/alibaba/cloud/ai/dataagent/service/datasource/handler/impl/PostgreSqlDatasourceTypeHandler.java",
+    "lines": 58,
+    "sha256": "5fb33d07383e0414c80c4850c846b6701470f94e1f65499607fd20412c7bb602",
+    "class": "com.alibaba.cloud.ai.dataagent.service.datasource.handler.impl.PostgreSqlDatasourceTypeHandler"
+  },
+  {
+    "path": "data-agent-management/src/main/java/com/alibaba/cloud/ai/dataagent/service/datasource/handler/impl/SqlServerDatasourceTypeHandler.java",
+    "lines": 31,
+    "sha256": "76f3ce1d5c548957d8c663f22b14dc369f134d4daae8ab87556c9fce98ad4266",
+    "class": "com.alibaba.cloud.ai.dataagent.service.datasource.handler.impl.SqlServerDatasourceTypeHandler"
+  },
+  {
+    "path": "data-agent-management/src/main/java/com/alibaba/cloud/ai/dataagent/service/datasource/handler/registry/DatasourceTypeHandlerRegistry.java",
+    "lines": 60,
+    "sha256": "9fb23f00c3a94f1758591bd283529825d86fc975974caec5800f7317c1adabb3",
+    "class": "com.alibaba.cloud.ai.dataagent.service.datasource.handler.registry.DatasourceTypeHandlerRegistry"
+  },
+  {
+    "path": "data-agent-management/src/main/java/com/alibaba/cloud/ai/dataagent/service/datasource/impl/AgentDatasourceServiceImpl.java",
+    "lines": 185,
+    "sha256": "086a824266817a8ab216cf2fbaed5a6093965642213c3bde6ea936e249f25198",
+    "class": "com.alibaba.cloud.ai.dataagent.service.datasource.impl.AgentDatasourceServiceImpl"
+  },
+  {
+    "path": "data-agent-management/src/main/java/com/alibaba/cloud/ai/dataagent/service/datasource/impl/DatasourceServiceImpl.java",
+    "lines": 446,
+    "sha256": "2c771c7bbe9d3bf5c028bef56e64d186e57e2d56376db5a410df69d4efe6a7f5",
+    "class": "com.alibaba.cloud.ai.dataagent.service.datasource.impl.DatasourceServiceImpl"
+  },
+  {
+    "path": "data-agent-management/src/main/java/com/alibaba/cloud/ai/dataagent/service/file/ByteArrayMultipartFile.java",
+    "lines": 79,
+    "sha256": "ddc420a8d627149d1865ad9333744be668c088a689a44baaa354f4fde0060405",
+    "class": "com.alibaba.cloud.ai.dataagent.service.file.ByteArrayMultipartFile"
+  },
+  {
+    "path": "data-agent-management/src/main/java/com/alibaba/cloud/ai/dataagent/service/file/FileStorageService.java",
+    "lines": 63,
+    "sha256": "7cf8df02c9b2e98c61574a45599e01366fa0fd39ca14907f575b02e246963590",
+    "class": "com.alibaba.cloud.ai.dataagent.service.file.FileStorageService"
+  },
+  {
+    "path": "data-agent-management/src/main/java/com/alibaba/cloud/ai/dataagent/service/file/FileStorageServiceEnum.java",
+    "lines": 23,
+    "sha256": "121d4636a8743bb1e2d17ae45ef7c58e2d5baee6be00720a4c78b66364119c7e",
+    "class": "com.alibaba.cloud.ai.dataagent.service.file.FileStorageServiceEnum"
+  },
+  {
+    "path": "data-agent-management/src/main/java/com/alibaba/cloud/ai/dataagent/service/file/FileStorageServiceFactory.java",
+    "lines": 45,
+    "sha256": "54082dbb98d9f17a346750ce12fa7d07b1858f09a7ca591e3ac99628fb72afcf",
+    "class": "com.alibaba.cloud.ai.dataagent.service.file.FileStorageServiceFactory"
+  },
+  {
+    "path": "data-agent-management/src/main/java/com/alibaba/cloud/ai/dataagent/service/file/impls/LocalFileStorageServiceImpl.java",
+    "lines": 169,
+    "sha256": "53170e9f4c1a1d7a649e9b631dfde1383f9b79a7e2e3c18318f099a128a37786",
+    "class": "com.alibaba.cloud.ai.dataagent.service.file.impls.LocalFileStorageServiceImpl"
+  },
+  {
+    "path": "data-agent-management/src/main/java/com/alibaba/cloud/ai/dataagent/service/file/impls/OssFileStorageServiceImpl.java",
+    "lines": 238,
+    "sha256": "0bbc09b7edefadb241b4cf4fe3e28124f4198be7efcbcb7c67bd14204ae09eec",
+    "class": "com.alibaba.cloud.ai.dataagent.service.file.impls.OssFileStorageServiceImpl"
+  },
+  {
+    "path": "data-agent-management/src/main/java/com/alibaba/cloud/ai/dataagent/service/graph/Context/MultiTurnContextManager.java",
+    "lines": 168,
+    "sha256": "ad392b2c766145ef077ff3d5a37f2c31f755edaaa68966a28e9138fc6281b32b",
+    "class": "com.alibaba.cloud.ai.dataagent.service.graph.Context.MultiTurnContextManager"
+  },
+  {
+    "path": "data-agent-management/src/main/java/com/alibaba/cloud/ai/dataagent/service/graph/Context/StreamContext.java",
+    "lines": 132,
+    "sha256": "5f3531ffcb5365ec7d780dec4efd51452443bd7c860f0fba58b88e7619b34142",
+    "class": "com.alibaba.cloud.ai.dataagent.service.graph.Context.StreamContext"
+  },
+  {
+    "path": "data-agent-management/src/main/java/com/alibaba/cloud/ai/dataagent/service/graph/GraphService.java",
+    "lines": 59,
+    "sha256": "135745dd2853ad604bfda000ccdeda4002c291efca8cf80ab7e45e88998bbdbe",
+    "class": "com.alibaba.cloud.ai.dataagent.service.graph.GraphService"
+  },
+  {
+    "path": "data-agent-management/src/main/java/com/alibaba/cloud/ai/dataagent/service/graph/GraphServiceImpl.java",
+    "lines": 467,
+    "sha256": "dfb7e2718a16a0377d8d4d877e9fde0e19aaa210b2555ae719c237ae050e4123",
+    "class": "com.alibaba.cloud.ai.dataagent.service.graph.GraphServiceImpl"
+  },
+  {
+    "path": "data-agent-management/src/main/java/com/alibaba/cloud/ai/dataagent/service/hybrid/fusion/FusionStrategy.java",
+    "lines": 29,
+    "sha256": "46221b34ea1c1ba570fd6c86c99eb744c41027e009b5514a042eb66c6276e23a",
+    "class": "com.alibaba.cloud.ai.dataagent.service.hybrid.fusion.FusionStrategy"
+  },
+  {
+    "path": "data-agent-management/src/main/java/com/alibaba/cloud/ai/dataagent/service/hybrid/fusion/impl/RrfFusionStrategy.java",
+    "lines": 90,
+    "sha256": "98fc7c2bead2b3187128cd4340032bf0987ba58284f67778723ff06d38c0673c",
+    "class": "com.alibaba.cloud.ai.dataagent.service.hybrid.fusion.impl.RrfFusionStrategy"
+  },
+  {
+    "path": "data-agent-management/src/main/java/com/alibaba/cloud/ai/dataagent/service/hybrid/retrieval/AbstractHybridRetrievalStrategy.java",
+    "lines": 111,
+    "sha256": "61090ae27a9aa2ae7c859c98c53749851197b91f1138d7ebba9da6eff5bbcf88",
+    "class": "com.alibaba.cloud.ai.dataagent.service.hybrid.retrieval.AbstractHybridRetrievalStrategy"
+  },
+  {
+    "path": "data-agent-management/src/main/java/com/alibaba/cloud/ai/dataagent/service/hybrid/retrieval/HybridRetrievalStrategy.java",
+    "lines": 32,
+    "sha256": "5781e4e105e279190ec79db82209c46236a8c71571656b7a96001a5520e9243b",
+    "class": "com.alibaba.cloud.ai.dataagent.service.hybrid.retrieval.HybridRetrievalStrategy"
+  },
+  {
+    "path": "data-agent-management/src/main/java/com/alibaba/cloud/ai/dataagent/service/hybrid/retrieval/impl/ElasticsearchHybridRetrievalStrategy.java",
+    "lines": 153,
+    "sha256": "e195ab930a66a0a02d384e5d5b36e7627bd59eef58a630f4c2f8e21698a18899",
+    "class": "com.alibaba.cloud.ai.dataagent.service.hybrid.retrieval.impl.ElasticsearchHybridRetrievalStrategy"
+  },
+  {
+    "path": "data-agent-management/src/main/java/com/alibaba/cloud/ai/dataagent/service/knowledge/AgentKnowledgeResourceCleanerTask.java",
+    "lines": 86,
+    "sha256": "133d115f593b2c2d880eaa62496eb305a7a2ce9caeaedc4b3d56bd5f4aebc860",
+    "class": "com.alibaba.cloud.ai.dataagent.service.knowledge.AgentKnowledgeResourceCleanerTask"
+  },
+  {
+    "path": "data-agent-management/src/main/java/com/alibaba/cloud/ai/dataagent/service/knowledge/AgentKnowledgeResourceManager.java",
+    "lines": 203,
+    "sha256": "513b163f445bc7f927bceab5253cb6f3c7df2fb1f95c0f9fb721d337abbfb978",
+    "class": "com.alibaba.cloud.ai.dataagent.service.knowledge.AgentKnowledgeResourceManager"
+  },
+  {
+    "path": "data-agent-management/src/main/java/com/alibaba/cloud/ai/dataagent/service/knowledge/AgentKnowledgeService.java",
+    "lines": 41,
+    "sha256": "90044ccbc9458c46f307c914befea77729199526d2b4ded9a272af9d6815b840",
+    "class": "com.alibaba.cloud.ai.dataagent.service.knowledge.AgentKnowledgeService"
+  },
+  {
+    "path": "data-agent-management/src/main/java/com/alibaba/cloud/ai/dataagent/service/knowledge/AgentKnowledgeServiceImpl.java",
+    "lines": 225,
+    "sha256": "11fc47c8618966d9001ce5a9f85bcc2501e0a6729f800865a604afb337fb358a",
+    "class": "com.alibaba.cloud.ai.dataagent.service.knowledge.AgentKnowledgeServiceImpl"
+  },
+  {
+    "path": "data-agent-management/src/main/java/com/alibaba/cloud/ai/dataagent/service/knowledge/TextSplitterFactory.java",
+    "lines": 53,
+    "sha256": "0eaa7b26a9a313e12a642c82dd36f41f8aeff148527e2bf2e0e29300ef57b826",
+    "class": "com.alibaba.cloud.ai.dataagent.service.knowledge.TextSplitterFactory"
+  },
+  {
+    "path": "data-agent-management/src/main/java/com/alibaba/cloud/ai/dataagent/service/langfuse/LangfuseService.java",
+    "lines": 286,
+    "sha256": "8569feee4254292364ca96ee654d6330d272ac4152c2837dbb2f3bf47191bb16",
+    "class": "com.alibaba.cloud.ai.dataagent.service.langfuse.LangfuseService"
+  },
+  {
+    "path": "data-agent-management/src/main/java/com/alibaba/cloud/ai/dataagent/service/langfuse/NodeIoRegistry.java",
+    "lines": 208,
+    "sha256": "1f7bd1233dc370cdf6e6183cd187de66d4b2c6f5ffc579a88b7f719352b41d9a",
+    "class": "com.alibaba.cloud.ai.dataagent.service.langfuse.NodeIoRegistry"
+  },
+  {
+    "path": "data-agent-management/src/main/java/com/alibaba/cloud/ai/dataagent/service/langfuse/NodeTracingLifecycleListener.java",
+    "lines": 324,
+    "sha256": "b8d31122995044cd72815bd4dd50c2f812f5fd22cb10d9a574a1c0ea97421e2e",
+    "class": "com.alibaba.cloud.ai.dataagent.service.langfuse.NodeTracingLifecycleListener"
+  },
+  {
+    "path": "data-agent-management/src/main/java/com/alibaba/cloud/ai/dataagent/service/llm/LlmService.java",
+    "lines": 48,
+    "sha256": "243d3f00d3fa10bd775aaa3d572c20f48f4795cdc8ca8d0a8ad49b7504cf0d68",
+    "class": "com.alibaba.cloud.ai.dataagent.service.llm.LlmService"
+  },
+  {
+    "path": "data-agent-management/src/main/java/com/alibaba/cloud/ai/dataagent/service/llm/impls/StreamLlmService.java",
+    "lines": 78,
+    "sha256": "5bf0b53a0494654603d71d8e8d17d0b3be6fb522fb4cc2f00bad0c89306fb9cf",
+    "class": "com.alibaba.cloud.ai.dataagent.service.llm.impls.StreamLlmService"
+  },
+  {
+    "path": "data-agent-management/src/main/java/com/alibaba/cloud/ai/dataagent/service/mcp/McpServerService.java",
+    "lines": 63,
+    "sha256": "981b22fe97deb75311098eacb453725873c76f4731444de108c00dd925550f42",
+    "class": "com.alibaba.cloud.ai.dataagent.service.mcp.McpServerService"
+  },
+  {
+    "path": "data-agent-management/src/main/java/com/alibaba/cloud/ai/dataagent/service/nl2sql/Nl2SqlService.java",
+    "lines": 42,
+    "sha256": "49e27f50a7c53c84db331625c0266e4039a86538eb7efc38ca1e83ab5a94a0d8",
+    "class": "com.alibaba.cloud.ai.dataagent.service.nl2sql.Nl2SqlService"
+  },
+  {
+    "path": "data-agent-management/src/main/java/com/alibaba/cloud/ai/dataagent/service/nl2sql/Nl2SqlServiceImpl.java",
+    "lines": 207,
+    "sha256": "6d58ef4364f97c9c55a33fec4d305bae28f5ae06ac88a4af8d0e865f6dbaf5fa",
+    "class": "com.alibaba.cloud.ai.dataagent.service.nl2sql.Nl2SqlServiceImpl"
+  },
+  {
+    "path": "data-agent-management/src/main/java/com/alibaba/cloud/ai/dataagent/service/prompt/UserPromptService.java",
+    "lines": 129,
+    "sha256": "c6bd5a60ab2322cef8fd545619aab95d8e9b16ad6067637547921a1521e170d2",
+    "class": "com.alibaba.cloud.ai.dataagent.service.prompt.UserPromptService"
+  },
+  {
+    "path": "data-agent-management/src/main/java/com/alibaba/cloud/ai/dataagent/service/prompt/UserPromptServiceImpl.java",
+    "lines": 210,
+    "sha256": "4afe3684749902408907edcaed1234b5ecb49103bce4c6b248b4911696dcb920",
+    "class": "com.alibaba.cloud.ai.dataagent.service.prompt.UserPromptServiceImpl"
+  },
+  {
+    "path": "data-agent-management/src/main/java/com/alibaba/cloud/ai/dataagent/service/schema/SchemaService.java",
+    "lines": 41,
+    "sha256": "5e484edd11631f28fc36deda160659187aa97cf1c4192167f9d829562e826a1a",
+    "class": "com.alibaba.cloud.ai.dataagent.service.schema.SchemaService"
+  },
+  {
+    "path": "data-agent-management/src/main/java/com/alibaba/cloud/ai/dataagent/service/schema/SchemaServiceImpl.java",
+    "lines": 522,
+    "sha256": "20f70f893a74ef16d210e1ee31c8014600f7226647c21de3c9473799d0261468",
+    "class": "com.alibaba.cloud.ai.dataagent.service.schema.SchemaServiceImpl"
+  },
+  {
+    "path": "data-agent-management/src/main/java/com/alibaba/cloud/ai/dataagent/service/schema/TableMetadataService.java",
+    "lines": 311,
+    "sha256": "619025eab3215791ea70d6275fe4add834957cc24493f19abb5b56a05a9646ab",
+    "class": "com.alibaba.cloud.ai.dataagent.service.schema.TableMetadataService"
+  },
+  {
+    "path": "data-agent-management/src/main/java/com/alibaba/cloud/ai/dataagent/service/semantic/SemanticModelExcelService.java",
+    "lines": 92,
+    "sha256": "3296da3fa73dc65e431a184c3086dc8f571e869ceba4fd8e71d092264932751f",
+    "class": "com.alibaba.cloud.ai.dataagent.service.semantic.SemanticModelExcelService"
+  },
+  {
+    "path": "data-agent-management/src/main/java/com/alibaba/cloud/ai/dataagent/service/semantic/SemanticModelService.java",
+    "lines": 80,
+    "sha256": "bd430be3001c348bbd686c5a081c1e6759ed743f57e83c83c4d02c2fff218036",
+    "class": "com.alibaba.cloud.ai.dataagent.service.semantic.SemanticModelService"
+  },
+  {
+    "path": "data-agent-management/src/main/java/com/alibaba/cloud/ai/dataagent/service/semantic/SemanticModelServiceImpl.java",
+    "lines": 253,
+    "sha256": "e3db9c70a2027b2e449d46982532c2766b83bec9425a423eefe06953358551d0",
+    "class": "com.alibaba.cloud.ai.dataagent.service.semantic.SemanticModelServiceImpl"
+  },
+  {
+    "path": "data-agent-management/src/main/java/com/alibaba/cloud/ai/dataagent/service/vector/MetadataDocumentRetriever.java",
+    "lines": 126,
+    "sha256": "0afdba8eb6b2b0c880855f25888ac54961398b52a72896951b881db948b1dc4a",
+    "class": "com.alibaba.cloud.ai.dataagent.service.vector.MetadataDocumentRetriever"
+  },
+  {
+    "path": "data-agent-management/src/main/java/com/alibaba/cloud/ai/dataagent/service/vectorstore/AgentVectorStoreService.java",
+    "lines": 81,
+    "sha256": "1bc0ee6e716e892587439cfe3fa7ecccb1753051dfd31211cfbb706b819d1760",
+    "class": "com.alibaba.cloud.ai.dataagent.service.vectorstore.AgentVectorStoreService"
+  },
+  {
+    "path": "data-agent-management/src/main/java/com/alibaba/cloud/ai/dataagent/service/vectorstore/AgentVectorStoreServiceImpl.java",
+    "lines": 392,
+    "sha256": "35a8f7fc8260afc64164a2716a1214c050de0c45d6fb4d38687f27303406c765",
+    "class": "com.alibaba.cloud.ai.dataagent.service.vectorstore.AgentVectorStoreServiceImpl"
+  },
+  {
+    "path": "data-agent-management/src/main/java/com/alibaba/cloud/ai/dataagent/service/vectorstore/DynamicFilterService.java",
+    "lines": 245,
+    "sha256": "1f1f3a14572637f71c833e5e79202f28efa01ab85c844d3b56ed0892005c7f3f",
+    "class": "com.alibaba.cloud.ai.dataagent.service.vectorstore.DynamicFilterService"
+  },
+  {
+    "path": "data-agent-management/src/main/java/com/alibaba/cloud/ai/dataagent/service/vectorstore/MetadataAwareSimpleVectorStore.java",
+    "lines": 85,
+    "sha256": "0cb647febcd32516363067e059f4de5e00df6749b72f57f0ea194411bcee372c",
+    "class": "com.alibaba.cloud.ai.dataagent.service.vectorstore.MetadataAwareSimpleVectorStore"
+  },
+  {
+    "path": "data-agent-management/src/main/java/com/alibaba/cloud/ai/dataagent/service/vectorstore/SimpleVectorStoreInitialization.java",
+    "lines": 103,
+    "sha256": "caa43ea3e7ed906826a7c13a4074a7df0bd5905c2ff4ed6f91e1bb2d44508462",
+    "class": "com.alibaba.cloud.ai.dataagent.service.vectorstore.SimpleVectorStoreInitialization"
+  },
+  {
+    "path": "data-agent-management/src/main/java/com/alibaba/cloud/ai/dataagent/splitter/ParagraphTextSplitter.java",
+    "lines": 247,
+    "sha256": "9cfff2b814237a4e576051fc79aae4a5ec6a9820c571e581e66c648122ff4469",
+    "class": "com.alibaba.cloud.ai.dataagent.splitter.ParagraphTextSplitter"
+  },
+  {
+    "path": "data-agent-management/src/main/java/com/alibaba/cloud/ai/dataagent/splitter/SemanticTextSplitter.java",
+    "lines": 259,
+    "sha256": "4e27dd5cbf68f0cb0b9dadb3bc886168695db14866c950807a8e8c73a3c7c9c2",
+    "class": "com.alibaba.cloud.ai.dataagent.splitter.SemanticTextSplitter"
+  },
+  {
+    "path": "data-agent-management/src/main/java/com/alibaba/cloud/ai/dataagent/splitter/SentenceSplitter.java",
+    "lines": 284,
+    "sha256": "81c0e7e300ff32e0dd0152c3714db36a28d2e6dc2346401ed14563f75b7e59bd",
+    "class": "com.alibaba.cloud.ai.dataagent.splitter.SentenceSplitter"
+  },
+  {
+    "path": "data-agent-management/src/main/java/com/alibaba/cloud/ai/dataagent/strategy/EnhancedTokenCountBatchingStrategy.java",
+    "lines": 75,
+    "sha256": "6a2b369631e42cadab48d617789d030ddf142b12cce38a1266995e3ff3c2fefc",
+    "class": "com.alibaba.cloud.ai.dataagent.strategy.EnhancedTokenCountBatchingStrategy"
+  },
+  {
+    "path": "data-agent-management/src/main/java/com/alibaba/cloud/ai/dataagent/util/ApiKeyUtil.java",
+    "lines": 54,
+    "sha256": "bbc0649bee71ac5f728736437ae73fcd8c92dc82d47e3f1908ac36f927aa5964",
+    "class": "com.alibaba.cloud.ai.dataagent.util.ApiKeyUtil"
+  },
+  {
+    "path": "data-agent-management/src/main/java/com/alibaba/cloud/ai/dataagent/util/ChatResponseUtil.java",
+    "lines": 52,
+    "sha256": "2152f218e5ede02aad1cdd1af41f7d48d4672ea1a20b27c1d37f690f72754ada",
+    "class": "com.alibaba.cloud.ai.dataagent.util.ChatResponseUtil"
+  },
+  {
+    "path": "data-agent-management/src/main/java/com/alibaba/cloud/ai/dataagent/util/ColumnTypeUtil.java",
+    "lines": 33,
+    "sha256": "f6451a94c15aa1454f88370a5578c4bef0b492498f37fb746bc0d3c32454e6b9",
+    "class": "com.alibaba.cloud.ai.dataagent.util.ColumnTypeUtil"
+  },
+  {
+    "path": "data-agent-management/src/main/java/com/alibaba/cloud/ai/dataagent/util/DatabaseUtil.java",
+    "lines": 61,
+    "sha256": "8b15e343697d9373841cbadedf490e62d9f275db95bfed11401dabcd7c0a67aa",
+    "class": "com.alibaba.cloud.ai.dataagent.util.DatabaseUtil"
+  },
+  {
+    "path": "data-agent-management/src/main/java/com/alibaba/cloud/ai/dataagent/util/DocumentConverterUtil.java",
+    "lines": 171,
+    "sha256": "6a4e36ed459787ebec82fe5fe9588f4827796f2b101434b5bd2f2ce06f3407f6",
+    "class": "com.alibaba.cloud.ai.dataagent.util.DocumentConverterUtil"
+  },
+  {
+    "path": "data-agent-management/src/main/java/com/alibaba/cloud/ai/dataagent/util/FluxUtil.java",
+    "lines": 165,
+    "sha256": "d14324ac506fac1b8d0907395033be4ef8d1f5f3d1d86404b29841b323dea359",
+    "class": "com.alibaba.cloud.ai.dataagent.util.FluxUtil"
+  },
+  {
+    "path": "data-agent-management/src/main/java/com/alibaba/cloud/ai/dataagent/util/JsonParseUtil.java",
+    "lines": 184,
+    "sha256": "61ccb61ef1bfdeebdec9388e557f30fb7165c01b55aaf65230ee09072a21e9bb",
+    "class": "com.alibaba.cloud.ai.dataagent.util.JsonParseUtil"
+  },
+  {
+    "path": "data-agent-management/src/main/java/com/alibaba/cloud/ai/dataagent/util/JsonUtil.java",
+    "lines": 29,
+    "sha256": "2ece3674528b512ed777de4b9d7571eb45bde369fcf7bf7d3aa0ce09c7adaf80",
+    "class": "com.alibaba.cloud.ai.dataagent.util.JsonUtil"
+  },
+  {
+    "path": "data-agent-management/src/main/java/com/alibaba/cloud/ai/dataagent/util/MarkdownParserUtil.java",
+    "lines": 71,
+    "sha256": "776e4a003ea300f9da6762af51a4bef7256b8f3ba0b1b47c57a487c74d92cdf1",
+    "class": "com.alibaba.cloud.ai.dataagent.util.MarkdownParserUtil"
+  },
+  {
+    "path": "data-agent-management/src/main/java/com/alibaba/cloud/ai/dataagent/util/McpServerToolUtil.java",
+    "lines": 37,
+    "sha256": "1f9fa1f2bb89ec4e1c35bb30e7f700dbb90d71a1da826c5953f513a9d5bde284",
+    "class": "com.alibaba.cloud.ai.dataagent.util.McpServerToolUtil"
+  },
+  {
+    "path": "data-agent-management/src/main/java/com/alibaba/cloud/ai/dataagent/util/NodeBeanUtil.java",
+    "lines": 55,
+    "sha256": "51094c471faa0fbb7db9244c823c3adca3f301bcbb7e3702246b405094aead2a",
+    "class": "com.alibaba.cloud.ai.dataagent.util.NodeBeanUtil"
+  },
+  {
+    "path": "data-agent-management/src/main/java/com/alibaba/cloud/ai/dataagent/util/PlanProcessUtil.java",
+    "lines": 135,
+    "sha256": "3a33dfd761945795b6d3152a04e06cd2bc710815ed2c9644f9ef6c586f2f6c40",
+    "class": "com.alibaba.cloud.ai.dataagent.util.PlanProcessUtil"
+  },
+  {
+    "path": "data-agent-management/src/main/java/com/alibaba/cloud/ai/dataagent/util/ReportTemplateUtil.java",
+    "lines": 280,
+    "sha256": "11929ba15d084f978cea1a7d5a85b869912db2326d98d54ac5b24f7aec8ba861",
+    "class": "com.alibaba.cloud.ai.dataagent.util.ReportTemplateUtil"
+  },
+  {
+    "path": "data-agent-management/src/main/java/com/alibaba/cloud/ai/dataagent/util/ResultSetConvertUtil.java",
+    "lines": 54,
+    "sha256": "afb2fd698922366c71021e283ece396c7a078f7460bb4afc65ab8a891623dfc8",
+    "class": "com.alibaba.cloud.ai.dataagent.util.ResultSetConvertUtil"
+  },
+  {
+    "path": "data-agent-management/src/main/java/com/alibaba/cloud/ai/dataagent/util/SqlResultSetExtractor.java",
+    "lines": 97,
+    "sha256": "1ca80ddb7b988d215929b2bf63511c53d69ada6186d9c14d38c370985391fd79",
+    "class": "com.alibaba.cloud.ai.dataagent.util.SqlResultSetExtractor"
+  },
+  {
+    "path": "data-agent-management/src/main/java/com/alibaba/cloud/ai/dataagent/util/SqlUtil.java",
+    "lines": 125,
+    "sha256": "cebd2adf523218faa50c37d81329ed4d34ff367375eadef48d23a92f953e0b10",
+    "class": "com.alibaba.cloud.ai.dataagent.util.SqlUtil"
+  },
+  {
+    "path": "data-agent-management/src/main/java/com/alibaba/cloud/ai/dataagent/util/StateUtil.java",
+    "lines": 138,
+    "sha256": "c4146c01f7cfac326ec8a76f468441d99619a1de3367e3473c606e6c89f7dd03",
+    "class": "com.alibaba.cloud.ai.dataagent.util.StateUtil"
+  },
+  {
+    "path": "data-agent-management/src/main/java/com/alibaba/cloud/ai/dataagent/vo/AgentKnowledgeVO.java",
+    "lines": 65,
+    "sha256": "dfd5393d25cc8e433f31bac88ba41eead6d48c5a7ebf76b486ab04dc7436fcb5",
+    "class": "com.alibaba.cloud.ai.dataagent.vo.AgentKnowledgeVO"
+  },
+  {
+    "path": "data-agent-management/src/main/java/com/alibaba/cloud/ai/dataagent/vo/ApiKeyResponse.java",
+    "lines": 35,
+    "sha256": "9b85dd97c91ac401af5d9053bc4444bbdc6674d549f8737ddc444d2bd81ce817",
+    "class": "com.alibaba.cloud.ai.dataagent.vo.ApiKeyResponse"
+  },
+  {
+    "path": "data-agent-management/src/main/java/com/alibaba/cloud/ai/dataagent/vo/ApiResponse.java",
+    "lines": 62,
+    "sha256": "00eda2b0dbf7c777120d5d1c3ab2421ae91857c7067bd9467ffef99ed6bb8088",
+    "class": "com.alibaba.cloud.ai.dataagent.vo.ApiResponse"
+  },
+  {
+    "path": "data-agent-management/src/main/java/com/alibaba/cloud/ai/dataagent/vo/BatchImportResult.java",
+    "lines": 49,
+    "sha256": "8b202c435f03955185abbdbfda631a90a2a7e26c6491f499bb2671d95454276d",
+    "class": "com.alibaba.cloud.ai.dataagent.vo.BatchImportResult"
+  },
+  {
+    "path": "data-agent-management/src/main/java/com/alibaba/cloud/ai/dataagent/vo/BusinessKnowledgeVO.java",
+    "lines": 57,
+    "sha256": "aa50c6a4d903dcb4c9525e428f994887ae9213f8ed7be859aebf94efd5a2992b",
+    "class": "com.alibaba.cloud.ai.dataagent.vo.BusinessKnowledgeVO"
+  },
+  {
+    "path": "data-agent-management/src/main/java/com/alibaba/cloud/ai/dataagent/vo/ChatResponse.java",
+    "lines": 49,
+    "sha256": "747b066f9ebcebd5d549c9421e2f8ab3b3e7f62fe026ab7e7eb4acd0e7a795d2",
+    "class": "com.alibaba.cloud.ai.dataagent.vo.ChatResponse"
+  },
+  {
+    "path": "data-agent-management/src/main/java/com/alibaba/cloud/ai/dataagent/vo/GraphNodeResponse.java",
+    "lines": 85,
+    "sha256": "200efacbd763a4be3572867f6d7620d7636f4283892ebb24abf482679fabe4ae",
+    "class": "com.alibaba.cloud.ai.dataagent.vo.GraphNodeResponse"
+  },
+  {
+    "path": "data-agent-management/src/main/java/com/alibaba/cloud/ai/dataagent/vo/ModelCheckVo.java",
+    "lines": 36,
+    "sha256": "adce0066aa1569888c41379343113e23901fb9877144dd7ab050b8512fa4ca46",
+    "class": "com.alibaba.cloud.ai.dataagent.vo.ModelCheckVo"
+  },
+  {
+    "path": "data-agent-management/src/main/java/com/alibaba/cloud/ai/dataagent/vo/PageResponse.java",
+    "lines": 88,
+    "sha256": "83b4dfac81018ae5dbb1fe97a1ef9cbd6195167a978c065e5ff3d0502eac7c3d",
+    "class": "com.alibaba.cloud.ai.dataagent.vo.PageResponse"
+  },
+  {
+    "path": "data-agent-management/src/main/java/com/alibaba/cloud/ai/dataagent/vo/PageResult.java",
+    "lines": 67,
+    "sha256": "d9501aa1322548eaabe85a9d7ebb3d56cc6716d1fbf46605b9df997e1aea587e",
+    "class": "com.alibaba.cloud.ai.dataagent.vo.PageResult"
+  },
+  {
+    "path": "data-agent-management/src/main/java/com/alibaba/cloud/ai/dataagent/vo/SessionUpdateEvent.java",
+    "lines": 38,
+    "sha256": "6fd2d73a4c791c611c271cdaffaaf439c46e3e2febcadb150d2d1b4b70822d01",
+    "class": "com.alibaba.cloud.ai.dataagent.vo.SessionUpdateEvent"
+  },
+  {
+    "path": "data-agent-management/src/main/java/com/alibaba/cloud/ai/dataagent/vo/UploadResponse.java",
+    "lines": 55,
+    "sha256": "836f08cc5e581dfdf9503aa077053195690f7a3ffb1427659d5add2630156899",
+    "class": "com.alibaba.cloud.ai.dataagent.vo.UploadResponse"
+  },
+  {
+    "path": "data-agent-management/src/main/java/com/alibaba/cloud/ai/dataagent/workflow/dispatcher/FeasibilityAssessmentDispatcher.java",
+    "lines": 52,
+    "sha256": "2aa571217d25d1c9bc20dbcf7f96b6797c203dff295a446d654cbd500f91f03e",
+    "class": "com.alibaba.cloud.ai.dataagent.workflow.dispatcher.FeasibilityAssessmentDispatcher"
+  },
+  {
+    "path": "data-agent-management/src/main/java/com/alibaba/cloud/ai/dataagent/workflow/dispatcher/HumanFeedbackDispatcher.java",
+    "lines": 44,
+    "sha256": "3a947b4ed3176a65b9109175bf1d6774d4fa59d7f60076c530bde5ce6c9a89cb",
+    "class": "com.alibaba.cloud.ai.dataagent.workflow.dispatcher.HumanFeedbackDispatcher"
+  },
+  {
+    "path": "data-agent-management/src/main/java/com/alibaba/cloud/ai/dataagent/workflow/dispatcher/IntentRecognitionDispatcher.java",
+    "lines": 60,
+    "sha256": "dc24ba59350bc99d480a5896a1f94c8cc08dca9ac0d7774975fc4a60b25a73bd",
+    "class": "com.alibaba.cloud.ai.dataagent.workflow.dispatcher.IntentRecognitionDispatcher"
+  },
+  {
+    "path": "data-agent-management/src/main/java/com/alibaba/cloud/ai/dataagent/workflow/dispatcher/PlanExecutorDispatcher.java",
+    "lines": 68,
+    "sha256": "c434927790612f7412d37b66934bad68bc22e6b971df858e478673125e9a24eb",
+    "class": "com.alibaba.cloud.ai.dataagent.workflow.dispatcher.PlanExecutorDispatcher"
+  },
+  {
+    "path": "data-agent-management/src/main/java/com/alibaba/cloud/ai/dataagent/workflow/dispatcher/PythonExecutorDispatcher.java",
+    "lines": 68,
+    "sha256": "8e531152ff42f283d11db86ecc6a80c9d2586fae76afcefcb8a7ba0ca4955142",
+    "class": "com.alibaba.cloud.ai.dataagent.workflow.dispatcher.PythonExecutorDispatcher"
+  },
+  {
+    "path": "data-agent-management/src/main/java/com/alibaba/cloud/ai/dataagent/workflow/dispatcher/QueryEnhanceDispatcher.java",
+    "lines": 64,
+    "sha256": "73cc8a52748319b1b3e35e79c2c21134d208825abf367fbf1674268e72ab377a",
+    "class": "com.alibaba.cloud.ai.dataagent.workflow.dispatcher.QueryEnhanceDispatcher"
+  },
+  {
+    "path": "data-agent-management/src/main/java/com/alibaba/cloud/ai/dataagent/workflow/dispatcher/SQLExecutorDispatcher.java",
+    "lines": 46,
+    "sha256": "92cae7583a1040bae8282d2b5771affba5ca3d4369e8ab24627df146e745acb8",
+    "class": "com.alibaba.cloud.ai.dataagent.workflow.dispatcher.SQLExecutorDispatcher"
+  },
+  {
+    "path": "data-agent-management/src/main/java/com/alibaba/cloud/ai/dataagent/workflow/dispatcher/SchemaRecallDispatcher.java",
+    "lines": 43,
+    "sha256": "59947bc64302f2d6a6dbb4fa41b7a645c3995a0c715342b02f12dc09863d7aab",
+    "class": "com.alibaba.cloud.ai.dataagent.workflow.dispatcher.SchemaRecallDispatcher"
+  },
+  {
+    "path": "data-agent-management/src/main/java/com/alibaba/cloud/ai/dataagent/workflow/dispatcher/SemanticConsistenceDispatcher.java",
+    "lines": 45,
+    "sha256": "a8d83585523a85f1eba603c74166a90d989d1b74565f377fa8290ee6a40e54b9",
+    "class": "com.alibaba.cloud.ai.dataagent.workflow.dispatcher.SemanticConsistenceDispatcher"
+  },
+  {
+    "path": "data-agent-management/src/main/java/com/alibaba/cloud/ai/dataagent/workflow/dispatcher/SqlGenerateDispatcher.java",
+    "lines": 67,
+    "sha256": "324c2121e5a2c4b74b2ecc2ae5d5fadc96906972ce12de1340665aee01893851",
+    "class": "com.alibaba.cloud.ai.dataagent.workflow.dispatcher.SqlGenerateDispatcher"
+  },
+  {
+    "path": "data-agent-management/src/main/java/com/alibaba/cloud/ai/dataagent/workflow/dispatcher/TableRelationDispatcher.java",
+    "lines": 60,
+    "sha256": "3c941fd492ba396855624af9c1753178b9f6f4965cc9d201ea656f4e6bb8dc3d",
+    "class": "com.alibaba.cloud.ai.dataagent.workflow.dispatcher.TableRelationDispatcher"
+  },
+  {
+    "path": "data-agent-management/src/main/java/com/alibaba/cloud/ai/dataagent/workflow/node/EvidenceRecallNode.java",
+    "lines": 372,
+    "sha256": "1a212f5e136d68f8a23604575662bf961d8ea68bfc1b02272164b9ed3b1ef6f2",
+    "class": "com.alibaba.cloud.ai.dataagent.workflow.node.EvidenceRecallNode"
+  },
+  {
+    "path": "data-agent-management/src/main/java/com/alibaba/cloud/ai/dataagent/workflow/node/FeasibilityAssessmentNode.java",
+    "lines": 89,
+    "sha256": "cd8a3d12e6021fd3d35ab9fbb057e8e7eb8751ca465ce2cccdbc2446783c1b7f",
+    "class": "com.alibaba.cloud.ai.dataagent.workflow.node.FeasibilityAssessmentNode"
+  },
+  {
+    "path": "data-agent-management/src/main/java/com/alibaba/cloud/ai/dataagent/workflow/node/HumanFeedbackNode.java",
+    "lines": 86,
+    "sha256": "d5346aadd52e825749e282625a94ccc7f71fc15be02664a82bfedb4b6553a718",
+    "class": "com.alibaba.cloud.ai.dataagent.workflow.node.HumanFeedbackNode"
+  },
+  {
+    "path": "data-agent-management/src/main/java/com/alibaba/cloud/ai/dataagent/workflow/node/IntentRecognitionNode.java",
+    "lines": 90,
+    "sha256": "083addb8f3786d21492c7608dac0e107d6e09c8f20f194b8ed4bd7df154e7228",
+    "class": "com.alibaba.cloud.ai.dataagent.workflow.node.IntentRecognitionNode"
+  },
+  {
+    "path": "data-agent-management/src/main/java/com/alibaba/cloud/ai/dataagent/workflow/node/PlanExecutorNode.java",
+    "lines": 188,
+    "sha256": "77be24dbbb9015a14d3dc8a2067d14d80162772bc1700394e2433029b07b72ee",
+    "class": "com.alibaba.cloud.ai.dataagent.workflow.node.PlanExecutorNode"
+  },
+  {
+    "path": "data-agent-management/src/main/java/com/alibaba/cloud/ai/dataagent/workflow/node/PlannerNode.java",
+    "lines": 141,
+    "sha256": "ccfb81e2d6f160f0cedc39776ec2fff555b83799bc359f514733078c25b2111d",
+    "class": "com.alibaba.cloud.ai.dataagent.workflow.node.PlannerNode"
+  },
+  {
+    "path": "data-agent-management/src/main/java/com/alibaba/cloud/ai/dataagent/workflow/node/PythonAnalyzeNode.java",
+    "lines": 101,
+    "sha256": "d7dc3c66713aa7ad902fa9d116bb59b4a0c5f6babd036cbd3db79726f524b88b",
+    "class": "com.alibaba.cloud.ai.dataagent.workflow.node.PythonAnalyzeNode"
+  },
+  {
+    "path": "data-agent-management/src/main/java/com/alibaba/cloud/ai/dataagent/workflow/node/PythonExecuteNode.java",
+    "lines": 175,
+    "sha256": "b3add809ab8b57e16a6e09a611d17c197c625504fa9f17f4e8d651876d75aaae",
+    "class": "com.alibaba.cloud.ai.dataagent.workflow.node.PythonExecuteNode"
+  },
+  {
+    "path": "data-agent-management/src/main/java/com/alibaba/cloud/ai/dataagent/workflow/node/PythonGenerateNode.java",
+    "lines": 141,
+    "sha256": "cace5726954e1641a9c2c38f53cc2eef651709c04dc4f86f50deaecc9ed0f691",
+    "class": "com.alibaba.cloud.ai.dataagent.workflow.node.PythonGenerateNode"
+  },
+  {
+    "path": "data-agent-management/src/main/java/com/alibaba/cloud/ai/dataagent/workflow/node/QueryEnhanceNode.java",
+    "lines": 99,
+    "sha256": "9e2237928c5a406afb8373d2c7abc1ee999a97d3cf65b49fa7c10ab0fa9d011e",
+    "class": "com.alibaba.cloud.ai.dataagent.workflow.node.QueryEnhanceNode"
+  },
+  {
+    "path": "data-agent-management/src/main/java/com/alibaba/cloud/ai/dataagent/workflow/node/ReportGeneratorNode.java",
+    "lines": 237,
+    "sha256": "03b4385ceed1db82aec01b948dd8ca685002ba7a06e01f763351b05ecc707ad7",
+    "class": "com.alibaba.cloud.ai.dataagent.workflow.node.ReportGeneratorNode"
+  },
+  {
+    "path": "data-agent-management/src/main/java/com/alibaba/cloud/ai/dataagent/workflow/node/SchemaRecallNode.java",
+    "lines": 154,
+    "sha256": "0ac0c6e1c6c98c9c4a6db3f3ae70899a191dedb3b47a6873a1de89ebd0cb897f",
+    "class": "com.alibaba.cloud.ai.dataagent.workflow.node.SchemaRecallNode"
+  },
+  {
+    "path": "data-agent-management/src/main/java/com/alibaba/cloud/ai/dataagent/workflow/node/SemanticConsistencyNode.java",
+    "lines": 124,
+    "sha256": "08761a92b47f04e0090e69d63162c5627053007c6f453827818f3d9cc26b44dd",
+    "class": "com.alibaba.cloud.ai.dataagent.workflow.node.SemanticConsistencyNode"
+  },
+  {
+    "path": "data-agent-management/src/main/java/com/alibaba/cloud/ai/dataagent/workflow/node/SqlExecuteNode.java",
+    "lines": 308,
+    "sha256": "b707647d8e7cb6a1c42478c201a725f78ee617c121d7ac9d433f8b13496994f5",
+    "class": "com.alibaba.cloud.ai.dataagent.workflow.node.SqlExecuteNode"
+  },
+  {
+    "path": "data-agent-management/src/main/java/com/alibaba/cloud/ai/dataagent/workflow/node/SqlGenerateNode.java",
+    "lines": 212,
+    "sha256": "b920225c8d5db4788b48d6bbc70d12cf055875344b1f3bfc0b63d0bf3faf5204",
+    "class": "com.alibaba.cloud.ai.dataagent.workflow.node.SqlGenerateNode"
+  },
+  {
+    "path": "data-agent-management/src/main/java/com/alibaba/cloud/ai/dataagent/workflow/node/TableRelationNode.java",
+    "lines": 254,
+    "sha256": "0f718bb1ed846f940c1f28efde8fa5dec1f42fde84ee5708891774acc85a40a5",
+    "class": "com.alibaba.cloud.ai.dataagent.workflow.node.TableRelationNode"
+  },
+  {
+    "path": "data-agent-management/src/main/resources/prompts/agent-knowledge.txt",
+    "lines": 18,
+    "sha256": "96bc138ba99fdfdd37bd0cb46b1e5871fca7ab5b93ef17bea35c6b3490c71f0c",
+    "class": null
+  },
+  {
+    "path": "data-agent-management/src/main/resources/prompts/business-knowledge.txt",
+    "lines": 19,
+    "sha256": "a48524d415f74afe63151c3e6d1bad38f4f5f0001a5fbfb702326e2ec9faaa0d",
+    "class": null
+  },
+  {
+    "path": "data-agent-management/src/main/resources/prompts/data-view-analyze.txt",
+    "lines": 49,
+    "sha256": "d0cc86c5f1a80c320842aa6158b1e166805f295f5885e50b0ed5012abbb68e9d",
+    "class": null
+  },
+  {
+    "path": "data-agent-management/src/main/resources/prompts/evidence-query-rewrite.txt",
+    "lines": 48,
+    "sha256": "8d977183ae5074085ef5cb310791da9b141f17a15d40297d7d2066ae333dcd7c",
+    "class": null
+  },
+  {
+    "path": "data-agent-management/src/main/resources/prompts/feasibility-assessment.txt",
+    "lines": 95,
+    "sha256": "c14ebae5f6696440e93cd9a13602152df8a8c93d42f4be0b9015f752985e0bcd",
+    "class": null
+  },
+  {
+    "path": "data-agent-management/src/main/resources/prompts/intent-recognition.txt",
+    "lines": 78,
+    "sha256": "db16252a1e2063398729ecd4c1a9ea9305dddf2a88b1fdc23f2d3536e016fdcd",
+    "class": null
+  },
+  {
+    "path": "data-agent-management/src/main/resources/prompts/json-fix.txt",
+    "lines": 35,
+    "sha256": "82777a849f0aade6eebad6a235560c222ddd122ebb58c947239f33d0952b91d8",
+    "class": null
+  },
+  {
+    "path": "data-agent-management/src/main/resources/prompts/mix-selector.txt",
+    "lines": 44,
+    "sha256": "350c4e131f7f93a187f75b549f7c58e9e299ef70309805f34b81c7c35dfebb5e",
+    "class": null
+  },
+  {
+    "path": "data-agent-management/src/main/resources/prompts/new-sql-generate.txt",
+    "lines": 59,
+    "sha256": "1c372828c52fb88ad465d464328ff708f5798cb338a752d106cfa51aeee612cd",
+    "class": null
+  },
+  {
+    "path": "data-agent-management/src/main/resources/prompts/planner.txt",
+    "lines": 109,
+    "sha256": "f8cad210913069f397ff18a61e439b35d8e031d6b0dcde6d83bfc135cfdbf5fa",
+    "class": null
+  },
+  {
+    "path": "data-agent-management/src/main/resources/prompts/python-analyze.txt",
+    "lines": 40,
+    "sha256": "b336d99c8c410582d7c08a5eff40bea75cea583cd75962a3f9edad431c882d6d",
+    "class": null
+  },
+  {
+    "path": "data-agent-management/src/main/resources/prompts/python-generator.txt",
+    "lines": 62,
+    "sha256": "362abe9f17a4e1e05ea4679de107c5d865417a4a2baf37629f5128a36076df21",
+    "class": null
+  },
+  {
+    "path": "data-agent-management/src/main/resources/prompts/query-enhancement.txt",
+    "lines": 66,
+    "sha256": "d56cb36f2080e3a2fc9bf25c5641f59b861e7d7a1acbda04fb107a2f6cdd56a0",
+    "class": null
+  },
+  {
+    "path": "data-agent-management/src/main/resources/prompts/report-generator-plain.txt",
+    "lines": 65,
+    "sha256": "1f7f33f5d23eb49d1e23ef96376324752335f1792fbd6634c8b9c0e8a0431718",
+    "class": null
+  },
+  {
+    "path": "data-agent-management/src/main/resources/prompts/semantic-consistency.txt",
+    "lines": 67,
+    "sha256": "fda7ed6ac69b08b8352f2ab305a0708a11c207c995a05e500075238faa6bd760",
+    "class": null
+  },
+  {
+    "path": "data-agent-management/src/main/resources/prompts/semantic-model.txt",
+    "lines": 29,
+    "sha256": "335cb469c19990226ad57e08c9bf9adb7e17721746929cc315f9fad94376ac8a",
+    "class": null
+  },
+  {
+    "path": "data-agent-management/src/main/resources/prompts/sql-error-fixer.txt",
+    "lines": 54,
+    "sha256": "6abad45d450c98699238b20a52af0cd99aa0ac871e639ca5627a321cce7e8177",
+    "class": null
+  },
+  {
+    "path": "data-agent-management/src/main/resources/sql/data.sql",
+    "lines": 93,
+    "sha256": "a6c6f08c56bbe0c149edd068b32a8dd92d1a5cff14462f7ea99bf6cd57f04784",
+    "class": null
+  },
+  {
+    "path": "data-agent-management/src/main/resources/sql/h2/data-h2.sql",
+    "lines": 52,
+    "sha256": "24802b6497729e5544004fa249ad003fe09806d1cc2b0f0112dd0001e22ae768",
+    "class": null
+  },
+  {
+    "path": "data-agent-management/src/main/resources/sql/h2/product_data-h2.sql",
+    "lines": 94,
+    "sha256": "c5a7cf129c04f8bb2686240ec253c9db78d2f52be28b96348ba2861adba836e2",
+    "class": null
+  },
+  {
+    "path": "data-agent-management/src/main/resources/sql/h2/product_schema-h2.sql",
+    "lines": 72,
+    "sha256": "36a112a6d936f3c9db9ec8e2980da2e98977eabd196f729812d4fe030b055e67",
+    "class": null
+  },
+  {
+    "path": "data-agent-management/src/main/resources/sql/h2/schema-h2.sql",
+    "lines": 271,
+    "sha256": "7ec1283d7d6a5e423c60e570e69b677c2e2088e36028a3b733bb080ffc52f15b",
+    "class": null
+  },
+  {
+    "path": "data-agent-management/src/main/resources/sql/product_data.sql",
+    "lines": 78,
+    "sha256": "52ce73700d6a9642dda3bae539941441153c8c37d467e27a23cd9527aa96a0aa",
+    "class": null
+  },
+  {
+    "path": "data-agent-management/src/main/resources/sql/product_schema.sql",
+    "lines": 53,
+    "sha256": "a9648c3e46e71d73991da58b13a2239a54ecfefcf4fc749256f5cee35b73abd1",
+    "class": null
+  },
+  {
+    "path": "data-agent-management/src/main/resources/sql/schema.sql",
+    "lines": 272,
+    "sha256": "d7dc02134fc92e7ddd539cdbfe6d1f43d5f462423b9c2f7054c2f00c69490f92",
+    "class": null
+  },
+  {
+    "path": "docker-file/config/mysql/product_db.sql",
+    "lines": 152,
+    "sha256": "86f68d44e523a68cb7aabe69e51f14e8bf6793ff5f520339708e96d4e4e57883",
+    "class": null
+  },
+  {
+    "path": "docker-file/config/postgres/china_population_db.sql",
+    "lines": 295,
+    "sha256": "1f7c45ccf4d79e68db7275956a910e76b5f085a5896e88ea47e261e6ec415e6a",
+    "class": null
+  },
+  {
+    "path": "pom.xml",
+    "lines": 381,
+    "sha256": "904e618e91bceb794c2c631c2518ea06b3f1b6f5f8343fa247457ca985eecb24",
+    "class": null
+  }
+]

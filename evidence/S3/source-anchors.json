@@ -1,0 +1,427 @@
+[
+  {
+    "file": "pom.xml",
+    "line": 13,
+    "needle": "<modules>"
+  },
+  {
+    "file": "data-agent-management/pom.xml",
+    "line": 12,
+    "needle": "<artifactId>spring-ai-alibaba-data-agent-management"
+  },
+  {
+    "file": "pom.xml",
+    "line": 24,
+    "needle": "<spring-ai-alibaba.version>"
+  },
+  {
+    "file": "pom.xml",
+    "line": 68,
+    "needle": "<elasticsearch-client.version>"
+  },
+  {
+    "file": "data-agent-frontend-nuxt/package.json",
+    "line": 14,
+    "needle": "\"dependencies\""
+  },
+  {
+    "file": "data-agent-management/src/main/java/com/alibaba/cloud/ai/dataagent/DataAgentApplication.java",
+    "line": 24,
+    "needle": "class DataAgentApplication"
+  },
+  {
+    "file": "data-agent-management/src/main/java/com/alibaba/cloud/ai/dataagent/util/NodeBeanUtil.java",
+    "line": 42,
+    "needle": "getNodeBeanAsync"
+  },
+  {
+    "file": "data-agent-management/src/main/java/com/alibaba/cloud/ai/dataagent/config/DataAgentConfiguration.java",
+    "line": 149,
+    "needle": "public StateGraph nl2sqlGraph"
+  },
+  {
+    "file": "data-agent-management/src/main/java/com/alibaba/cloud/ai/dataagent/service/graph/GraphServiceImpl.java",
+    "line": 72,
+    "needle": "this.compiledGraph ="
+  },
+  {
+    "file": "data-agent-management/src/main/java/com/alibaba/cloud/ai/dataagent/config/DataAgentConfiguration.java",
+    "line": 149,
+    "needle": "public StateGraph nl2sqlGraph"
+  },
+  {
+    "file": "data-agent-management/src/main/java/com/alibaba/cloud/ai/dataagent/workflow/node/IntentRecognitionNode.java",
+    "line": 55,
+    "needle": " apply("
+  },
+  {
+    "file": "data-agent-management/src/main/java/com/alibaba/cloud/ai/dataagent/workflow/node/EvidenceRecallNode.java",
+    "line": 62,
+    "needle": " apply("
+  },
+  {
+    "file": "data-agent-management/src/main/java/com/alibaba/cloud/ai/dataagent/workflow/node/QueryEnhanceNode.java",
+    "line": 50,
+    "needle": " apply("
+  },
+  {
+    "file": "data-agent-management/src/main/java/com/alibaba/cloud/ai/dataagent/workflow/node/SchemaRecallNode.java",
+    "line": 62,
+    "needle": " apply("
+  },
+  {
+    "file": "data-agent-management/src/main/java/com/alibaba/cloud/ai/dataagent/workflow/node/TableRelationNode.java",
+    "line": 94,
+    "needle": " apply("
+  },
+  {
+    "file": "data-agent-management/src/main/java/com/alibaba/cloud/ai/dataagent/workflow/node/FeasibilityAssessmentNode.java",
+    "line": 52,
+    "needle": " apply("
+  },
+  {
+    "file": "data-agent-management/src/main/java/com/alibaba/cloud/ai/dataagent/workflow/node/SqlGenerateNode.java",
+    "line": 69,
+    "needle": " apply("
+  },
+  {
+    "file": "data-agent-management/src/main/java/com/alibaba/cloud/ai/dataagent/workflow/node/PlannerNode.java",
+    "line": 53,
+    "needle": " apply("
+  },
+  {
+    "file": "data-agent-management/src/main/java/com/alibaba/cloud/ai/dataagent/workflow/node/PlanExecutorNode.java",
+    "line": 50,
+    "needle": " apply("
+  },
+  {
+    "file": "data-agent-management/src/main/java/com/alibaba/cloud/ai/dataagent/workflow/node/SqlExecuteNode.java",
+    "line": 92,
+    "needle": " apply("
+  },
+  {
+    "file": "data-agent-management/src/main/java/com/alibaba/cloud/ai/dataagent/workflow/node/PythonGenerateNode.java",
+    "line": 71,
+    "needle": " apply("
+  },
+  {
+    "file": "data-agent-management/src/main/java/com/alibaba/cloud/ai/dataagent/workflow/node/PythonExecuteNode.java",
+    "line": 75,
+    "needle": " apply("
+  },
+  {
+    "file": "data-agent-management/src/main/java/com/alibaba/cloud/ai/dataagent/workflow/node/PythonAnalyzeNode.java",
+    "line": 53,
+    "needle": " apply("
+  },
+  {
+    "file": "data-agent-management/src/main/java/com/alibaba/cloud/ai/dataagent/workflow/node/ReportGeneratorNode.java",
+    "line": 73,
+    "needle": " apply("
+  },
+  {
+    "file": "data-agent-management/src/main/java/com/alibaba/cloud/ai/dataagent/workflow/node/SemanticConsistencyNode.java",
+    "line": 64,
+    "needle": " apply("
+  },
+  {
+    "file": "data-agent-management/src/main/java/com/alibaba/cloud/ai/dataagent/workflow/node/HumanFeedbackNode.java",
+    "line": 40,
+    "needle": " apply("
+  },
+  {
+    "file": "data-agent-management/src/main/java/com/alibaba/cloud/ai/dataagent/workflow/dispatcher/IntentRecognitionDispatcher.java",
+    "line": 35,
+    "needle": " apply("
+  },
+  {
+    "file": "data-agent-management/src/main/java/com/alibaba/cloud/ai/dataagent/workflow/dispatcher/QueryEnhanceDispatcher.java",
+    "line": 35,
+    "needle": " apply("
+  },
+  {
+    "file": "data-agent-management/src/main/java/com/alibaba/cloud/ai/dataagent/workflow/dispatcher/SchemaRecallDispatcher.java",
+    "line": 34,
+    "needle": " apply("
+  },
+  {
+    "file": "data-agent-management/src/main/java/com/alibaba/cloud/ai/dataagent/workflow/dispatcher/TableRelationDispatcher.java",
+    "line": 32,
+    "needle": " apply("
+  },
+  {
+    "file": "data-agent-management/src/main/java/com/alibaba/cloud/ai/dataagent/workflow/dispatcher/FeasibilityAssessmentDispatcher.java",
+    "line": 32,
+    "needle": " apply("
+  },
+  {
+    "file": "data-agent-management/src/main/java/com/alibaba/cloud/ai/dataagent/workflow/dispatcher/PythonExecutorDispatcher.java",
+    "line": 41,
+    "needle": " apply("
+  },
+  {
+    "file": "data-agent-management/src/main/java/com/alibaba/cloud/ai/dataagent/workflow/dispatcher/PlanExecutorDispatcher.java",
+    "line": 37,
+    "needle": " apply("
+  },
+  {
+    "file": "data-agent-management/src/main/java/com/alibaba/cloud/ai/dataagent/workflow/dispatcher/HumanFeedbackDispatcher.java",
+    "line": 32,
+    "needle": " apply("
+  },
+  {
+    "file": "data-agent-management/src/main/java/com/alibaba/cloud/ai/dataagent/workflow/dispatcher/SqlGenerateDispatcher.java",
+    "line": 41,
+    "needle": " apply("
+  },
+  {
+    "file": "data-agent-management/src/main/java/com/alibaba/cloud/ai/dataagent/workflow/dispatcher/SemanticConsistenceDispatcher.java",
+    "line": 31,
+    "needle": " apply("
+  },
+  {
+    "file": "data-agent-management/src/main/java/com/alibaba/cloud/ai/dataagent/workflow/dispatcher/SQLExecutorDispatcher.java",
+    "line": 33,
+    "needle": " apply("
+  },
+  {
+    "file": "data-agent-management/src/main/java/com/alibaba/cloud/ai/dataagent/config/DataAgentConfiguration.java",
+    "line": 320,
+    "needle": "public CompileConfig nl2sqlGraphCompileConfig"
+  },
+  {
+    "file": "data-agent-management/src/main/java/com/alibaba/cloud/ai/dataagent/service/graph/GraphServiceImpl.java",
+    "line": 232,
+    "needle": "updatedConfig = compiledGraph.updateState"
+  },
+  {
+    "file": "data-agent-management/src/main/java/com/alibaba/cloud/ai/dataagent/service/graph/GraphServiceImpl.java",
+    "line": 130,
+    "needle": "public void stopStreamProcessing("
+  },
+  {
+    "file": "data-agent-management/src/main/java/com/alibaba/cloud/ai/dataagent/constant/Constant.java",
+    "line": 29,
+    "needle": "public static final String INPUT_KEY"
+  },
+  {
+    "file": "data-agent-management/src/main/java/com/alibaba/cloud/ai/dataagent/workflow/node/PlannerNode.java",
+    "line": 53,
+    "needle": " apply("
+  },
+  {
+    "file": "data-agent-management/src/main/java/com/alibaba/cloud/ai/dataagent/util/PlanProcessUtil.java",
+    "line": 101,
+    "needle": "public static Plan getPlan"
+  },
+  {
+    "file": "data-agent-management/src/main/java/com/alibaba/cloud/ai/dataagent/dto/planner/Plan.java",
+    "line": 32,
+    "needle": "class Plan"
+  },
+  {
+    "file": "data-agent-management/src/main/java/com/alibaba/cloud/ai/dataagent/dto/planner/ExecutionStep.java",
+    "line": 28,
+    "needle": "class ExecutionStep"
+  },
+  {
+    "file": "data-agent-management/src/main/java/com/alibaba/cloud/ai/dataagent/dto/planner/ExecutionStep.java",
+    "line": 47,
+    "needle": "class ToolParameters"
+  },
+  {
+    "file": "data-agent-management/src/main/java/com/alibaba/cloud/ai/dataagent/workflow/node/PlanExecutorNode.java",
+    "line": 46,
+    "needle": "SUPPORTED_NODES"
+  },
+  {
+    "file": "data-agent-management/src/main/java/com/alibaba/cloud/ai/dataagent/workflow/node/PlannerNode.java",
+    "line": 70,
+    "needle": "private Flux<ChatResponse> handlePlanGenerate"
+  },
+  {
+    "file": "data-agent-management/src/main/resources/prompts/planner.txt",
+    "line": 35,
+    "needle": "# 工具契约"
+  },
+  {
+    "file": "data-agent-management/src/main/java/com/alibaba/cloud/ai/dataagent/workflow/node/PlannerNode.java",
+    "line": 106,
+    "needle": "private Flux<ChatResponse> handleNl2SqlOnly"
+  },
+  {
+    "file": "data-agent-management/src/main/java/com/alibaba/cloud/ai/dataagent/dto/planner/Plan.java",
+    "line": 48,
+    "needle": "nl2SqlPlan"
+  },
+  {
+    "file": "data-agent-management/src/main/java/com/alibaba/cloud/ai/dataagent/workflow/node/PlanExecutorNode.java",
+    "line": 50,
+    "needle": "public Map<String, Object> apply"
+  },
+  {
+    "file": "data-agent-management/src/main/java/com/alibaba/cloud/ai/dataagent/workflow/node/SqlExecuteNode.java",
+    "line": 175,
+    "needle": "private ExecutedSqlResult executeAndStoreResult"
+  },
+  {
+    "file": "data-agent-management/src/main/java/com/alibaba/cloud/ai/dataagent/workflow/node/PythonAnalyzeNode.java",
+    "line": 76,
+    "needle": "updatedSqlResult.put"
+  },
+  {
+    "file": "data-agent-management/src/main/java/com/alibaba/cloud/ai/dataagent/workflow/dispatcher/PlanExecutorDispatcher.java",
+    "line": 34,
+    "needle": "MAX_REPAIR_ATTEMPTS"
+  },
+  {
+    "file": "data-agent-management/src/main/java/com/alibaba/cloud/ai/dataagent/workflow/node/HumanFeedbackNode.java",
+    "line": 45,
+    "needle": "if (repairCount >= 3)"
+  },
+  {
+    "file": "data-agent-management/src/main/java/com/alibaba/cloud/ai/dataagent/workflow/node/SqlGenerateNode.java",
+    "line": 69,
+    "needle": "public Map<String, Object> apply"
+  },
+  {
+    "file": "data-agent-management/src/main/java/com/alibaba/cloud/ai/dataagent/service/nl2sql/Nl2SqlService.java",
+    "line": 37,
+    "needle": "default String sqlTrim"
+  },
+  {
+    "file": "data-agent-management/src/main/java/com/alibaba/cloud/ai/dataagent/util/SqlUtil.java",
+    "line": 82,
+    "needle": "public static Optional<String> findGeneratedSqlValidationError"
+  },
+  {
+    "file": "data-agent-management/src/main/java/com/alibaba/cloud/ai/dataagent/workflow/node/SemanticConsistencyNode.java",
+    "line": 64,
+    "needle": "public Map<String, Object> apply"
+  },
+  {
+    "file": "data-agent-management/src/main/java/com/alibaba/cloud/ai/dataagent/workflow/node/SqlExecuteNode.java",
+    "line": 110,
+    "needle": "getAgentDbConfig"
+  },
+  {
+    "file": "data-agent-management/src/main/java/com/alibaba/cloud/ai/dataagent/connector/pool/AbstractDBConnectionPool.java",
+    "line": 189,
+    "needle": "String filters ="
+  },
+  {
+    "file": "data-agent-management/src/main/java/com/alibaba/cloud/ai/dataagent/bo/schema/ResultSetBO.java",
+    "line": 33,
+    "needle": "class ResultSetBO"
+  },
+  {
+    "file": "data-agent-management/src/main/java/com/alibaba/cloud/ai/dataagent/workflow/node/SqlExecuteNode.java",
+    "line": 154,
+    "needle": "onErrorResume"
+  },
+  {
+    "file": "data-agent-management/src/main/java/com/alibaba/cloud/ai/dataagent/properties/DataAgentProperties.java",
+    "line": 43,
+    "needle": "maxSqlRetryCount"
+  },
+  {
+    "file": "data-agent-management/src/main/java/com/alibaba/cloud/ai/dataagent/workflow/node/ReportGeneratorNode.java",
+    "line": 73,
+    "needle": "public Map<String, Object> apply"
+  },
+  {
+    "file": "data-agent-management/src/main/java/com/alibaba/cloud/ai/dataagent/prompt/PromptHelper.java",
+    "line": 150,
+    "needle": "buildReportGeneratorPromptWithOptimization"
+  },
+  {
+    "file": "data-agent-management/src/main/resources/prompts/report-generator-plain.txt",
+    "line": 1,
+    "needle": ""
+  },
+  {
+    "file": "data-agent-management/src/main/java/com/alibaba/cloud/ai/dataagent/util/FluxUtil.java",
+    "line": 136,
+    "needle": "private static Flux<GraphResponse<StreamingOutput>> toStreamingResponseFlux"
+  },
+  {
+    "file": "data-agent-management/src/main/java/com/alibaba/cloud/ai/dataagent/service/graph/GraphServiceImpl.java",
+    "line": 381,
+    "needle": "private void handleStreamNodeOutput"
+  },
+  {
+    "file": "data-agent-management/src/main/java/com/alibaba/cloud/ai/dataagent/vo/GraphNodeResponse.java",
+    "line": 29,
+    "needle": "class GraphNodeResponse"
+  },
+  {
+    "file": "data-agent-management/src/main/java/com/alibaba/cloud/ai/dataagent/enums/GraphEventType.java",
+    "line": 18,
+    "needle": "enum GraphEventType"
+  },
+  {
+    "file": "data-agent-management/src/main/java/com/alibaba/cloud/ai/dataagent/enums/TextType.java",
+    "line": 23,
+    "needle": "enum TextType"
+  },
+  {
+    "file": "data-agent-management/src/main/java/com/alibaba/cloud/ai/dataagent/workflow/node/SqlExecuteNode.java",
+    "line": 220,
+    "needle": "private Flux<ChatResponse> resultPayloadResponses"
+  },
+  {
+    "file": "data-agent-management/src/main/java/com/alibaba/cloud/ai/dataagent/service/graph/GraphServiceImpl.java",
+    "line": 314,
+    "needle": "private void handleStreamComplete"
+  },
+  {
+    "file": "data-agent-frontend-nuxt/app/services/graph/index.ts",
+    "line": 132,
+    "needle": "new EventSource"
+  },
+  {
+    "file": "data-agent-frontend-nuxt/app/stores/chat.ts",
+    "line": 428,
+    "needle": "response.nodeName ==="
+  },
+  {
+    "file": "data-agent-frontend-nuxt/app/components/chat/ChatWorkflowTimeline.vue",
+    "line": 103,
+    "needle": "RESULT_SET"
+  },
+  {
+    "file": "data-agent-frontend-nuxt/app/stores/chat.ts",
+    "line": 493,
+    "needle": "const timelineMsg"
+  },
+  {
+    "file": "data-agent-management/src/main/java/com/alibaba/cloud/ai/dataagent/service/chat/ChatMessageServiceImpl.java",
+    "line": 32,
+    "needle": "class ChatMessageServiceImpl"
+  },
+  {
+    "file": "data-agent-management/src/main/java/com/alibaba/cloud/ai/dataagent/controller/ChatController.java",
+    "line": 48,
+    "needle": "class ChatController"
+  },
+  {
+    "file": "data-agent-management/src/main/java/com/alibaba/cloud/ai/dataagent/config/DataAgentConfiguration.java",
+    "line": 305,
+    "needle": "public BaseCheckpointSaver mysqlCheckpointSaver"
+  },
+  {
+    "file": "data-agent-management/src/main/java/com/alibaba/cloud/ai/dataagent/service/graph/GraphServiceImpl.java",
+    "line": 229,
+    "needle": "RunnableConfig baseConfig"
+  },
+  {
+    "file": "data-agent-management/src/main/java/com/alibaba/cloud/ai/dataagent/service/graph/GraphServiceImpl.java",
+    "line": 442,
+    "needle": "private boolean isAwaitingHumanFeedback"
+  },
+  {
+    "file": "data-agent-management/src/main/resources/sql/schema.sql",
+    "line": 4,
+    "needle": "CREATE TABLE IF NOT EXISTS agent"
+  }
+]

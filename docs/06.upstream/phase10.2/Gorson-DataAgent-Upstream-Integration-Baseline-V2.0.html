@@ -1,0 +1,595 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Gorson-DataAgent 上游源码与二次开发集成基线</title><style>*{box-sizing:border-box}body{margin:0;font-family:"Noto Sans CJK SC","Microsoft YaHei",system-ui,sans-serif;color:#203347;background:#f1f5f7;font-size:15px;line-height:1.75}aside{position:fixed;left:0;top:0;bottom:0;width:260px;padding:24px 18px;background:#173349;color:white;overflow:auto}aside a{display:block;color:#dbe9ef;text-decoration:none;padding:5px 0;font-size:13px;line-height:1.5}aside a:hover{color:white}main{margin-left:260px;padding:42px 48px;max-width:1500px;background:white;min-height:100vh}h1{font-size:30px;line-height:1.3;color:#173349;border-bottom:3px solid #2b7b81;padding-bottom:18px}h2{margin-top:36px;font-size:22px;color:#173349;border-bottom:1px solid #cbd8de;padding-bottom:8px}h3{font-size:17px;color:#245b65;margin-top:24px}a{color:#206773}table{width:100%;border-collapse:collapse;margin:16px 0 24px;table-layout:auto;font-size:13px}th{background:#244d64;color:white;text-align:left}td,th{border:1px solid #d6e0e6;padding:9px 11px;vertical-align:top;overflow-wrap:anywhere}tr:nth-child(even){background:#f6f9fa}pre{background:#f0f4f6;border:1px solid #dce4e8;border-radius:6px;padding:14px;white-space:pre-wrap;overflow-wrap:anywhere}code{font-family:Consolas,monospace;font-size:.92em}blockquote{margin:12px 0;padding:10px 18px;background:#eaf4f4;border-left:4px solid #2b7b81}figure{margin:18px 0;border:1px solid #d6e0e6;padding:12px;overflow:auto}figure svg{max-width:100%;height:auto}figcaption{font-size:12px;color:#60717d} .meta{font-size:12px;color:#647682;letter-spacing:.06em} @media(max-width:800px){aside{position:static;width:auto;max-height:240px}main{margin:0;padding:20px}} @page{size:A4;margin:16mm}@media print{body{background:white;font-size:10pt}aside{display:none}main{margin:0;padding:0;max-width:none}h2,h3{break-after:avoid}tr{break-inside:avoid}thead{display:table-header-group}figure{break-inside:avoid}pre{white-space:pre-wrap}a{color:inherit}}</style></head><body><aside><strong>GORSON · PHASE 10.2</strong><p>设计评审 / 2026-12-08</p><a href="README.html">交付索引</a><a href="#s001">1. 固定基线与实际扩展</a><a href="#s002">2. 复用与扩展矩阵</a><a href="#s003">3. 上游表职责映射（12个管理表 + 运行表）</a><a href="#s004">4. 51张候选表逐项复核</a><a href="#s005">5. POC到生产的改造边界</a><a href="#s006">6. 第11阶段输入</a></aside><main><div class="meta">V2.0 · REVIEW-READY · 2026-12-08</div><h1>Gorson-DataAgent 上游源码与二次开发集成基线 V2.0</h1>
+<blockquote>
+<p>本文是第10阶段源码分析/集成设计的 V2.0 综合替代入口。原S3源码行号清单和S4/S5补丁留作证据，不假装本轮独立读取完整上游735文件。</p>
+</blockquote>
+<h2 id="s001">1. 固定基线与实际扩展</h2>
+<table>
+<thead>
+<tr>
+<th>项目</th>
+<th>基线/结果</th>
+<th>证据</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>上游 SHA</td>
+<td><code>27e7baa85db868a7364a977031f8f705d5988f1c</code></td>
+<td>S3-summary / S5-environment</td>
+</tr>
+<tr>
+<td>补丁</td>
+<td>32文件、17新增15修改；331441 bytes</td>
+<td>S5/patches/s5-full.patch</td>
+</tr>
+<tr>
+<td>补丁SHA256</td>
+<td><code>ae7968233f551b4b3a8f8705a9b2ba226befa1600fa75185471228a3042bf1ea</code></td>
+<td>本轮从ZIP字节独立计算</td>
+</tr>
+<tr>
+<td>真实混合分析</td>
+<td>SQL → FinancialMetric → Report</td>
+<td>S5/real-model-plans/case3-mixed-plan-*</td>
+</tr>
+<tr>
+<td>构建</td>
+<td>1814/0/0/0；JaCoCo门禁；VERIFY_EXIT=0</td>
+<td>S5/logs/s5-final-verify.log</td>
+</tr>
+</tbody>
+</table>
+<h2 id="s002">2. 复用与扩展矩阵</h2>
+<table>
+<thead>
+<tr>
+<th>组件</th>
+<th>V2.0处理</th>
+<th>生产化约束</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>原 Graph/Planner/Executor</td>
+<td>复用主链，增量工具类型</td>
+<td>原始参数严格白名单、服务端授权、范围/版本固定</td>
+</tr>
+<tr>
+<td>原检索与 Schema</td>
+<td>复用</td>
+<td>向量持久化、授权前置过滤；SimpleVectorStore重启问题</td>
+</tr>
+<tr>
+<td>原 SQL生成/修复/执行</td>
+<td>V0.2复用</td>
+<td>隔离投影/只读账号；V0.1金融动态SQL关闭</td>
+</tr>
+<tr>
+<td>原 Python</td>
+<td>保留，V0.3才开放金融场景</td>
+<td>回归与隔离沙箱未验证</td>
+</tr>
+<tr>
+<td>原 ReportGenerator</td>
+<td>复用组织与模型调用</td>
+<td>事实结构化，Java渲染与业务草稿发布门禁</td>
+</tr>
+<tr>
+<td>原 SSE / Nuxt</td>
+<td>复用</td>
+<td>统一鉴权、任务状态与断流/取消、生产构建</td>
+</tr>
+<tr>
+<td>原 MysqlSaver / GraphServiceImpl</td>
+<td>复用技术恢复</td>
+<td>单实例POC证据；分布式业务任务协调待设计</td>
+</tr>
+<tr>
+<td>原数据源/模型/知识/会话管理</td>
+<td>复用</td>
+<td>秘密管理、租户授权、正文保护及审计</td>
+</tr>
+<tr>
+<td>金融领域</td>
+<td>自研</td>
+<td>数据导入、核验、分类、版本、确定性计算、证据及审批</td>
+</tr>
+</tbody>
+</table>
+<p><figure><svg height="436pt" viewbox="0.00 0.00 619.50 436.00" width="620pt" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+<g class="graph" id="graph0" transform="scale(1 1) rotate(0) translate(18 418)">
+<title>G</title>
+<polygon fill="white" points="-18,18 -18,-418 601.5,-418 601.5,18 -18,18" stroke="transparent"></polygon>
+<text font-family="Noto Sans CJK SC" font-size="18.00" text-anchor="middle" x="291.75" y="-381.6">AR-02  原 Graph 的金融扩展（POC 已观察与正式约束）</text>
+<!-- a -->
+<g class="node" id="node1">
+<title>a</title>
+<path d="M487.5,-372C487.5,-372 199.5,-372 199.5,-372 193.5,-372 187.5,-366 187.5,-360 187.5,-360 187.5,-346 187.5,-346 187.5,-340 193.5,-334 199.5,-334 199.5,-334 487.5,-334 487.5,-334 493.5,-334 499.5,-340 499.5,-346 499.5,-346 499.5,-360 499.5,-360 499.5,-366 493.5,-372 487.5,-372" fill="#eef5f7" stroke="#7290a2"></path>
+<text font-family="Noto Sans CJK SC" font-size="11.00" text-anchor="middle" x="343.5" y="-356.2">原前置节点</text>
+<text font-family="Noto Sans CJK SC" font-size="11.00" text-anchor="middle" x="343.5" y="-344.2">Intent / Evidence / Query / Schema / Relation / Feasibility</text>
+</g>
+<!-- b -->
+<g class="node" id="node2">
+<title>b</title>
+<path d="M404.5,-293C404.5,-293 282.5,-293 282.5,-293 276.5,-293 270.5,-287 270.5,-281 270.5,-281 270.5,-267 270.5,-267 270.5,-261 276.5,-255 282.5,-255 282.5,-255 404.5,-255 404.5,-255 410.5,-255 416.5,-261 416.5,-267 416.5,-267 416.5,-281 416.5,-281 416.5,-287 410.5,-293 404.5,-293" fill="#eef5f7" stroke="#7290a2"></path>
+<text font-family="Noto Sans CJK SC" font-size="11.00" text-anchor="middle" x="343.5" y="-277.2">原 PlannerNode</text>
+<text font-family="Noto Sans CJK SC" font-size="11.00" text-anchor="middle" x="343.5" y="-265.2">结构化计划 + 服务端契约</text>
+</g>
+<!-- a&#45;&gt;b -->
+<g class="edge" id="edge1">
+<title>a-&gt;b</title>
+<path d="M343.5,-333.75C343.5,-323.78 343.5,-311.27 343.5,-300.36" fill="none" stroke="#587889"></path>
+<polygon fill="#587889" points="345.95,-300.12 343.5,-293.12 341.05,-300.12 345.95,-300.12" stroke="#587889"></polygon>
+</g>
+<!-- c -->
+<g class="node" id="node3">
+<title>c</title>
+<path d="M408,-214C408,-214 279,-214 279,-214 273,-214 267,-208 267,-202 267,-202 267,-188 267,-188 267,-182 273,-176 279,-176 279,-176 408,-176 408,-176 414,-176 420,-182 420,-188 420,-188 420,-202 420,-202 420,-208 414,-214 408,-214" fill="#eef5f7" stroke="#7290a2"></path>
+<text font-family="Noto Sans CJK SC" font-size="11.00" text-anchor="middle" x="343.5" y="-198.2">原 PlanExecutorNode</text>
+<text font-family="Noto Sans CJK SC" font-size="11.00" text-anchor="middle" x="343.5" y="-186.2">合法步骤 / 授权 / 有限修复</text>
+</g>
+<!-- b&#45;&gt;c -->
+<g class="edge" id="edge2">
+<title>b-&gt;c</title>
+<path d="M343.5,-254.75C343.5,-244.78 343.5,-232.27 343.5,-221.36" fill="none" stroke="#587889"></path>
+<polygon fill="#587889" points="345.95,-221.12 343.5,-214.12 341.05,-221.12 345.95,-221.12" stroke="#587889"></polygon>
+</g>
+<!-- d -->
+<g class="node" id="node4">
+<title>d</title>
+<path d="M133,-126C133,-126 12,-126 12,-126 6,-126 0,-120 0,-114 0,-114 0,-100 0,-100 0,-94 6,-88 12,-88 12,-88 133,-88 133,-88 139,-88 145,-94 145,-100 145,-100 145,-114 145,-114 145,-120 139,-126 133,-126" fill="#eef5f7" stroke="#7290a2"></path>
+<text font-family="Noto Sans CJK SC" font-size="11.00" text-anchor="middle" x="72.5" y="-110.2">原 SQL 生成 / 校验 / 执行</text>
+<text font-family="Noto Sans CJK SC" font-size="11.00" text-anchor="middle" x="72.5" y="-98.2">正式版 V0.2 只读投影</text>
+</g>
+<!-- c&#45;&gt;d -->
+<g class="edge" id="edge3">
+<title>c-&gt;d</title>
+<path d="M286.69,-175.97C242.7,-162.01 181.77,-142.68 136.14,-128.19" fill="none" stroke="#587889"></path>
+<polygon fill="#587889" points="136.65,-125.79 129.24,-126 135.17,-130.46 136.65,-125.79" stroke="#587889"></polygon>
+</g>
+<!-- e -->
+<g class="node" id="node5">
+<title>e</title>
+<path d="M297,-126C297,-126 180,-126 180,-126 174,-126 168,-120 168,-114 168,-114 168,-100 168,-100 168,-94 174,-88 180,-88 180,-88 297,-88 297,-88 303,-88 309,-94 309,-100 309,-100 309,-114 309,-114 309,-120 303,-126 297,-126" fill="#e5f4e8" stroke="#7290a2"></path>
+<text font-family="Noto Sans CJK SC" font-size="11.00" text-anchor="middle" x="238.5" y="-110.2">FinancialMetricNode</text>
+<text font-family="Noto Sans CJK SC" font-size="11.00" text-anchor="middle" x="238.5" y="-98.2">BigDecimal / 固定A证据</text>
+</g>
+<!-- c&#45;&gt;e -->
+<g class="edge" id="edge4">
+<title>c-&gt;e</title>
+<path d="M321.49,-175.97C305.39,-162.78 283.43,-144.8 266.15,-130.65" fill="none" stroke="#587889"></path>
+<polygon fill="#587889" points="267.45,-128.54 260.48,-126 264.35,-132.34 267.45,-128.54" stroke="#587889"></polygon>
+</g>
+<!-- g -->
+<g class="node" id="node7">
+<title>g</title>
+<path d="M470.5,-126C470.5,-126 344.5,-126 344.5,-126 338.5,-126 332.5,-120 332.5,-114 332.5,-114 332.5,-100 332.5,-100 332.5,-94 338.5,-88 344.5,-88 344.5,-88 470.5,-88 470.5,-88 476.5,-88 482.5,-94 482.5,-100 482.5,-100 482.5,-114 482.5,-114 482.5,-120 476.5,-126 470.5,-126" fill="#eef5f7" stroke="#7290a2"></path>
+<text font-family="Noto Sans CJK SC" font-size="11.00" text-anchor="middle" x="407.5" y="-110.2">原 ReportGeneratorNode</text>
+<text font-family="Noto Sans CJK SC" font-size="11.00" text-anchor="middle" x="407.5" y="-98.2">定量事实确定性渲染</text>
+</g>
+<!-- c&#45;&gt;g -->
+<g class="edge" id="edge8">
+<title>c-&gt;g</title>
+<path d="M357.07,-175.76C366.58,-162.99 379.37,-145.8 389.69,-131.93" fill="none" stroke="#587889"></path>
+<polygon fill="#587889" points="391.73,-133.29 393.95,-126.21 387.8,-130.37 391.73,-133.29" stroke="#587889"></polygon>
+<text font-family="Noto Sans CJK SC" font-size="9.00" text-anchor="middle" x="400.5" y="-148.8">最后报告步</text>
+</g>
+<!-- x -->
+<g class="node" id="node9">
+<title>x</title>
+<path d="M571.5,-37C571.5,-37 485.5,-37 485.5,-37 479.5,-37 473.5,-31 473.5,-25 473.5,-25 473.5,-13 473.5,-13 473.5,-7 479.5,-1 485.5,-1 485.5,-1 571.5,-1 571.5,-1 577.5,-1 583.5,-7 583.5,-13 583.5,-13 583.5,-25 583.5,-25 583.5,-31 577.5,-37 571.5,-37" fill="#fbe8e6" stroke="#7290a2"></path>
+<text font-family="Noto Sans CJK SC" font-size="11.00" text-anchor="middle" x="528.5" y="-16.2">拒绝 / 可解释失败</text>
+</g>
+<!-- c&#45;&gt;x -->
+<g class="edge" id="edge10">
+<title>c-&gt;x</title>
+<path d="M413.4,-175.91C441.64,-165.46 472.46,-149.57 493.5,-126 513.99,-103.04 522.53,-67.77 526.06,-44.3" fill="none" stroke="#587889"></path>
+<polygon fill="#587889" points="528.52,-44.4 527.04,-37.13 523.66,-43.73 528.52,-44.4" stroke="#587889"></polygon>
+<text font-family="Noto Sans CJK SC" font-size="9.00" text-anchor="middle" x="534" y="-104.8">非法计划</text>
+</g>
+<!-- f -->
+<g class="node" id="node6">
+<title>f</title>
+<path d="M216,-38C216,-38 89,-38 89,-38 83,-38 77,-32 77,-26 77,-26 77,-12 77,-12 77,-6 83,0 89,0 89,0 216,0 216,0 222,0 228,-6 228,-12 228,-12 228,-26 228,-26 228,-32 222,-38 216,-38" fill="#eef5f7" stroke="#7290a2"></path>
+<text font-family="Noto Sans CJK SC" font-size="11.00" text-anchor="middle" x="152.5" y="-22.2">step_N 兼容 ResultSetBO</text>
+<text font-family="Noto Sans CJK SC" font-size="11.00" text-anchor="middle" x="152.5" y="-10.2">任务提交须核验 fencing</text>
+</g>
+<!-- d&#45;&gt;f -->
+<g class="edge" id="edge5">
+<title>d-&gt;f</title>
+<path d="M89.47,-87.76C101.45,-74.88 117.62,-57.49 130.58,-43.56" fill="none" stroke="#587889"></path>
+<polygon fill="#587889" points="132.58,-45.01 135.56,-38.21 129,-41.67 132.58,-45.01" stroke="#587889"></polygon>
+</g>
+<!-- e&#45;&gt;f -->
+<g class="edge" id="edge6">
+<title>e-&gt;f</title>
+<path d="M220.26,-87.76C207.26,-74.76 189.69,-57.19 175.69,-43.19" fill="none" stroke="#587889"></path>
+<polygon fill="#587889" points="177.39,-41.43 170.71,-38.21 173.93,-44.89 177.39,-41.43" stroke="#587889"></polygon>
+</g>
+<!-- f&#45;&gt;c -->
+<g class="edge" id="edge7">
+<title>f-&gt;c</title>
+<path d="M228.06,-32.88C240.54,-34.76 253.37,-36.55 265.5,-38 321.06,-44.63 464.05,-38.52 516.5,-58 537.67,-65.86 547.28,-67.86 557.5,-88 587.08,-146.29 499.05,-172.99 427.06,-184.9" fill="none" stroke="#587889"></path>
+<polygon fill="#587889" points="426.68,-182.48 420.15,-186.01 427.45,-187.32 426.68,-182.48" stroke="#587889"></polygon>
+<text font-family="Noto Sans CJK SC" font-size="9.00" text-anchor="middle" x="572" y="-104.8">推进</text>
+</g>
+<!-- h -->
+<g class="node" id="node8">
+<title>h</title>
+<path d="M438,-37C438,-37 289,-37 289,-37 283,-37 277,-31 277,-25 277,-25 277,-13 277,-13 277,-7 283,-1 289,-1 289,-1 438,-1 438,-1 444,-1 450,-7 450,-13 450,-13 450,-25 450,-25 450,-31 444,-37 438,-37" fill="#eef5f7" stroke="#7290a2"></path>
+<text font-family="Noto Sans CJK SC" font-size="11.00" text-anchor="middle" x="363.5" y="-16.2">原 SSE → Nuxt / 正式报告草稿</text>
+</g>
+<!-- g&#45;&gt;h -->
+<g class="edge" id="edge9">
+<title>g-&gt;h</title>
+<path d="M398.17,-87.76C391.58,-74.88 382.69,-57.5 375.56,-43.57" fill="none" stroke="#587889"></path>
+<polygon fill="#587889" points="377.59,-42.16 372.22,-37.04 373.23,-44.39 377.59,-42.16" stroke="#587889"></polygon>
+</g>
+<!-- g&#45;&gt;x -->
+<g class="edge" id="edge11">
+<title>g-&gt;x</title>
+<path d="M432.6,-87.94C445.16,-78.92 460.62,-67.86 474.5,-58 482.17,-52.55 490.48,-46.69 498.22,-41.24" fill="none" stroke="#587889"></path>
+<polygon fill="#587889" points="499.69,-43.2 504.01,-37.17 496.87,-39.19 499.69,-43.2" stroke="#587889"></polygon>
+<text font-family="Noto Sans CJK SC" font-size="9.00" text-anchor="middle" x="493" y="-60.8">校验失败</text>
+</g>
+</g>
+</svg>
+<figcaption>原Graph扩展</figcaption></figure></p>
+<h2 id="s003">3. 上游表职责映射（12个管理表 + 运行表）</h2>
+<p>下表的管理表名来自 Phase10 原源码分析文档以及 S3 summary 的12表统计；S5环境报告直接佐证 model_config、会话/数据源及 GRAPH_THREAD/GRAPH_CHECKPOINT 的使用。完整固定提交 schema.sql、S3-reuse-matrix 原件未包含在当前交付中；名称与字段/外键须由本地 Codex 再核验，不以历史报告当实时DDL。</p>
+<table>
+<thead>
+<tr>
+<th>上游表</th>
+<th>复用</th>
+<th>金融边界</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>agent</td>
+<td>原智能体定义</td>
+<td>fin_project 仍独立，不以 agentId授权</td>
+</tr>
+<tr>
+<td>datasource</td>
+<td>原连接配置</td>
+<td>fin_query_projection 绑定实际授权数据源身份</td>
+</tr>
+<tr>
+<td>agent_datasource</td>
+<td>原关联配置</td>
+<td>重新校验绑定与实际访问；不能用关联代替授权</td>
+</tr>
+<tr>
+<td>agent_datasource_tables</td>
+<td>原表选择</td>
+<td>不是数据库安全边界</td>
+</tr>
+<tr>
+<td>semantic_model</td>
+<td>原业务语义</td>
+<td>金融配置版本另存 fin_config_version</td>
+</tr>
+<tr>
+<td>business_knowledge</td>
+<td>原知识检索</td>
+<td>不能替代已发布指标/分类规则</td>
+</tr>
+<tr>
+<td>agent_knowledge</td>
+<td>原知识关联</td>
+<td>机构、项目、版本过滤必须有效</td>
+</tr>
+<tr>
+<td>logical_relation</td>
+<td>原表关系元数据</td>
+<td>不是金融互转、主体关系或物理FK</td>
+</tr>
+<tr>
+<td>chat_session</td>
+<td>原会话正文所属会话</td>
+<td>fin_conversation 仅绑定固定A与权限</td>
+</tr>
+<tr>
+<td>chat_message</td>
+<td>原消息正文</td>
+<td>fin_message 仅引用、hash、结构化证据；不重复正文</td>
+</tr>
+<tr>
+<td>model_config</td>
+<td>原模型定义/配置</td>
+<td>凭证管理与真实数据外发策略另设门禁</td>
+</tr>
+<tr>
+<td>user_prompt_config</td>
+<td>原Prompt配置</td>
+<td>金融规则/模板发布版本不由自由Prompt替代</td>
+</tr>
+<tr>
+<td>GRAPH_THREAD / GRAPH_CHECKPOINT</td>
+<td>原运行时技术恢复</td>
+<td>fin_task 引用thread/当前pause；不替代业务任务与审计</td>
+</tr>
+</tbody>
+</table>
+<h2 id="s004">4. 51张候选表逐项复核</h2>
+<p>保留所有业务生命周期独立性；4表调整、47表结构保留。不能为了减少表数强行用上游配置、历史或 checkpoint 替代金融快照、审批与审计。</p>
+<table>
+<thead>
+<tr>
+<th>金融表</th>
+<th>策略</th>
+<th>复用/保留依据</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>fin_tenant</code></td>
+<td>保留</td>
+<td>机构授权不是Agent配置</td>
+</tr>
+<tr>
+<td><code>fin_user</code></td>
+<td>保留</td>
+<td>认证主体映射需正式鉴权</td>
+</tr>
+<tr>
+<td><code>fin_role</code></td>
+<td>保留</td>
+<td>金融权限码与职责分离</td>
+</tr>
+<tr>
+<td><code>fin_user_role</code></td>
+<td>保留</td>
+<td>机构角色分配</td>
+</tr>
+<tr>
+<td><code>fin_project</code></td>
+<td>保留</td>
+<td>业务尽调项目独立于agent</td>
+</tr>
+<tr>
+<td><code>fin_project_member</code></td>
+<td>保留</td>
+<td>项目范围与字段授权</td>
+</tr>
+<tr>
+<td><code>fin_config_version</code></td>
+<td>保留</td>
+<td>已发布规则/口径/模板不可变，与Prompt或知识配置不同</td>
+</tr>
+<tr>
+<td><code>fin_account</code></td>
+<td>保留</td>
+<td>稳定账户标识，账户信息版本随快照固定；上游通用数据分析不承担该金融业务不变量</td>
+</tr>
+<tr>
+<td><code>fin_account_version</code></td>
+<td>保留</td>
+<td>不可变账户资料版本：归属、加密账号、覆盖有效期；上游通用数据分析不承担该金融业务不变量</td>
+</tr>
+<tr>
+<td><code>fin_file</code></td>
+<td>保留</td>
+<td>原件及替换关系，哈希唯一不泄漏跨项目存在性；上游通用数据分析不承担该金融业务不变量</td>
+</tr>
+<tr>
+<td><code>fin_draft</code></td>
+<td>保留</td>
+<td>可修订草稿头；固定修订号控制并发；上游通用数据分析不承担该金融业务不变量</td>
+</tr>
+<tr>
+<td><code>fin_import_batch</code></td>
+<td>保留</td>
+<td>导入批次：每次明确模板版本与草稿，记录行数对账；上游通用数据分析不承担该金融业务不变量</td>
+</tr>
+<tr>
+<td><code>fin_raw_record</code></td>
+<td>保留</td>
+<td>不可变原始抽取记录，包括失败/排除位置；上游通用数据分析不承担该金融业务不变量</td>
+</tr>
+<tr>
+<td><code>fin_transaction</code></td>
+<td>保留</td>
+<td>稳定交易ID，不以弱指纹自动合并；上游通用数据分析不承担该金融业务不变量</td>
+</tr>
+<tr>
+<td><code>fin_transaction_version</code></td>
+<td>保留</td>
+<td>不可变标准记录，含有效性与来源；上游通用数据分析不承担该金融业务不变量</td>
+</tr>
+<tr>
+<td><code>fin_transaction_source</code></td>
+<td>保留</td>
+<td>同一标准版本的其他原始来源，重复确认证据；上游通用数据分析不承担该金融业务不变量</td>
+</tr>
+<tr>
+<td><code>fin_classification_version</code></td>
+<td>保留</td>
+<td>不可变分类版本；候选与已确认独立，绑定标准版本；上游通用数据分析不承担该金融业务不变量</td>
+</tr>
+<tr>
+<td><code>fin_entity_version</code></td>
+<td>保留</td>
+<td>对手实体版本：身份归一化与关系确认依据；上游通用数据分析不承担该金融业务不变量</td>
+</tr>
+<tr>
+<td><code>fin_dq_run</code></td>
+<td>保留</td>
+<td>固定草稿修订号、规则集及核验结果；上游通用数据分析不承担该金融业务不变量</td>
+</tr>
+<tr>
+<td><code>fin_dq_result</code></td>
+<td>保留</td>
+<td>每规则每对象的执行结果，含通过/不可核验/错误；上游通用数据分析不承担该金融业务不变量</td>
+</tr>
+<tr>
+<td><code>fin_dq_review</code></td>
+<td>保留</td>
+<td>追加核验复核意见，旧意见不可覆盖；上游通用数据分析不承担该金融业务不变量</td>
+</tr>
+<tr>
+<td><code>fin_snapshot</code></td>
+<td>保留</td>
+<td>不可变S头，固定DQ运行和资料范围；上游通用数据分析不承担该金融业务不变量</td>
+</tr>
+<tr>
+<td><code>fin_draft_account</code></td>
+<td>保留</td>
+<td>draft 账户版本与可信覆盖区间清单；上游通用数据分析不承担该金融业务不变量</td>
+</tr>
+<tr>
+<td><code>fin_draft_file</code></td>
+<td>保留</td>
+<td>draft 文件及解析批次清单（含排除依据）；上游通用数据分析不承担该金融业务不变量</td>
+</tr>
+<tr>
+<td><code>fin_draft_member</code></td>
+<td>保留</td>
+<td>draft 交易、标准版本、分类版本及对手版本引用；上游通用数据分析不承担该金融业务不变量</td>
+</tr>
+<tr>
+<td><code>fin_draft_transfer</code></td>
+<td>保留</td>
+<td>draft 已确认内部互转配对（两端完整引用）；上游通用数据分析不承担该金融业务不变量</td>
+</tr>
+<tr>
+<td><code>fin_snapshot_account</code></td>
+<td>保留</td>
+<td>snapshot 账户版本与可信覆盖区间清单；上游通用数据分析不承担该金融业务不变量</td>
+</tr>
+<tr>
+<td><code>fin_snapshot_file</code></td>
+<td>保留</td>
+<td>snapshot 文件及解析批次清单（含排除依据）；上游通用数据分析不承担该金融业务不变量</td>
+</tr>
+<tr>
+<td><code>fin_snapshot_member</code></td>
+<td>保留</td>
+<td>snapshot 交易、标准版本、分类版本及对手版本引用；上游通用数据分析不承担该金融业务不变量</td>
+</tr>
+<tr>
+<td><code>fin_snapshot_transfer</code></td>
+<td>保留</td>
+<td>snapshot 已确认内部互转配对（两端完整引用）；上游通用数据分析不承担该金融业务不变量</td>
+</tr>
+<tr>
+<td><code>fin_analysis</code></td>
+<td>保留</td>
+<td>A候选，固定S、代数、计算配置、预期结果清单；完成后不可改；上游通用数据分析不承担该金融业务不变量</td>
+</tr>
+<tr>
+<td><code>fin_project_head</code></td>
+<td>保留</td>
+<td>项目发布指针与分析目标；一项目一行；上游通用数据分析不承担该金融业务不变量</td>
+</tr>
+<tr>
+<td><code>fin_analysis_scope</code></td>
+<td>保留</td>
+<td>不可变分析范围：账户/期间/口径/维度/权限策略摘要；上游通用数据分析不承担该金融业务不变量</td>
+</tr>
+<tr>
+<td><code>fin_evidence_set</code></td>
+<td>保留</td>
+<td>证据清单或可复现查询规范，绑定A与范围；上游通用数据分析不承担该金融业务不变量</td>
+</tr>
+<tr>
+<td><code>fin_evidence_member</code></td>
+<td>保留</td>
+<td>显式参与/排除/配对证据，固定标准版本；上游通用数据分析不承担该金融业务不变量</td>
+</tr>
+<tr>
+<td><code>fin_metric_result</code></td>
+<td>保留</td>
+<td>固定指标结果，数值或序列及局限；同A/范围/指标唯一；上游通用数据分析不承担该金融业务不变量</td>
+</tr>
+<tr>
+<td><code>fin_risk_result</code></td>
+<td>保留</td>
+<td>每规则每范围对象一次执行，质量根因单独映射；上游通用数据分析不承担该金融业务不变量</td>
+</tr>
+<tr>
+<td><code>fin_risk_review</code></td>
+<td>保留</td>
+<td>人工确认/排除风险线索，独立于A结果；上游通用数据分析不承担该金融业务不变量</td>
+</tr>
+<tr>
+<td><code>fin_task</code></td>
+<td>调整</td>
+<td>业务租约/幂等/恢复轮次独立于Graph；增加thread绑定</td>
+</tr>
+<tr>
+<td><code>fin_task_step</code></td>
+<td>保留</td>
+<td>业务产物提交与fencing，不复制step_N临时状态</td>
+</tr>
+<tr>
+<td><code>fin_task_event</code></td>
+<td>保留</td>
+<td>业务可重放进度，非原SSE token镜像</td>
+</tr>
+<tr>
+<td><code>fin_conversation</code></td>
+<td>调整</td>
+<td>复用chat_session正文/标题管理；仅金融固定A绑定</td>
+</tr>
+<tr>
+<td><code>fin_message</code></td>
+<td>调整</td>
+<td>复用chat_message正文；仅证据索引与hash</td>
+</tr>
+<tr>
+<td><code>fin_tool_execution</code></td>
+<td>保留</td>
+<td>金融授权与结果审计，不以技术日志代替</td>
+</tr>
+<tr>
+<td><code>fin_query_projection</code></td>
+<td>调整</td>
+<td>复用datasource配置，金融投影身份/权限独立</td>
+</tr>
+<tr>
+<td><code>fin_report</code></td>
+<td>保留</td>
+<td>正式报告生命周期非聊天记录</td>
+</tr>
+<tr>
+<td><code>fin_report_version</code></td>
+<td>保留</td>
+<td>不可变正文与已审批修订</td>
+</tr>
+<tr>
+<td><code>fin_report_metric_ref</code></td>
+<td>保留</td>
+<td>正式事实引用同A</td>
+</tr>
+<tr>
+<td><code>fin_report_action</code></td>
+<td>保留</td>
+<td>独立人工审批记录</td>
+</tr>
+<tr>
+<td><code>fin_report_artifact</code></td>
+<td>保留</td>
+<td>受控导出记录</td>
+</tr>
+<tr>
+<td><code>fin_audit_event</code></td>
+<td>保留</td>
+<td>金融业务审计非运行日志</td>
+</tr>
+</tbody>
+</table>
+<h2 id="s005">5. POC到生产的改造边界</h2>
+<ul>
+<li>保留 S5 patch 为可复用原型，不能把固定 Agent 5 / datasource 3、单账户、单月、fixture、六指标硬编码或本机权限配置直接带入正式功能。</li>
+<li><code>FinancialMetricService</code> 取数改为授权应用端口；已发布A的指标和证据直接查询，不每次全表计算；批量计算在DB侧过滤/聚合或游标批处理。</li>
+<li>原结果 JSON 对接原 ReportGenerator，正式事实渲染依据结构化引用；百分比、比较期、方向、风险事实和证据不可从自由文案推断。</li>
+<li>固定数据源ID仍不足以授权，验证实际连接及投影身份，同配置执行，撤权后丢弃在途结果。</li>
+<li>所有原 API（含模型、数据源、会话、Graph恢复、SSE）纳入认证与项目范围，未经验证的通用管理功能默认不对普通金融用户开放。</li>
+<li>V0.2动态SQL只访问专用投影；V0.3金融Python/MCP隔离后开放。</li>
+</ul>
+<h2 id="s006">6. 第11阶段输入</h2>
+<p>固定源码/POM/effective-POM/依赖树、前端锁文件、实际构建工具入口、许可证清单、原 schema.sql 与表生命周期、SQL安全和向量持久化的兼容性实证。当前 S5 环境存在 Redis/ES 容器，不等于 DataAgent 已验证 Redis/ES 应用集成。</p>
+</main></body></html>

@@ -1,0 +1,26 @@
+// ADR-09: all edges are logical relationships, not physical foreign keys.
+digraph G { graph [rankdir=TB, bgcolor="white", pad="0.25", nodesep="0.35", ranksep="0.55", fontname="Noto Sans CJK SC", fontsize=18, labelloc=t, label="ER-02  账户、文件与交易版本"];
+node [fontname="Noto Sans CJK SC", fontsize=11, shape=box, style="rounded,filled", color="#7290a2", fillcolor="#eef5f7", margin="0.15,0.10"]; edge [fontname="Noto Sans CJK SC", fontsize=9, color="#587889", arrowsize=0.7];
+"fin_account" [label="fin_account\nPK: tenant_id, project_id, id\naccount_match_hmac, hmac_key_version, bank_code, currency, created_at"];
+"fin_account_version" [label="fin_account_version\nPK: tenant_id, project_id, account_id, version_no\nholder_name, account_cipher, key_ref, active_from, active_to"];
+"fin_config_version" [label="fin_config_version\nPK: tenant_id, id\nconfig_type, config_code, version_no, status, body"];
+"fin_draft" [label="fin_draft\nPK: tenant_id, project_id, id\nbase_snapshot_id, revision, subject_scope, status, created_at"];
+"fin_file" [label="fin_file\nPK: tenant_id, project_id, id\nfile_group_id, version_no, sha256, object_key, object_version"];
+"fin_import_batch" [label="fin_import_batch\nPK: tenant_id, project_id, id\nfile_id, draft_id, template_version_id, request_hash, status"];
+"fin_raw_record" [label="fin_raw_record\nPK: tenant_id, project_id, id\nbatch_id, location_key, source_location, raw_payload_cipher, key_ref"];
+"fin_transaction" [label="fin_transaction\nPK: tenant_id, project_id, id\naccount_id, created_at"];
+"fin_transaction_source" [label="fin_transaction_source\nPK: tenant_id, project_id, transaction_id, record_version, raw_record_id\nsource_kind"];
+"fin_transaction_version" [label="fin_transaction_version\nPK: tenant_id, project_id, transaction_id, version_no\nraw_record_id, booking_date, booking_time, value_date, sequence_no"];
+"fin_account" -> "fin_account_version" [label="1:N"];
+"fin_file" -> "fin_import_batch" [label="1:N"];
+"fin_draft" -> "fin_import_batch" [label="1:N"];
+"fin_config_version" -> "fin_import_batch" [label="1:N"];
+"fin_import_batch" -> "fin_raw_record" [label="1:N"];
+"fin_account" -> "fin_transaction" [label="1:N"];
+"fin_transaction" -> "fin_transaction_version" [label="1:N"];
+"fin_raw_record" -> "fin_transaction_version" [label="1:N"];
+"fin_transaction" -> "fin_transaction_version" [label="1:N"];
+"fin_transaction" -> "fin_transaction_version" [label="1:N"];
+"fin_transaction_version" -> "fin_transaction_source" [label="1:N"];
+"fin_raw_record" -> "fin_transaction_source" [label="1:N"];
+}
