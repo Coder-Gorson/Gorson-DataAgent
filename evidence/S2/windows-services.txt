@@ -1,2 +1,0 @@
-Windows loopback Elasticsearch version=7.17.20
-Health=yellow timed_out=False

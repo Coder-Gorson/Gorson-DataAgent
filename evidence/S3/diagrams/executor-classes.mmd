@@ -1,7 +1,0 @@
-classDiagram
- PlanExecutorNode --> PlanProcessUtil
- PlanExecutorNode --> ExecutionStep
- PlanExecutorDispatcher --> PlanExecutorNode : reads validation and next node
- SqlExecuteNode --> PlanProcessUtil : addStepResult
- PythonAnalyzeNode --> PlanProcessUtil : currentStep
- ReportGeneratorNode --> Plan : aggregates step keys

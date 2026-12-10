@@ -1,7 +1,0 @@
-flowchart TD
- Parent["root pom / dependencyManagement"] --> Management["data-agent-management"]
- Management --> Graph["external graph-core 1.1.2.2"]
- Management --> Sandbox["external sandbox 1.1.2.2"]
- Management --> SpringAI["Spring AI 1.1.2"]
- Management --> JDBC["MyBatis / JDBC / Druid"]
- UI["Nuxt frontend / pnpm"] -->|HTTP and SSE| Management
