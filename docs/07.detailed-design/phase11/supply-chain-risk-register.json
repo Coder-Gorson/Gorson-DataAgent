@@ -1,0 +1,966 @@
+{
+  "phase": "11.4",
+  "version": "1.0",
+  "status": "DEVELOPMENT_BASELINE_REVIEW_READY",
+  "source_commit": "e7ffa0ab2851cfa273dca4e65de5769f2cc066af",
+  "poc_commit": "8093bd6a518f3f96aa6ff77141f3345c7e2a344c",
+  "production_locked": false,
+  "scan_source": "S09",
+  "scan_time_reference": "2026-12-13",
+  "scan_rerun": false,
+  "coverage_verified": false,
+  "license_classified": 241,
+  "license_unknown": 226,
+  "observed_jars": 467,
+  "reported_severity_counts": {
+    "CRITICAL": 10,
+    "HIGH": 32,
+    "MODERATE": 28,
+    "LOW": 1
+  },
+  "findings": [
+    {
+      "id": "GHSA-24rp-q3w6-vc56",
+      "reported_severity": "CRITICAL",
+      "aliases": [
+        "BIT-postgresql-jdbc-driver-2024-1597",
+        "CVE-2024-1597"
+      ],
+      "state": "UNTRIAGED",
+      "affected_gav": null,
+      "applicability": "NOT_VERIFIED",
+      "owner_stage": "17/18",
+      "source": "S09",
+      "gate": "TR-02/TR-08"
+    },
+    {
+      "id": "GHSA-4v8g-86x5-3vrc",
+      "reported_severity": "CRITICAL",
+      "aliases": [
+        "CVE-2026-40682"
+      ],
+      "state": "UNTRIAGED",
+      "affected_gav": null,
+      "applicability": "NOT_VERIFIED",
+      "owner_stage": "17/18",
+      "source": "S09",
+      "gate": "TR-02/TR-08"
+    },
+    {
+      "id": "GHSA-7286-pgfv-vxvh",
+      "reported_severity": "CRITICAL",
+      "aliases": [
+        "BIT-zookeeper-2023-44981",
+        "CVE-2023-44981"
+      ],
+      "state": "UNTRIAGED",
+      "affected_gav": null,
+      "applicability": "NOT_VERIFIED",
+      "owner_stage": "17/18",
+      "source": "S09",
+      "gate": "TR-02/TR-08"
+    },
+    {
+      "id": "GHSA-9pwp-9qqc-pr26",
+      "reported_severity": "CRITICAL",
+      "aliases": [
+        "CVE-2026-8763"
+      ],
+      "state": "UNTRIAGED",
+      "affected_gav": null,
+      "applicability": "NOT_VERIFIED",
+      "owner_stage": "17/18",
+      "source": "S09",
+      "gate": "TR-02/TR-08"
+    },
+    {
+      "id": "GHSA-c27h-mcmw-48hv",
+      "reported_severity": "CRITICAL",
+      "aliases": [
+        "CVE-2019-10202"
+      ],
+      "state": "UNTRIAGED",
+      "affected_gav": null,
+      "applicability": "NOT_VERIFIED",
+      "owner_stage": "17/18",
+      "source": "S09",
+      "gate": "TR-02/TR-08"
+    },
+    {
+      "id": "GHSA-cqqj-4p63-rrmm",
+      "reported_severity": "CRITICAL",
+      "aliases": [
+        "CVE-2019-20444"
+      ],
+      "state": "UNTRIAGED",
+      "affected_gav": null,
+      "applicability": "NOT_VERIFIED",
+      "owner_stage": "17/18",
+      "source": "S09",
+      "gate": "TR-02/TR-08"
+    },
+    {
+      "id": "GHSA-cx4m-2p55-rw7j",
+      "reported_severity": "CRITICAL",
+      "aliases": [
+        "CVE-2026-42027"
+      ],
+      "state": "UNTRIAGED",
+      "affected_gav": null,
+      "applicability": "NOT_VERIFIED",
+      "owner_stage": "17/18",
+      "source": "S09",
+      "gate": "TR-02/TR-08"
+    },
+    {
+      "id": "GHSA-fjq5-5j5f-mvxh",
+      "reported_severity": "CRITICAL",
+      "aliases": [
+        "CVE-2015-7501"
+      ],
+      "state": "UNTRIAGED",
+      "affected_gav": null,
+      "applicability": "NOT_VERIFIED",
+      "owner_stage": "17/18",
+      "source": "S09",
+      "gate": "TR-02/TR-08"
+    },
+    {
+      "id": "GHSA-r7pg-v2c8-mfg3",
+      "reported_severity": "CRITICAL",
+      "aliases": [
+        "CVE-2024-47561"
+      ],
+      "state": "UNTRIAGED",
+      "affected_gav": null,
+      "applicability": "NOT_VERIFIED",
+      "owner_stage": "17/18",
+      "source": "S09",
+      "gate": "TR-02/TR-08"
+    },
+    {
+      "id": "GHSA-rcjc-c4pj-xxrp",
+      "reported_severity": "CRITICAL",
+      "aliases": [
+        "CVE-2022-46337"
+      ],
+      "state": "UNTRIAGED",
+      "affected_gav": null,
+      "applicability": "NOT_VERIFIED",
+      "owner_stage": "17/18",
+      "source": "S09",
+      "gate": "TR-02/TR-08"
+    },
+    {
+      "id": "GHSA-55g7-9cwv-5qfv",
+      "reported_severity": "HIGH",
+      "aliases": [
+        "CVE-2023-43642"
+      ],
+      "state": "UNTRIAGED",
+      "affected_gav": null,
+      "applicability": "NOT_VERIFIED",
+      "owner_stage": "17/18",
+      "source": "S09",
+      "gate": "TR-02/TR-08"
+    },
+    {
+      "id": "GHSA-659w-93r5-9j6m",
+      "reported_severity": "HIGH",
+      "aliases": [
+        "CVE-2026-42440"
+      ],
+      "state": "UNTRIAGED",
+      "affected_gav": null,
+      "applicability": "NOT_VERIFIED",
+      "owner_stage": "17/18",
+      "source": "S09",
+      "gate": "TR-02/TR-08"
+    },
+    {
+      "id": "GHSA-65r4-943x-97jj",
+      "reported_severity": "HIGH",
+      "aliases": [
+        "CVE-2026-75140"
+      ],
+      "state": "UNTRIAGED",
+      "affected_gav": null,
+      "applicability": "NOT_VERIFIED",
+      "owner_stage": "17/18",
+      "source": "S09",
+      "gate": "TR-02/TR-08"
+    },
+    {
+      "id": "GHSA-6h9h-5c4r-fqgf",
+      "reported_severity": "HIGH",
+      "aliases": [
+        "BIT-thrift-2026-48586",
+        "CVE-2026-48586"
+      ],
+      "state": "UNTRIAGED",
+      "affected_gav": null,
+      "applicability": "NOT_VERIFIED",
+      "owner_stage": "17/18",
+      "source": "S09",
+      "gate": "TR-02/TR-08"
+    },
+    {
+      "id": "GHSA-6hgm-866r-3cjv",
+      "reported_severity": "HIGH",
+      "aliases": [
+        "CVE-2015-6420"
+      ],
+      "state": "UNTRIAGED",
+      "affected_gav": null,
+      "applicability": "NOT_VERIFIED",
+      "owner_stage": "17/18",
+      "source": "S09",
+      "gate": "TR-02/TR-08"
+    },
+    {
+      "id": "GHSA-73m2-qfq3-56cx",
+      "reported_severity": "HIGH",
+      "aliases": [
+        "CVE-2025-27820"
+      ],
+      "state": "UNTRIAGED",
+      "affected_gav": null,
+      "applicability": "NOT_VERIFIED",
+      "owner_stage": "17/18",
+      "source": "S09",
+      "gate": "TR-02/TR-08"
+    },
+    {
+      "id": "GHSA-77pm-w3hx-f8mj",
+      "reported_severity": "HIGH",
+      "aliases": [
+        "CVE-2024-23945"
+      ],
+      "state": "UNTRIAGED",
+      "affected_gav": null,
+      "applicability": "NOT_VERIFIED",
+      "owner_stage": "17/18",
+      "source": "S09",
+      "gate": "TR-02/TR-08"
+    },
+    {
+      "id": "GHSA-7cwj-j333-x7f7",
+      "reported_severity": "HIGH",
+      "aliases": [
+        "CVE-2017-5637"
+      ],
+      "state": "UNTRIAGED",
+      "affected_gav": null,
+      "applicability": "NOT_VERIFIED",
+      "owner_stage": "17/18",
+      "source": "S09",
+      "gate": "TR-02/TR-08"
+    },
+    {
+      "id": "GHSA-7pwc-h2j2-rjgj",
+      "reported_severity": "HIGH",
+      "aliases": [
+        "BIT-thrift-2026-43869",
+        "CVE-2026-43869"
+      ],
+      "state": "UNTRIAGED",
+      "affected_gav": null,
+      "applicability": "NOT_VERIFIED",
+      "owner_stage": "17/18",
+      "source": "S09",
+      "gate": "TR-02/TR-08"
+    },
+    {
+      "id": "GHSA-8wv5-x4w7-5gww",
+      "reported_severity": "HIGH",
+      "aliases": [
+        "BIT-thrift-2026-43871",
+        "CVE-2026-43871",
+        "PYSEC-2026-3926"
+      ],
+      "state": "UNTRIAGED",
+      "affected_gav": null,
+      "applicability": "NOT_VERIFIED",
+      "owner_stage": "17/18",
+      "source": "S09",
+      "gate": "TR-02/TR-08"
+    },
+    {
+      "id": "GHSA-973x-65j7-xcf4",
+      "reported_severity": "HIGH",
+      "aliases": [
+        "CVE-2024-36114"
+      ],
+      "state": "UNTRIAGED",
+      "affected_gav": null,
+      "applicability": "NOT_VERIFIED",
+      "owner_stage": "17/18",
+      "source": "S09",
+      "gate": "TR-02/TR-08"
+    },
+    {
+      "id": "GHSA-98qh-xjc8-98pq",
+      "reported_severity": "HIGH",
+      "aliases": [
+        "BIT-postgresql-jdbc-driver-2026-42198",
+        "CVE-2026-42198"
+      ],
+      "state": "UNTRIAGED",
+      "affected_gav": null,
+      "applicability": "NOT_VERIFIED",
+      "owner_stage": "17/18",
+      "source": "S09",
+      "gate": "TR-02/TR-08"
+    },
+    {
+      "id": "GHSA-9vjp-v76f-g363",
+      "reported_severity": "HIGH",
+      "aliases": [
+        "CVE-2021-37137"
+      ],
+      "state": "UNTRIAGED",
+      "affected_gav": null,
+      "applicability": "NOT_VERIFIED",
+      "owner_stage": "17/18",
+      "source": "S09",
+      "gate": "TR-02/TR-08"
+    },
+    {
+      "id": "GHSA-ccqf-c5hq-77mp",
+      "reported_severity": "HIGH",
+      "aliases": [
+        "CVE-2018-8012"
+      ],
+      "state": "UNTRIAGED",
+      "affected_gav": null,
+      "applicability": "NOT_VERIFIED",
+      "owner_stage": "17/18",
+      "source": "S09",
+      "gate": "TR-02/TR-08"
+    },
+    {
+      "id": "GHSA-f62v-xpxf-3v68",
+      "reported_severity": "HIGH",
+      "aliases": [
+        "BIT-gradle-2020-11979",
+        "CVE-2020-11979",
+        "GHSA-j45w-qrgf-25vm"
+      ],
+      "state": "UNTRIAGED",
+      "affected_gav": null,
+      "applicability": "NOT_VERIFIED",
+      "owner_stage": "17/18",
+      "source": "S09",
+      "gate": "TR-02/TR-08"
+    },
+    {
+      "id": "GHSA-g2fg-mr77-6vrm",
+      "reported_severity": "HIGH",
+      "aliases": [
+        "BIT-thrift-2020-13949",
+        "CVE-2020-13949"
+      ],
+      "state": "UNTRIAGED",
+      "affected_gav": null,
+      "applicability": "NOT_VERIFIED",
+      "owner_stage": "17/18",
+      "source": "S09",
+      "gate": "TR-02/TR-08"
+    },
+    {
+      "id": "GHSA-gf47-qgg5-9g9q",
+      "reported_severity": "HIGH",
+      "aliases": [
+        "BIT-thrift-2026-41603",
+        "CVE-2026-41603"
+      ],
+      "state": "UNTRIAGED",
+      "affected_gav": null,
+      "applicability": "NOT_VERIFIED",
+      "owner_stage": "17/18",
+      "source": "S09",
+      "gate": "TR-02/TR-08"
+    },
+    {
+      "id": "GHSA-grg4-wf29-r9vv",
+      "reported_severity": "HIGH",
+      "aliases": [
+        "CVE-2021-37136"
+      ],
+      "state": "UNTRIAGED",
+      "affected_gav": null,
+      "applicability": "NOT_VERIFIED",
+      "owner_stage": "17/18",
+      "source": "S09",
+      "gate": "TR-02/TR-08"
+    },
+    {
+      "id": "GHSA-gwq9-9ffj-mvrv",
+      "reported_severity": "HIGH",
+      "aliases": [
+        "CVE-2026-93451"
+      ],
+      "state": "UNTRIAGED",
+      "affected_gav": null,
+      "applicability": "NOT_VERIFIED",
+      "owner_stage": "17/18",
+      "source": "S09",
+      "gate": "TR-02/TR-08"
+    },
+    {
+      "id": "GHSA-h9h9-2rmf-rvhp",
+      "reported_severity": "HIGH",
+      "aliases": [
+        "CVE-2026-97370"
+      ],
+      "state": "UNTRIAGED",
+      "affected_gav": null,
+      "applicability": "NOT_VERIFIED",
+      "owner_stage": "17/18",
+      "source": "S09",
+      "gate": "TR-02/TR-08"
+    },
+    {
+      "id": "GHSA-jr6h-r7vg-f9mc",
+      "reported_severity": "HIGH",
+      "aliases": [
+        "CVE-2022-41404"
+      ],
+      "state": "UNTRIAGED",
+      "affected_gav": null,
+      "applicability": "NOT_VERIFIED",
+      "owner_stage": "17/18",
+      "source": "S09",
+      "gate": "TR-02/TR-08"
+    },
+    {
+      "id": "GHSA-p979-4mfw-53vg",
+      "reported_severity": "HIGH",
+      "aliases": [
+        "CVE-2019-16869"
+      ],
+      "state": "UNTRIAGED",
+      "affected_gav": null,
+      "applicability": "NOT_VERIFIED",
+      "owner_stage": "17/18",
+      "source": "S09",
+      "gate": "TR-02/TR-08"
+    },
+    {
+      "id": "GHSA-q233-g92q-qxp6",
+      "reported_severity": "HIGH",
+      "aliases": [
+        "CVE-2026-108106"
+      ],
+      "state": "UNTRIAGED",
+      "affected_gav": null,
+      "applicability": "NOT_VERIFIED",
+      "owner_stage": "17/18",
+      "source": "S09",
+      "gate": "TR-02/TR-08"
+    },
+    {
+      "id": "GHSA-qcwq-55hx-v3vh",
+      "reported_severity": "HIGH",
+      "aliases": [
+        "CVE-2023-34455"
+      ],
+      "state": "UNTRIAGED",
+      "affected_gav": null,
+      "applicability": "NOT_VERIFIED",
+      "owner_stage": "17/18",
+      "source": "S09",
+      "gate": "TR-02/TR-08"
+    },
+    {
+      "id": "GHSA-qp49-qgx5-5m26",
+      "reported_severity": "HIGH",
+      "aliases": [
+        "CVE-2026-13506"
+      ],
+      "state": "UNTRIAGED",
+      "affected_gav": null,
+      "applicability": "NOT_VERIFIED",
+      "owner_stage": "17/18",
+      "source": "S09",
+      "gate": "TR-02/TR-08"
+    },
+    {
+      "id": "GHSA-r6j9-8759-g62w",
+      "reported_severity": "HIGH",
+      "aliases": [
+        "CVE-2019-10172"
+      ],
+      "state": "UNTRIAGED",
+      "affected_gav": null,
+      "applicability": "NOT_VERIFIED",
+      "owner_stage": "17/18",
+      "source": "S09",
+      "gate": "TR-02/TR-08"
+    },
+    {
+      "id": "GHSA-rhrv-645h-fjfh",
+      "reported_severity": "HIGH",
+      "aliases": [
+        "CVE-2023-39410",
+        "PYSEC-2023-188"
+      ],
+      "state": "UNTRIAGED",
+      "affected_gav": null,
+      "applicability": "NOT_VERIFIED",
+      "owner_stage": "17/18",
+      "source": "S09",
+      "gate": "TR-02/TR-08"
+    },
+    {
+      "id": "GHSA-rj7p-rfgp-852x",
+      "reported_severity": "HIGH",
+      "aliases": [
+        "CVE-2019-0205"
+      ],
+      "state": "UNTRIAGED",
+      "affected_gav": null,
+      "applicability": "NOT_VERIFIED",
+      "owner_stage": "17/18",
+      "source": "S09",
+      "gate": "TR-02/TR-08"
+    },
+    {
+      "id": "GHSA-vx9q-rhv9-3jvg",
+      "reported_severity": "HIGH",
+      "aliases": [
+        "CVE-2025-67721"
+      ],
+      "state": "UNTRIAGED",
+      "affected_gav": null,
+      "applicability": "NOT_VERIFIED",
+      "owner_stage": "17/18",
+      "source": "S09",
+      "gate": "TR-02/TR-08"
+    },
+    {
+      "id": "GHSA-wjxj-f8rg-99wx",
+      "reported_severity": "HIGH",
+      "aliases": [
+        "CVE-2018-1320"
+      ],
+      "state": "UNTRIAGED",
+      "affected_gav": null,
+      "applicability": "NOT_VERIFIED",
+      "owner_stage": "17/18",
+      "source": "S09",
+      "gate": "TR-02/TR-08"
+    },
+    {
+      "id": "GHSA-xfv3-rrfm-f2rv",
+      "reported_severity": "HIGH",
+      "aliases": [
+        "CVE-2015-2156"
+      ],
+      "state": "UNTRIAGED",
+      "affected_gav": null,
+      "applicability": "NOT_VERIFIED",
+      "owner_stage": "17/18",
+      "source": "S09",
+      "gate": "TR-02/TR-08"
+    },
+    {
+      "id": "GHSA-xxph-c9ww-hj94",
+      "reported_severity": "HIGH",
+      "aliases": [
+        "CVE-2026-102554"
+      ],
+      "state": "UNTRIAGED",
+      "affected_gav": null,
+      "applicability": "NOT_VERIFIED",
+      "owner_stage": "17/18",
+      "source": "S09",
+      "gate": "TR-02/TR-08"
+    },
+    {
+      "id": "GHSA-2hw2-62cp-p9p7",
+      "reported_severity": "MODERATE",
+      "aliases": [
+        "CVE-2019-0201"
+      ],
+      "state": "UNTRIAGED",
+      "affected_gav": null,
+      "applicability": "NOT_VERIFIED",
+      "owner_stage": "17/18",
+      "source": "S09",
+      "gate": "TR-02/TR-08"
+    },
+    {
+      "id": "GHSA-4cx2-fc23-5wg6",
+      "reported_severity": "MODERATE",
+      "aliases": [
+        "CVE-2025-8916"
+      ],
+      "state": "UNTRIAGED",
+      "affected_gav": null,
+      "applicability": "NOT_VERIFIED",
+      "owner_stage": "17/18",
+      "source": "S09",
+      "gate": "TR-02/TR-08"
+    },
+    {
+      "id": "GHSA-4h8f-2wvx-gg5w",
+      "reported_severity": "MODERATE",
+      "aliases": [
+        "CVE-2024-34447"
+      ],
+      "state": "UNTRIAGED",
+      "affected_gav": null,
+      "applicability": "NOT_VERIFIED",
+      "owner_stage": "17/18",
+      "source": "S09",
+      "gate": "TR-02/TR-08"
+    },
+    {
+      "id": "GHSA-4p6w-m9wc-c9c9",
+      "reported_severity": "MODERATE",
+      "aliases": [
+        "CVE-2020-1945"
+      ],
+      "state": "UNTRIAGED",
+      "affected_gav": null,
+      "applicability": "NOT_VERIFIED",
+      "owner_stage": "17/18",
+      "source": "S09",
+      "gate": "TR-02/TR-08"
+    },
+    {
+      "id": "GHSA-562r-vg33-8x8h",
+      "reported_severity": "MODERATE",
+      "aliases": [
+        "BIT-postgresql-jdbc-driver-2022-41946",
+        "CVE-2022-41946"
+      ],
+      "state": "UNTRIAGED",
+      "affected_gav": null,
+      "applicability": "NOT_VERIFIED",
+      "owner_stage": "17/18",
+      "source": "S09",
+      "gate": "TR-02/TR-08"
+    },
+    {
+      "id": "GHSA-5mcr-gq6c-3hq2",
+      "reported_severity": "MODERATE",
+      "aliases": [
+        "CVE-2021-21290"
+      ],
+      "state": "UNTRIAGED",
+      "affected_gav": null,
+      "applicability": "NOT_VERIFIED",
+      "owner_stage": "17/18",
+      "source": "S09",
+      "gate": "TR-02/TR-08"
+    },
+    {
+      "id": "GHSA-5v34-g2px-j4fw",
+      "reported_severity": "MODERATE",
+      "aliases": [
+        "CVE-2021-36374"
+      ],
+      "state": "UNTRIAGED",
+      "affected_gav": null,
+      "applicability": "NOT_VERIFIED",
+      "owner_stage": "17/18",
+      "source": "S09",
+      "gate": "TR-02/TR-08"
+    },
+    {
+      "id": "GHSA-7vpq-g998-qpv7",
+      "reported_severity": "MODERATE",
+      "aliases": [
+        "CVE-2014-0193"
+      ],
+      "state": "UNTRIAGED",
+      "affected_gav": null,
+      "applicability": "NOT_VERIFIED",
+      "owner_stage": "17/18",
+      "source": "S09",
+      "gate": "TR-02/TR-08"
+    },
+    {
+      "id": "GHSA-8xfc-gm6g-vgpv",
+      "reported_severity": "MODERATE",
+      "aliases": [
+        "CVE-2024-29857"
+      ],
+      "state": "UNTRIAGED",
+      "affected_gav": null,
+      "applicability": "NOT_VERIFIED",
+      "owner_stage": "17/18",
+      "source": "S09",
+      "gate": "TR-02/TR-08"
+    },
+    {
+      "id": "GHSA-ccrj-gw8r-854m",
+      "reported_severity": "MODERATE",
+      "aliases": [
+        "CVE-2026-118259"
+      ],
+      "state": "UNTRIAGED",
+      "affected_gav": null,
+      "applicability": "NOT_VERIFIED",
+      "owner_stage": "17/18",
+      "source": "S09",
+      "gate": "TR-02/TR-08"
+    },
+    {
+      "id": "GHSA-f256-j965-7f32",
+      "reported_severity": "MODERATE",
+      "aliases": [
+        "CVE-2021-21409"
+      ],
+      "state": "UNTRIAGED",
+      "affected_gav": null,
+      "applicability": "NOT_VERIFIED",
+      "owner_stage": "17/18",
+      "source": "S09",
+      "gate": "TR-02/TR-08"
+    },
+    {
+      "id": "GHSA-fjpj-2g6w-x25r",
+      "reported_severity": "MODERATE",
+      "aliases": [
+        "CVE-2023-34454"
+      ],
+      "state": "UNTRIAGED",
+      "affected_gav": null,
+      "applicability": "NOT_VERIFIED",
+      "owner_stage": "17/18",
+      "source": "S09",
+      "gate": "TR-02/TR-08"
+    },
+    {
+      "id": "GHSA-gmg8-593g-7mv3",
+      "reported_severity": "MODERATE",
+      "aliases": [
+        "CVE-2025-31672"
+      ],
+      "state": "UNTRIAGED",
+      "affected_gav": null,
+      "applicability": "NOT_VERIFIED",
+      "owner_stage": "17/18",
+      "source": "S09",
+      "gate": "TR-02/TR-08"
+    },
+    {
+      "id": "GHSA-hjcp-jmpx-g3qm",
+      "reported_severity": "MODERATE",
+      "aliases": [
+        "CVE-2026-64607"
+      ],
+      "state": "UNTRIAGED",
+      "affected_gav": null,
+      "applicability": "NOT_VERIFIED",
+      "owner_stage": "17/18",
+      "source": "S09",
+      "gate": "TR-02/TR-08"
+    },
+    {
+      "id": "GHSA-hr8g-6v94-x4m9",
+      "reported_severity": "MODERATE",
+      "aliases": [
+        "CVE-2023-33201"
+      ],
+      "state": "UNTRIAGED",
+      "affected_gav": null,
+      "applicability": "NOT_VERIFIED",
+      "owner_stage": "17/18",
+      "source": "S09",
+      "gate": "TR-02/TR-08"
+    },
+    {
+      "id": "GHSA-j288-q9x7-2f5v",
+      "reported_severity": "MODERATE",
+      "aliases": [
+        "CVE-2025-48924"
+      ],
+      "state": "UNTRIAGED",
+      "affected_gav": null,
+      "applicability": "NOT_VERIFIED",
+      "owner_stage": "17/18",
+      "source": "S09",
+      "gate": "TR-02/TR-08"
+    },
+    {
+      "id": "GHSA-p2v9-g2qv-p635",
+      "reported_severity": "MODERATE",
+      "aliases": [
+        "CVE-2019-20445"
+      ],
+      "state": "UNTRIAGED",
+      "affected_gav": null,
+      "applicability": "NOT_VERIFIED",
+      "owner_stage": "17/18",
+      "source": "S09",
+      "gate": "TR-02/TR-08"
+    },
+    {
+      "id": "GHSA-pmhh-3w7g-xqp8",
+      "reported_severity": "MODERATE",
+      "aliases": [
+        "CVE-2026-71497"
+      ],
+      "state": "UNTRIAGED",
+      "affected_gav": null,
+      "applicability": "NOT_VERIFIED",
+      "owner_stage": "17/18",
+      "source": "S09",
+      "gate": "TR-02/TR-08"
+    },
+    {
+      "id": "GHSA-pqr6-cmr2-h8hf",
+      "reported_severity": "MODERATE",
+      "aliases": [
+        "CVE-2023-34453"
+      ],
+      "state": "UNTRIAGED",
+      "affected_gav": null,
+      "applicability": "NOT_VERIFIED",
+      "owner_stage": "17/18",
+      "source": "S09",
+      "gate": "TR-02/TR-08"
+    },
+    {
+      "id": "GHSA-q5r4-cfpx-h6fh",
+      "reported_severity": "MODERATE",
+      "aliases": [
+        "CVE-2021-36373"
+      ],
+      "state": "UNTRIAGED",
+      "affected_gav": null,
+      "applicability": "NOT_VERIFIED",
+      "owner_stage": "17/18",
+      "source": "S09",
+      "gate": "TR-02/TR-08"
+    },
+    {
+      "id": "GHSA-v435-xc8x-wvr9",
+      "reported_severity": "MODERATE",
+      "aliases": [
+        "CVE-2024-30171"
+      ],
+      "state": "UNTRIAGED",
+      "affected_gav": null,
+      "applicability": "NOT_VERIFIED",
+      "owner_stage": "17/18",
+      "source": "S09",
+      "gate": "TR-02/TR-08"
+    },
+    {
+      "id": "GHSA-vx85-mj8c-4qm6",
+      "reported_severity": "MODERATE",
+      "aliases": [
+        "CVE-2018-11798"
+      ],
+      "state": "UNTRIAGED",
+      "affected_gav": null,
+      "applicability": "NOT_VERIFIED",
+      "owner_stage": "17/18",
+      "source": "S09",
+      "gate": "TR-02/TR-08"
+    },
+    {
+      "id": "GHSA-w573-9ffj-6ff9",
+      "reported_severity": "MODERATE",
+      "aliases": [
+        "CVE-2026-45536"
+      ],
+      "state": "UNTRIAGED",
+      "affected_gav": null,
+      "applicability": "NOT_VERIFIED",
+      "owner_stage": "17/18",
+      "source": "S09",
+      "gate": "TR-02/TR-08"
+    },
+    {
+      "id": "GHSA-wg6q-6289-32hp",
+      "reported_severity": "MODERATE",
+      "aliases": [
+        "CVE-2026-5588"
+      ],
+      "state": "UNTRIAGED",
+      "affected_gav": null,
+      "applicability": "NOT_VERIFIED",
+      "owner_stage": "17/18",
+      "source": "S09",
+      "gate": "TR-02/TR-08"
+    },
+    {
+      "id": "GHSA-wjxj-5m7g-mg7q",
+      "reported_severity": "MODERATE",
+      "aliases": [
+        "CVE-2023-33202"
+      ],
+      "state": "UNTRIAGED",
+      "affected_gav": null,
+      "applicability": "NOT_VERIFIED",
+      "owner_stage": "17/18",
+      "source": "S09",
+      "gate": "TR-02/TR-08"
+    },
+    {
+      "id": "GHSA-wm47-8v5p-wjpj",
+      "reported_severity": "MODERATE",
+      "aliases": [
+        "BIT-zookeeper-2021-21295",
+        "CVE-2021-21295"
+      ],
+      "state": "UNTRIAGED",
+      "affected_gav": null,
+      "applicability": "NOT_VERIFIED",
+      "owner_stage": "17/18",
+      "source": "S09",
+      "gate": "TR-02/TR-08"
+    },
+    {
+      "id": "GHSA-wx5j-54mm-rqqq",
+      "reported_severity": "MODERATE",
+      "aliases": [
+        "CVE-2021-43797"
+      ],
+      "state": "UNTRIAGED",
+      "affected_gav": null,
+      "applicability": "NOT_VERIFIED",
+      "owner_stage": "17/18",
+      "source": "S09",
+      "gate": "TR-02/TR-08"
+    },
+    {
+      "id": "GHSA-xqrx-qh46-34m7",
+      "reported_severity": "MODERATE",
+      "aliases": [
+        "CVE-2026-116590"
+      ],
+      "state": "UNTRIAGED",
+      "affected_gav": null,
+      "applicability": "NOT_VERIFIED",
+      "owner_stage": "17/18",
+      "source": "S09",
+      "gate": "TR-02/TR-08"
+    },
+    {
+      "id": "GHSA-89m4-43j5-vhhx",
+      "reported_severity": "LOW",
+      "aliases": [
+        "CVE-2026-86071"
+      ],
+      "state": "UNTRIAGED",
+      "affected_gav": null,
+      "applicability": "NOT_VERIFIED",
+      "owner_stage": "17/18",
+      "source": "S09",
+      "gate": "TR-02/TR-08"
+    }
+  ],
+  "g5": "FAIL",
+  "scope_classifier_errors": 146,
+  "unique_bom_ref": 463,
+  "frontend_scanned": false,
+  "image_scanned": false,
+  "note": "Original scan IDs and reported severity only; no affected GAV mapping or applicability adjudicated."
+}

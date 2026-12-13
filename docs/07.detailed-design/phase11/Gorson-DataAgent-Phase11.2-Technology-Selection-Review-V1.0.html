@@ -1,0 +1,425 @@
+<!DOCTYPE html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>第11.2阶段技术选型评审</title><style>*{box-sizing:border-box}body{margin:0;background:#f5f7fa;color:#172534;font:16px/1.75 "Microsoft YaHei","Noto Sans CJK SC",sans-serif}nav{position:fixed;width:260px;height:100vh;overflow:auto;background:#172d40;padding:20px;color:white}nav a{display:block;color:#dbe8f4;text-decoration:none;padding:6px 0;font-size:13px}nav .h1{font-weight:bold;font-size:16px;color:white}nav .h3{padding-left:14px}main{margin-left:260px;padding:36px;max-width:1500px;background:white;min-height:100vh}h1,h2,h3{line-height:1.4;color:#163b5b}h2{border-bottom:1px solid #b9cfdf;padding-bottom:8px;margin-top:32px}table{border-collapse:collapse;width:100%;font-size:14px;margin:16px 0}td,th{border:1px solid #cbd7e1;padding:8px 10px;text-align:left;vertical-align:top;overflow-wrap:anywhere}th{background:#e7eff7}tr:nth-child(even){background:#f6f9fb}code{background:#edf2f6;padding:2px 4px;overflow-wrap:anywhere}blockquote{border-left:4px solid #285b82;background:#edf4fa;margin:12px 0;padding:12px 16px}a{color:#225a87}@page{size:A4;margin:13mm} @media print{nav{display:none}main{margin:0;padding:0;max-width:none}body{font-size:10pt;background:white}table{font-size:8pt}thead{display:table-header-group}tr{break-inside:avoid}h2,h3{break-after:avoid}a{color:black}} @media(max-width:900px){nav{position:static;width:100%;height:auto}main{margin:0;padding:18px}}</style></head><body><nav><strong>Gorson-DataAgent · 11.2</strong><a class="h1" href="#section-0">第11.2阶段技术选型评审 V1.0</a><a class="h2" href="#section-1">1. 固定输入与独立复核</a><a class="h2" href="#section-2">2. 11.1报告勘误与新增风险</a><a class="h2" href="#section-3">3. 平台版本策略：区分复现、过渡与生产</a><a class="h2" href="#section-4">4. D1–D10评审建议</a><a class="h3" href="#section-5">4.1 迁移对象口径</a><a class="h2" href="#section-6">5. 组件建议矩阵（目标为候选，不是锁文件）</a><a class="h2" href="#section-7">6. 11.3验证计划（评审后另发正式任务书）</a><a class="h2" href="#section-8">7. 阶段门禁及遗留事项</a><a class="h2" href="#section-9">8. 来源与时点</a></nav><main><h1 id="section-0">第11.2阶段技术选型评审 V1.0</h1>
+<blockquote>
+<p>11.1 盘点验收：CONDITIONAL_PASS（接受并记录核验边界）。本文件提出第11.2阶段评审建议与第11.3验证范围，不是正式依赖锁定、生产许可或编码任务。待用户确认；第11.4依据实测固化。</p>
+</blockquote>
+<h2 id="section-1">1. 固定输入与独立复核</h2>
+<ul>
+<li>正式 dev：<code>e7ffa0ab2851cfa273dca4e65de5769f2cc066af</code>；POC：<code>poc-v1.0</code> → <code>8093bd6a518f3f96aa6ff77141f3345c7e2a344c</code>。以11.1日志为证，本轮未重新登录本地环境。</li>
+<li>V2.1设计：<code>docs/06.upstream/phase10.2.1/</code> 的 Phase11-Inputs、TD登记册、System-Architecture、Database-Design、ADR-10。108项功能、V0.1/0.2/0.3=57/38/13、D/S/A/R/C契约及POC参考均不变。</li>
+<li>上传 <code>Phase11.zip</code>：21文件、未压缩总计1,636,737 B，ZIP CRC校验通过；两份JSON可解析；20项清单所列文件大小与SHA256全部一致（verification-result自身不在自身清单）。42个技术条目目标均为TBD。依赖树1235行、482个非omitted唯一坐标（含scope/classifier）、90处 omitted for conflict 标记，不等于90个已确认运行故障。</li>
+<li>941行保护清单逐字节一致，大小和为12,721,577 B，TSV SHA256 <code>981421c22a333d5fc057c54497d0ff44ed16b404b52ce9219651ca29ab6ff5f2</code>。证明该清单范围在采样时间之间无差异，不是全磁盘或全过程写入证明。</li>
+<li>I01/I08保护范围降为有条件接受：实际清单无任何 <code>evidence/</code> 路径；保护报告§6“历史证据4文件已跟踪”与清单、/evidence/规则矛盾。前快照19:24:48晚于19:22–23的部分取证；未取得完整前后索引哈希原件。11.3前先覆盖旧证据、全部输入、索引以及HEAD，允许输出独立目录。不得回填伪造历史快照。</li>
+<li>基线差异勘误：日志01显示 <code>68494f1..e7ffa0a</code> 为135个设计文档资产新增与 <code>.gitignore</code> 修改（136文件）；任务书两文件在暂存区，参考件未跟踪，不能算HEAD差异。</li>
+</ul>
+<h2 id="section-2">2. 11.1报告勘误与新增风险</h2>
+<table>
+<thead>
+<tr>
+<th>ID</th>
+<th>原报告/发现</th>
+<th>裁决及影响</th>
+<th>原始定位</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>C01</td>
+<td>保护历史证据、索引完全不变</td>
+<td>941文件结果成立；历史证据和索引哈希未完整证明，前快照晚于部分操作。保留历史报告，新增勘误。</td>
+<td>logs/11-protected-baseline-before.tsv、before.txt；protected-workspace-check.md §6；logs/01</td>
+</tr>
+<tr>
+<td>C02</td>
+<td>Graph索引DDL带IF NOT EXISTS</td>
+<td>实际字节码为 <code>CREATE UNIQUE INDEX IDX_GRAPH_THREAD_NAME_RELEASED ON GRAPH_THREAD(thread_name, is_released)</code>，没有IF NOT EXISTS；捕获1061重复索引名错误。启动DDL权限风险更具体，必须测试实际索引形状及CREATE_NONE。</td>
+<td>logs/07a-graph-core-javap-MysqlSaver.txt，initTables</td>
+</tr>
+<tr>
+<td>C03</td>
+<td>同一thread_name释放后可复用</td>
+<td>UNIQUE(thread_name,is_released)只能同时容纳一个已释放和一个未释放记录；第二次释放同名线程可能冲突，且checkpoint按saved_at DESC无稳定并列排序。不得复用逻辑线程标识，实测同名重用、释放、恢复。</td>
+<td>logs/07a，RELEASE_THREAD、SELECT_CHECKPOINTS</td>
+</tr>
+<tr>
+<td>C04</td>
+<td>ChatMemory同毫秒顺序风险</td>
+<td>原DDL为TIMESTAMP无小数精度，默认秒级；ORDER BY timestamp无确定次级排序；saveAll为事务内删除后批插。必须测试同秒消息、并行更新、窗口一致性；不得直接依赖为审计消息源。</td>
+<td>logs/08-chat-memory-jar.txt、08a-chat-memory-javap.txt</td>
+</tr>
+<tr>
+<td>C05</td>
+<td>启动需CREATE/ALTER</td>
+<td>实际CREATE TABLE与CREATE INDEX；按真实操作测CREATE/INDEX等权限，不凭静态报告推断必须ALTER；迁移账号与运行账号分离。</td>
+<td>logs/07a、08</td>
+</tr>
+<tr>
+<td>C06</td>
+<td>MCP 0.14.0</td>
+<td>mcp及mcp-core为0.14.0，同时mcp-spring-webflux、mcp-json及mcp-json-jackson2为0.17.0；实际混合版本，不是统一降级。禁止只强钉单个jar掩盖冲突。</td>
+<td>logs/06</td>
+</tr>
+<tr>
+<td>C07</td>
+<td>Windows不可构建、WSL无Node</td>
+<td>当前PATH的Maven/Java组合不可用于正常编译；Windows已有JDK21，可显式JAVA_HOME；本次WSL shell未定位Node，不证明机器未安装任何Node。按当前观测选择WSL后端/Windows前端。</td>
+<td>logs/02、03、09</td>
+</tr>
+<tr>
+<td>C08</td>
+<td>5项未验证</td>
+<td>5组主缺口+verification-result.unverified实际9条；包含DashScope、Milvus、Redis用途、digest、Windows JDK17定位。无须重跑11.1；统一追踪而非抹去差异。</td>
+<td>两JSON、inventory-report §8.2/9.1</td>
+</tr>
+<tr>
+<td>C09</td>
+<td>LICENSE即合规、无NOTICE即不合规</td>
+<td>Apache-2.0仓库许可已识别，不代表482构件均合规；是否需NOTICE取决于原始NOTICE及再分发义务。</td>
+<td>report §7.1</td>
+</tr>
+<tr>
+<td>C10</td>
+<td>Graph/ChatMemory三表已确认</td>
+<td>实际JAR候选DDL和POC库三表存在性确认；未获得新目标库的SHOW CREATE TABLE及功能/权限实测。U-03 JAR定位静态完成；U-02/U-04运行验证仍OPEN。</td>
+<td>logs/07/08/10</td>
+</tr>
+<tr>
+<td>C11</td>
+<td>无Redis依赖所以POC中完全没Redis</td>
+<td>已解析后端无客户端是当前依赖证据，容器存在不是集成证明。V0.1暂不引入；独立容器用途不扩展推断。</td>
+<td>logs/06/10</td>
+</tr>
+</tbody>
+</table>
+<h2 id="section-3">3. 平台版本策略：区分复现、过渡与生产</h2>
+<p>截至2026-12-10，官方生命周期与版本矩阵改变了此前“直接沿用POC版本”的前提。Spring Boot 3.4.x OSS维护于3.4.13结束（2025-12-18发布声明）；3.5.x最后OSS版本3.5.16于2026-06-25发布。Alibaba 1.1.2.2发布基线为Spring AI 1.1.2 + Boot 3.5.8，而本项目是Boot 3.4.8。MySQL 8.0.46已于2026年4月到EOL；ES 7.17于2026-01-15结束支持。这些不是已有漏洞检测结论，也不等同商业支持终止。</p>
+<table>
+<thead>
+<tr>
+<th>方案</th>
+<th>组合</th>
+<th>优点</th>
+<th>代价/约束</th>
+<th>建议</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>A 原POC技术线</td>
+<td>Boot3.4.8 / AI1.1.2 / Alibaba1.1.2.2 / MySQL8.0.46</td>
+<td>S5已有实测，比较基线</td>
+<td>OSS EOL，依赖降级和混合，不能直接作为生产默认</td>
+<td>保留冻结，只做对照</td>
+</tr>
+<tr>
+<td>B 低改动过渡</td>
+<td>Boot3.5.16 / AI1.1.2 / Alibaba1.1.2.2；MySQL8.4 LTS另验</td>
+<td>更接近Alibaba原发布的3.5系列，较低API迁移成本</td>
+<td>Boot3.5也已结束OSS支持；只能作为受限本地演示/迁移过渡候选，依赖仍须扫描</td>
+<td>有条件验证，不作为默认生产终点</td>
+</tr>
+<tr>
+<td>C 受支持平台候选</td>
+<td>Boot4.1.3 / AI2.0.3 / Alibaba2.0.3.0（官方2.0.x矩阵）；MySQL8.4 LTS</td>
+<td>避免从新项目起即锁定无OSS维护旧平台</td>
+<td>Boot4、AI2、Graph及Jackson等API/自动装配迁移；必须对真实DataAgent验证</td>
+<td>正式产品优先验证候选</td>
+</tr>
+<tr>
+<td>D 更新主线备选</td>
+<td>Boot4.2.0 / AI2.1.0 / Alibaba2.1.0.1（官方矩阵）</td>
+<td>维护周期与新能力</td>
+<td>刚发布不久，Session API等迁移成本更高</td>
+<td>不默认启动额外迁移实验；C失败再复议</td>
+</tr>
+</tbody>
+</table>
+<p><strong>推荐路线：A保持可复现；11.3优先验证C是否能以可控改动保留DataAgent现有Graph/Planner/SSE/Report等能力，B作降风险过渡备选。</strong> 不因某组件最新就升级。若C验证超出边界，停止、记录API断点和改动量；由用户决定B仅供本地演示、获得受支持维护方案，或单独立项迁移。未经复核不得把B写成生产正式版本。若用户明确仅做学习/演示，可接受B的限定用途；仍不能外推真实银行数据或公网发布。所有候选精确补丁、兼容结果、安全公告及维护策略11.4才锁定。</p>
+<h2 id="section-4">4. D1–D10评审建议</h2>
+<table>
+<thead>
+<tr>
+<th>决策</th>
+<th>推荐</th>
+<th>理由与否决方案</th>
+<th>条件/验收</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>D1 模块组织</td>
+<td>保留management单模块financial子包、Nuxt</td>
+<td>V2.1已定，避免重复Agent与服务拆分</td>
+<td>不改变108项及Graph编排契约；模块边界测试</td>
+</tr>
+<tr>
+<td>D2 迁移工具</td>
+<td>Flyway SQL版本化，独立迁移进程/账号</td>
+<td>相对Liquibase更贴合已存在MySQL脚本；手工脚本仅应急且有审计。实际effective POM管理flyway-core/mysql 10.20.1只是A基线候选，不是目标安装版</td>
+<td>目标平台BOM/许可/漏洞/MySQL8.4验证；flyway-core+flyway-mysql同版；validate与checksum；失败修复与备份恢复，不假设MySQL DDL可事务回滚</td>
+</tr>
+<tr>
+<td>D3 入口鉴权</td>
+<td>同源浏览器安全会话+外部API Key；企业IdP/OIDC作为后续接入方式</td>
+<td>不将用户认证等同agent key；不自研JWT协议；禁止匿名/禁用key旁路</td>
+<td>HttpOnly/Secure/SameSite、CSRF、RBAC/资源授权、SSE重连与撤销负例；具体IdP第15/16设计</td>
+</tr>
+<tr>
+<td>D4 凭证</td>
+<td>自发key单向验证（迁移legacy）；第三方秘密使用外部秘密管理优先，必要时AES-GCM受管信封加密</td>
+<td>不明文配置、库表或回显；密钥独立于密文并版本化；生产KMS/Secret Manager优先，具体服务待部署环境确定</td>
+<td>轮换、授权、一次性展示自发key、GET掩码、日志脱敏；开发只用合成凭证</td>
+</tr>
+<tr>
+<td>D5 Graph租户隔离</td>
+<td>应用层授权及独立绑定，不修改三方表</td>
+<td>服务端生成全局唯一逻辑UUID、独立C/task绑定，禁止客户端任意指定thread访问；不能仅靠前缀或UUID不可猜测</td>
+<td>校验tenant/project/A/C/task与namespace，映射thread_name与物理thread_id，隔离两租户，释放不复用，恢复/并发CAS；无法安全封装则复议自定义saver</td>
+</tr>
+<tr>
+<td>D6 ChatMemory归属</td>
+<td>迁移统一建表，启动禁自动DDL；上下文非审计源</td>
+<td>既有1.1.2 schema无PK及稳定排序；保留业务消息版本和证据边界</td>
+<td>1.1.2候选用initialize-schema=never；2.x按实际JAR确认API与DDL变化；同秒排序、并发saveAll、重启、撤销与删除测试；不随意加第三方列</td>
+</tr>
+<tr>
+<td>D7 迁移范围</td>
+<td>V0.1部署45张fin表，V0.2增6表</td>
+<td>与功能分期一致，51预建扩大发布面；保留51完整设计，04只读审计候选</td>
+<td>V0.1实体引用为NULL；118逻辑引用+2空值检查；V0.2增表及跨版本切换后138引用对账；不改原SQL</td>
+</tr>
+<tr>
+<td>D8 账号权限</td>
+<td>schema迁移/应用运行/投影查询分别授权</td>
+<td>App不持DDL或全局特权；迁移账号不进入在线进程；V0.2动态SQL只读隔离投影</td>
+<td>MySQL最小权限真实试验；Graph CREATE_NONE与ChatMemory关闭初始化后启动；缺表失败关闭；限制GRANT/DDL，禁clean</td>
+</tr>
+<tr>
+<td>D9 JDK</td>
+<td>正式编译与运行统一JDK21，Maven Wrapper候选3.9.15</td>
+<td>已有21运行实测；避免8/25混装；原A继续release17/JDK21复现</td>
+<td>在临时副本单独验证release21、test/生产镜像及wrapper真实发行版、SHA；不改变本机全局PATH</td>
+</tr>
+<tr>
+<td>D10 回归证据</td>
+<td>固定Tag对照，补普通SQL同题与多轮恢复</td>
+<td>POC-10保持PARTIAL，1814仅历史S5；不伪造遗失日志</td>
+<td>11.3做技术恢复/烟测；13–16阶段补同题SQL、业务回归及V01–V19，不因盘点关闭TD</td>
+</tr>
+</tbody>
+</table>
+<h3 id="section-5">4.1 迁移对象口径</h3>
+<p>预期V0.1业务/运行对象13+45+3=61张（仅1.x原运行模型且三者同一逻辑管理库时；Flyway历史表单列，不计入业务表）；V0.2为67张。实际目标框架若更换持久化结构，以实际DDL与评审为准，不把这些算术当验收。保留13上游物理FK策略（实际10个FK）、Graph内部FK、自研fin_*零物理FK。种子只发布经版本审核的生产配置，演示seed不入正式迁移。迁移脚本分上游、依赖、金融、配置；版本前缀及history归属在11.3验证，禁止对已执行脚本改checksum，V0.2向前迁移及备份恢复策略另验。</p>
+<h2 id="section-6">5. 组件建议矩阵（目标为候选，不是锁文件）</h2>
+<table>
+<thead>
+<tr>
+<th>领域</th>
+<th>当前盘点</th>
+<th>11.2建议</th>
+<th>11.3验证要求</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>后端运行/构建</td>
+<td>WSL JDK21.0.13.1、Maven3.9.15；Windows Java8/javac25</td>
+<td>JDK21同编译运行，固定供应商/补丁/digest，wrapper与CI对齐3.9.15候选</td>
+<td>完整构建、依赖树、插件版本、字节码目标；Windows前端单独工具链</td>
+</tr>
+<tr>
+<td>Spring平台</td>
+<td>A组合</td>
+<td>C优先；A对照；B过渡</td>
+<td>实际DataAgent编译、自动配置、Graph及SSE回归，SBOM及安全维护评估</td>
+</tr>
+<tr>
+<td>DB/JDBC</td>
+<td>8.0.46/9.3.0</td>
+<td>MySQL8.4 LTS精确patch待定；驱动由目标BOM优先管理</td>
+<td>新容器独立数据卷、61对象（按目标DDL调整）、字符集/排序/时区/sql_mode、BigDecimal、CHECK、事务与索引</td>
+</tr>
+<tr>
+<td>Mapper/连接池</td>
+<td>MyBatis starter3.0.4/core3.5.17、Druid1.2.22</td>
+<td>保留MyBatis，Druid兼容SQL AST；池可继续Druid或改Hikari须独立评估，不把解析器与连接池绑定决策</td>
+<td>Boot4兼容starter/驱动、事务、WebFlux阻塞任务调度、SQL解析负例</td>
+</tr>
+<tr>
+<td>Graph/ChatMemory</td>
+<td>1.1.2.2/1.1.2</td>
+<td>保留接口职责，目标JAR随平台</td>
+<td>D5/D6/D8；不可直接沿用1.x物理DDL到2.x；Jackson序列化恢复与版本兼容</td>
+</tr>
+<tr>
+<td>向量持久化</td>
+<td>SimpleVectorStore默认；ES 8.18 client/7.17 server；Milvus SDK2.5.8</td>
+<td>本地内存仅演示/控制组；优先独立受支持ES8.19.x目标组合、客户端与服务端同受支持版本线，Milvus作备选不同时部署；不降级至7.17作为正式方案</td>
+<td>新容器而非升级已有ES；索引/维度/相似度、schema检索、重启、隔离及清理；如不满足，复议Milvus/重建策略</td>
+</tr>
+<tr>
+<td>Redis/Nacos/Kafka</td>
+<td>独立容器或未使用</td>
+<td>V0.1不引入；任务DB worker、DB checkpoint；缓存需求证据出现后再选</td>
+<td>检查未启用时应用能启动，避免无效运行依赖</td>
+</tr>
+<tr>
+<td>MCP/代码沙箱</td>
+<td>mcp/core0.14 + 0.17组件；sandbox依赖Docker</td>
+<td>V0.1/V0.2默认关闭通用MCP与代码执行外部入口；版本统一走目标BOM并验证不可达；V0.3再明确需求</td>
+<td>依赖路径、链接错误、启用/禁用负例；检查是否仍在运行类路径，不能以关闭开关代替漏洞处置；不挂宿主docker.sock</td>
+</tr>
+<tr>
+<td>文件解析/存储</td>
+<td>EasyExcel3.3.4、opencsv2.3、Tika3.2.3/PDFBox3.0.5/POI5.4.1；local/OSS</td>
+<td>V0.1只开Excel/CSV、本地受控存储适配器（租户/项目隔离，SHA和大小限额）；评估直接POI+CSV解析或维持现有，显式声明直接使用依赖；V0.2电子PDF，V0.3 OCR/Python/MCP</td>
+<td>合成50MB上限、格式/恶意输入、资源限制、原文/临时文件清理；不得将传递版本视为安全已验；生产对象存储按部署选择</td>
+</tr>
+<tr>
+<td>模型</td>
+<td>POC DeepSeek-V3.2 + bge-m3</td>
+<td>OpenAI-compatible provider适配、配置外置；候选沿用S5模型；不锁第三方可变服务为事实</td>
+<td>模型ID/版本、维度、限流、超时重试、结构输出，默认mock/合成数据；真实调用需用户授权、无银行真实数据</td>
+</tr>
+<tr>
+<td>前端</td>
+<td>Node24.15.0、pnpm11.9.0、Nuxt4.3.0/Vue3.5.27/Vuetify3.11.8 lock</td>
+<td>保留锁文件作对照，固定Node24 LTS补丁与pnpm实际执行器；目标修订以漏洞/兼容测试为准；调查crypto废弃包使用，按需移除</td>
+<td>临时副本frozen-lockfile、unit/build、产物、代理SSE/断线、TLS部署测试；不更改原lockfile</td>
+</tr>
+<tr>
+<td>观测/日志</td>
+<td>OTel1.43.0、Langfuse disabled</td>
+<td>结构化日志、trace/request ID、计数/延迟；Langfuse默认关闭，真实交易/提示词不外发</td>
+<td>排除敏感日志，兼容版本由目标BOM验证</td>
+</tr>
+<tr>
+<td>供应链</td>
+<td>Apache-2.0仓库、482构件、90冲突标记</td>
+<td>Maven/前端分开生成CycloneDX或SPDX SBOM；有效维护状态、许可证义务、漏洞扫描与制品校验；锁定镜像digest</td>
+<td>直接/传递、test/runtime分层，扫描时点/数据库版本/误报/缓解清单；高危可达未处置及不明许可禁止生产；不声称当前无漏洞</td>
+</tr>
+</tbody>
+</table>
+<h2 id="section-7">6. 11.3验证计划（评审后另发正式任务书）</h2>
+<table>
+<thead>
+<tr>
+<th>优先级/编号</th>
+<th>验证项</th>
+<th>通过标准</th>
+<th>失败处理</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>P0 V11-01</td>
+<td>保护边界和隔离工作区</td>
+<td>全部历史evidence、docs、源码、参考件及Git索引前置指纹；复制到临时实验目录；无git写入，输出仅隔离目录及evidence/Phase11/11.3/</td>
+<td>任何非预期写入停止，报告差异</td>
+</tr>
+<tr>
+<td>P0 V11-02</td>
+<td>平台A对照/C候选（B条件备选）</td>
+<td>真实源码离线/获批联网解析、effective POM、tree、JAR/变更清单、编译与测试；Graph节点、Planner/Executor、Report、SSE、ChatMemory装配契约</td>
+<td>编译/API不兼容时输出最小迁移清单与可行性；不得偷偷重构/继续升级</td>
+</tr>
+<tr>
+<td>P0 V11-03</td>
+<td>MySQL8.4+Flyway空库/重复迁移</td>
+<td>仅新容器/独立卷；初始化、validate、无重复、故障恢复、45表候选/61对象口径、V0.2增量；检查实际SHOW CREATE TABLE、constraints及审计</td>
+<td>不修改正式候选原件、未通过则候选不锁定</td>
+</tr>
+<tr>
+<td>P0 V11-04</td>
+<td>迁移账号/最小权限</td>
+<td>CREATE_NONE/关闭ChatMemory自动DDL后，应用运行仅授权DML，缺表安全失败；试验运行账号DDL应被拒绝</td>
+<td>若依赖强制DDL，复议saver/初始化模式，不给生产运行账号全DDL</td>
+</tr>
+<tr>
+<td>P0 V11-05</td>
+<td>Graph/ChatMemory</td>
+<td>thread_name/物理UUID/C与task映射、同名释放两次、两租户访问、同秒消息、saveAll并发、重启恢复；保留可复核SQL元数据及断言</td>
+<td>未通过时记录TD-001/009/016，不认定正式隔离/恢复可用</td>
+</tr>
+<tr>
+<td>P1 V11-06</td>
+<td>向量持久化</td>
+<td>ES独立受支持组合；mapping/检索/重启/tenant过滤；原7.17仅必要时只读对照，不原地升级</td>
+<td>ES候选不通过再比较Milvus；禁止仅以HTTP 200认定兼容</td>
+</tr>
+<tr>
+<td>P1 V11-07</td>
+<td>前端生产构建</td>
+<td>临时副本按锁文件frozen install及unit/build（获批网络/安装），产物校验、SSE代理烟测</td>
+<td>不修改正式lock；输出失败日志与修复范围</td>
+</tr>
+<tr>
+<td>P0 V11-08</td>
+<td>依赖安全及复现</td>
+<td>Maven与前端SBOM/扫描、许可/NOTICE义务、MCP/Netty/Jackson/JSONSchema收敛分析，镜像digest及来源；列明扫描时间与缺口</td>
+<td>关键高风险未验证不得生产锁定；工具不可达记NOT_VERIFIED，不伪造结果</td>
+</tr>
+</tbody>
+</table>
+<p>执行授权说明：11.3允许的下载、临时构建、容器、合成DDL/DML、测试和模型调用权限须在正式任务书列出；本11.2不授权任何实际操作。现有mysql8、es717、其他业务容器/库/卷不得变更；不使用真实流水或已有凭证，不回传秘密。保留失败尝试。所有代码变更只能在实验副本进行，回归与迁移差异必须可审计。若超出隔离边界立即停止。</p>
+<h2 id="section-8">7. 阶段门禁及遗留事项</h2>
+<ul>
+<li>11.1验收：原始CONDITIONAL_PASS保持；补充C01–C11与证据清单。无需重新执行I01–I08。</li>
+<li>11.2评审：D1–D10候选已提出，待用户批准；未形成最终版本锁。优先验证C、A对照、B本地过渡是本次提出的选择，非用户既定决策。</li>
+<li>11.3：P0技术可行性通过或有明确经批准的处理方案；前端、向量、依赖安全等缺口明确。若涉及平台升级代价过大，回到11.2决策而非擅自实施。</li>
+<li>11.4/11.5：锁定实际生效的版本、镜像摘要及迁移策略；形成ADR、兼容矩阵、SBOM及例外。未处置支持周期、安全风险不可声称生产许可。P0未来实现任务仍按V2.1启用门禁，不要求本阶段编码完成。</li>
+<li>19项债务均未关闭。TD-008/013/015/016/017/018/019为本阶段重点；TD-001/009/012等按原阶段安排。POC-10仍PARTIAL。阶段11不修改PRD、108功能、原V2.1物理模型或历史证据，不自动进入12。</li>
+</ul>
+<h2 id="section-9">8. 来源与时点</h2>
+<p>内部证据：用户上传Phase11.zip → Phase11/11.1/（inventory-report.md、technology-inventory.json、verification-result.json、protected-workspace-check.md、logs/01–11）；V2.1 Phase11-Inputs §1–7；固定POC Tag。外部官方资料于2026-12-10核对，仅用于生命周期/候选矩阵判断，不证明本地兼容性：</p>
+<table>
+<thead>
+<tr>
+<th>来源</th>
+<th>用途</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="https://spring.io/blog/2025/12/18/spring-boot-3-4-13-available-now/">Spring Boot 3.4.13 发布</a></td>
+<td>3.4 OSS终止</td>
+</tr>
+<tr>
+<td><a href="https://spring.io/blog/2026/06/25/spring-boot-3-5-16-available-now/">Spring Boot 3.5.16 发布</a></td>
+<td>3.5最后OSS版</td>
+</tr>
+<tr>
+<td><a href="https://www.java2ai.com/docs/1.x/versions/">Spring AI Alibaba 版本与依赖 1.x</a></td>
+<td>1.1.2.2对齐的版本线</td>
+</tr>
+<tr>
+<td><a href="https://www.java2ai.com/docs/2.0.x/versions/">Spring AI Alibaba 2.0.x 版本矩阵</a></td>
+<td>C候选</td>
+</tr>
+<tr>
+<td><a href="https://www.java2ai.com/docs/versions/">Spring AI Alibaba 当前版本矩阵</a></td>
+<td>D候选</td>
+</tr>
+<tr>
+<td><a href="https://dev.mysql.com/doc/relnotes/mysql/8.0/en/">MySQL 8.0 Release Notes</a></td>
+<td>8.0 EOL</td>
+</tr>
+<tr>
+<td><a href="https://www.elastic.co/support/eol">Elastic EOL</a></td>
+<td>7.17生命周期</td>
+</tr>
+<tr>
+<td><a href="https://www.elastic.co/guide/en/elasticsearch/client/java-api-client/8.19/introduction.html">Elastic Java客户端兼容政策</a></td>
+<td>8.x客户端服务端版本策略</td>
+</tr>
+<tr>
+<td><a href="https://docs.spring.io/spring-ai/reference/api/chat-memory.html">Spring AI ChatMemory</a></td>
+<td>关闭JDBC schema初始化的机制，精确版本以JAR验证</td>
+</tr>
+<tr>
+<td><a href="https://documentation.red-gate.com/flyway">Flyway 文档</a></td>
+<td>迁移工具能力与版本验证</td>
+</tr>
+</tbody>
+</table>
+</main></body></html>

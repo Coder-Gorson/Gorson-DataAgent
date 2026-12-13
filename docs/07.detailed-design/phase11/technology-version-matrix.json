@@ -1,0 +1,684 @@
+{
+  "phase": "11.4",
+  "version": "1.0",
+  "status": "DEVELOPMENT_BASELINE_REVIEW_READY",
+  "source_commit": "e7ffa0ab2851cfa273dca4e65de5769f2cc066af",
+  "poc_commit": "8093bd6a518f3f96aa6ff77141f3345c7e2a344c",
+  "production_locked": false,
+  "experiment_patch_sha256": "6989f20f4949dc8c6ff286fe150e558d09d6b87e6166fa3a3a3238f17ffb9858",
+  "reported_runtime_jar_sha256": "fa45439b6be78c5e8388a323fa82545e80fd6233db5034bc7b037e7bfc3cd178",
+  "runtime_jar_independently_verified": false,
+  "sources": {
+    "S01": "docs/06.upstream/phase10.2.1/Gorson-DataAgent-Phase11-Inputs-V2.1.md",
+    "S02": "docs/06.upstream/phase10.2.1/Gorson-DataAgent-Technical-Debt-Register-V2.1.md",
+    "S03": "evidence/Phase11/11.1/technology-inventory.json",
+    "S04": "docs/07.detailed-design/phase11/Gorson-DataAgent-Phase11.2-Technology-Selection-Review-V1.0.md",
+    "S05": "evidence/Phase11/11.3.2/version-matrix.json",
+    "S06": "evidence/Phase11/11.3.2-closeout/artifact-and-protection-manifest.json",
+    "S07": "evidence/Phase11/11.3.2-closeout/artifacts/runtime-jars-resolved.json",
+    "S08": "evidence/Phase11/11.3.2-closeout/logs/50b-mvn-verify.log",
+    "S09": "evidence/Phase11/11.3.2-closeout/sbom/osv-details.json",
+    "S10": "evidence/Phase11/11.3.2-closeout/sbom/license-inventory.json",
+    "S11": "docs/07.detailed-design/phase11/Gorson-DataAgent-Phase11.3-Closeout-Decision-V1.0.md",
+    "S12": "evidence/Phase11/11.3.2-closeout/logs/95-k05-db04.log",
+    "S13": "evidence/Phase11/11.3.2-closeout/logs/98-k06-chatmemory.txt",
+    "S14": "evidence/Phase11/11.3.2/logs/94-p02-after.log",
+    "S15": "evidence/Phase11/11.3.2/logs/99-k07-es-probe.txt",
+    "S16": "evidence/Phase11/11.3.2/logs/99-k07-frontend-build.out.log",
+    "S17": "evidence/Phase11/11.3.2-closeout/config/pom-root.xml",
+    "S18": "evidence/Phase11/11.3.2-closeout/patch/candidate-C.patch",
+    "S19": "evidence/Phase11/11.3.2-closeout/corrected-gates.json",
+    "S20": "evidence/Phase11/11.3.2-closeout/db/V0.1.0__v0_1_61_tables.sql",
+    "S21": "evidence/Phase11/11.3.2-closeout/db/V0.2.0__v0_2_increment_6_tables.sql",
+    "S22": "evidence/Phase11/11.3.2-closeout/logs/97-k05-db06.txt",
+    "S23": "evidence/Phase11/11.3.2-closeout/logs/62-test-triage.log",
+    "S24": "docs/06.upstream/phase10.2.1/Gorson-DataAgent-System-Architecture-V2.1.md",
+    "S25": "docs/06.upstream/phase10.2.1/Gorson-DataAgent-Version-Task-Design-V2.1.md"
+  },
+  "components": [
+    {
+      "id": "V01",
+      "category": "工具链",
+      "component": "JDK",
+      "baseline_a": "release 17; runtime 21",
+      "experiment_c": "21.0.13.1 / release 21 / major 65",
+      "development_policy": "统一 JDK 21 编译运行；供应商、补丁、镜像摘要第17阶段锁定",
+      "state": "DIRECTION_FIXED",
+      "production_version": null,
+      "gate": "TR-03",
+      "evidence": [
+        "S03",
+        "S05",
+        "S06"
+      ]
+    },
+    {
+      "id": "V02",
+      "category": "工具链",
+      "component": "Maven / Wrapper",
+      "baseline_a": "实际3.9.15；wrapper发行版3.9.12",
+      "experiment_c": "3.9.15",
+      "development_policy": "3.9.15研发候选；wrapper/CI对齐及校验值待实施",
+      "state": "CANDIDATE",
+      "production_version": null,
+      "gate": "TR-03",
+      "evidence": [
+        "S03",
+        "S06"
+      ]
+    },
+    {
+      "id": "V03",
+      "category": "平台",
+      "component": "Spring Boot",
+      "baseline_a": "3.4.8",
+      "experiment_c": "4.1.3",
+      "development_policy": "C；BOM管理，禁止任意覆盖",
+      "state": "CANDIDATE",
+      "production_version": null,
+      "gate": "TR-02,TR-03",
+      "evidence": [
+        "S03",
+        "S05",
+        "S07"
+      ]
+    },
+    {
+      "id": "V04",
+      "category": "平台",
+      "component": "Spring Framework",
+      "baseline_a": "随A BOM",
+      "experiment_c": "7.0.11",
+      "development_policy": "随目标Boot BOM",
+      "state": "CANDIDATE",
+      "production_version": null,
+      "gate": "TR-02",
+      "evidence": [
+        "S05",
+        "S07"
+      ]
+    },
+    {
+      "id": "V05",
+      "category": "平台",
+      "component": "Spring AI",
+      "baseline_a": "1.1.2",
+      "experiment_c": "2.0.3",
+      "development_policy": "C；与Boot/Alibaba作为组合治理",
+      "state": "CANDIDATE",
+      "production_version": null,
+      "gate": "TR-02,TR-03",
+      "evidence": [
+        "S03",
+        "S05",
+        "S07"
+      ]
+    },
+    {
+      "id": "V06",
+      "category": "平台",
+      "component": "Spring AI Alibaba / Graph Core",
+      "baseline_a": "1.1.2.2",
+      "experiment_c": "2.0.3.0",
+      "development_policy": "保留DataAgent Graph；随组合治理",
+      "state": "CANDIDATE",
+      "production_version": null,
+      "gate": "TR-03,TR-05",
+      "evidence": [
+        "S03",
+        "S07",
+        "S14"
+      ]
+    },
+    {
+      "id": "V07",
+      "category": "平台",
+      "component": "Spring Security / WebFlux",
+      "baseline_a": "A BOM",
+      "experiment_c": "7.1.3 / 7.0.11",
+      "development_policy": "保留WebFlux安全边界；默认拒绝",
+      "state": "CANDIDATE",
+      "production_version": null,
+      "gate": "TR-02,TD-017",
+      "evidence": [
+        "S07",
+        "S24"
+      ]
+    },
+    {
+      "id": "V08",
+      "category": "平台",
+      "component": "Netty",
+      "baseline_a": "4.1.123/4.1.114混用",
+      "experiment_c": "netty-common 4.2.20.Final",
+      "development_policy": "按完整BOM/native classifier核验；不可强钉单个jar",
+      "state": "CANDIDATE",
+      "production_version": null,
+      "gate": "TR-02",
+      "evidence": [
+        "S03",
+        "S07"
+      ]
+    },
+    {
+      "id": "V09",
+      "category": "平台",
+      "component": "Jackson",
+      "baseline_a": "A依赖树",
+      "experiment_c": "1.9.13 / 2.21.8 / 3.1.8（mapper/databind）",
+      "development_policy": "分析各栈来源及序列化契约；不盲目排除",
+      "state": "CANDIDATE",
+      "production_version": null,
+      "gate": "TR-02,TR-03",
+      "evidence": [
+        "S07",
+        "S11"
+      ]
+    },
+    {
+      "id": "V10",
+      "category": "数据",
+      "component": "MySQL Server",
+      "baseline_a": "8.0.46",
+      "experiment_c": "8.4.13",
+      "development_policy": "8.4 LTS；精确补丁和镜像digest待安全治理",
+      "state": "DIRECTION_FIXED",
+      "production_version": null,
+      "gate": "TR-06",
+      "evidence": [
+        "S03",
+        "S05",
+        "S20"
+      ]
+    },
+    {
+      "id": "V11",
+      "category": "数据",
+      "component": "Flyway core + mysql",
+      "baseline_a": "无正式迁移",
+      "experiment_c": "12.4.0独立探针",
+      "development_policy": "Flyway同版本迁移组件；独立进程和账号",
+      "state": "DIRECTION_FIXED",
+      "production_version": null,
+      "gate": "TR-06",
+      "evidence": [
+        "S05",
+        "S11",
+        "S20",
+        "S21"
+      ]
+    },
+    {
+      "id": "V12",
+      "category": "数据",
+      "component": "MySQL Connector/J",
+      "baseline_a": "9.3.0",
+      "experiment_c": "26.10.0运行包",
+      "development_policy": "随目标BOM；独立迁移探针与应用实际组合分别验证",
+      "state": "CANDIDATE",
+      "production_version": null,
+      "gate": "TR-02,TR-06",
+      "evidence": [
+        "S03",
+        "S07",
+        "S11"
+      ]
+    },
+    {
+      "id": "V13",
+      "category": "数据",
+      "component": "MyBatis Starter / core",
+      "baseline_a": "3.0.4 / 3.5.17",
+      "experiment_c": "4.1.0 / 3.5.19",
+      "development_policy": "保留MyBatis；事务与阻塞调度专项验收",
+      "state": "DIRECTION_FIXED",
+      "production_version": null,
+      "gate": "TR-03,TR-06",
+      "evidence": [
+        "S03",
+        "S07"
+      ]
+    },
+    {
+      "id": "V14",
+      "category": "数据",
+      "component": "HikariCP / Druid",
+      "baseline_a": "Druid 1.2.22",
+      "experiment_c": "HikariCP 7.0.2 / Druid 1.2.22",
+      "development_policy": "连接池保持待定；先核实际DataSource，Druid AST单列",
+      "state": "OPEN",
+      "production_version": null,
+      "gate": "TR-02,TR-06",
+      "evidence": [
+        "S07",
+        "S04"
+      ]
+    },
+    {
+      "id": "V15",
+      "category": "数据",
+      "component": "SQL AST Parser",
+      "baseline_a": "Druid 1.2.22",
+      "experiment_c": "Druid 1.2.22",
+      "development_policy": "V0.2优先评估Druid解析；只读投影与AST限制；版本待治理",
+      "state": "CANDIDATE",
+      "production_version": null,
+      "gate": "TD-005",
+      "evidence": [
+        "S07",
+        "S24"
+      ]
+    },
+    {
+      "id": "V16",
+      "category": "数据",
+      "component": "Graph Checkpoint",
+      "baseline_a": "MysqlSaver 1.1.2.2",
+      "experiment_c": "2.0.3.0，真实进程恢复",
+      "development_policy": "MySQL；禁止应用自动建表；服务端绑定及授权",
+      "state": "DIRECTION_FIXED",
+      "production_version": null,
+      "gate": "TR-05,TR-06",
+      "evidence": [
+        "S07",
+        "S14"
+      ]
+    },
+    {
+      "id": "V17",
+      "category": "数据",
+      "component": "JDBC ChatMemory",
+      "baseline_a": "1.1.2",
+      "experiment_c": "2.0.3；sequence_id；并发失败",
+      "development_policy": "JDBC + 会话串行读改写；独立业务历史",
+      "state": "DIRECTION_FIXED",
+      "production_version": null,
+      "gate": "TR-05",
+      "evidence": [
+        "S07",
+        "S13"
+      ]
+    },
+    {
+      "id": "V18",
+      "category": "检索",
+      "component": "Elasticsearch Server",
+      "baseline_a": "7.17.20",
+      "experiment_c": "8.19.0独立探针",
+      "development_policy": "8.x受支持版本线；部署版本与客户端整体复验",
+      "state": "CANDIDATE",
+      "production_version": null,
+      "gate": "TR-07",
+      "evidence": [
+        "S03",
+        "S15"
+      ]
+    },
+    {
+      "id": "V19",
+      "category": "检索",
+      "component": "Elastic Java/REST Client",
+      "baseline_a": "8.18.0",
+      "experiment_c": "8.18.0运行包；独立探针通过",
+      "development_policy": "修复Rest5Client缺类，版本待治理，禁止直接强钉",
+      "state": "OPEN",
+      "production_version": null,
+      "gate": "TR-03,TR-07",
+      "evidence": [
+        "S07",
+        "S08",
+        "S15"
+      ]
+    },
+    {
+      "id": "V20",
+      "category": "检索",
+      "component": "Spring AI ES Store",
+      "baseline_a": "1.1.2",
+      "experiment_c": "2.0.3",
+      "development_policy": "持久化Schema检索优先ES；应用集成及删除隔离通过才启用",
+      "state": "CANDIDATE",
+      "production_version": null,
+      "gate": "TR-07",
+      "evidence": [
+        "S07",
+        "S08"
+      ]
+    },
+    {
+      "id": "V21",
+      "category": "检索",
+      "component": "SimpleVectorStore",
+      "baseline_a": "1.1.2内存",
+      "experiment_c": "实验自定义适配器",
+      "development_policy": "仅本地合成数据；非生产，正式持久化方案另验",
+      "state": "RESTRICTED",
+      "production_version": null,
+      "gate": "TR-07",
+      "evidence": [
+        "S11",
+        "S18"
+      ]
+    },
+    {
+      "id": "V22",
+      "category": "检索",
+      "component": "Milvus",
+      "baseline_a": "SDK2.5.8",
+      "experiment_c": "starter/store存在；未实测",
+      "development_policy": "备选不部署；评估排除",
+      "state": "DEFERRED",
+      "production_version": null,
+      "gate": "TR-02",
+      "evidence": [
+        "S03",
+        "S07"
+      ]
+    },
+    {
+      "id": "V23",
+      "category": "模型",
+      "component": "OpenAI Java SDK",
+      "baseline_a": "OpenAiApi",
+      "experiment_c": "openai-java-core 4.101.0",
+      "development_policy": "可配置Chat/Embedding provider；兼容默认路径，不支持配置明确拒绝",
+      "state": "CANDIDATE",
+      "production_version": null,
+      "gate": "TR-04",
+      "evidence": [
+        "S07",
+        "S18"
+      ]
+    },
+    {
+      "id": "V24",
+      "category": "模型",
+      "component": "LLM / Embedding",
+      "baseline_a": "DeepSeek-V3.2 / bge-m3 POC",
+      "experiment_c": "本地Mock",
+      "development_policy": "保留可配置provider；真实模型ID、维度、限额另验",
+      "state": "OPEN",
+      "production_version": null,
+      "gate": "TR-04,TD-003",
+      "evidence": [
+        "S01",
+        "S11"
+      ]
+    },
+    {
+      "id": "V25",
+      "category": "模型",
+      "component": "MCP SDK",
+      "baseline_a": "0.14.0/0.17.0混用",
+      "experiment_c": "2.1.0（mcp/core/json-jackson3）",
+      "development_policy": "V0.3能力；当前关闭外部入口并检查依赖可达性",
+      "state": "DEFERRED",
+      "production_version": null,
+      "gate": "TR-02,TR-04",
+      "evidence": [
+        "S03",
+        "S07"
+      ]
+    },
+    {
+      "id": "V26",
+      "category": "模型",
+      "component": "DashScope / Sandbox",
+      "baseline_a": "Alibaba 1.1.2.2",
+      "experiment_c": "Alibaba 2.0.3.0",
+      "development_policy": "按使用范围裁剪；代码执行V0.3，禁止宿主socket暴露",
+      "state": "DEFERRED",
+      "production_version": null,
+      "gate": "TR-02",
+      "evidence": [
+        "S07",
+        "S04"
+      ]
+    },
+    {
+      "id": "V27",
+      "category": "解析",
+      "component": "Apache POI / CSV",
+      "baseline_a": "历史解析依赖",
+      "experiment_c": "POI 4.1.2/5.5.1混合；commons-csv 1.8",
+      "development_policy": "V0.1 Excel/CSV；显式依赖、版本收敛、解析限额",
+      "state": "OPEN",
+      "production_version": null,
+      "gate": "TR-02,TR-06",
+      "evidence": [
+        "S07",
+        "S04"
+      ]
+    },
+    {
+      "id": "V28",
+      "category": "解析",
+      "component": "Tika / PDFBox",
+      "baseline_a": "Tika 3.2.3",
+      "experiment_c": "Tika 3.3.1 / PDFBox 3.0.7",
+      "development_policy": "V0.2电子PDF，V0.3 OCR；V0.1评估裁剪",
+      "state": "DEFERRED",
+      "production_version": null,
+      "gate": "TR-02",
+      "evidence": [
+        "S03",
+        "S07"
+      ]
+    },
+    {
+      "id": "V29",
+      "category": "存储",
+      "component": "原文及报告存储",
+      "baseline_a": "本地/适配器",
+      "experiment_c": "无正式存储验收",
+      "development_policy": "V0.1受控本地存储接口；生产对象存储待部署选型",
+      "state": "OPEN",
+      "production_version": null,
+      "gate": "TD-001,TD-018",
+      "evidence": [
+        "S04",
+        "S24"
+      ]
+    },
+    {
+      "id": "V30",
+      "category": "中间件",
+      "component": "Redis / Kafka / Nacos",
+      "baseline_a": "已有本地独立容器或未用",
+      "experiment_c": "无正式集成证明",
+      "development_policy": "V0.1不引入；数据库任务表+Worker",
+      "state": "DIRECTION_FIXED",
+      "production_version": null,
+      "gate": "TD-006",
+      "evidence": [
+        "S03",
+        "S24"
+      ]
+    },
+    {
+      "id": "V31",
+      "category": "前端",
+      "component": "Node / pnpm",
+      "baseline_a": "24.15.0 / 11.9.0",
+      "experiment_c": "24.15.0 / 11.9.0",
+      "development_policy": "Node24与pnpm11.9.0候选，固定执行器及补丁",
+      "state": "CANDIDATE",
+      "production_version": null,
+      "gate": "TR-07,TR-08",
+      "evidence": [
+        "S03",
+        "S05",
+        "S16"
+      ]
+    },
+    {
+      "id": "V32",
+      "category": "前端",
+      "component": "Nuxt",
+      "baseline_a": "4.3.0（盘点lock）",
+      "experiment_c": "4.3.x（报告）",
+      "development_policy": "保留Nuxt；精确运行解析以最终lock为准",
+      "state": "DIRECTION_FIXED",
+      "production_version": null,
+      "gate": "TR-07",
+      "evidence": [
+        "S03",
+        "S05",
+        "S16"
+      ]
+    },
+    {
+      "id": "V33",
+      "category": "前端",
+      "component": "Vue / Vuetify",
+      "baseline_a": "3.5.27 / 3.11.8（盘点lock）",
+      "experiment_c": "沿用锁文件；独立版本未复核",
+      "development_policy": "保留框架；最终lock及浏览器验收",
+      "state": "DIRECTION_FIXED",
+      "production_version": null,
+      "gate": "TR-07",
+      "evidence": [
+        "S03",
+        "S16"
+      ]
+    },
+    {
+      "id": "V34",
+      "category": "前端",
+      "component": "Pinia / ECharts / Axios",
+      "baseline_a": "源码^3.0.4 / ^6.0.0 / ^1.13.4",
+      "experiment_c": "未独立解析精确版本",
+      "development_policy": "保留现有用法；最终lock及安全审计",
+      "state": "CANDIDATE",
+      "production_version": null,
+      "gate": "TR-07,TR-08",
+      "evidence": [
+        "S04",
+        "S16"
+      ]
+    },
+    {
+      "id": "V35",
+      "category": "前端",
+      "component": "TypeScript / Vitest",
+      "baseline_a": "5.9.3 / 3.2.7（盘点lock）",
+      "experiment_c": "未独立执行单测",
+      "development_policy": "保留；frozen install + unit + build + 浏览器联调",
+      "state": "CANDIDATE",
+      "production_version": null,
+      "gate": "TR-07",
+      "evidence": [
+        "S03",
+        "S16"
+      ]
+    },
+    {
+      "id": "V36",
+      "category": "测试",
+      "component": "Mockito / Byte Buddy",
+      "baseline_a": "A解析版本见S03",
+      "experiment_c": "5.23.0 / 1.18.17",
+      "development_policy": "优先修ES缺类；不直接归因JDK21",
+      "state": "CANDIDATE",
+      "production_version": null,
+      "gate": "TR-03",
+      "evidence": [
+        "S07",
+        "S08"
+      ]
+    },
+    {
+      "id": "V37",
+      "category": "测试",
+      "component": "H2 / Testcontainers",
+      "baseline_a": "2.3.232 / 1.21.4",
+      "experiment_c": "C POM属性仍为2.3.232 / 1.21.4",
+      "development_policy": "实际解析待核；MySQL方言验收必须真实MySQL",
+      "state": "CANDIDATE",
+      "production_version": null,
+      "gate": "TR-03,TR-06",
+      "evidence": [
+        "S03",
+        "S17"
+      ]
+    },
+    {
+      "id": "V38",
+      "category": "质量",
+      "component": "Checkstyle / Spotless / JaCoCo / Failsafe",
+      "baseline_a": "POM插件",
+      "experiment_c": "Checkstyle 0；Spotless跳过；exec无HTML；Failsafe未执行",
+      "development_policy": "保留原门禁或经ADR批准的等价门禁；完整verify必须通过",
+      "state": "OPEN",
+      "production_version": null,
+      "gate": "TR-03",
+      "evidence": [
+        "S08",
+        "S11",
+        "S17"
+      ]
+    },
+    {
+      "id": "V39",
+      "category": "观测",
+      "component": "OpenTelemetry / Langfuse",
+      "baseline_a": "1.43.0解析 / disabled",
+      "experiment_c": "1.62.0运行包",
+      "development_policy": "结构化日志/trace；外发默认关闭，脱敏",
+      "state": "CANDIDATE",
+      "production_version": null,
+      "gate": "TD-010,TD-015",
+      "evidence": [
+        "S03",
+        "S07"
+      ]
+    },
+    {
+      "id": "V40",
+      "category": "部署",
+      "component": "Docker / Compose",
+      "baseline_a": "29.1.3 / 2.40.3（盘点）",
+      "experiment_c": "隔离容器实验",
+      "development_policy": "Compose单实例优先；固定镜像digest、扫描、备份",
+      "state": "DIRECTION_FIXED",
+      "production_version": null,
+      "gate": "TR-08,TD-006",
+      "evidence": [
+        "S03",
+        "S11"
+      ]
+    },
+    {
+      "id": "V41",
+      "category": "治理",
+      "component": "CycloneDX / OSV / SPDX",
+      "baseline_a": "盘点未完成",
+      "experiment_c": "467组件；71条ID；146 classifier错误",
+      "development_policy": "采用标准工具；最终依赖图、真实PURL、扫描覆盖与许可义务",
+      "state": "DIRECTION_FIXED",
+      "production_version": null,
+      "gate": "TR-02,TR-08",
+      "evidence": [
+        "S07",
+        "S09",
+        "S10",
+        "S11"
+      ]
+    },
+    {
+      "id": "V42",
+      "category": "安全",
+      "component": "鉴权 / 凭证管理",
+      "baseline_a": "原入口存在旁路",
+      "experiment_c": "未完成正式安全实现",
+      "development_policy": "会话+外部Key；自发Key单向验证；第三方秘密外部管理优先",
+      "state": "DIRECTION_FIXED",
+      "production_version": null,
+      "gate": "TD-001,TD-017,TD-018",
+      "evidence": [
+        "S01",
+        "S24"
+      ]
+    }
+  ]
+}

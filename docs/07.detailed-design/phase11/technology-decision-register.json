@@ -1,0 +1,521 @@
+{
+  "phase": "11.4",
+  "version": "1.0",
+  "status": "DEVELOPMENT_BASELINE_REVIEW_READY",
+  "source_commit": "e7ffa0ab2851cfa273dca4e65de5769f2cc066af",
+  "poc_commit": "8093bd6a518f3f96aa6ff77141f3345c7e2a344c",
+  "production_locked": false,
+  "decisions": [
+    {
+      "id": "ADR-11-01",
+      "closes_design_decision": "D1",
+      "decision": "保留单模块金融子包 + 原Graph/前端",
+      "rejected": "独立模块/独立服务",
+      "consequences": "降低上游改造成本；保留V2.1边界",
+      "related": "TR-01,TD-006",
+      "state": "PROPOSED_FOR_11_5_ACCEPTANCE"
+    },
+    {
+      "id": "ADR-11-02",
+      "closes_design_decision": "D2",
+      "decision": "Flyway SQL、独立迁移进程",
+      "rejected": "Liquibase/手工主流程",
+      "consequences": "适合既有SQL；版本、checksum、validate及备份恢复；MySQL DDL不能假设事务回滚",
+      "related": "TR-06,TD-016",
+      "state": "PROPOSED_FOR_11_5_ACCEPTANCE"
+    },
+    {
+      "id": "ADR-11-03",
+      "closes_design_decision": "D3",
+      "decision": "浏览器安全会话+外部API Key",
+      "rejected": "全API Key/自研认证协议",
+      "consequences": "默认拒绝；会话cookie安全属性/CSRF；RBAC+资源授权；IdP接入详设",
+      "related": "TD-001,TD-017",
+      "state": "PROPOSED_FOR_11_5_ACCEPTANCE"
+    },
+    {
+      "id": "ADR-11-04",
+      "closes_design_decision": "D4",
+      "decision": "自发Key单向验证；第三方秘密外部管理优先或受控认证加密",
+      "rejected": "明文存储/统一可逆解密所有Key",
+      "consequences": "分离密钥与密文；轮换、一次性展示自发Key、后续掩码；禁真实凭证入仓",
+      "related": "TD-018,TD-015",
+      "state": "PROPOSED_FOR_11_5_ACCEPTANCE"
+    },
+    {
+      "id": "ADR-11-05",
+      "closes_design_decision": "D5",
+      "decision": "Graph服务端逻辑UUID+应用绑定授权；不改第三方表",
+      "rejected": "新增租户列/只靠不可猜UUID",
+      "consequences": "thread_name与物理thread_id不混用；不允许任意thread访问；释放不复用；共享所有权门禁",
+      "related": "TR-05,TD-001,TD-006",
+      "state": "PROPOSED_FOR_11_5_ACCEPTANCE"
+    },
+    {
+      "id": "ADR-11-06",
+      "closes_design_decision": "D6",
+      "decision": "Graph/ChatMemory统一版本化迁移，应用禁止自动DDL",
+      "rejected": "应用启动自动建表",
+      "consequences": "按最终JAR核CREATE_NONE/initialize-schema=never；缺表失败关闭；上下文非审计源",
+      "related": "TR-05,TR-06,TD-016",
+      "state": "PROPOSED_FOR_11_5_ACCEPTANCE"
+    },
+    {
+      "id": "ADR-11-07",
+      "closes_design_decision": "D7",
+      "decision": "V0.1 45表，V0.2增6表",
+      "rejected": "提前建51表",
+      "consequences": "118+2检查与138引用区分；保留候选原件及两个实体引用NULL",
+      "related": "TR-06,TD-019",
+      "state": "PROPOSED_FOR_11_5_ACCEPTANCE"
+    },
+    {
+      "id": "ADR-11-08",
+      "closes_design_decision": "D8",
+      "decision": "迁移/运行/投影账号分离，逐表最小授权",
+      "rejected": "schema级全DML、应用DDL",
+      "consequences": "history禁止应用写；投影只读；不让迁移凭证进入在线进程",
+      "related": "TR-06,TD-005,TD-016",
+      "state": "PROPOSED_FOR_11_5_ACCEPTANCE"
+    },
+    {
+      "id": "ADR-11-09",
+      "closes_design_decision": "D9",
+      "decision": "统一JDK21、Maven3.9.15候选",
+      "rejected": "继续17编译/混用8/25",
+      "consequences": "release21，CI/wrapper和本地一致；精确补丁/摘要治理",
+      "related": "TR-03",
+      "state": "PROPOSED_FOR_11_5_ACCEPTANCE"
+    },
+    {
+      "id": "ADR-11-10",
+      "closes_design_decision": "D10",
+      "decision": "固定POC Tag回归并分阶段补证",
+      "rejected": "以POC代产品验收/补造日志",
+      "consequences": "1814仅历史；POC-10 PARTIAL；108项、AC/V验收保持",
+      "related": "TR-03,TD-012",
+      "state": "PROPOSED_FOR_11_5_ACCEPTANCE"
+    },
+    {
+      "id": "ADR-11-11",
+      "closes_design_decision": "平台路线",
+      "decision": "C：Boot4.1.3+AI2.0.3+Alibaba2.0.3.0实验参照，研发候选",
+      "rejected": "自动回退A/B或追新D",
+      "consequences": "C可行性通过；G2 PARTIAL/G5 FAIL；17治理后才锁生产",
+      "related": "TR-01,TR-02,TR-03",
+      "state": "PROPOSED_FOR_11_5_ACCEPTANCE"
+    },
+    {
+      "id": "ADR-11-12",
+      "closes_design_decision": "ChatMemory并发",
+      "decision": "会话任务串行、完整读改写保护、独立业务消息",
+      "rejected": "仅给saveAll加锁/改第三方主键",
+      "consequences": "有界窗口20不是完整历史；死锁确定；并发丢更新量未证实；多实例fencing",
+      "related": "TR-05,TD-006,TD-009",
+      "state": "PROPOSED_FOR_11_5_ACCEPTANCE"
+    },
+    {
+      "id": "ADR-11-13",
+      "closes_design_decision": "向量存储",
+      "decision": "ES持久化优先，客户端整体对齐；内存实验受限",
+      "rejected": "把自定义内存实现直接生产化/ES7.17默认",
+      "consequences": "knn.filter而非顶层query作为安全过滤；应用租户授权另验",
+      "related": "TR-07,TD-008",
+      "state": "PROPOSED_FOR_11_5_ACCEPTANCE"
+    },
+    {
+      "id": "ADR-11-14",
+      "closes_design_decision": "供应链及发布",
+      "decision": "先准确识别与瘦身，再治理版本；最终制品复扫",
+      "rejected": "盲升全部依赖/将空结果作无漏洞",
+      "consequences": "71条ID非71个确认可利用漏洞；G5 FAIL不得发布",
+      "related": "TR-02,TR-08,TD-015",
+      "state": "PROPOSED_FOR_11_5_ACCEPTANCE"
+    },
+    {
+      "id": "ADR-11-15",
+      "closes_design_decision": "部署与延后能力",
+      "decision": "单实例/DB Worker/Compose；Redis/Kafka/Nacos不引入V0.1",
+      "rejected": "提前分布式及全部中间件",
+      "consequences": "MCP/OCR/Python按V0.3；动态SQL仅V0.2授权投影；需求证据后复议",
+      "related": "TD-005,TD-006",
+      "state": "PROPOSED_FOR_11_5_ACCEPTANCE"
+    }
+  ],
+  "original_experiment_gates": {
+    "G1": "PASS_WITH_NOTES",
+    "G2": "PARTIAL",
+    "G3": "PARTIAL",
+    "G4": "PARTIAL",
+    "G5": "FAIL"
+  },
+  "transfer": [
+    {
+      "id": "TR-01",
+      "task": "研发候选技术栈、版本矩阵、ADR与冻结边界",
+      "stage": "11.4/11.5",
+      "gate": "研发设计基线验收",
+      "td": [
+        "TD-008",
+        "TD-013",
+        "TD-015",
+        "TD-016",
+        "TD-019"
+      ],
+      "state": "OPEN",
+      "exit": "11.5签收后允许12–16设计"
+    },
+    {
+      "id": "TR-02",
+      "task": "构件身份、关键依赖瘦身、安全治理及许可裁定",
+      "stage": "17（11.4规划）",
+      "gate": "基础工程验收；不得真实数据/外部部署",
+      "td": [
+        "TD-015",
+        "TD-018"
+      ],
+      "state": "OPEN_BLOCKING",
+      "exit": "准确清单、适用高危整改或有证据排除、许可义务可执行"
+    },
+    {
+      "id": "TR-03",
+      "task": "ES缺类、11失败9错误、工具探针与完整质量门禁",
+      "stage": "13/14设计，17实施",
+      "gate": "正式金融业务编码前",
+      "td": [
+        "TD-008",
+        "TD-012",
+        "TD-014"
+      ],
+      "state": "OPEN_BLOCKING",
+      "exit": "无跳测的完整verify、测试结果及覆盖率/格式门禁"
+    },
+    {
+      "id": "TR-04",
+      "task": "动态模型、代理、API路径、工具及图表契约",
+      "stage": "13/14设计，17/18验证",
+      "gate": "对应功能启用前",
+      "td": [
+        "TD-003",
+        "TD-007",
+        "TD-010",
+        "TD-012"
+      ],
+      "state": "OPEN",
+      "exit": "请求路径/参数/返回/错误/流式回归；MCP仍V0.3"
+    },
+    {
+      "id": "TR-05",
+      "task": "会话串行、幂等、隔离、Graph恢复与fencing",
+      "stage": "13/14/16设计，17/18实施",
+      "gate": "会话启用前；多实例单列",
+      "td": [
+        "TD-001",
+        "TD-006",
+        "TD-009"
+      ],
+      "state": "OPEN_BLOCKING",
+      "exit": "无裁剪/窗口并发负例、恢复/授权/幂等及所有入口验证"
+    },
+    {
+      "id": "TR-06",
+      "task": "完整数据库迁移、逻辑约束与账号权限",
+      "stage": "12/13/16设计，17/18实施",
+      "gate": "对应DB版本及真实数据启用前",
+      "td": [
+        "TD-002",
+        "TD-005",
+        "TD-016",
+        "TD-019"
+      ],
+      "state": "OPEN",
+      "exit": "完整138引用、约束反例、checksum篡改、失败恢复与最小权限"
+    },
+    {
+      "id": "TR-07",
+      "task": "ES应用集成、持久向量与前端端到端",
+      "stage": "13/14/16设计，17/18验证",
+      "gate": "对应功能与前端发布前",
+      "td": [
+        "TD-008",
+        "TD-011",
+        "TD-013"
+      ],
+      "state": "OPEN",
+      "exit": "真实客户端/应用隔离删除重启、浏览器SSE/权限/断流/取消"
+    },
+    {
+      "id": "TR-08",
+      "task": "发布产物SBOM、漏洞、许可、前端及镜像审计",
+      "stage": "17治理，18发布验收",
+      "gate": "生产发布前",
+      "td": [
+        "TD-015",
+        "TD-017",
+        "TD-018"
+      ],
+      "state": "OPEN_BLOCKING",
+      "exit": "最终产物全覆盖；许可与适用风险处置；安全门禁G5通过"
+    }
+  ],
+  "original_debts": [
+    {
+      "id": "TD-001",
+      "name": "多租户/项目/原端点授权",
+      "priority": "P0",
+      "original_responsible": "15/16",
+      "original_exit": "跨机构、项目、A、会话、thread、SSE、历史及撤权负例全部拒绝",
+      "original_gate": "真实数据/V0.1启用前",
+      "original_state": "OPEN",
+      "linked_tr": [
+        "TR-05"
+      ],
+      "closed": false
+    },
+    {
+      "id": "TD-002",
+      "name": "D/S/A及R/C固定版本",
+      "priority": "P0",
+      "original_responsible": "12/13",
+      "original_exit": "AC07旧A保留、迟到提交、同S新规则、旧报告与换版测试通过",
+      "original_gate": "V0.1业务验收",
+      "original_state": "OPEN",
+      "linked_tr": [
+        "TR-06"
+      ],
+      "closed": false
+    },
+    {
+      "id": "TD-003",
+      "name": "报告事实约束",
+      "priority": "P0",
+      "original_responsible": "14",
+      "original_exit": "结构化引用，错误归属/金额/百分比/方向/比较期/证据均拒绝；未验证解释不作事实",
+      "original_gate": "V0.1正式报告/问答启用前",
+      "original_state": "OPEN",
+      "linked_tr": [
+        "TR-04"
+      ],
+      "closed": false
+    },
+    {
+      "id": "TD-004",
+      "name": "大规模流水取数",
+      "priority": "P0",
+      "original_responsible": "13/16",
+      "original_exit": "DB侧过滤/限制/聚合或分页；10万笔、10并发目标实测，不全表载入",
+      "original_gate": "V0.1规模验收",
+      "original_state": "OPEN",
+      "linked_tr": [],
+      "closed": false
+    },
+    {
+      "id": "TD-005",
+      "name": "SQL授权数据面",
+      "priority": "P0（V0.2开放前）",
+      "original_responsible": "15/16",
+      "original_exit": "独立投影、最小账号、AST与资源门禁；越权/跨库/撤权负例",
+      "original_gate": "V0.2动态SQL开放前",
+      "original_state": "OPEN",
+      "linked_tr": [
+        "TR-06"
+      ],
+      "closed": false
+    },
+    {
+      "id": "TD-006",
+      "name": "分布式任务与恢复",
+      "priority": "P0（多实例前）",
+      "original_responsible": "13/14/16",
+      "original_exit": "租约/fencing/epoch、重启、歧义、旧worker、并发及取消；未验前单实例",
+      "original_gate": "多实例前；单实例先验证基本恢复",
+      "original_state": "OPEN",
+      "linked_tr": [
+        "TR-05"
+      ],
+      "closed": false
+    },
+    {
+      "id": "TD-007",
+      "name": "Feasibility非确定性",
+      "priority": "P1",
+      "original_responsible": "14",
+      "original_exit": "30问评估含失败轮与拒识，明确重试/快速路径",
+      "original_gate": "V0.1问答验收",
+      "original_state": "OPEN",
+      "linked_tr": [
+        "TR-04"
+      ],
+      "closed": false
+    },
+    {
+      "id": "TD-008",
+      "name": "Schema向量持久化",
+      "priority": "P1",
+      "original_responsible": "11/14",
+      "original_exit": "重启重建或持久化、授权过滤、版本一致；验证客户端兼容",
+      "original_gate": "依赖检索能力启用前",
+      "original_state": "OPEN",
+      "linked_tr": [
+        "TR-01",
+        "TR-03",
+        "TR-07"
+      ],
+      "closed": false
+    },
+    {
+      "id": "TD-009",
+      "name": "多轮人工审核与上下文",
+      "priority": "P1",
+      "original_responsible": "14",
+      "original_exit": "多轮暂停、批准/拒绝、旧epoch、换A不串上下文",
+      "original_gate": "多轮人工恢复开放前",
+      "original_state": "OPEN",
+      "linked_tr": [
+        "TR-05"
+      ],
+      "closed": false
+    },
+    {
+      "id": "TD-010",
+      "name": "Agent耗时和Token",
+      "priority": "P1",
+      "original_responsible": "14/16",
+      "original_exit": "单指标与综合分析分别记录P95、Token、失败及重试；S5单次约95s非SLA",
+      "original_gate": "相应问答功能验收",
+      "original_state": "OPEN",
+      "linked_tr": [
+        "TR-04"
+      ],
+      "closed": false
+    },
+    {
+      "id": "TD-011",
+      "name": "长静默/取消/前端体验",
+      "priority": "P1",
+      "original_responsible": "15/16",
+      "original_exit": "心跳、可取消、断流重连、终态准确，自动化+人工验收",
+      "original_gate": "对外SSE功能验收",
+      "original_state": "OPEN",
+      "linked_tr": [
+        "TR-07"
+      ],
+      "closed": false
+    },
+    {
+      "id": "TD-012",
+      "name": "上游已知缺陷与同题回归",
+      "priority": "P1",
+      "original_responsible": "13/16",
+      "original_exit": "SQL原题与Python、人工超限、fallback、Prompt示例回归，保存完整原始日志",
+      "original_gate": "复用对应功能前",
+      "original_state": "OPEN",
+      "linked_tr": [
+        "TR-03",
+        "TR-04"
+      ],
+      "closed": false
+    },
+    {
+      "id": "TD-013",
+      "name": "前端生产构建/部署",
+      "priority": "P1",
+      "original_responsible": "11/16",
+      "original_exit": "frozen lockfile、正式构建、生产代理/SSE/TLS/权限验证",
+      "original_gate": "生产前端发布前",
+      "original_state": "OPEN",
+      "linked_tr": [
+        "TR-01",
+        "TR-07"
+      ],
+      "closed": false
+    },
+    {
+      "id": "TD-014",
+      "name": "测试进程资源释放",
+      "priority": "P2",
+      "original_responsible": "13/16",
+      "original_exit": "排查Surefire退出告警、无泄漏、测试可稳定退出",
+      "original_gate": "测试/交付验收",
+      "original_state": "OPEN",
+      "linked_tr": [
+        "TR-03"
+      ],
+      "closed": false
+    },
+    {
+      "id": "TD-015",
+      "name": "许可证/依赖/凭证保护",
+      "priority": "P0",
+      "original_responsible": "11/16",
+      "original_exit": "完整LICENSE/NOTICE、依赖许可证与漏洞清单；凭证不入Git、原聊天加密及保留策略验证",
+      "original_gate": "11阶段许可/SBOM；真实数据与发布前安全验收",
+      "original_state": "OPEN",
+      "linked_tr": [
+        "TR-01",
+        "TR-02",
+        "TR-08"
+      ],
+      "closed": false
+    },
+    {
+      "id": "TD-016",
+      "name": "上游表与跨库引用核对",
+      "priority": "P0",
+      "original_responsible": "11/13",
+      "original_exit": "13表静态清单已校正；运行DDL、ID/级联/消息时机确认；候选DDL空库验证与对账，不修改上游物理FK",
+      "original_gate": "11阶段迁移技术；13/17阶段实际初始化",
+      "original_state": "STATIC_PARTIAL",
+      "linked_tr": [
+        "TR-01",
+        "TR-06"
+      ],
+      "closed": false
+    },
+    {
+      "id": "TD-017",
+      "name": "入口认证旁路与密钥展示",
+      "priority": "P0",
+      "original_responsible": "11/15/16/17",
+      "original_exit": "默认拒绝；匿名/越权负例；key关闭拒绝外部调用；授权创建/轮换仅一次展示，后续掩码",
+      "original_gate": "真实数据、对外部署及相关功能启用前",
+      "original_state": "OPEN（已确认入口缺口）",
+      "linked_tr": [
+        "TR-08"
+      ],
+      "closed": false
+    },
+    {
+      "id": "TD-018",
+      "name": "凭证存储与生命周期",
+      "priority": "P0",
+      "original_responsible": "11/13/16/17",
+      "original_exit": "系统Key单向验证，第三方秘密受控可逆加密或外部密钥引用；迁移、轮换、日志响应负例",
+      "original_gate": "真实凭证、真实数据及对外部署前",
+      "original_state": "OPEN（需完整凭证路径核验）",
+      "linked_tr": [
+        "TR-02",
+        "TR-08"
+      ],
+      "closed": false
+    },
+    {
+      "id": "TD-019",
+      "name": "约束语义与版本化配置验证",
+      "priority": "P1",
+      "original_responsible": "11/12/13",
+      "original_exit": "保留PK/UK/可空绑定；配置类型/发布契约、45/51表迁移选择；空库约束负例、并发、引用对账及显式映射；列序P2不阻断",
+      "original_gate": "11迁移选型；12/13约束详设，实际启用前测试",
+      "original_state": "DESIGN_CLARIFIED（实现未验）",
+      "linked_tr": [
+        "TR-01",
+        "TR-06"
+      ],
+      "closed": false
+    }
+  ],
+  "production_release_allowed": false,
+  "real_data_allowed": false,
+  "formal_business_development_allowed": false,
+  "detailed_design_allowed_after_11_5": true
+}

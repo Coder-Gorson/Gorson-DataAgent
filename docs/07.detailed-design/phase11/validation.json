@@ -1,0 +1,99 @@
+{
+  "phase": "11.4",
+  "version": "1.0",
+  "status": "DEVELOPMENT_BASELINE_REVIEW_READY",
+  "source_commit": "e7ffa0ab2851cfa273dca4e65de5769f2cc066af",
+  "poc_commit": "8093bd6a518f3f96aa6ff77141f3345c7e2a344c",
+  "production_locked": false,
+  "scope": "generated artifacts static checks; no local execution",
+  "checks": {
+    "yaml": "PASS",
+    "html_anchor_and_relative_links": "PASS",
+    "markdown_links": "PASS",
+    "json": "PASS",
+    "matrix_42": "PASS",
+    "adr_15": "PASS",
+    "d1_d10": "PASS",
+    "tr_8": "PASS",
+    "td_19": "PASS",
+    "vulnerability_ids_71": "PASS",
+    "source_closeout_manifest_37": "PASS",
+    "production_version_null": "PASS",
+    "runtime_jar": "NOT_VERIFIED",
+    "maven_verify": "NOT_EXECUTED",
+    "vulnerability_rescan": "NOT_EXECUTED",
+    "local_repository": "NOT_VERIFIED"
+  },
+  "files": {
+    "Gorson-DataAgent-Phase11.4-Dependency-Governance-Plan-V1.0.html": {
+      "bytes": 8766,
+      "sha256": "d723ecc519d9975834df7d799d5346fdfaa2ef02d15c1c077ba98391fe6abf3b"
+    },
+    "Gorson-DataAgent-Phase11.4-Dependency-Governance-Plan-V1.0.md": {
+      "bytes": 5542,
+      "sha256": "ec3322f45ac1afea79681129e1056e1ef1c233cd4f250a4705d0f9ceefb7d64c"
+    },
+    "Gorson-DataAgent-Phase11.4-Design-Handoff-Gates-V1.0.html": {
+      "bytes": 12348,
+      "sha256": "e13a8c74c0ba6cb1bca7cd5ce54f69ee473503fb518c21f8e011673723b91299"
+    },
+    "Gorson-DataAgent-Phase11.4-Design-Handoff-Gates-V1.0.md": {
+      "bytes": 7764,
+      "sha256": "326de984e2540441c369d20189075226995cc2e7d0183cb26d004f4e73b95733"
+    },
+    "Gorson-DataAgent-Phase11.4-Development-Technology-Baseline-V1.0.html": {
+      "bytes": 10645,
+      "sha256": "80d0571d0e240c1196ff4a840b294d81d3d24f273f63059fc771cc5ff4191369"
+    },
+    "Gorson-DataAgent-Phase11.4-Development-Technology-Baseline-V1.0.md": {
+      "bytes": 6400,
+      "sha256": "353184ea7e3d76def05a0eda2e90a6fa38fd3d0716315fabecab903ea3350681"
+    },
+    "Gorson-DataAgent-Phase11.4-Technology-ADR-V1.0.html": {
+      "bytes": 16498,
+      "sha256": "d7602f9437a19488d0d1e182fe687cd4238a001dde0f68be944e0b955b198638"
+    },
+    "Gorson-DataAgent-Phase11.4-Technology-ADR-V1.0.md": {
+      "bytes": 11538,
+      "sha256": "7a815eebb4da176afc53a093077e0db997474c2d5403af9332f258f1e7fabb10"
+    },
+    "Gorson-DataAgent-Phase11.4-Version-Compatibility-Matrix-V1.0.html": {
+      "bytes": 18515,
+      "sha256": "c989fa190b0d8e6339e1b37db12dc828bf7e7f0fc26ac02c9bd27eed848b6698"
+    },
+    "Gorson-DataAgent-Phase11.4-Version-Compatibility-Matrix-V1.0.md": {
+      "bytes": 11941,
+      "sha256": "3977e0cc9c4ffbc3d9d1520bfaea148e2e9df758ee6162a944bf8c08059dad84"
+    },
+    "Gorson-DataAgent-Phase11.5-Codex-Acceptance-Task-V1.0.html": {
+      "bytes": 6632,
+      "sha256": "9297b335de6fc6d79fc9f81aac0c2fabc97be2f8894817120a0c3a5fe0c48a9c"
+    },
+    "Gorson-DataAgent-Phase11.5-Codex-Acceptance-Task-V1.0.md": {
+      "bytes": 3799,
+      "sha256": "88747760f66be3979a065a0eee7636fa1621c3a329268c7cc8311ce5eb6ce168"
+    },
+    "README-Phase11.4.html": {
+      "bytes": 5683,
+      "sha256": "d58921965480569acd9e25af09ec982c99fd6ef4f202e2577cfd3873496eb55e"
+    },
+    "README-Phase11.4.md": {
+      "bytes": 2850,
+      "sha256": "3ae72f25de35e18138215269abf814e6570a0fdf6e0cfdff86ab47f00ddecd0e"
+    },
+    "supply-chain-risk-register.json": {
+      "bytes": 23601,
+      "sha256": "1521cbec91b8d5d2960f6a24f37dec50ed0416e6a3588d8a163a856f2797bc40"
+    },
+    "technology-decision-register.json": {
+      "bytes": 17855,
+      "sha256": "93b8a04a3ec4c88653df13667bae70397bc65716c6df2a8b945db513600afc37"
+    },
+    "technology-version-matrix.json": {
+      "bytes": 20350,
+      "sha256": "2be1c9a66479be0d3cf5de136a0be816bcbfa44035462af90fbb772168c9c0b2"
+    }
+  },
+  "manifest_self_excluded": true,
+  "source_archive_sha256": "f3914d0ebada0e9d1a53c912092fc7d3e380534dd8b8f1b5ccd643a57bcb1aca"
+}
